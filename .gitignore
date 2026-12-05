@@ -1,0 +1,24 @@
+# Original course materials remain local and unchanged.
+/StratagemDSL-RL/
+/StratagemDSL-MARL/
+/LLM-PySC2/
+/reference/
+
+# Future isolated dependency checkouts; deliver pinned revisions and patches.
+/work/repos/
+
+# Local environments, caches, secrets and heavyweight run products.
+/.conda/
+/.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/runs/
+/checkpoints/
+/build/
+/artifacts/private/
+
+# Promote selected evidence into tracked results/ with provenance.

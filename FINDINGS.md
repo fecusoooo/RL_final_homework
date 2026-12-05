@@ -1,0 +1,216 @@
+# 研究发现、来源与证据索引
+
+最后维护：2026-12-05。当前仅整体分析；以下严格区分 SRC（源码事实）、REF（参考材料陈述）、OBS（本机盘点）、HYP（待验证问题）。**没有本项目 RUN-OFFLINE、RUN-SC2 或 RUN-RL 证据，也没有本轮确认并修复的缺陷。** 标记规则见 AGENTS.md，执行记录见 EXPERIMENTS.md。
+
+## 1. 固定来源
+
+### 1.1 三个原始仓库基线
+
+| 编号 | 本地目录 / 初始分支 | 固定 commit | 角色与上游 |
+| --- | --- | --- | --- |
+| R1 | `StratagemDSL-RL/` / main | `a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71` | DSL 编译和地图生成；[上游固定树](https://github.com/rlcourse-2026-sc2/StratagemDSL-RL/tree/a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71) |
+| R2 | `StratagemDSL-MARL/` / main | `8a9801f815eda776becd7192e3d1b2bd44073684` | sc2te/SMAC 环境适配；[上游固定树](https://github.com/rlcourse-2026-sc2/StratagemDSL-MARL/tree/8a9801f815eda776becd7192e3d1b2bd44073684) |
+| R3 | `LLM-PySC2/` / master | `20a8f4debb2cf7b977f0f9340db97da9abce56f1` | LLM/脚本智能体运行及任务桥；[上游固定树](https://github.com/rlcourse-2026-sc2/LLM-PySC2/tree/20a8f4debb2cf7b977f0f9340db97da9abce56f1) |
+
+OBS：三仓库初始 `git status --short --branch` 均只有分支行，无工作树改动行（ENV-001）。本轮未向它们写入。后续源码引用默认相对于上表固定版本；独立工作区的变化必须另记 commit/patch，不覆盖基线。
+
+### 1.2 原始参考材料指纹
+
+| 编号 | 本地文件 | SHA-256 |
+| --- | --- | --- |
+| P1 | `reference/SMAC-AST论文（参考文献）.pdf` | `a9e26f75bda4c6068c8a54aecad82c317ea22575d2a6d3740df4c9b617b60135` |
+| P2 | `reference/HLSMAC论文（参考文献）(1).pdf` | `a46c3bda25c19fe6a92faf84dc69d8f71b572c8d54f685bfbcdceba3b91489f3` |
+| H1 | `reference/探索分享(2).html` | `679c560777eb621c9ef0737cf0607124a9cf743a51e3e997368bdcf513438070` |
+| Q | `reference/questons.md`（保留原始拼写） | `34ab8b5a1df3c1d3c6755dffbd2ece6c37287807d4556dbb6fdf2c5325ad1d0a` |
+
+来源均为用户提供本地材料；不自动上传论文和同学作品。P1 共 48 页，P2 共 37 页，页码以下按 PDF 物理页计。`pdfinfo` 的作者/日期和首页书目信息不同用途，不能用 PDF metadata 推断录用状态。
+
+引用约定：R1 的 `semantics/`、`net/`、`frontend/`、`backend/`、`views/`、`core/`、`registry/`、`packaging/`、`compiler/` 简写均以 `StratagemDSL-RL/src/stratagemdsl/` 为根；R2/R3 路径相对于各自仓库根。页码、函数名与行号用于定位，不表示对应函数已被完整执行验证。
+
+## 2. 项目架构与可复现边界
+
+```mermaid
+flowchart TD
+    A[原创 strat 源程序] --> B[R1 双前端与 Strategy AST]
+    B --> C[静态语义 / pattern / 严格执行能力检查]
+    C --> D[PlanGraph 与 Strategic Petri Net]
+    D --> E[Galaxy lowering]
+    E --> F[Galaxy compiler / XML]
+    F --> G[底图副本 + MPQ 读回校验]
+    G --> H[SC2Map]
+    H --> I[R2 sc2te 场景 JSON / MARL 环境]
+    H --> J[R3 LLM-PySC2 任务包 / 智能体]
+    I --> K[外部训练框架 + 真实 SC2]
+    J --> L[脚本或模型 + 真实 SC2]
+```
+
+这是一张责任/依赖图，不表示所有模块只读取前一层的产物：源码中多个步骤共同读取 Strategy AST，net 是核心计划语义表示。`pipeline.STAGES` 实际公开阶段为 parse/check/lower/compile/pack，不能把老师的教学层级与 CLI 阶段编号强行一一对应。
+
+### F01：编译与真实游戏是两个验收层次（SRC / REF）
+
+- R1 `src/stratagemdsl/pipeline.py:24,34–94,146–223`：parse 默认比较两前端 AST；validate 的 strict 路线注入 backend capability probe；lower 生成 Galaxy；compile 检查 judge 与 XML；pack 调用 MPQ 写入/读回。
+- 同文件 `write_artifacts()` 实际列出 AST、diagnostics、pattern_report、agent_intents、net report、Galaxy、transition lowering、图、XML 和 `result.json` 的写入条件。
+- `run()` 捕获异常并写入失败阶段/traceback；调用者必须查看结果，不能只凭 Python 进程未崩溃判断每层成功。
+- R1 README:258 明确说编译/地图格式通过不代表部队照计划行动或计策有效。
+- 本轮仅阅读，没有执行任何流水线命令。
+
+### F02：己方控制不能与环境脚本混淆（SRC）
+
+R1 `src/stratagemdsl/backend/galaxy/lowerer.py` 的 `GalaxyLowerer` 说明及 `pipeline.py:64–73`：默认己方动作是交给智能体的意图，敌方动作由 Galaxy 执行；`oracle=True` 才发出己方脚本命令。`gameover=True` 与普通刷兵 reset 是不同回合协议。研究中的脚本基线、oracle、RL 必须分开。
+
+### F03：Pattern “未报错”可能是未检查（SRC）
+
+R1 `semantics/patterns/checker.py:20–38,48–108`：报告独立保存 `passed`、`checked` 与 `reason`；没有 pattern、未定义因果模式或未绑定角色可以出现 `passed=True` 但 `checked=False`。有绑定时才进行角色检查、事实抽取与 obligation path 搜索。验收必须核对 witness 与 checked，不能只读 passed。
+
+### F04：严格场景执行检查不是完整游戏证明（SRC）
+
+R1 `semantics/validator.py:39–49`：依次检查 world、derived、initial/intent、plan、bindings、strategic、pattern；仅当无 error 且 strict 时调用 `check_execution_semantics`。
+
+R1 `semantics/execution.py:183–287`：处理 first_wins、未实现的 phase 合约注解、矛盾守卫、空部队距离、成功/失败竞争、fog、遮蔽分支、动作/后端能力等；布尔展开有 proof limit。地形坐标与路线检查另见 `packaging/terrain.py`、`views/routes.py`，不是只运行 Validator 就得到真实可通行性证明。
+
+### F05：Petri 网与 SNAKES 的验证范围（SRC）
+
+- R1 `net/build.py:1–30,72–183` 描述 phase/place/join 到网的展开；`join all` 每入边独立库所，`any/atleast` 使用 arrivals 与 armed；事件、立即、轮询三类 dispatch。
+- `net/semantics.py:1–28` 给出消费、输出、进入/退出、settle、同一事件候选快照及 `(priority, declaration order)` 排序契约；这属于源码声明，仍需后续运行证据。
+- `net/snakes_bridge.py:cross_check()` 将网转为 plain skeleton 再比较可达 marking 集；超预算返回 `skipped`。因此“ok”必须与 skipped 一起解释，不能升级成完整 guard/事件/游戏行为等价证明。
+- `views/plangraph.py:367–408` 使用实际 Graphviz `dot` 生成 SVG，找不到时不输出 SVG；其余 DOT/Mermaid/JSON/PNML 仍有不同输出路径。本机尚未找到 dot，未尝试渲染。
+
+### F06：R2 是适配器，不是完整算法训练仓库（SRC / REF）
+
+- R2 `tools/strat2sc2te.py:46,124–219,232–262` 提供 `stratagemdsl.sc2te-scenario.v1` 导出接口。
+- `sc2_tactics/stratagem/env.py:1–31,81–168` 继承 sc2te 的 SC2TacticsEnv；己方 force 是 agents，己方 asset 另列；reward 默认四元组，原版 PyMARL 需要显式标量；支持 intent/plan/army 终止及 fake/sc2 两种引擎。
+- R2 `install.py` 会覆盖目标 `smac/env` 内文件/目录；必须在隔离环境执行，不能盲目装进用户 base。
+- R2 README:68–90,149–171 给出外部 SMAC、sc2te_env、PyMARL 接入。R2 不自带完整 QMIX/VDN 训练器，本轮未获取这些额外仓库。
+- README:303–310 的真机/离线验证与胜率是**上游报告**，不是本项目复现。
+
+### F07：R3 与 MARL 路线有包与语义隔离需要（SRC / REF）
+
+- R3 同时含 `pysc2/` 与 `llm_pysc2/`；`setup.py:75–104` 限定 protobuf 范围并引入模型 SDK。R2 使用官方 SMAC/PySC2 路线，不能未经核对混装。
+- R3 `docs/STRATAGEM_BRIDGE.md:44–55,74–84` 列出 bundle/config/runtime/agent/prompt/runner，说明 `offline_client` 是脚本、fake 只是替身；计划进度是估计值，内置 AI 可能抢敌方控制权。
+- R1 README:175 称 LLM 辅助生成“必做”，命令表:220 又写“可选”。规划保守保留本地无付费辅助生成与完整记录，阶段①需核对课程口径；不能把 `--replay` 当真实模型生成满足要求。
+
+## 3. 两篇论文的研究启发（REF）
+
+### P1：SMAC-AST
+
+准确标题：*SMAC-AST: Automated and Scalable Testbed Generation for the StarCraft Multi-Agent Challenge*。本地首页署 Anonymous Author(s)，AAMAS 2027 格式；这是用户提供的匿名稿，**未验证其发表/录用状态**，不凭排版将其称为已发表论文。
+
+主线（PDF pp.1–3，§§1–3）：把场景构建表述为程序综合，选择 Galaxy 作为中间表示，逆向语法/静态语义，结合 LLM 生成与编译基础设施，从 Galaxy 重建可编辑的 Triggers 等资源，再与 PyMARL 对接。与本项目的联系：R1 `vendor/README.md:3–9` 明确将 vendor Galaxy 编译器描述为 smac-ast 项目快照；“vendor 有此说明”不等于已核实它与论文实验的完整版本一致。
+
+本项目可借鉴：分层失败归因、固定底图/脚本/生成器版本、将构建可用性与下游学习结果分别报告。不能把论文规模、模型成功率或算法结果直接移植到五张计策图。
+
+阅读覆盖：48 页可提取文本全部阅读，含 9 页主文/参考文献和 39 页附录；附录首页（p.10）带 Submission Id:39。逐页文本非空不等于逐图视觉核验，双栏顺序和代码换行存在提取损失，未据曲线像素测量结果。
+
+方法与评测边界：
+
+- pp.3–5、附录 B–F：Galaxy CST→AST→静态语义→Triggers/Points/XML→MPQ；free-form 用 API 检索，schema-guided 用结构化输出约束。它讨论的是 Galaxy 及以下，不证明 StratagemDSL 的 pattern、Petri、join/phase 语义。
+- p.29 附录 G 对主实验限定为直接战斗，禁止巡逻、撤退、条件响应和增援等高阶敌策；不能把这批结果外推为复杂计策已学会。
+- pp.6–8：600 次主生成尝试中，论文报告 548 次编译打包通过、523 次三回合 smoke 通过、499 次有界训练兼容通过。后者预算为 2,000 环境步或 5 分钟先到者；**499/600 不是学习成功率**。各指标有各自判据，不能只按严格嵌套漏斗解读。
+- pp.7–8、p.39 表20：从可训练子集中取 120 场景，QMIX/LICA 各训练 2M 环境步、三个种子；每 run 末五次评测均值再跨种子汇总。该筛选和预算限制了结论范围，本文不复述其胜率作为本项目目标。
+- pp.35–36 的 beyond-SMAC 是另 600 次生成，不能与主实验分母混用；论文不生成地形（p.8 limitations）。
+- 本地全文未找到完整奖励函数与完整可执行训练配置；p.36 的算法超参数表不足以替代版本、seed、评测间隔等缺失信息。不能猜填 SMAC 默认奖励，必须以本项目环境源码为准。
+- p.7 对训练兼容失败的初步归因强调 reset 偏离；可作为跨 Python/Galaxy 重置握手调查动机，不能据此指控当前仓库有同样 bug。
+
+研究启发：本项目采用小规模逐层证据链、跨回合控制权/全局状态不变量、构建与学习两套判据，而不是购买模型调用去追论文生成规模。
+
+### P2：HLSMAC
+
+准确标题：*HLSMAC: A New StarCraft Multi-Agent Challenge for High-Level Strategic Decision-Making*。首页引用作者为 Xingxing Hong、Yungong Wang、Dexin Jin、Ye Yuan、Ximing Huang、Zijian Wu、Yirui Rao、Wenxin Li；AAMAS 2026，DOI [10.65109/ELYZ1330](https://doi.org/10.65109/ELYZ1330)。以本地 PDF 为阅读版本，不自动假定所有在线版本内容相同。
+
+主线（PDF pp.1–5，§§1–4）：以十二个经典计策场景研究高层战略决策，扩展地形、技能、敌方触发行为和终止条件；区分 PyMARL 训练与 LLM-PySC2 推理路线。其人类设计/验证流程提示本项目地图不能只做数值替换，且胜率不足以描述是否执行了计策。
+
+本项目可借鉴：计策角色与对手反应设计、回合终止的任务化定义、胜率之外的行为指标和独立评测。不能把“成功通关”直接解读为高层战略理解，也不能未经动作空间核对就套用论文的技能场景。
+
+阅读覆盖：37 页可提取正文/附录全部阅读；物理页 1–10 为署名主文，11–37 为仍署 Anonymous Author(s)、Submission Id:46 的附录（p.11）。因此该文件有混合版本迹象，不能当作版本完全统一的最终稿。第28页图内字体提取乱码，未逐图视觉核验。
+
+训练与指标审阅：
+
+- pp.14、18–22：训练叙述为 2M steps，通用表 `t_max=2005000`；每 10,000 steps 评测 32 回合。先做 21 算法单种子筛查，再对九个较优方法用三个种子，不能将筛选后结果当所有算法同等重复的公平排名。
+- p.14 附录环境表给 `step_mul=8`、`difficulty=7`、`game_version=None`，以及胜利/死亡/奖励缩放等参数。这些不直接定义每步奖励计算；R2 当前推荐 difficulty=1 以防内置 AI 抢控制权，不能照搬论文值。
+- p.6 与 pp.22–24 定义 TPF（目标接近）、TDA（目标方向投影进展）、AUF（技能次数）、CTD（关键目标伤害）、USR（存活率）。应逐图写分母/目标/采样契约：AUF 多不等于有效，TDA 不是路径效率，存活不能替代任务成功。
+- TPF 的正文公式与 p.26 表24 中大于1的数值存在口径疑问；未读取论文度量实现，不能将其直接当 [0,1] 概率，也不能定性为源码错误。
+- 主文 p.6 报告三种提示等级的 LLM 试验，p.14 附录又写结果采用 Level0；SC2 build、完整种子和 checkpoint 选择信息也未闭合。复现前必须澄清，不能用推测补齐。
+- p.7 §5.4 明言行为指标不是战略推理的穷尽度量，并讨论意图与执行失败难分。Galaxy 事件标志导出是研究建议，不是本轮已验证存在的日志系统。
+
+本项目据此选择少数基线、多种子、独立留出、胜率与事件/状态并报；不把整套21算法复现设为隐性承诺，不把调用商业 LLM 作为完成作业的前提。
+
+## 4. 参考 HTML 的借鉴边界（REF）
+
+H1 标题为《调虎离山：从一段程序到一张非用计不可的地图》（HTML:635–637）。它围绕一个主题和五图，依次组织全景、单程序、解析/文法、检查/pattern、Petri 调度、Galaxy 映射、对局程序、地图演进、学习条件与未解问题；锚点 `#s0`–`#s9`，正文主要位于 642–838 行。
+
+可借鉴的是证据组织：同一案例跨层对照、源码与生成物并排、轨迹与计划联动、显示失败与未决假设；不可复制其“山顶围城”等地图、原文、数据、训练曲线、修改补丁和具体页面设计。
+
+- HTML:667–701 的双解析器实验与文法修订是同学报告；作者明确 R2–R5 只做语法验证，AST/.g4/语义尚需修改，不能当成可直接采用的完整补丁。
+- HTML:783–837 区分事件次序、首击状态、反事实策略和“非用计不可”；作者承认后者依赖已尝试策略类，尚无算法无关证明。
+- HTML:808–810 报告阶段观测提供视野外信息、计划跟踪器受击识别与奖励有关；这直接要求本项目消融审计额外信息，不能把带全局知识的模型和局部基线作无条件公平比较。
+- HTML:825–837 明确未解决求值器差异的学习影响、回落机制、探索瓶颈等；不能照搬这些猜测为本项目结论。
+- 本轮未操作该 HTML 的浏览器交互，阅读不等于已验证交互功能；最终自己的 HTML 必须实际浏览器验收。
+- 静态抽取还读取了第840行嵌入 JSON 与后续动态章节：`data.versions`、`data.curves`、`data.dsl2.diag` 分别含12个地图版本、23组汇总曲线、39个变异诊断案例。这是参考材料的数据规模，不是原始日志全集，也不是本项目结果。
+- 参考对十一问多数有展示，但 Q05 的 PNML 仅提到导出，未说明 SNAKES 职责/调用链；`snake_case` 不能当成 SNAKES。Q07 也缺实际逐步调试会话，文法有省略，不能据此勾选本项目“完整注释文法”。
+- 参考的39个诊断案例不能解释成所有错误码全集；有 warning，不全是 error。完整运行配置、依赖锁、源 commit、硬件/耗时、原始日志、地图与 checkpoint 哈希不齐，曲线不能用来承诺本机复现时长。
+- HTML:1091 的“严格必要”与837行的策略类限制存在张力；应采用有边界的后者。第840行个别初版 `tests.direct` 有非零胜局，不能复用“所有强攻均失败”的概括。
+
+本项目额外要求：Q05 单独取证；交互区提供证据出处和原始文本入口，区分教学动画、产物重绘、实际轨迹；公开选局规则、分母、版本与停止标准。M01–M05 只使用通用机制词汇作为候选，原创性仍须由后续独立规格、布局、源码及实验建立，不能把使用 join 或预算库所本身当创新。
+
+## 5. 老师十一问的原文与源码入口
+
+原始问题来自 Q:6–17。下面逐条保留问题含义，所有回答状态均为**未开始正式深挖**。相对源码路径中 `src/` 默认属于 R1；未列完整调用图不代表已经回答。
+
+| 编号 / 原文位置 | 问题原文 | 当前定位 / 待取证 |
+| --- | --- | --- |
+| Q01 / Q:6 | 文法规则在大的层面上，每部分都表示什么意思？需要不需要精简概念或增加概念？ | `src/stratagemdsl/frontend/grammar/StratagemDSL.g4`、`.lark`；`core/model.py`。顶层区块、抽象层级及增删影响 |
+| Q02 / Q:7 | 计算表达式、操作子优先级等在其他通用语言中常见的产生式是不是定义的合理、科学、规范，完备？ | `.lark:127–157`、`.g4:349–410`；两个 parser；`validator._type_expr`。规范/实现/边界输入分别讨论 |
+| Q03 / Q:8 | 最为关键的 pattern 部分，是如何在计策结构校验中发挥作用的？ | `semantics/patterns/{checker,facts,library,ontology,report}.py`；validator 的 pattern 调用。义务与 witnesses |
+| Q04 / Q:9 | 以一个例子为切入口，每一层级是怎么处理它的，每一层级之间的输入输出接口什么？ | `pipeline.py`、`cli.py`、`core/model.py`；`examples/learning/01_event_redeploy.strat`；R2 exporter/R3 bundle |
+| Q05 / Q:10 | petri 网络相关的 pnml snake 的计算在做什么事情？ | `net/{build,model,semantics,analysis,pnml,snakes_bridge}.py`；`tests/l3_net/`。PNML 是交换表示，SNAKES 是参考库，具体计算需运行 |
+| Q06 / Q:11 | 以一个例子为切入口，看这个 strat 程序案例，在 lowering 到 galaxy 之后，每一部分是分别如何对应的，程序代码的映射规则是怎么样的？ | `backend/galaxy/{lowerer,state,bindings,expressions,events,actions,program}.py`、`backend/intents.py`；真实输出对应表 |
+| Q07 / Q:12–13 | 跟步调试看看，AST 是怎么构建的？能否打印、包含哪些核心概念？Lark 和 g4 parser 是否不一致，能否给反例？文法可逐条产生式注释并迭代更新 | `frontend/{lark_parser,antlr_parser,pretty,unparse}.py`、`core/model.py`、`tests/l1_frontend/`。完整注释文法与边界差分 |
+| Q08 / Q:14 | AST 上的静态语义检查是怎么做的，主要关注哪些方面的报错？能否列一个静态语义报错表？ | `semantics/validator.py`、`core/diagnostics.py`、`registry/{builtins,contracts,schema}.py`、`tests/golden/diagnostics.json` |
+| Q09 / Q:15 | 场景语义的检查核心流程是怎么样的？跟第2步的检查是怎么衔接的？ | `Validator.validate`→`execution.check_execution_semantics`→capability probe；另外追 `packaging/terrain.py`、`views/routes.py`、pipeline。"第2步"暂按前置静态检查理解，不假称原题明确指 Q02 |
+| Q10 / Q:16 | plangraph 和 petri net 是怎么可视化出来的？ | `views/plangraph.py:build_graph_model,to_dot,to_net_dot,to_mermaid,write_views`、`net/pnml.py`；观察实际 DOT→SVG |
+| Q11 / Q:17 | join all/atleast/any 与 on when do 如何处理，多入边、多出边、优先级并发用什么 lowering 规则，怎么理解 phase transition？ | `net/build.py`、`net/semantics.py`、`backend/galaxy/program.py`、events/expressions/actions；`tests/l3_net/test_semantics.py`、`tests/l4_backend/test_petri_lowering.py` |
+
+已有回归覆盖入口：`tests/l1_frontend/test_grammar_names.py` 检查文法命名/别名契约；多个 `test_review_v*.py`、`test_join_deadlock.py` 与网/后端测试说明不能把旧问题未经比对当成新发现。**本轮未运行这些测试。**
+
+## 6. 待验证研究线索与反例状态
+
+### H01：场景事实在下游求值中被常量化（实现为 SRC，影响为 HYP）
+
+R2 `sc2_tactics/stratagem/conditions.py:137–140`：`path_passable`、`center_passable`、`path_connected` 返回 True，`visible_to` 也返回 True，注释仅说明生成地图通常禁用 fog。R1 strict 检查却允许/识别 `setup(fog=true)`（execution.py:223–227）。
+
+候选反例：启用战争迷雾的不可见目标，或地形阻隔，比较同一事实在游戏脚本与环境 intent 求值中的真假/未知状态。可能影响终止或学习信号，但**尚未构造或执行反例**。应先确认谓词参数契约、实际调用路径及游戏观测，不能仅凭源码片段断言所有现有地图错误。该线索来自当前源码独立阅读，不是已确认修复成果。
+
+### H02：mission_time / after 的时间基准不同（SRC + 上游已知 REF）
+
+R1 `backend/galaxy/expressions.py:130–133` 输出 `GameGetMissionTime()`；R2 `conditions.py:141–145` 调用 `world.seconds()`；`tracker.py:69–80,297–298` 用 `(loop-loop0)/LOOPS_PER_SECOND`。
+
+R2 README:296–298 已说明刷兵 reset 不重置整局时间，并建议含时间计划用 `--gameover`。H1:829 也提到该差异。因此这是已知限制，不能宣称原创发现。可研究的独立工作是：两回合最小场景、固定时钟契约、真实事件/环境终止对照、必要的兼容修复及量化影响。未运行。
+
+### H03：计划信息收益可能来自额外可见性，而非更好信用分配（HYP）
+
+R2 env 的 `obs_plan_phase`、`reward_phase` 和 `plan_tracking` 已存在；R2 README:303–305 承认 tracker 是估计。H1:808 提醒阶段观测补充视野外信息。计划采用 2×2 消融并审计信息来源，保持动作和预算不变；不能把使用已有开关的结果称为新算法。没有结果方向承诺。
+
+### H04：结构有效、真实执行、计策必要性是三种命题（研究设计）
+
+依据 F01/F03/P2/H1，计划分别保存 pattern witnesses、真实关键事件及首击状态、直接进攻/去诱敌反事实。反事实失败只针对所测试策略和预算，不证明不存在任何捷径。五图设计来自 TASKS.md 的本项目方案，未创建源程序或生成地图。
+
+### 当前反例登记
+
+| 状态 | 数量/内容 |
+| --- | --- |
+| 本项目实际执行并确认的反例 | 0 |
+| 候选输入设计 | H01 不可见/不可达事实；H02 连续两回合时间守卫 |
+| 参考作业中的反例 | 仅作 REF 调查线索，不计入本项目贡献 |
+| 已完成缺陷修复 | 0 |
+
+## 7. 后续取证优先级
+
+1. 先完成第①阶段环境与版本锁定，排除依赖/导入漂移。
+2. 第②阶段以同一教程例子建立源码—产物—游戏的完整可追溯链。
+3. 第③阶段原创设计与可解性验证，冻结留出条件；不提前展开训练。
+4. 第④阶段逐问取证，第⑤阶段确认并修复真实问题，第⑥阶段测量学习影响。
+5. 每个负结果同样入档；未知不替换为“通过”，文献结论不替换为“复现”。
+
+## 本轮维护记录
+
+2026-12-05：完成两论文全部可提取文本及参考 HTML 的静态分析整合，建立固定来源、源码事实、十一问映射和候选研究线索；保留图像/版本/复现边界。全部运行性结论仍为空，不存在训练结果。
