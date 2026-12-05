@@ -1,0 +1,23 @@
+digraph "DualLanePowerRaid" {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  "p:feint" [shape=circle, label="feint\n●"];
+  "p:observe" [shape=circle, label="observe"];
+  "p:strike" [shape=circle, label="strike"];
+  "p:win" [shape=circle, label="win", peripheries=2, color="#2e7d32"];
+  "p:fail_watch" [shape=circle, label="fail_watch\n●"];
+  "p:loss" [shape=circle, label="loss", peripheries=2, color="#c62828"];
+  "t:induce" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#212121", color="black", label="", xlabel="induce\non enter(decoy, feint_zone)\nwhen ((alive(main) and (count(defenders) == 6)) and (count_in(defenders, defense_zone) == 0))\np=10", tooltip="induce: event trigger"];
+  "t:exploit" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="exploit\nwhen (exposed and alive(main))\np=10", tooltip="exploit: periodic poll"];
+  "t:finish" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="finish\nwhen (destroyed(real) and not (not (alive(main))))\np=10", tooltip="finish: periodic poll"];
+  "t:lose" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="lose\nwhen not (alive(main))\np=0", tooltip="lose: periodic poll"];
+  "p:feint" -> "t:induce" [];
+  "t:induce" -> "p:observe" [];
+  "p:observe" -> "t:exploit" [];
+  "t:exploit" -> "p:strike" [];
+  "p:strike" -> "t:finish" [];
+  "t:finish" -> "p:win" [];
+  "p:fail_watch" -> "t:lose" [];
+  "t:lose" -> "p:loss" [];
+}

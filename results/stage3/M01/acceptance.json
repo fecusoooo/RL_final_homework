@@ -1,0 +1,35 @@
+{
+  "id": "M01",
+  "status": "passed",
+  "final_version": "v02",
+  "source": "maps/m01_dual_lane.strat",
+  "source_sha256": "5cdd02e55b407a1a90738ca9d907e1de79cfbf3f48ce3f0ce52ddce53d0346ec",
+  "source_snapshot": "results/stage3/M01/build_v02/m01_dual_lane.strat",
+  "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map",
+  "base_map_sha256": "27efd7bfe47d1f2f64c5212d129b303cf1ae99b8777682096c764df15e61a2ff",
+  "design_card": "maps/M01.design.json",
+  "final_build": "results/stage3/M01/build_v02/build.json",
+  "marl_spec": "results/stage3/M01/build_v02/marl/m01_dual_lane.sc2te.json",
+  "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+  "llm_bundle": "results/stage3/M01/build_v02/llm/m01_dual_lane.llm_pysc2.json",
+  "plan_run": "results/stage3/M01/plan_v02/summary.json",
+  "direct_run": "results/stage3/M01/direct_v02/summary.json",
+  "plan_outcomes": {
+    "success": 3
+  },
+  "direct_outcomes": {
+    "failure": 3
+  },
+  "mechanism_evidence": "results/stage3/M01/plan-evidence.json",
+  "all_three_hits_after_six_intact_guards_clear": true,
+  "engine": "SC2 4.10.0.75689",
+  "oracle": false,
+  "seed": 11,
+  "step_mul": 8,
+  "formal_rl_training": false,
+  "llm_assistance": "results/stage3/llm/M01/review.json",
+  "limits": [
+    "Three scripted episodes per condition, not learned-policy or statistical generalization evidence.",
+    "No universal necessity claim; plan estimates are not internal Galaxy markings."
+  ]
+}

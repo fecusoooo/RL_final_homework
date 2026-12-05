@@ -1,0 +1,35 @@
+{
+  "id": "M05",
+  "status": "passed",
+  "final_version": "v02",
+  "source": "maps/m05_heldout_turn.strat",
+  "source_sha256": "a14bb99cfd74db924ef6c687223d8508ceca2d01a6305124317807211a852e02",
+  "source_snapshot": "results/stage3/M05/build_v02/m05_heldout_turn.strat",
+  "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/dhls_te.SC2Map",
+  "base_map_sha256": "ec9d2eadc5250a23f0ef56b86e2d896a96a0d2847589fa0b186d2e03fa15b4ed",
+  "design_card": "maps/M05.design.json",
+  "final_build": "results/stage3/M05/build_v02/build.json",
+  "marl_spec": "results/stage3/M05/build_v02/marl/m05_heldout_turn.sc2te.json",
+  "map_sha256": "45a94dc2a056452440fa743b14ad6e0f622f0b4e682e9d6b4d45702a8d4fb11f",
+  "llm_bundle": "results/stage3/M05/build_v02/llm/m05_heldout_turn.llm_pysc2.json",
+  "plan_run": "results/stage3/M05/plan_v02/summary.json",
+  "direct_run": "results/stage3/M05/direct_v02/summary.json",
+  "plan_outcomes": {
+    "success": 3
+  },
+  "direct_outcomes": {
+    "failure": 3
+  },
+  "mechanism_evidence": "results/stage3/M05/plan-evidence.json",
+  "all_three_hits_after_six_intact_guards_clear": true,
+  "engine": "SC2 4.10.0.75689",
+  "oracle": false,
+  "seed": 11,
+  "step_mul": 8,
+  "formal_rl_training": false,
+  "llm_assistance": "results/stage3/llm/M01/review.json",
+  "limits": [
+    "Three scripted episodes per condition, not learned-policy or statistical generalization evidence.",
+    "No universal necessity claim; plan estimates are not internal Galaxy markings."
+  ]
+}

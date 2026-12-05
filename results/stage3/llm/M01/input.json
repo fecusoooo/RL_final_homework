@@ -1,0 +1,5 @@
+{
+  "source": "results/stage3/M01/build_v01/m01_dual_lane.strat",
+  "source_sha256": "6bda562d33de75c3c2634ae5540cc30ce6c9f3245fdb1167818dba6a70fa1869",
+  "purpose": "Real local LLM-generated guard variant; human review and fresh validation required"
+}

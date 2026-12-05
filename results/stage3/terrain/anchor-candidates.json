@@ -1,0 +1,176 @@
+{
+  "M01": {
+    "base": "yqgz_te",
+    "checks": {
+      "decoy": {
+        "xy": [
+          17.5,
+          50.5
+        ],
+        "spot": "point_xy(17.5, 50.5) on P4, level 2",
+        "problems": []
+      },
+      "relay": {
+        "xy": [
+          19.5,
+          51.5
+        ],
+        "spot": "point_xy(19.5, 51.5) on P4, level 2",
+        "problems": []
+      },
+      "main": {
+        "xy": [
+          29.5,
+          54.5
+        ],
+        "spot": "point_xy(29.5, 54.5) on P5, level 1",
+        "problems": []
+      },
+      "defenders": {
+        "xy": [
+          54.5,
+          50.5
+        ],
+        "spot": "point_xy(54.5, 50.5) on P2, level 2",
+        "problems": []
+      },
+      "fake": {
+        "xy": [
+          21.5,
+          20.5
+        ],
+        "spot": "point_xy(21.5, 20.5) on P1, level 2",
+        "problems": []
+      },
+      "real": {
+        "xy": [
+          55,
+          47
+        ],
+        "spot": "point_xy(55, 47) on P2, level 2",
+        "problems": []
+      },
+      "feint_zone": {
+        "xy": [
+          21.5,
+          20.5
+        ],
+        "spot": "point_xy(21.5, 20.5) on P1, level 2",
+        "problems": []
+      },
+      "rally_zone": {
+        "xy": [
+          31.5,
+          55.5
+        ],
+        "spot": "point_xy(31.5, 55.5) on P5, level 1",
+        "problems": []
+      },
+      "escape_zone": {
+        "xy": [
+          39.5,
+          12.5
+        ],
+        "spot": "point_xy(39.5, 12.5) on P5, level 1",
+        "problems": []
+      },
+      "defense_zone": {
+        "xy": [
+          55,
+          47
+        ],
+        "spot": "point_xy(55, 47) on P2, level 2",
+        "problems": []
+      }
+    },
+    "main_to_real_ground_connected": true,
+    "defenders_to_fake_ground_connected": true
+  },
+  "M05": {
+    "base": "dhls_te",
+    "checks": {
+      "decoy": {
+        "xy": [
+          68.5,
+          42.5
+        ],
+        "spot": "point_xy(68.5, 42.5) on P3, level 2",
+        "problems": []
+      },
+      "relay": {
+        "xy": [
+          66.5,
+          44.5
+        ],
+        "spot": "point_xy(66.5, 44.5) on P3, level 2",
+        "problems": []
+      },
+      "main": {
+        "xy": [
+          45.5,
+          65.5
+        ],
+        "spot": "point_xy(45.5, 65.5) on P6, level 1",
+        "problems": []
+      },
+      "defenders": {
+        "xy": [
+          24.5,
+          60.5
+        ],
+        "spot": "point_xy(24.5, 60.5) on P4, level 2",
+        "problems": []
+      },
+      "fake": {
+        "xy": [
+          62.5,
+          20.5
+        ],
+        "spot": "point_xy(62.5, 20.5) on P3, level 2",
+        "problems": []
+      },
+      "real": {
+        "xy": [
+          22,
+          60
+        ],
+        "spot": "point_xy(22, 60) on P4, level 2",
+        "problems": []
+      },
+      "feint_zone": {
+        "xy": [
+          62.5,
+          20.5
+        ],
+        "spot": "point_xy(62.5, 20.5) on P3, level 2",
+        "problems": []
+      },
+      "rally_zone": {
+        "xy": [
+          51.5,
+          63.5
+        ],
+        "spot": "point_xy(51.5, 63.5) on P6, level 1",
+        "problems": []
+      },
+      "escape_zone": {
+        "xy": [
+          70.5,
+          36.5
+        ],
+        "spot": "point_xy(70.5, 36.5) on P3, level 2",
+        "problems": []
+      },
+      "defense_zone": {
+        "xy": [
+          22,
+          60
+        ],
+        "spot": "point_xy(22, 60) on P4, level 2",
+        "problems": []
+      }
+    },
+    "main_to_real_ground_connected": true,
+    "defenders_to_fake_ground_connected": true
+  }
+}

@@ -1,0 +1,20 @@
+flowchart LR
+  start((" ")):::startKind
+  start --> n_feint
+  start --> n_fail_watch
+  n_feint["feint: Draw the mobile guard away from the northeastern power node"]
+  n_observe["observe: Withdraw the decoy and wait for every intact guard to leave "]
+  n_strike["strike: The reserve takes the northern ramp and destroys the power n"]
+  n_win(["win: Confirm physical destruction while the strike force survives"])
+  n_fail_watch["fail_watch: Monitor loss of the strike force independently"]
+  n_loss[/"loss: Record strike-force defeat"/]
+  n_feint -->|"induce<br/>on enter(decoy, feint_zone)<br/>when ((alive(main) and (count(defenders) == 6)) and (count_in(defenders, defense_zone) == 0))<br/>p=10<br/>[event trigger]"| n_observe
+  n_observe -->|"exploit<br/>when (exposed and alive(main))<br/>p=10<br/>[periodic poll]"| n_strike
+  n_strike -->|"finish<br/>when (destroyed(real) and not (not (alive(main))))<br/>p=10<br/>[periodic poll]"| n_win
+  n_fail_watch -->|"lose<br/>when not (alive(main))<br/>p=0<br/>[periodic poll]"| n_loss
+  linkStyle 2 stroke:#000000,stroke-width:2px;
+  linkStyle 3 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 4 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 5 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  classDef startKind fill:#333,stroke:#333;
+  classDef warnNode stroke:#e65100,stroke-width:3px;

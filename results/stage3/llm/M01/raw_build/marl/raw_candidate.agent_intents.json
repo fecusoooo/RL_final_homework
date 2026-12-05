@@ -1,0 +1,318 @@
+{
+  "format": "stratagemdsl.agent-intents.v1",
+  "strategy": "DualLanePowerRaid",
+  "execution": "advisory; Galaxy does not issue allied orders",
+  "intent_success": {
+    "kind": "call",
+    "name": "destroyed",
+    "args": [
+      {
+        "kind": "name",
+        "name": "real"
+      }
+    ]
+  },
+  "intent_failure": {
+    "kind": "unary",
+    "op": "not",
+    "operand": {
+      "kind": "call",
+      "name": "alive",
+      "args": [
+        {
+          "kind": "name",
+          "name": "main"
+        }
+      ]
+    }
+  },
+  "phase_intents": [
+    {
+      "phase": "feint",
+      "purpose": "Draw the mobile guard away from the northeastern power node",
+      "actors": [
+        "decoy",
+        "relay"
+      ],
+      "focus": [
+        "fake"
+      ],
+      "actions": {
+        "mode": "parallel",
+        "items": [
+          {
+            "index": 1,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                },
+                {
+                  "kind": "name",
+                  "name": "feint_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          },
+          {
+            "index": 2,
+            "actor": "relay",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "relay"
+                },
+                {
+                  "kind": "name",
+                  "name": "rally_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "induce",
+          "target": "observe",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "decoy"
+              },
+              {
+                "kind": "name",
+                "name": "feint_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "binary",
+              "op": "and",
+              "left": {
+                "kind": "call",
+                "name": "alive",
+                "args": [
+                  {
+                    "kind": "name",
+                    "name": "main"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "binary",
+                "op": "==",
+                "left": {
+                  "kind": "call",
+                  "name": "count",
+                  "args": [
+                    {
+                      "kind": "name",
+                      "name": "defenders"
+                    }
+                  ]
+                },
+                "right": {
+                  "kind": "number",
+                  "value": 6.0
+                }
+              }
+            },
+            "right": {
+              "kind": "binary",
+              "op": "==",
+              "left": {
+                "kind": "call",
+                "name": "count_in",
+                "args": [
+                  {
+                    "kind": "name",
+                    "name": "defenders"
+                  },
+                  {
+                    "kind": "name",
+                    "name": "defense_zone"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "number",
+                "value": 0.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "observe",
+      "purpose": "Withdraw the decoy and wait for every intact guard to leave coverage",
+      "actors": [
+        "decoy",
+        "relay"
+      ],
+      "focus": [
+        "real"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                },
+                {
+                  "kind": "name",
+                  "name": "escape_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          },
+          {
+            "index": 1,
+            "actor": "relay",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "relay"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "exploit",
+          "target": "strike",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "name",
+              "name": "exposed"
+            },
+            "right": {
+              "kind": "call",
+              "name": "alive",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "strike",
+      "purpose": "The reserve takes the northern ramp and destroys the power node",
+      "actors": [
+        "main"
+      ],
+      "focus": [
+        "real"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "main",
+            "call": {
+              "kind": "call",
+              "name": "attack",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                },
+                {
+                  "kind": "name",
+                  "name": "real"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "finish",
+          "target": "win",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "call",
+              "name": "destroyed",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "real"
+                }
+              ]
+            },
+            "right": {
+              "kind": "unary",
+              "op": "not",
+              "operand": {
+                "kind": "unary",
+                "op": "not",
+                "operand": {
+                  "kind": "call",
+                  "name": "alive",
+                  "args": [
+                    {
+                      "kind": "name",
+                      "name": "main"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "transition_intents": []
+}

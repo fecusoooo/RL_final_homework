@@ -1,0 +1,34 @@
+{
+  "net": {
+    "places": 6,
+    "transitions": 4,
+    "arcs": 8,
+    "silent": 0,
+    "dispatch": {
+      "event": 1,
+      "polled": 3
+    },
+    "halting": true
+  },
+  "components": 2,
+  "states": 8,
+  "complete": true,
+  "dead_transitions": [],
+  "never_marked": [],
+  "bounds": {
+    "feint": 1,
+    "observe": 1,
+    "strike": 1,
+    "win": 1,
+    "fail_watch": 1,
+    "loss": 1
+  },
+  "terminals_reachable": [
+    "loss",
+    "win"
+  ],
+  "global_stuck": null,
+  "immediate_cycles": [],
+  "unbounded": [],
+  "capacity_blocked": []
+}

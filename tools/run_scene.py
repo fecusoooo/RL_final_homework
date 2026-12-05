@@ -64,6 +64,7 @@ def snapshot(env, episode: int, step: int, actions=None, reward=None) -> dict:
             "forces": env.tracker.summary(), "slots": slots, "raw_units": units,
             "events": [] if step == 0 else env.last_detail.get("events", []),
             "estimated_plan_phases": env.plan.active_phases() if env.plan else [],
+            "estimated_marking": env.plan.pt.game.marking_dict(env.plan.pt.state) if env.plan else {},
             "estimated_plan_fired": [] if step == 0 else env.last_detail.get("plan_fired", []),
             "outcome": None if step == 0 else env.last_detail.get("outcome")}
 

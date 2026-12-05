@@ -1,0 +1,855 @@
+{
+  "name": "HeldoutNorthwestTurn",
+  "world": [
+    {
+      "kind": "force",
+      "name": "decoy",
+      "properties": {
+        "side": "ally",
+        "role": "decoy"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "relay",
+      "properties": {
+        "side": "ally",
+        "role": "reserve_scout"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "main",
+      "properties": {
+        "side": "ally",
+        "role": "main_attack"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "defenders",
+      "properties": {
+        "side": "enemy",
+        "role": "mobile_defense"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "fake",
+      "properties": {
+        "side": "enemy",
+        "role": "fake_target"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "real",
+      "properties": {
+        "side": "enemy",
+        "role": "real_target"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "feint_zone",
+      "properties": {
+        "role": "stimulus"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "rally_zone",
+      "properties": {
+        "role": "staging"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "escape_zone",
+      "properties": {
+        "role": "withdrawal"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "defense_zone",
+      "properties": {
+        "role": "coverage"
+      }
+    }
+  ],
+  "initial": [],
+  "intent": {
+    "pattern": "Feint",
+    "primary": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "real"
+        }
+      ]
+    },
+    "secondary": null,
+    "success": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "real"
+        }
+      ]
+    },
+    "failure": {
+      "op": "not",
+      "operand": {
+        "name": "alive",
+        "args": [
+          {
+            "name": "main"
+          }
+        ]
+      }
+    },
+    "pattern_bindings": {
+      "decoy": "decoy",
+      "fake_target": "fake",
+      "defenders": "defenders",
+      "main_force": "main",
+      "real_target": "real"
+    }
+  },
+  "derived": [
+    {
+      "name": "exposed",
+      "expr": {
+        "op": "and",
+        "left": {
+          "op": "==",
+          "left": {
+            "name": "count",
+            "args": [
+              {
+                "name": "defenders"
+              }
+            ]
+          },
+          "right": {
+            "value": 6.0
+          }
+        },
+        "right": {
+          "op": "==",
+          "left": {
+            "name": "count_in",
+            "args": [
+              {
+                "name": "defenders"
+              },
+              {
+                "name": "defense_zone"
+              }
+            ]
+          },
+          "right": {
+            "value": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "plan": {
+    "start": [
+      "feint",
+      "fail_watch"
+    ],
+    "nodes": [
+      {
+        "id": "feint",
+        "purpose": "Pull the northwestern mobile guard toward a southeastern decoy",
+        "actors": [
+          "decoy",
+          "relay",
+          "defenders"
+        ],
+        "focus": [
+          "fake"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "parallel",
+          "actions": [
+            {
+              "name": "hold",
+              "args": [
+                {
+                  "name": "defenders"
+                }
+              ]
+            },
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "decoy"
+                },
+                {
+                  "name": "feint_zone"
+                }
+              ]
+            },
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "relay"
+                },
+                {
+                  "name": "rally_zone"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "observe",
+        "purpose": "Wait in the northern basin while intact guards cross the open lowland",
+        "actors": [
+          "decoy",
+          "relay"
+        ],
+        "focus": [
+          "real"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "decoy"
+                },
+                {
+                  "name": "escape_zone"
+                }
+              ]
+            },
+            {
+              "name": "hold",
+              "args": [
+                {
+                  "name": "relay"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "strike",
+        "purpose": "Use the northwest ramp after the guards have committed southeast",
+        "actors": [
+          "main"
+        ],
+        "focus": [
+          "real"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "attack",
+              "args": [
+                {
+                  "name": "main"
+                },
+                {
+                  "name": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm physical destruction while the strike force survives",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "success",
+        "repeatable": false
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Monitor loss of the strike force independently",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "loss",
+        "purpose": "Record strike-force defeat",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "failure",
+        "repeatable": false
+      }
+    ],
+    "transitions": [
+      {
+        "id": "induce",
+        "source": "feint",
+        "target": "observe",
+        "event": {
+          "name": "enter",
+          "args": [
+            {
+              "name": "decoy"
+            },
+            {
+              "name": "feint_zone"
+            }
+          ]
+        },
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main"
+              }
+            ]
+          },
+          "right": {
+            "op": "==",
+            "left": {
+              "name": "count",
+              "args": [
+                {
+                  "name": "defenders"
+                }
+              ]
+            },
+            "right": {
+              "value": 6.0
+            }
+          }
+        },
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "retarget",
+              "args": [
+                {
+                  "name": "defenders"
+                },
+                {
+                  "name": "fake"
+                }
+              ]
+            }
+          ]
+        },
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "feint",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "observe",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "exploit",
+        "source": "observe",
+        "target": "strike",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "exposed"
+          },
+          "right": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main"
+              }
+            ]
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "observe",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "source": "strike",
+        "target": "win",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "destroyed",
+            "args": [
+              {
+                "name": "real"
+              }
+            ]
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "not",
+              "operand": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "main"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "win",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "lose",
+        "source": "fail_watch",
+        "target": "loss",
+        "event": null,
+        "guard": {
+          "op": "not",
+          "operand": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main"
+              }
+            ]
+          }
+        },
+        "actions": null,
+        "priority": 0,
+        "inputs": [
+          {
+            "place": "fail_watch",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "loss",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  "backend": "sc2",
+  "bindings": [
+    {
+      "name": "decoy",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Medivac"
+          },
+          {
+            "name": "count",
+            "value": 1.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 68.5
+                },
+                {
+                  "name": null,
+                  "value": 42.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "relay",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Medivac"
+          },
+          {
+            "name": "count",
+            "value": 1.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 66.5
+                },
+                {
+                  "name": null,
+                  "value": 44.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "main",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Marine"
+          },
+          {
+            "name": "count",
+            "value": 4.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 45.5
+                },
+                {
+                  "name": null,
+                  "value": 65.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "defenders",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Stalker"
+          },
+          {
+            "name": "count",
+            "value": 6.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 24.5
+                },
+                {
+                  "name": null,
+                  "value": 60.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fake",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Nexus"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 62.5
+                },
+                {
+                  "name": null,
+                  "value": 20.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "real",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Pylon"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 21.0
+                },
+                {
+                  "name": null,
+                  "value": 61.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "feint_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 62.5
+                },
+                {
+                  "name": null,
+                  "value": 20.5
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rally_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 51.5
+                },
+                {
+                  "name": null,
+                  "value": 63.5
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "escape_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 70.5
+                },
+                {
+                  "name": null,
+                  "value": 36.5
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "defense_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 21.0
+                },
+                {
+                  "name": null,
+                  "value": 61.0
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 24.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "__setup__",
+      "value": {
+        "name": "setup",
+        "args": [
+          {
+            "name": "terminal_policy",
+            "value": "first_wins"
+          },
+          {
+            "name": "fog",
+            "value": false
+          }
+        ]
+      }
+    }
+  ]
+}

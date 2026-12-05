@@ -1,0 +1,9 @@
+map yqgz_te.SC2Map (72 x 72)
+force      context            from -> to                 status  cells  ramps
+decoy      phase feint        spawn decoy -> feint_zone  air     18.3   -
+relay      phase feint        spawn relay -> rally_zone  air     9.6    -
+decoy      phase observe      feint_zone -> escape_zone  air     16.7   -
+main       phase strike       spawn main -> real         ok      38.5   R8
+defenders  transition induce  spawn defenders -> fake    ok      59.7   R8/R4
+  /home/dyt/RL_hw/results/stage3/M01/build_v02/routes/m01_dual_lane.routes.json
+  /home/dyt/RL_hw/results/stage3/M01/build_v02/routes/m01_dual_lane.routes.svg

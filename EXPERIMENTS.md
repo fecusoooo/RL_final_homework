@@ -317,3 +317,21 @@ G1通过，七项证据条目见results/stage1/acceptance.json。主环境从新
 CaseTrace已完成双AST、strict、五阶段动态断点与调用类型、完整编译打包、PNML读回、SNAKES5对5、SVG实际查看及oracle-only-lower对照；主索引results/stage2/trace/summary.json。03 Feint三条witness通过，独立ghost actor负例实际exit1/T001/T061。采集器两次自身错误（标识顺序未规范化、把force当Force）及正确修复、续跑边界保留在harness_recovery.json；未重复打包或修改上游源码。
 
 G2验收通过，汇总results/stage2/acceptance.json。四个真实脚本对局、一次真实回放回读；0场训练、0次付费调用。Bridge公开证据的56个文本文件做过凭据字段检查，未发现命中的待审值；此检查不是全仓库安全审计。保存后按授权进入③，不等待用户。
+
+## 11. 阶段③：原创地图执行批次
+
+S3设计与工程验证契约在首个原创地图运行前写入maps/designs.json。统一6个己方单位（两Medivac+四Marine）、6 Stalker守军、假Nexus/真Pylon、四个命名区域；成功为真目标物理摧毁、失败为主力全灭。非oracle、fog=false、seed11、step_mul8、limit600。每图计划脚本3局和仅main直攻real的3局对照；不是训练、不是算法无关必要性证明。M05仅做工程可用性检查并留作未来M01迁移，不进行学习或超参选择。
+
+S3-001：实际mapinfo测量yqgz/gmzz/wwjz/adcc/dhls五个底图，profiles在results/stage3/terrain/。M01/M05锚点的地面/建筑footprint、spawn邻域和主力/守军目标连通性全部通过，结果anchor-candidates.json；这不替代真实寻路/碰撞验证。
+
+S3-002（进行中）：独立手写M01/M05，其他机制图由固定共同接口独立设计。tools/build_map.py保留每版源快照与所有失败；M01 build_v01实际通过全部坐标/路线/strict/pattern/编译/打包及两类导出，尚待本批真机结果。为M01发起实际本地Qwen守卫变体生成，prompt和输入SHA在results/stage3/llm/M01/，输出需人工审阅后才可能采用，采用后必须新版本重建/真机验证。
+
+S3-002初版实测：M01计划3/3胜、直攻0/3胜，M05计划3/3胜、直攻0/3胜，均真实SC2且restarts=0。M05真Pylon实际生成于(21,61)，与初始请求(22,60)有偏差；后续将源/coverage中心对齐实际位置并重验，原因只记实际差异，不猜测引擎内部根因。
+
+S3-003实际模型回复：Qwen读取1064输入tokens，生成71 tokens，20.426秒；却额外要求诱敌前`count_in(defenders, defense_zone)==0`，违反允许谓词限制并形成“先撤离才下达撤离”的循环条件。原回答已拒绝原样采用；保存raw_candidate并发起独立真实运行验证。人工只采纳count(defenders)==6，移除错误后置条件；M01/M05进入v02，其他最终图同步该正确子项。该过程是局部LLM辅助与人工修正，不是模型独立生成五张完整地图。
+
+S3-003坏候选已实测：raw_build的双解析、strict、Feint三witness、路线、编译/打包全部通过；raw_plan真实SC2一局600步timeout、reward0、所有14个任务单位仍存活，guard仍在defense_zone，估计转移列表为空。它是本模型输出/本场景/本脚本的实际反例，不据此证明所有策略不可赢。人工修正版M01/M05的build_v02均通过，正重新运行完整3+3真机验证。
+
+S3-004修正版真机通过：M01 v02计划3/3胜（109/109/108步）、直攻0/3胜；M05 v02计划3/3胜（76/76/75步）、直攻0/3胜。各条件连续三局正常重刷、无进程重启。新版本的两类地图/任务包均已重新生成，旧v01与坏模型候选完整保留；不拿旧版胜率替代新版验证。局部模型建议与人工修订完成记录见llm/M01/review.json。
+
+S3-005原始轨迹分析：`tools/analyze_scene.py`对M01/M05最终plan/direct四份日志执行，六个计划胜局均满足“六守军完整离开coverage后目标才首次受伤”，首击时主力4名存活；三个直攻对照各自均不满足且失败。M01首局入区/清空/首击/摧毁为16/47/75/109步，M05为10/25/43/76步，全部来自保存的raw坐标/生命而非内部marking。两图actual env_info关键字段及phase IDs精确相等，证据M01-M05-interface.json；不宣称迁移学习表现。源快照与当前源、构建与运行map SHA已匹配并生成各自acceptance.json。

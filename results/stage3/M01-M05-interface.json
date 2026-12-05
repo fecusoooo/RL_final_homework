@@ -1,0 +1,96 @@
+{
+  "status": "exact_match",
+  "fields": {
+    "M01": {
+      "n_agents": 6,
+      "n_enemies": 8,
+      "n_actions": 21,
+      "obs_shape": 162,
+      "state_shape": 252,
+      "unit_families": [
+        "Medivac",
+        "Marine",
+        "Stalker",
+        "Nexus",
+        "Pylon"
+      ],
+      "action_names": [
+        "noop",
+        "stop",
+        "move_north",
+        "move_south",
+        "move_east",
+        "move_west",
+        "move_to:defense_zone",
+        "move_to:escape_zone",
+        "move_to:feint_zone",
+        "move_to:rally_zone",
+        "attack_force:defenders",
+        "attack_force:fake",
+        "attack_force:real",
+        "attack:enemy_0",
+        "attack:enemy_1",
+        "attack:enemy_2",
+        "attack:enemy_3",
+        "attack:enemy_4",
+        "attack:enemy_5",
+        "attack:enemy_6",
+        "attack:enemy_7"
+      ],
+      "phases": [
+        "feint",
+        "observe",
+        "strike",
+        "win",
+        "fail_watch",
+        "loss"
+      ]
+    },
+    "M05": {
+      "n_agents": 6,
+      "n_enemies": 8,
+      "n_actions": 21,
+      "obs_shape": 162,
+      "state_shape": 252,
+      "unit_families": [
+        "Medivac",
+        "Marine",
+        "Stalker",
+        "Nexus",
+        "Pylon"
+      ],
+      "action_names": [
+        "noop",
+        "stop",
+        "move_north",
+        "move_south",
+        "move_east",
+        "move_west",
+        "move_to:defense_zone",
+        "move_to:escape_zone",
+        "move_to:feint_zone",
+        "move_to:rally_zone",
+        "attack_force:defenders",
+        "attack_force:fake",
+        "attack_force:real",
+        "attack:enemy_0",
+        "attack:enemy_1",
+        "attack:enemy_2",
+        "attack:enemy_3",
+        "attack:enemy_4",
+        "attack:enemy_5",
+        "attack:enemy_6",
+        "attack:enemy_7"
+      ],
+      "phases": [
+        "feint",
+        "observe",
+        "strike",
+        "win",
+        "fail_watch",
+        "loss"
+      ]
+    }
+  },
+  "scope": "Actual runtime interface equality, not transfer performance."
+}

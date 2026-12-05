@@ -1,0 +1,9 @@
+map dhls_te.SC2Map (88 x 88)
+force      context            from -> to                 status  cells  ramps
+decoy      phase feint        spawn decoy -> feint_zone  air     10.8   -
+relay      phase feint        spawn relay -> rally_zone  air     21.2   -
+decoy      phase observe      feint_zone -> escape_zone  air     14.9   -
+main       phase strike       spawn main -> real         ok      24.2   R4
+defenders  transition induce  spawn defenders -> fake    ok      58.2   R4/R2
+  /home/dyt/RL_hw/results/stage3/M05/build_v02/routes/m05_heldout_turn.routes.json
+  /home/dyt/RL_hw/results/stage3/M05/build_v02/routes/m05_heldout_turn.routes.svg

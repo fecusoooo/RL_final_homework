@@ -1,0 +1,62 @@
+{
+  "source": "/home/dyt/RL_hw/results/stage3/M01/build_v02/m01_dual_lane.strat",
+  "until": "pack",
+  "ok": true,
+  "stages": {
+    "parse": "passed",
+    "check": "passed",
+    "lower": "passed",
+    "compile": "passed",
+    "pack": "passed"
+  },
+  "diagnostics": [],
+  "notes": [
+    "agent-side action not emitted: attack",
+    "agent-side action not emitted: hold",
+    "agent-side action not emitted: move",
+    "gameover: a terminal phase ends the game (GameOver victory/defeat)"
+  ],
+  "net": {
+    "places": 6,
+    "transitions": 4,
+    "arcs": 8,
+    "silent": 0,
+    "dispatch": {
+      "event": 1,
+      "polled": 3
+    },
+    "halting": true,
+    "states": 8,
+    "complete": true,
+    "dead_transitions": []
+  },
+  "galaxy_checker": "galaxycc",
+  "map": {
+    "status": "passed",
+    "backend": "stormlib",
+    "point_references": 0,
+    "added_objects": 8,
+    "preserved_members": 30,
+    "objects_preserved_exactly": false,
+    "replaced_members": [
+      "MapScript.galaxy",
+      "Triggers",
+      "Objects"
+    ],
+    "map_sha256": "374fc2a01cdb8b66352d45d293975fe0a09c6910bd8351121e6c9f99d93ab635",
+    "bytes": 51634
+  },
+  "routes": {
+    "legs": 5,
+    "status": {
+      "air": 3,
+      "ok": 2
+    },
+    "warnings": [],
+    "files": [
+      "m01_dual_lane.routes.json",
+      "m01_dual_lane.routes.svg",
+      "m01_dual_lane.routes.png"
+    ]
+  }
+}

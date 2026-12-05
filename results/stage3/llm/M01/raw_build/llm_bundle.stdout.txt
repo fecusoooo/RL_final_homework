@@ -1,0 +1,13 @@
+[SymbolTable] Loaded cache from /home/dyt/RL_hw/work/repos/StratagemDSL-RL/vendor/galaxy_compiler/database/symbol_cache.json
+parse    passed
+check    passed
+lower    passed
+compile  passed
+pack     passed
+base map yqgz_te.SC2Map
+map     /home/dyt/RL_hw/results/stage3/llm/M01/raw_build/llm/raw_candidate.SC2Map
+bundle  /home/dyt/RL_hw/results/stage3/llm/M01/raw_build/llm/raw_candidate.llm_pysc2.json
+races   ally terran vs enemy protoss; agents for decoy, relay, main
+run it with LLM-PySC2:
+  python -m llm_pysc2.bin.stratagem_run --bundle /home/dyt/RL_hw/results/stage3/llm/M01/raw_build/llm/raw_candidate.llm_pysc2.json --condition intents --model <name> --api-base <url> --api-key <key>
+  python -m llm_pysc2.bin.stratagem_run --bundle /home/dyt/RL_hw/results/stage3/llm/M01/raw_build/llm/raw_candidate.llm_pysc2.json --engine fake --model offline   # no SC2, no LLM

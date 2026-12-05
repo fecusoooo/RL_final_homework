@@ -1,0 +1,2 @@
+terrain profile written to /home/dyt/RL_hw/results/stage3/llm/M01/raw_build/terrain-check.txt
+[OK] every point fits this map

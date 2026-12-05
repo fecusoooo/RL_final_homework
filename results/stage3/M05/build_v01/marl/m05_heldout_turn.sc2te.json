@@ -1,0 +1,506 @@
+{
+  "format": "stratagemdsl.sc2te-scenario.v1",
+  "name": "HeldoutNorthwestTurn",
+  "stem": "m05_heldout_turn",
+  "source": "/home/dyt/RL_hw/results/stage3/M05/build_v01/m05_heldout_turn.strat",
+  "strategy_source": "// Original M05: northwest power node and southeast decoy across a different ramp topology.\n// Same M01 policy interface and phase IDs; reserved for later held-out transfer, not tuning.\nstrategy HeldoutNorthwestTurn {\n  world {\n    force decoy { side = ally; role = \"decoy\"; }\n    force relay { side = ally; role = \"reserve_scout\"; }\n    force main { side = ally; role = \"main_attack\"; }\n    force defenders { side = enemy; role = \"mobile_defense\"; }\n    asset fake { side = enemy; role = \"fake_target\"; }\n    asset real { side = enemy; role = \"real_target\"; }\n    region feint_zone { role = \"stimulus\"; }\n    region rally_zone { role = \"staging\"; }\n    region escape_zone { role = \"withdrawal\"; }\n    region defense_zone { role = \"coverage\"; }\n  }\n  intent {\n    pattern Feint {\n      decoy = decoy;\n      fake_target = fake;\n      defenders = defenders;\n      main_force = main;\n      real_target = real;\n    }\n    primary destroyed(real);\n    success destroyed(real);\n    failure not alive(main);\n  }\n  semantics {\n    derive exposed = count(defenders) == 6 and count_in(defenders, defense_zone) == 0;\n  }\n  plan {\n    start [feint, fail_watch];\n    phase feint {\n      purpose \"Pull the northwestern mobile guard toward a southeastern decoy\";\n      actors [decoy, relay, defenders]; focus [fake];\n      do parallel { hold(defenders); move(decoy, feint_zone); move(relay, rally_zone); }\n    }\n    phase observe {\n      purpose \"Wait in the northern basin while intact guards cross the open lowland\";\n      actors [decoy, relay]; focus [real];\n      do { move(decoy, escape_zone); hold(relay); }\n    }\n    phase strike {\n      purpose \"Use the northwest ramp after the guards have committed southeast\";\n      actors [main]; focus [real];\n      do { attack(main, real); }\n    }\n    phase win { purpose \"Confirm physical destruction while the strike force survives\"; terminal success; }\n    phase fail_watch { purpose \"Monitor loss of the strike force independently\"; }\n    phase loss { purpose \"Record strike-force defeat\"; terminal failure; }\n    transition induce: feint -> observe {\n      on enter(decoy, feint_zone);\n      when alive(main);\n      do { retarget(defenders, fake); }\n      priority 10;\n    }\n    transition exploit: observe -> strike {\n      when exposed and alive(main); priority 10;\n    }\n    transition finish: strike -> win {\n      when destroyed(real) and not (not alive(main)); priority 10;\n    }\n    transition lose: fail_watch -> loss {\n      when not alive(main); priority 0;\n    }\n  }\n  binding sc2 {\n    decoy = unit_group(owner=1, unit_type=\"Medivac\", count=1, spawn=point_xy(68.5, 42.5));\n    relay = unit_group(owner=1, unit_type=\"Medivac\", count=1, spawn=point_xy(66.5, 44.5));\n    main = unit_group(owner=1, unit_type=\"Marine\", count=4, spawn=point_xy(45.5, 65.5));\n    defenders = unit_group(owner=2, unit_type=\"Stalker\", count=6, spawn=point_xy(24.5, 60.5));\n    fake = unit(owner=2, unit_type=\"Nexus\", at=point_xy(62.5, 20.5));\n    real = unit(owner=2, unit_type=\"Pylon\", at=point_xy(22, 60));\n    feint_zone = circle(center=point_xy(62.5, 20.5), radius=12);\n    rally_zone = circle(center=point_xy(51.5, 63.5), radius=3);\n    escape_zone = circle(center=point_xy(70.5, 36.5), radius=3);\n    defense_zone = circle(center=point_xy(22, 60), radius=24);\n    __setup__ = setup(terminal_policy=\"first_wins\", fog=false);\n  }\n}\n",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage3/M05/build_v01/marl/m05_heldout_turn.SC2Map",
+    "file": "m05_heldout_turn.SC2Map",
+    "base_map": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/dhls_te.SC2Map",
+    "width": 88,
+    "height": 88,
+    "bounds": [
+      10,
+      8,
+      78,
+      68
+    ],
+    "gameover": false,
+    "oracle": false,
+    "sha256": "90b17024fe02140754a567a66f51dcf579aba5574b4685d4cbc7d4e6a8648c30"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "T",
+    "enemy": "P",
+    "ally_name": "terran",
+    "enemy_name": "protoss"
+  },
+  "forces": [
+    {
+      "name": "decoy",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "decoy",
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Medivac"
+      ],
+      "spawn": [
+        68.5,
+        42.5
+      ],
+      "initial": true,
+      "controlled": true,
+      "air": true
+    },
+    {
+      "name": "relay",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "reserve_scout",
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Medivac"
+      ],
+      "spawn": [
+        66.5,
+        44.5
+      ],
+      "initial": true,
+      "controlled": true,
+      "air": true
+    },
+    {
+      "name": "main",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "unit_types": [
+        "Marine"
+      ],
+      "spawn": [
+        45.5,
+        65.5
+      ],
+      "initial": true,
+      "controlled": true,
+      "air": false
+    },
+    {
+      "name": "defenders",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "composition": [
+        [
+          "Stalker",
+          6
+        ]
+      ],
+      "count": 6,
+      "unit_types": [
+        "Stalker"
+      ],
+      "spawn": [
+        24.5,
+        60.5
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    },
+    {
+      "name": "fake",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "fake_target",
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Nexus"
+      ],
+      "spawn": [
+        62.5,
+        20.5
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    },
+    {
+      "name": "real",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "real_target",
+      "composition": [
+        [
+          "Pylon",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Pylon"
+      ],
+      "spawn": [
+        22.0,
+        60.0
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    }
+  ],
+  "regions": [
+    {
+      "name": "defense_zone",
+      "role": "coverage",
+      "center": [
+        22.0,
+        60.0
+      ],
+      "radius": 24.0
+    },
+    {
+      "name": "escape_zone",
+      "role": "withdrawal",
+      "center": [
+        70.5,
+        36.5
+      ],
+      "radius": 3.0
+    },
+    {
+      "name": "feint_zone",
+      "role": "stimulus",
+      "center": [
+        62.5,
+        20.5
+      ],
+      "radius": 12.0
+    },
+    {
+      "name": "rally_zone",
+      "role": "staging",
+      "center": [
+        51.5,
+        63.5
+      ],
+      "radius": 3.0
+    }
+  ],
+  "intent": {
+    "pattern": "Feint",
+    "success": {
+      "kind": "call",
+      "name": "destroyed",
+      "args": [
+        {
+          "kind": "name",
+          "name": "real"
+        }
+      ]
+    },
+    "failure": {
+      "kind": "unary",
+      "op": "not",
+      "operand": {
+        "kind": "call",
+        "name": "alive",
+        "args": [
+          {
+            "kind": "name",
+            "name": "main"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "kind": "call",
+      "name": "destroyed",
+      "args": [
+        {
+          "kind": "name",
+          "name": "real"
+        }
+      ]
+    },
+    "secondary": null,
+    "text": {
+      "success": "destroyed(real)",
+      "failure": "not (alive(main))",
+      "primary": "destroyed(real)"
+    }
+  },
+  "derived": {
+    "exposed": {
+      "kind": "binary",
+      "op": "and",
+      "left": {
+        "kind": "binary",
+        "op": "==",
+        "left": {
+          "kind": "call",
+          "name": "count",
+          "args": [
+            {
+              "kind": "name",
+              "name": "defenders"
+            }
+          ]
+        },
+        "right": {
+          "kind": "number",
+          "value": 6.0
+        }
+      },
+      "right": {
+        "kind": "binary",
+        "op": "==",
+        "left": {
+          "kind": "call",
+          "name": "count_in",
+          "args": [
+            {
+              "kind": "name",
+              "name": "defenders"
+            },
+            {
+              "kind": "name",
+              "name": "defense_zone"
+            }
+          ]
+        },
+        "right": {
+          "kind": "number",
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "unit_stats": {
+    "Marine": {
+      "hp": 45,
+      "shield": 0,
+      "range_ground": 5,
+      "range_air": 5,
+      "sight": 9.0,
+      "speed": 3.15,
+      "radius": 0.375,
+      "air": false,
+      "structure": false,
+      "family": "Marine"
+    },
+    "Medivac": {
+      "hp": 150,
+      "shield": 0,
+      "range_ground": 0.0,
+      "range_air": 0.0,
+      "sight": 10.0,
+      "speed": 3.5,
+      "radius": 0.75,
+      "air": true,
+      "structure": false,
+      "family": "Medivac"
+    },
+    "Nexus": {
+      "hp": 1000,
+      "shield": 1000,
+      "range_ground": 0.0,
+      "range_air": 0.0,
+      "sight": 11,
+      "speed": 0.0,
+      "radius": 2.75,
+      "air": false,
+      "structure": true,
+      "family": "Nexus"
+    },
+    "Pylon": {
+      "hp": 200,
+      "shield": 200,
+      "range_ground": 0.0,
+      "range_air": 0.0,
+      "sight": 9.0,
+      "speed": 0.0,
+      "radius": 1.0,
+      "air": false,
+      "structure": true,
+      "family": "Pylon"
+    },
+    "Stalker": {
+      "hp": 80,
+      "shield": 80,
+      "range_ground": 6,
+      "range_air": 6,
+      "sight": 10,
+      "speed": 4.13,
+      "radius": 0.625,
+      "air": false,
+      "structure": false,
+      "family": "Stalker"
+    }
+  },
+  "plan": {
+    "start": [
+      "feint",
+      "fail_watch"
+    ],
+    "phases": [
+      {
+        "id": "feint",
+        "purpose": "Pull the northwestern mobile guard toward a southeastern decoy",
+        "terminal": null,
+        "actors": [
+          "decoy",
+          "relay",
+          "defenders"
+        ],
+        "ally_orders": [
+          "move(decoy, feint_zone)",
+          "move(relay, rally_zone)"
+        ],
+        "orders": [
+          "hold(defenders)",
+          "move(decoy, feint_zone)",
+          "move(relay, rally_zone)"
+        ]
+      },
+      {
+        "id": "observe",
+        "purpose": "Wait in the northern basin while intact guards cross the open lowland",
+        "terminal": null,
+        "actors": [
+          "decoy",
+          "relay"
+        ],
+        "ally_orders": [
+          "move(decoy, escape_zone)",
+          "hold(relay)"
+        ],
+        "orders": [
+          "move(decoy, escape_zone)",
+          "hold(relay)"
+        ]
+      },
+      {
+        "id": "strike",
+        "purpose": "Use the northwest ramp after the guards have committed southeast",
+        "terminal": null,
+        "actors": [
+          "main"
+        ],
+        "ally_orders": [
+          "attack(main, real)"
+        ],
+        "orders": [
+          "attack(main, real)"
+        ]
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm physical destruction while the strike force survives",
+        "terminal": "success",
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Monitor loss of the strike force independently",
+        "terminal": null,
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      },
+      {
+        "id": "loss",
+        "purpose": "Record strike-force defeat",
+        "terminal": "failure",
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "induce",
+        "inputs": [
+          "feint"
+        ],
+        "outputs": [
+          "observe"
+        ],
+        "event": "enter(decoy, feint_zone)",
+        "guard": "alive(main)"
+      },
+      {
+        "id": "exploit",
+        "inputs": [
+          "observe"
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": null,
+        "guard": "(exposed and alive(main))"
+      },
+      {
+        "id": "finish",
+        "inputs": [
+          "strike"
+        ],
+        "outputs": [
+          "win"
+        ],
+        "event": null,
+        "guard": "(destroyed(real) and not (not (alive(main))))"
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          "fail_watch"
+        ],
+        "outputs": [
+          "loss"
+        ],
+        "event": null,
+        "guard": "not (alive(main))"
+      }
+    ]
+  },
+  "sizes": {
+    "n_agents": 6,
+    "n_ally_assets": 0,
+    "n_enemies": 8
+  },
+  "env": {
+    "limit": 600,
+    "step_mul": 8
+  },
+  "warnings": []
+}

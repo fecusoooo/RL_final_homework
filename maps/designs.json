@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "mechanism and evaluation contract frozen before first original-map runtime; geometry may be corrected with retained failed versions",
+  "theme": "Feint / 声东击西",
+  "originality": "Independently authored task logic and bindings on provided terrain assets; no claim to original terrain or new RL algorithms. No reference-student map, source, result or layout is reused.",
+  "common_interface": {
+    "world_declaration_order": ["decoy", "relay", "main", "defenders", "fake", "real", "feint_zone", "rally_zone", "escape_zone", "defense_zone"],
+    "allied_forces": {"decoy": {"unit": "Medivac", "count": 1}, "relay": {"unit": "Medivac", "count": 1}, "main": {"unit": "Marine", "count": 4}},
+    "enemy_forces": {"defenders": {"unit": "Stalker", "count": 6}},
+    "enemy_assets": {"fake": "Nexus", "real": "Pylon"},
+    "regions": ["feint_zone", "rally_zone", "escape_zone", "defense_zone"],
+    "success": "destroyed(real)",
+    "failure": "not alive(main)",
+    "pattern": "Feint with all five explicit role bindings",
+    "fog": false,
+    "oracle": false,
+    "gameover_marl": false,
+    "gameover_llm_bundle": true,
+    "step_mul": 8,
+    "episode_limit": 600,
+    "difficulty": "1",
+    "seed": 11,
+    "plan_phase_observation": false,
+    "phase_reward": 0.0,
+    "induce_guard": "alive(main) and count(defenders) == 6",
+    "guard_revision": "After initial engineering checks, adopt only the valid intact-defender component of the local model proposal; reject its circular post-relocation condition. See results/stage3/llm/M01/review.json. Rebuild and revalidate every affected final map."
+  },
+  "maps": [
+    {"id": "M01", "source": "maps/m01_dual_lane.strat", "base": "yqgz_te.SC2Map", "mechanism": "Separated southwestern air feint and northeastern ground strike; wait for intact defenders to leave a measured coverage region.", "role": "development/reference task", "evidence_to_seek": ["decoy entry", "six guards leave coverage alive", "main strikes and destroys the Pylon", "direct main-only attack loses"]},
+    {"id": "M02", "source": "maps/m02_choke_bypass.strat", "base": "gmzz_te.SC2Map", "mechanism": "An explicitly terrain-constrained approach through a choke with a distinct safe staging/attack route; not just a renamed M01.", "role": "development task", "evidence_to_seek": ["actual path around choke", "guard relocation", "safe main approach after clearance", "direct main-only attack loses"]},
+    {"id": "M03", "source": "maps/m03_two_signals.strat", "base": "wwjz_te.SC2Map", "mechanism": "Two independent scouts must produce distinct region-entry signals joined with all before the decoy makes the final credible feint; losing one signal must not release the next stage.", "role": "development task", "evidence_to_seek": ["both distinct signal arrivals", "join releases once", "final decoy entry causes guard relocation", "main strike succeeds"]},
+    {"id": "M04", "source": "maps/m04_bounded_retry.strat", "base": "adcc_te.SC2Map", "mechanism": "Bounded repeatable feints use a capacity-3 budget and an explicit return leg; two observed feints arm the strike through a weighted read arc. No unbounded loop or once-phase replay.", "role": "development task", "evidence_to_seek": ["at least two decoy entry cycles", "budget remains nonnegative", "weighted/read gate", "main strike succeeds"]},
+    {"id": "M05", "source": "maps/m05_heldout_turn.strat", "base": "dhls_te.SC2Map", "mechanism": "Unseen northwest-objective/southeast-feint layout with a different ramp topology, matching M01 force/region/action schema and phase IDs.", "role": "held-out layout for future M01 policy transfer", "evidence_to_seek": ["engineering playability only", "same actual interface dimensions as M01", "relocation across a different terrain route", "no learner or hyperparameter selection uses M05"]}
+  ],
+  "scenario_validation": {
+    "primary_policy": "Existing upstream PlanFollower through the actual MARL action interface",
+    "counterfactual_policy": "Only main attacks real directly; decoy and relay stop",
+    "episodes_per_policy": 3,
+    "required_plan_evidence": "At least one real scripted success per map and correct strategic event/state sequence; report all three outcomes, not just selected wins.",
+    "counterfactual_interpretation": "Only empirical evidence for this fixed policy class and budget, never a universal necessity theorem.",
+    "llm_assistance": "Real local Qwen generation/revision proposals with full prompts, raw replies, provenance and accepted/rejected changes; never replay files masquerading as generation."
+  }
+}

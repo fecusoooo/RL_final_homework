@@ -1,0 +1,29 @@
+{
+  "id": "M01",
+  "title": "双线错位供能点突袭",
+  "source": "maps/m01_dual_lane.strat",
+  "base": "work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map",
+  "originality": "Independent source, unit composition, power-node goal, air/ground lane separation and clearance condition; provided terrain reused with attribution, not claimed as original terrain.",
+  "geometry_basis": ["results/stage3/terrain/yqgz_te.txt", "results/stage3/terrain/anchor-candidates.json"],
+  "design": {
+    "fake_objective": "Southwestern Nexus on plateau P1 at (21.5,20.5)",
+    "real_objective": "Northeastern Pylon on plateau P2 at (55,47)",
+    "ground_constraint": "The northern R8 connection is used by the reserve; the decoy flies southwest and does not share the guard's ground-return route.",
+    "initial_guard": "Six Stalkers hold near the real Pylon until a valid decoy entry triggers relocation.",
+    "clearance": "All six defenders must still exist and none may remain within the radius-22 coverage circle before main receives its strike intent.",
+    "decoy_safety": "After entry, the Medivac withdraws toward (39.5,12.5), away from the fake objective; relay is a staging scout, not a victory prerequisite.",
+    "goal": "Destroy the real Pylon while at least one main Marine survives. No token or plan-phase condition is used as a substitute for physical victory."
+  },
+  "versions": [
+    {"version": "v01", "build": "results/stage3/M01/build_v01", "plan": "results/stage3/M01/plan_v01", "direct": "results/stage3/M01/direct_v01", "result": "plan 3/3 success; direct 0/3 success"},
+    {"version": "unreviewed_model_candidate", "build": "results/stage3/llm/M01/raw_build", "plan": "results/stage3/llm/M01/raw_plan", "result": "static and Feint PASS but real plan policy timed out at 600 steps; not the final map"},
+    {"version": "v02", "change": "Human-reviewed intact-defender guard component from actual local Qwen output; circular coverage precondition rejected.", "build": "results/stage3/M01/build_v02", "plan": "results/stage3/M01/plan_v02", "direct": "results/stage3/M01/direct_v02", "result": "plan 3/3 success; direct 0/3 success"}
+  ],
+  "llm_assistance": "results/stage3/llm/M01/review.json",
+  "mechanism_evidence": "results/stage3/M01/plan-evidence.json",
+  "observed_sequence_first_episode_steps": {"decoy_entry": 16, "all_six_guards_outside_coverage": 47, "first_real_target_damage": 75, "real_target_destroyed": 109},
+  "first_damage_state_all_final_plan_episodes": "Six defenders alive, zero inside coverage, four main Marines alive.",
+  "counterfactual": "Same map, seed and units; main attacks real immediately while both Medivacs stop. All three runs lose; this only rejects this fixed direct policy, not all alternative strategies.",
+  "final_version": "v02",
+  "formal_rl_training": false
+}
