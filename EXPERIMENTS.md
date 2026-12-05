@@ -123,7 +123,7 @@ git -C /home/dyt/RL_hw remote add origin https://github.com/fecusoooo/RL_final_h
 
 结果：`Initialized empty Git repository in /home/dyt/RL_hw/.git/`，退出码 0。原始三个嵌套仓库未改动。通过文件写入工具创建根 `.gitignore`，排除上游检出、参考作品、秘密配置和大型本地运行目录。
 
-这是保存规划成果所需的版本管理，不是完成第①阶段环境配置。尚无在本记录内确认的 commit/push 结果，交付前补记。
+这是保存规划成果所需的版本管理，不是完成第①阶段环境配置；本轮 commit/push 的真实结果见 VCS-002。
 
 ## 6. 本轮失败、限制与未执行项
 
@@ -132,7 +132,7 @@ git -C /home/dyt/RL_hw remote add origin https://github.com/fecusoooo/RL_final_h
 | LIMIT-01 | 活动 Python 缺项目主要依赖 | 只记录；当前授权不允许安装 |
 | LIMIT-02 | 常用 SC2 路径不存在且 SC2PATH 未设 | 只记录；不升级为整机绝无游戏的断言 |
 | LIMIT-03 | Graphviz dot 未在 PATH 定位 | 未生成任何 SVG；后续环境阶段处理 |
-| LIMIT-04 | GitHub CLI 未登录 | 未修改用户凭据；Git push 能否成功待实际尝试 |
+| LIMIT-04 | GitHub CLI未登录；HTTPS push超时45秒 | 未改用户凭据；现有SSH push成功，见VCS-002 |
 | LIMIT-05 | LSP 未配置 | 已采用只读源码读取，不冒充语义导航结果 |
 
 没有本项目编译失败、训练失败或胜率记录，因为本轮没有执行这些操作。参考材料里的失败必须记为 REF，不能混入本表。
@@ -222,8 +222,26 @@ PY
 
 首次通过 `commit.draft(repo='/home/dyt/RL_hw')` 选择五文件和 `.gitignore`，再调用 `draft.commit(...)`，返回 `git commit: committer identity is not configured`，未生成提交。诊断命令为 `git config --show-origin --get-regexp '^(user|author|committer)\.(name|email)$'` 并只读取四个 GIT_AUTHOR/COMMITTER 身份环境变量：全局仅设 email，四变量均未设。ENV-002 的 `git var GIT_AUTHOR_IDENT` 能给出作者，不等于选择性提交工具认可完整身份配置。
 
-使用 ENV-002 已解析出的姓名 `Yutong Ding`，仅在本项目 `.git/config` 增加 `[user] name`，沿用已有全局 email；未更改用户全局配置，未虚构身份、读取令牌或设置认证。后续重试与推送结果在此追加。
+使用 ENV-002 已解析出的姓名 `Yutong Ding`，仅在本项目 `.git/config` 增加 `[user] name`，沿用已有全局 email；未更改用户全局配置，未虚构身份、读取令牌或设置认证。
+
+重新通过选择性提交工具提交成功：`55f08ec6ea37418ae32033bcf51a85df98fae75d`，主题 `docs: establish reproducible RL coursework plan`。仅六个文件：五份项目文档和 `.gitignore`；工具返回没有剩余已选改动，也没有用户文件被纳入。
+
+实际 HTTPS 推送：
+
+```bash
+GIT_TERMINAL_PROMPT=0 git -c credential.interactive=false push -u origin main
+```
+
+结果：45秒超时，无认证/网络诊断输出；不能断言一定是凭据错误，也不能声称这次推送成功。未重复无条件重试，改试同一GitHub仓库的现有SSH身份：
+
+```bash
+GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10 -o ConnectionAttempts=1' git push git@github.com:fecusoooo/RL_final_homework.git main:main
+```
+
+结果：6.41秒成功，返回 `To github.com:fecusoooo/RL_final_homework.git` 和 `* [new branch] main -> main`。未交互登录、未读取/打印密钥、未放宽主机校验、未 force-push。后续仅在本项目 `.git/config` 设置 origin 的 SSH pushurl 及 main 的远端跟踪关系，HTTPS fetch URL不变。
+
+本节与五文件维护状态随收尾文档提交保存；首份规划提交的远端成功已有上述输出证据，收尾提交号由Git历史给出，最终推送结果以本轮终端交付记录为准。
 
 ## 本轮维护记录
 
-2026-12-05：完成 ENV-001–004、READ-001、VCS-001 和 DOC-001；正式实验为零。文档验收6/6检查组通过，后续仅记录本轮 commit/push 结果。
+2026-12-05：完成 ENV-001–004、READ-001、VCS-001–002 和 DOC-001；文档验收6/6检查组通过，规划提交已通过SSH推送。首次提交失败与HTTPS超时均保留。正式实验为零；本轮停止，不进入环境配置或实现。
