@@ -1,0 +1,8 @@
+{
+  "equal": true,
+  "frontends": [
+    "lark",
+    "antlr"
+  ],
+  "fallback_used": false
+}

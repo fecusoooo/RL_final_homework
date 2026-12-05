@@ -1,0 +1,15 @@
+{"0": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"1": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"2": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"3": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"4": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"5": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"6": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"7": "Analysis:\n  allies-Marine: move(allies, gate): go to minimap [43, 26]\nActions:\n  Team allies-Marine:\n    <Move_Minimap([43, 26])>"}
+{"8": "Analysis:\n  allies-Marine: attack(allies, base): attack the Nexus in sight\nActions:\n  Team allies-Marine:\n    <Attack_Unit(0x1001c0001)>"}
+{"9": "Analysis:\n  allies-Marine: attack(allies, base): attack the Nexus in sight\nActions:\n  Team allies-Marine:\n    <Attack_Unit(0x1001c0001)>"}
+{"10": "Analysis:\n  allies-Marine: attack(allies, base): attack the Nexus in sight\nActions:\n  Team allies-Marine:\n    <Attack_Unit(0x1001c0001)>"}
+{"11": "Analysis:\n  allies-Marine: attack(allies, base): attack the Nexus in sight\nActions:\n  Team allies-Marine:\n    <Attack_Unit(0x1001c0001)>"}
+{"12": "Analysis:\n  allies-Marine: attack(allies, base): attack the Nexus in sight\nActions:\n  Team allies-Marine:\n    <Attack_Unit(0x1001c0001)>"}
+{"13": "Analysis:\n  allies-Marine: attack(allies, base): attack the Nexus in sight\nActions:\n  Team allies-Marine:\n    <Attack_Unit(0x1001c0001)>"}
+{"14": "Analysis:\n  allies-Marine: attack(allies, base): attack the Nexus in sight\nActions:\n  Team allies-Marine:\n    <Attack_Unit(0x1001c0001)>"}

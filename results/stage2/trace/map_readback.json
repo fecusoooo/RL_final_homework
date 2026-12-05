@@ -1,0 +1,18 @@
+{
+  "MapScript.galaxy": {
+    "bytes": 6690,
+    "sha256": "8d97b302e745b75e21f7ea28a28eef697c20893a8bde0abcbbf8d782c5a66d63",
+    "exact_equal": true
+  },
+  "Triggers": {
+    "bytes": 101216,
+    "sha256": "bf43aef1df91ce3ebf63dc953e5d821535e73da0300cf3e895f47e7f82b0a03c",
+    "exact_equal": true
+  },
+  "Objects": {
+    "bytes": 1503,
+    "sha256": "ebdf7ccf2a107ab380ec9154b621c7da20002b5083f311ec9b3d5aec17e7cca4",
+    "xml_parse": "passed",
+    "merge_verification": "compiler/result.json map fields"
+  }
+}

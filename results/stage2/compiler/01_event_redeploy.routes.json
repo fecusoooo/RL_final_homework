@@ -1,0 +1,277 @@
+{
+ "strategy": "EventRedeploy",
+ "map": "sdjx_te.SC2Map",
+ "size": [
+  80,
+  80
+ ],
+ "locations": {
+  "allies": {
+   "name": "allies",
+   "x": 25.96,
+   "y": 38.5798,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "ally"
+  },
+  "guards": {
+   "name": "guards",
+   "x": 36.7597,
+   "y": 49.73,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "base": {
+   "name": "base",
+   "x": 54.99,
+   "y": 47.18,
+   "radius": 0.0,
+   "footprint": 2.5,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "gate": {
+   "name": "gate",
+   "x": 54.99,
+   "y": 47.18,
+   "radius": 8.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  }
+ },
+ "legs": [
+  {
+   "force": "allies",
+   "side": "ally",
+   "unit_types": [
+    "Marine"
+   ],
+   "air": false,
+   "context": "phase approach",
+   "action": "move(allies, gate)",
+   "origin": "spawn:allies",
+   "target": "gate",
+   "status": "ok",
+   "length": 26.6,
+   "ramps": [
+    "R4"
+   ],
+   "plateaus": [
+    "P2",
+    "P1"
+   ],
+   "path": [
+    [
+     25.96,
+     38.5798
+    ],
+    [
+     26.5,
+     39.5
+    ],
+    [
+     27.5,
+     40.5
+    ],
+    [
+     28.5,
+     41.5
+    ],
+    [
+     29.5,
+     42.5
+    ],
+    [
+     30.5,
+     43.5
+    ],
+    [
+     31.5,
+     44.5
+    ],
+    [
+     32.5,
+     45.5
+    ],
+    [
+     33.5,
+     46.5
+    ],
+    [
+     34.5,
+     47.5
+    ],
+    [
+     35.5,
+     48.5
+    ],
+    [
+     36.5,
+     49.5
+    ],
+    [
+     37.5,
+     49.5
+    ],
+    [
+     38.5,
+     49.5
+    ],
+    [
+     39.5,
+     49.5
+    ],
+    [
+     40.5,
+     49.5
+    ],
+    [
+     41.5,
+     49.5
+    ],
+    [
+     42.5,
+     49.5
+    ],
+    [
+     43.5,
+     49.5
+    ],
+    [
+     44.5,
+     49.5
+    ],
+    [
+     45.5,
+     49.5
+    ],
+    [
+     46.5,
+     49.5
+    ],
+    [
+     47.5,
+     49.5
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "allies",
+   "side": "ally",
+   "unit_types": [
+    "Marine"
+   ],
+   "air": false,
+   "context": "phase exploit",
+   "action": "attack(allies, base)",
+   "origin": "gate",
+   "target": "base",
+   "status": "already_there",
+   "length": 0.0,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     54.99,
+     47.18
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "guards",
+   "side": "enemy",
+   "unit_types": [
+    "Zealot"
+   ],
+   "air": false,
+   "context": "transition react",
+   "action": "retarget(guards, base)",
+   "origin": "spawn:guards",
+   "target": "base",
+   "status": "ok",
+   "length": 15.4,
+   "ramps": [
+    "R4"
+   ],
+   "plateaus": [
+    "P1"
+   ],
+   "path": [
+    [
+     36.7597,
+     49.73
+    ],
+    [
+     37.5,
+     49.5
+    ],
+    [
+     38.5,
+     49.5
+    ],
+    [
+     39.5,
+     49.5
+    ],
+    [
+     40.5,
+     49.5
+    ],
+    [
+     41.5,
+     49.5
+    ],
+    [
+     42.5,
+     49.5
+    ],
+    [
+     43.5,
+     49.5
+    ],
+    [
+     44.5,
+     49.5
+    ],
+    [
+     45.5,
+     49.5
+    ],
+    [
+     46.5,
+     49.5
+    ],
+    [
+     47.5,
+     49.5
+    ],
+    [
+     48.5,
+     49.5
+    ],
+    [
+     49.5,
+     49.5
+    ],
+    [
+     50.5,
+     49.5
+    ],
+    [
+     51.5,
+     48.5
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "warnings": [],
+ "format": "stratagemdsl.routes.v1",
+ "scope": "ground paths approximated from cliff levels and doodads; not the engine's pathfinder"
+}

@@ -1,0 +1,19 @@
+digraph "EventRedeploy" {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  "p:approach" [shape=circle, label="approach\n●"];
+  "p:exploit" [shape=circle, label="exploit"];
+  "p:win" [shape=circle, label="win", peripheries=2, color="#2e7d32"];
+  "p:fail_watch" [shape=circle, label="fail_watch\n●"];
+  "p:loss" [shape=circle, label="loss", peripheries=2, color="#c62828"];
+  "t:react" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#212121", color="black", label="", xlabel="react\non enter(allies, gate)\nwhen alive(allies)\np=10", tooltip="react: event trigger"];
+  "t:finish" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="finish\nwhen (destroyed(base) and not (not (alive(allies))))\np=10", tooltip="finish: periodic poll"];
+  "t:lose" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="lose\nwhen not (alive(allies))\np=0", tooltip="lose: periodic poll"];
+  "p:approach" -> "t:react" [];
+  "t:react" -> "p:exploit" [];
+  "p:exploit" -> "t:finish" [];
+  "t:finish" -> "p:win" [];
+  "p:fail_watch" -> "t:lose" [];
+  "t:lose" -> "p:loss" [];
+}

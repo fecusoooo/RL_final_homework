@@ -1,0 +1,1 @@
+cp -a /home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_log/20261205182714-1 /home/dyt/RL_hw/results/stage2/llm_bridge/real-attempt-02/agent-logs

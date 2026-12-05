@@ -1,0 +1,167 @@
+{
+  "status": "passed_real_sc2_bridge_defeat",
+  "scope": "stage2 single copied tutorial, LLM-PySC2 bridge only",
+  "input": {
+    "path": "cases/tutorial/01_event_redeploy.strat",
+    "sha256": "37d7c8094ddfd6c3f0a408d4276b248520f77c58201df05a0c82c5be180a91bc",
+    "tutorial_not_original": true,
+    "unmodified": true
+  },
+  "bundle": {
+    "path": "results/stage2/llm_bridge/bundle/01_event_redeploy.llm_pysc2.json",
+    "map_path": "results/stage2/llm_bridge/bundle/01_event_redeploy.SC2Map",
+    "map_sha256": "5d2995f2859ce1ef528153880ff621dd1b35e6dff4df7c88f58b0eed0ebf9476",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map",
+    "gameover": true,
+    "oracle": false,
+    "contract": "results/stage2/llm_bridge/bundle-contract.json"
+  },
+  "execution": {
+    "engine": "sc2",
+    "SC2_version": "4.10",
+    "SC2_build": "Base75689",
+    "model": "offline",
+    "model_is_script_not_LLM": true,
+    "condition": "intents",
+    "seed": 42,
+    "step_mul": 8,
+    "fast_setup": true,
+    "fast_setup_step_mul": 1,
+    "setup_loops": 9,
+    "episodes": 1,
+    "max_minutes": 3,
+    "result": "defeat",
+    "game_loop": 465,
+    "game_seconds": 20.8,
+    "reward": -1,
+    "actual_player_results": [
+      {
+        "player_id": 1,
+        "result": "Defeat"
+      }
+    ],
+    "termination": "SC2 player_result Defeat, LAST observation, not time limit",
+    "observations": 67,
+    "decisions": 14,
+    "scripted_client_queries": 15,
+    "network_LLM_calls": 0,
+    "paid_API_calls": 0,
+    "action_errors": 0,
+    "events": [
+      {
+        "loop": 273,
+        "event": "enter",
+        "force": "allies",
+        "region": "gate"
+      },
+      {
+        "loop": 297,
+        "event": "enter",
+        "force": "guards",
+        "region": "gate"
+      },
+      {
+        "loop": 465,
+        "event": "destroyed",
+        "force": "allies"
+      }
+    ],
+    "plan_tracker": {
+      "history": [
+        {
+          "loop": 0,
+          "cause": "start",
+          "fired": [],
+          "entered": [
+            "approach",
+            "fail_watch"
+          ]
+        },
+        {
+          "loop": 273,
+          "cause": "enter(allies, gate)",
+          "fired": [
+            "react"
+          ],
+          "entered": [
+            "exploit"
+          ]
+        },
+        {
+          "loop": 465,
+          "cause": "poll",
+          "fired": [
+            "lose"
+          ],
+          "entered": [
+            "loss"
+          ]
+        }
+      ],
+      "active": [
+        "loss"
+      ]
+    },
+    "env_close_in_finally": true,
+    "SC2_process_check_after_run": "pgrep matched no SC2_x64 process"
+  },
+  "evidence": {
+    "summary": "results/stage2/llm_bridge/real-attempt-02/summary.json",
+    "episodes": "results/stage2/llm_bridge/real-attempt-02/episodes.jsonl",
+    "trace": "results/stage2/llm_bridge/real-attempt-02/steps.jsonl",
+    "terminal_protocol": "results/stage2/llm_bridge/real-attempt-02/terminal-response.json",
+    "run_log": "results/stage2/llm_bridge/real-attempt-02/run.log",
+    "agent_logs_copy": "results/stage2/llm_bridge/real-attempt-02/agent-logs",
+    "replay": {
+      "path": "results/stage2/llm_bridge/real-attempt-02/replays/Stratagem_EventRedeploy_6d1f13360cc6353b_2026-12-05-10-27-15.SC2Replay",
+      "bytes": 7490,
+      "sha256": "92d20edb28d2fc1f25fe051fc6caa123284909eed1f56d152995e187adc252f0"
+    },
+    "observer": "results/stage2/llm_bridge/observe_run.py",
+    "observer_boundary": "Calls actual llm_pysc2.bin.stratagem_run via runpy; wraps SC2Env step/observe/close for recording only; does not replace actions, observations or results."
+  },
+  "attempts": [
+    {
+      "directory": "results/stage2/llm_bridge/real-attempt-01",
+      "exit": 1,
+      "failure": "StormLibUnavailable: installed wheel fallback assets/native/libstorm.so does not exist; STORMLIB_PATH was not supplied. Real SC2 started/joined then upstream finally closed it. No completed episode or replay."
+    },
+    {
+      "directory": "results/stage2/llm_bridge/real-attempt-02",
+      "exit": 0,
+      "recovery": "Source existing activation script to set STORMLIB_PATH; no package modification; same fixed tutorial/map."
+    }
+  ],
+  "checks": {
+    "tutorial_input_sha256_unchanged": true,
+    "format_v1": true,
+    "non_oracle_gameover_map": true,
+    "interface": true,
+    "forces": true,
+    "objective": true,
+    "plan": true,
+    "world_minimap_coordinate_transform": true,
+    "real_initial_force_counts": true,
+    "cli_exit_zero": true,
+    "real_player_defeat": true,
+    "terminal_step_and_loop": true,
+    "real_actions_no_protocol_errors": true,
+    "replay_saved": true,
+    "environment_closed": true
+  },
+  "environment_after": "results/stage2/llm_bridge/environment-after.json",
+  "R3_changes": [],
+  "R1_R2_changes": [],
+  "boundaries": {
+    "fake_runs": 0,
+    "formal_RL_training": false,
+    "five_maps_designed": false,
+    "tutorial_victory_required": false,
+    "GUI_visualization": false,
+    "replay_playback_verified": false,
+    "plaxtony": "SKIP: optional dependency not installed; not required by this bridge",
+    "summary_token_counts": "Offline client accounting, not real LLM usage",
+    "plan_event_history": "Advisory bridge inference from observed units; raw protocol player_result is definitive terminal evidence",
+    "sample_size": "One completed episode demonstrates integration, not statistical policy quality"
+  }
+}

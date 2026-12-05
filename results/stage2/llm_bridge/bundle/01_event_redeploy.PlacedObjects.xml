@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlacedObjects Version="27">
+    <ObjectPoint Id="1000000041" Position="54.99,47.18,0" Scale="1,1,1" Type="Normal" Name="Point-41: gv_gate" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000317" Position="25.96,38.5798,0" Scale="1,1,1" Type="Normal" Name="Point-317: 4Marine" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000332" Position="36.7597,49.73,0" Scale="1,1,1" Type="Normal" Name="Point-332: 3Zealot" Color="0,0,0,0"/>
+</PlacedObjects>

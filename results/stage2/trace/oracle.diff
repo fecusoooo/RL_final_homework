@@ -1,0 +1,29 @@
+--- non_oracle.galaxy
++++ oracle.galaxy
+@@ -60,7 +60,7 @@
+         gv_net_seen_exploit = true;
+         gv_net_m_exploit = (gv_net_m_exploit + 1);
+         UIDisplayMessage(PlayerGroupAll(), c_messageAreaDebug, StringToText("react: approach -> exploit"));
+-        // agent-controlled: attack(...)
++        UnitGroupIssueOrder(gv_allies, OrderTargetingUnitGroup(AbilityCommand("attack", 0), gv_base), c_orderQueueReplace);
+     }
+ }
+ 
+@@ -140,7 +140,7 @@
+     TechTreeRequirementsEnable(1, false);
+     TechTreeRequirementsEnable(2, false);
+     gf_Spawn();
+-    // agent-controlled: move(...)
++    UnitGroupIssueOrder(gv_allies, OrderTargetingPoint(AbilityCommand("move", 0), Point(54.99, 47.18)), c_orderQueueReplace);
+     gf_net_settle();
+     return true;
+ }
+@@ -160,7 +160,7 @@
+         return true;
+     }
+     gf_Spawn();
+-    // agent-controlled: move(...)
++    UnitGroupIssueOrder(gv_allies, OrderTargetingPoint(AbilityCommand("move", 0), Point(54.99, 47.18)), c_orderQueueReplace);
+     gf_net_settle();
+     return true;
+ }

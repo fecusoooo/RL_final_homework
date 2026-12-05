@@ -1,0 +1,550 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/dyt/RL_hw/work/runtime/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 33381 -dataDir /home/dyt/RL_hw/work/runtime/StarCraftII/ -tempDir /tmp/sc-_scdaj_a/ -dataVersion B89B5D6FA7CBF6452E721311BFBC6CB2'
+Starting up...
+Startup Phase 1 complete
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:33381
+Startup Phase 3 complete. Ready for commands.
+ConnectHandler: Request from 127.0.0.1:60838 accepted
+ReadyHandler: 127.0.0.1:60838 ready
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface enabled
+Configure: score interface enabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Game has started.
+Using default stable ids, none found at: /home/dyt/RL_hw/work/runtime/StarCraftII/stableid.json
+Successfully loaded stable ids: GameData\stableid.json
+Sending ResponseJoinGame
+2026-12-05 18:27:15.084 +08:00 | INFO     | llm_pysc2.lib.llm_action:__init__:1956 - [ID 1] CombatGroup-allies DefaultTranslatorA initialized
+2026-12-05 18:27:15.084 +08:00 | INFO     | llm_pysc2.lib.llm_communicate:__init__:80 - [ID 1] CombatGroup-allies DefaultCommunicator initialized
+2026-12-05 18:27:15.084 +08:00 | INFO     | llm_pysc2.stratagem.offline_client:__init__:68 - [ID 1] CombatGroup-allies offline plan client initialized (no LLM)
+2026-12-05 18:27:15.084 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:__init__:137 - [ID 1] Agent CombatGroup-allies successfully initialized!
+2026-12-05 18:27:15.084 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:__init__:68 - [ID 1] Main Agent successfully initialized!
+2026-12-05 18:27:15.084 +08:00 | SUCCESS  | llm_pysc2.stratagem.agent:__init__:67 - [ID 1] StratagemMainAgent for EventRedeploy: race terran, condition intents, layout per-force, agents ['CombatGroup-allies']
+2026-12-05 18:27:15.091 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 1 -------------------------------------------------- ----------
+2026-12-05 18:27:15.091 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295753729, 4295491585, 4295229441, 4294967297]
+2026-12-05 18:27:15.091 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.091 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295753729
+2026-12-05 18:27:15.091 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:77 - [ID 1] get_camera_func_smart(): (unit_r is not None) and unit_f is None
+2026-12-05 18:27:15.091 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:436 - [ID 1] 3.3 Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[25, 40]])
+2026-12-05 18:27:15.091 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[25, 40]])
+2026-12-05 18:27:15.096 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 2 -------------------------------------------------- ----------
+2026-12-05 18:27:15.096 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295753729, 4295491585, 4295229441, 4294967297]
+2026-12-05 18:27:15.096 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.096 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295753729
+2026-12-05 18:27:15.096 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:93 - [ID 1] get_camera_func_smart(): unit_f Terran.Marine 0x1000c0001 not near screen center, 202 -146
+2026-12-05 18:27:15.096 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:436 - [ID 1] 3.3 Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[25, 40]])
+2026-12-05 18:27:15.096 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[25, 40]])
+2026-12-05 18:27:15.100 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 3 -------------------------------------------------- ----------
+2026-12-05 18:27:15.100 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295753729, 4295491585, 4295229441, 4294967297]
+2026-12-05 18:27:15.100 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.100 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295753729
+2026-12-05 18:27:15.100 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:455 - [ID 1] 3.4.1 Func Call: FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [69, 67]])
+2026-12-05 18:27:15.100 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [69, 67]])
+2026-12-05 18:27:15.107 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 4 -------------------------------------------------- ----------
+2026-12-05 18:27:15.108 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295753729, 4295491585, 4295229441, 4294967297]
+2026-12-05 18:27:15.108 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.108 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295753729
+2026-12-05 18:27:15.108 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:533 - [ID 1] 3.6 Finished dealling with Terran.Marine 4295753729
+2026-12-05 18:27:15.108 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:540 - [ID 1] 3.7.1 Func Call: FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.108 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.111 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 5 -------------------------------------------------- ----------
+2026-12-05 18:27:15.111 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295491585, 4295229441, 4294967297]
+2026-12-05 18:27:15.112 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.112 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295491585
+2026-12-05 18:27:15.112 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:455 - [ID 1] 3.4.1 Func Call: FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [72, 71]])
+2026-12-05 18:27:15.112 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [72, 71]])
+2026-12-05 18:27:15.116 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 6 -------------------------------------------------- ----------
+2026-12-05 18:27:15.116 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295491585, 4295229441, 4294967297]
+2026-12-05 18:27:15.116 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.116 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295491585
+2026-12-05 18:27:15.116 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:533 - [ID 1] 3.6 Finished dealling with Terran.Marine 4295491585
+2026-12-05 18:27:15.116 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:540 - [ID 1] 3.7.1 Func Call: FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.116 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.119 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 7 -------------------------------------------------- ----------
+2026-12-05 18:27:15.120 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295229441, 4294967297]
+2026-12-05 18:27:15.120 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.120 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295229441
+2026-12-05 18:27:15.120 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:455 - [ID 1] 3.4.1 Func Call: FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [69, 75]])
+2026-12-05 18:27:15.120 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [69, 75]])
+2026-12-05 18:27:15.124 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 8 -------------------------------------------------- ----------
+2026-12-05 18:27:15.124 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4295229441, 4294967297]
+2026-12-05 18:27:15.124 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.124 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4295229441
+2026-12-05 18:27:15.124 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:533 - [ID 1] 3.6 Finished dealling with Terran.Marine 4295229441
+2026-12-05 18:27:15.124 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:540 - [ID 1] 3.7.1 Func Call: FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.124 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.127 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 9 -------------------------------------------------- ----------
+2026-12-05 18:27:15.127 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4294967297]
+2026-12-05 18:27:15.127 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.127 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4294967297
+2026-12-05 18:27:15.127 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:455 - [ID 1] 3.4.1 Func Call: FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [69, 71]])
+2026-12-05 18:27:15.128 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_point: 2>, arguments=[[<SelectPointAct.select: 0>], [69, 71]])
+2026-12-05 18:27:15.131 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 10 -------------------------------------------------- ----------
+2026-12-05 18:27:15.131 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:401 - [ID 1] self.unit_uid_appear = [4294967297]
+2026-12-05 18:27:15.131 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:424 - [ID 1] agent_name = CombatGroup-allies
+2026-12-05 18:27:15.131 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:425 - [ID 1] curr_unit = Terran.Marine 4294967297
+2026-12-05 18:27:15.131 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:533 - [ID 1] 3.6 Finished dealling with Terran.Marine 4294967297
+2026-12-05 18:27:15.131 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func1:540 - [ID 1] 3.7.1 Func Call: FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.131 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:246 - [ID 1] main_agent_func1: Func Call FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.append: 2>], [1]])
+2026-12-05 18:27:15.135 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 11 -------------------------------------------------- ----------
+2026-12-05 18:27:15.136 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:00 Loop0 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.136 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent_main:step:292 - [ID 1] Reach MAX_LLM_DECISION_FREQUENCY! return no_op()
+2026-12-05 18:27:15.140 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 12 -------------------------------------------------- ----------
+2026-12-05 18:27:15.140 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:01 Loop0 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.140 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.140 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.142 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.142 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:424 - [ID 1] 7.1.5.1 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.select_control_group: 4>, arguments=[[<ControlGroupAct.recall: 0>], [1]])
+2026-12-05 18:27:15.146 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 13 -------------------------------------------------- ----------
+2026-12-05 18:27:15.146 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:01 Loop0 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.147 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.148 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.149 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.149 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.149 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.149 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.150 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.151 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.151 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.151 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.151 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.151 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.155 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 14 -------------------------------------------------- ----------
+2026-12-05 18:27:15.156 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:01 Loop0 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.157 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.158 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.161 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 1 ================================================== ==========
+2026-12-05 18:27:15.161 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 15 -------------------------------------------------- ----------
+2026-12-05 18:27:15.162 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:02 Loop1 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.162 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.162 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.163 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.163 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.164 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.164 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.165 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.165 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.165 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.166 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.167 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (27, 42) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.167 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[27, 42]])
+2026-12-05 18:27:15.170 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 16 -------------------------------------------------- ----------
+2026-12-05 18:27:15.171 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:02 Loop1 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.172 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.172 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (27, 42) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.172 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[27, 42]])
+2026-12-05 18:27:15.176 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 17 -------------------------------------------------- ----------
+2026-12-05 18:27:15.176 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:02 Loop1 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.177 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.177 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.178 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.178 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.178 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.181 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 18 -------------------------------------------------- ----------
+2026-12-05 18:27:15.182 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:03 Loop1 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.183 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.184 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.187 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 2 ================================================== ==========
+2026-12-05 18:27:15.187 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 19 -------------------------------------------------- ----------
+2026-12-05 18:27:15.188 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:03 Loop2 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.188 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.188 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.189 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.189 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.190 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.190 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.191 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.191 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.192 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.193 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.193 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (29, 46) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.193 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[29, 46]])
+2026-12-05 18:27:15.196 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 20 -------------------------------------------------- ----------
+2026-12-05 18:27:15.197 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:03 Loop2 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.198 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.198 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (29, 46) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.198 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[29, 46]])
+2026-12-05 18:27:15.201 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 21 -------------------------------------------------- ----------
+2026-12-05 18:27:15.202 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:04 Loop2 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.203 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.203 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.203 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.204 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.204 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.207 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 22 -------------------------------------------------- ----------
+2026-12-05 18:27:15.208 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:04 Loop2 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.209 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.210 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.214 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 3 ================================================== ==========
+2026-12-05 18:27:15.214 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 23 -------------------------------------------------- ----------
+2026-12-05 18:27:15.215 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:05 Loop3 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.215 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.215 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.216 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.216 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.217 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.217 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.217 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.218 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.219 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.219 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.219 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (31, 50) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.219 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[31, 50]])
+2026-12-05 18:27:15.223 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 24 -------------------------------------------------- ----------
+2026-12-05 18:27:15.224 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:05 Loop3 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.225 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.225 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (31, 50) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.225 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[31, 50]])
+2026-12-05 18:27:15.229 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 25 -------------------------------------------------- ----------
+2026-12-05 18:27:15.230 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:05 Loop3 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.231 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.231 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.231 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.231 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.231 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.235 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 26 -------------------------------------------------- ----------
+2026-12-05 18:27:15.236 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:06 Loop3 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.237 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.238 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.243 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 4 ================================================== ==========
+2026-12-05 18:27:15.243 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 27 -------------------------------------------------- ----------
+2026-12-05 18:27:15.243 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:06 Loop4 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.243 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.243 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.244 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.245 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.246 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.246 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.246 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.246 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.247 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.248 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.248 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (31, 53) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.248 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[31, 53]])
+2026-12-05 18:27:15.253 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 28 -------------------------------------------------- ----------
+2026-12-05 18:27:15.254 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:06 Loop4 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.255 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.255 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (31, 53) for unit Terran.Marine 0x1000c0001
+2026-12-05 18:27:15.255 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[31, 53]])
+2026-12-05 18:27:15.259 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 29 -------------------------------------------------- ----------
+2026-12-05 18:27:15.260 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent:update:235 - [ID 1] Agent CombatGroup-allies team allies-Marine head unit 4295753729 do not exist
+2026-12-05 18:27:15.260 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:07 Loop4 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.261 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.262 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.262 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.262 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.262 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.266 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 30 -------------------------------------------------- ----------
+2026-12-05 18:27:15.266 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:07 Loop4 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.267 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.268 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.273 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 5 ================================================== ==========
+2026-12-05 18:27:15.273 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 31 -------------------------------------------------- ----------
+2026-12-05 18:27:15.273 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:07 Loop5 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.273 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.273 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.274 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.275 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.276 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.276 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.276 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.276 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.277 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.278 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.278 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (33, 53) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.278 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[33, 53]])
+2026-12-05 18:27:15.283 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 32 -------------------------------------------------- ----------
+2026-12-05 18:27:15.284 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:08 Loop5 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.285 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.285 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (33, 53) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.285 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[33, 53]])
+2026-12-05 18:27:15.289 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 33 -------------------------------------------------- ----------
+2026-12-05 18:27:15.290 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:08 Loop5 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.291 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.291 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.291 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.291 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.291 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.295 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 34 -------------------------------------------------- ----------
+2026-12-05 18:27:15.296 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:08 Loop5 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.297 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.298 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.302 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 6 ================================================== ==========
+2026-12-05 18:27:15.302 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 35 -------------------------------------------------- ----------
+2026-12-05 18:27:15.302 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:09 Loop6 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.302 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.302 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.304 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.304 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:93 - [ID 1] get_camera_func_smart(): unit_f Terran.Marine 0x100080001 not near screen center, 90 74
+2026-12-05 18:27:15.304 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:371 - [ID 1] 7.1.4 Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[37, 52]])
+2026-12-05 18:27:15.308 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 36 -------------------------------------------------- ----------
+2026-12-05 18:27:15.308 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:09 Loop6 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.309 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.309 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.311 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.311 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.311 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.311 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.312 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.313 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.313 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (38, 51) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.313 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[38, 51]])
+2026-12-05 18:27:15.317 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 37 -------------------------------------------------- ----------
+2026-12-05 18:27:15.317 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:10 Loop6 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.318 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.319 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (38, 51) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.319 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[38, 51]])
+2026-12-05 18:27:15.322 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 38 -------------------------------------------------- ----------
+2026-12-05 18:27:15.322 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:10 Loop6 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.324 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.324 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.324 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.324 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.324 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.327 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 39 -------------------------------------------------- ----------
+2026-12-05 18:27:15.328 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:10 Loop6 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.329 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.330 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.334 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 7 ================================================== ==========
+2026-12-05 18:27:15.334 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 40 -------------------------------------------------- ----------
+2026-12-05 18:27:15.334 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:11 Loop7 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.334 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.334 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.335 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.336 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:93 - [ID 1] get_camera_func_smart(): unit_f Terran.Marine 0x100080001 not near screen center, 92 70
+2026-12-05 18:27:15.336 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:371 - [ID 1] 7.1.4 Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[43, 50]])
+2026-12-05 18:27:15.339 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 41 -------------------------------------------------- ----------
+2026-12-05 18:27:15.340 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:11 Loop7 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.341 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.341 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.342 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.342 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.342 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.342 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.343 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.344 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.344 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (44, 50) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.344 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[44, 50]])
+2026-12-05 18:27:15.348 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 42 -------------------------------------------------- ----------
+2026-12-05 18:27:15.349 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:11 Loop7 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.350 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.350 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (44, 50) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.350 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[44, 50]])
+2026-12-05 18:27:15.355 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 43 -------------------------------------------------- ----------
+2026-12-05 18:27:15.356 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:12 Loop7 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.357 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.357 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 332/Move_minimap (3/queued [2]; 1/minimap [0, 0]) pysc2_args ['now', (43.0, 26.0)]
+2026-12-05 18:27:15.357 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 332, FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.357 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.358 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+2026-12-05 18:27:15.362 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 44 -------------------------------------------------- ----------
+2026-12-05 18:27:15.362 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:12 Loop7 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.363 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.364 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.368 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 8 ================================================== ==========
+2026-12-05 18:27:15.368 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 45 -------------------------------------------------- ----------
+2026-12-05 18:27:15.369 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:12 Loop8 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.369 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.369 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.370 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.371 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:93 - [ID 1] get_camera_func_smart(): unit_f Terran.Marine 0x100080001 not near screen center, 89 71
+2026-12-05 18:27:15.371 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:371 - [ID 1] 7.1.4 Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[48, 49]])
+2026-12-05 18:27:15.374 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 46 -------------------------------------------------- ----------
+2026-12-05 18:27:15.375 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:13 Loop8 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.376 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.376 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.377 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.377 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.377 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.377 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.378 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.379 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.379 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (49, 49) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.379 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[49, 49]])
+2026-12-05 18:27:15.383 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 47 -------------------------------------------------- ----------
+2026-12-05 18:27:15.384 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:13 Loop8 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.385 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.385 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (49, 49) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.385 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[49, 49]])
+2026-12-05 18:27:15.389 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 48 -------------------------------------------------- ----------
+2026-12-05 18:27:15.390 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:13 Loop8 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.391 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.391 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 12/Attack_screen (3/queued [2]; 0/screen [0, 0]) pysc2_args ['now', (93, 72)]
+2026-12-05 18:27:15.391 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 12, FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [93, 72]])
+2026-12-05 18:27:15.391 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [93, 72]])
+2026-12-05 18:27:15.391 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [93, 72]])
+2026-12-05 18:27:15.395 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 49 -------------------------------------------------- ----------
+2026-12-05 18:27:15.396 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:14 Loop8 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.397 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.398 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.402 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 9 ================================================== ==========
+2026-12-05 18:27:15.402 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 50 -------------------------------------------------- ----------
+2026-12-05 18:27:15.403 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:14 Loop9 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.403 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.403 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.404 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.404 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.406 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.406 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.406 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.406 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.407 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.407 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.407 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (51, 49) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.407 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[51, 49]])
+2026-12-05 18:27:15.412 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 51 -------------------------------------------------- ----------
+2026-12-05 18:27:15.413 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:15 Loop9 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.414 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.414 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:get_camera_func_smart:67 - [ID 1] CombatGroup-allies allies-Marine: use obs position (51, 49) for unit Terran.Marine 0x100080001
+2026-12-05 18:27:15.414 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:532 - [ID 1] 7.3.2.0 Agent CombatGroup-allies: Func Call: FunctionCall(function=<_Functions.llm_pysc2_move_camera: 573>, arguments=[[51, 49]])
+2026-12-05 18:27:15.419 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 52 -------------------------------------------------- ----------
+2026-12-05 18:27:15.419 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:15 Loop9 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]1 (_is_executing_actions) 
+2026-12-05 18:27:15.420 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.421 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 12/Attack_screen (3/queued [2]; 0/screen [0, 0]) pysc2_args ['now', (82, 72)]
+2026-12-05 18:27:15.421 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 12, FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.421 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.421 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.425 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 53 -------------------------------------------------- ----------
+2026-12-05 18:27:15.426 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:15 Loop9 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.427 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.428 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.432 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 10 ================================================== ==========
+2026-12-05 18:27:15.432 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 54 -------------------------------------------------- ----------
+2026-12-05 18:27:15.433 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:16 Loop10 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.433 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.433 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.434 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.435 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.436 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.436 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.436 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.436 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.437 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.437 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.438 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 12/Attack_screen (3/queued [2]; 0/screen [0, 0]) pysc2_args ['now', (82, 72)]
+2026-12-05 18:27:15.438 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 12, FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.438 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.438 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.443 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 55 -------------------------------------------------- ----------
+2026-12-05 18:27:15.444 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:16 Loop10 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.445 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.446 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.451 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 11 ================================================== ==========
+2026-12-05 18:27:15.452 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 56 -------------------------------------------------- ----------
+2026-12-05 18:27:15.452 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:16 Loop11 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.452 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent_main:step:292 - [ID 1] Reach MAX_LLM_DECISION_FREQUENCY! return no_op()
+2026-12-05 18:27:15.457 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 57 -------------------------------------------------- ----------
+2026-12-05 18:27:15.458 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:17 Loop11 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.458 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.458 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.459 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.459 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.460 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.460 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.461 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.461 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.462 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.463 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.463 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 12/Attack_screen (3/queued [2]; 0/screen [0, 0]) pysc2_args ['now', (82, 72)]
+2026-12-05 18:27:15.463 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 12, FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.463 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.463 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.470 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 58 -------------------------------------------------- ----------
+2026-12-05 18:27:15.471 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:17 Loop11 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.472 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.473 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.479 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 12 ================================================== ==========
+2026-12-05 18:27:15.479 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 59 -------------------------------------------------- ----------
+2026-12-05 18:27:15.480 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:17 Loop12 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.480 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent_main:step:292 - [ID 1] Reach MAX_LLM_DECISION_FREQUENCY! return no_op()
+2026-12-05 18:27:15.485 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 60 -------------------------------------------------- ----------
+2026-12-05 18:27:15.485 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:18 Loop12 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.486 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.486 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.487 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.487 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.488 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.488 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.488 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.488 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.489 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.490 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.490 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 12/Attack_screen (3/queued [2]; 0/screen [0, 0]) pysc2_args ['now', (82, 72)]
+2026-12-05 18:27:15.490 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 12, FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.490 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.490 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.496 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 61 -------------------------------------------------- ----------
+2026-12-05 18:27:15.496 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:18 Loop12 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.497 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.499 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.505 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 13 ================================================== ==========
+2026-12-05 18:27:15.505 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 62 -------------------------------------------------- ----------
+2026-12-05 18:27:15.505 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:18 Loop13 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.505 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent_main:step:292 - [ID 1] Reach MAX_LLM_DECISION_FREQUENCY! return no_op()
+2026-12-05 18:27:15.510 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 63 -------------------------------------------------- ----------
+2026-12-05 18:27:15.511 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:19 Loop13 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.511 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.511 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.512 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.512 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.514 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.514 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.514 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.514 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.515 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.516 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.516 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 12/Attack_screen (3/queued [2]; 0/screen [0, 0]) pysc2_args ['now', (82, 72)]
+2026-12-05 18:27:15.516 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 12, FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.516 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.516 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.520 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 64 -------------------------------------------------- ----------
+2026-12-05 18:27:15.521 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:19 Loop13 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.522 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:471 - [ID 1] 7.3.0 Agent CombatGroup-allies: finished executing!
+2026-12-05 18:27:15.523 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:617 - [ID 1] 7.3.5 Agent CombatGroup-allies: One loop finished, release self.main_loop_lock
+2026-12-05 18:27:15.527 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:233 - [ID 1] ========== ================================================== Loop 14 ================================================== ==========
+2026-12-05 18:27:15.527 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 65 -------------------------------------------------- ----------
+2026-12-05 18:27:15.527 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:20 Loop14 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.527 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent_main:step:292 - [ID 1] Reach MAX_LLM_DECISION_FREQUENCY! return no_op()
+2026-12-05 18:27:15.530 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 66 -------------------------------------------------- ----------
+2026-12-05 18:27:15.531 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:20 Loop14 Main Status = [1]1 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.531 +08:00 | SUCCESS  | llm_pysc2.lib.llm_communicate:communication_info_transmission:72 - [ID 1] 7.0 All LLMAgent skip communication stage
+2026-12-05 18:27:15.531 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:313 - [ID 1] 7.0 Main Loop Lock! Ignore outer-loop actions. 
+2026-12-05 18:27:15.532 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.532 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:446 - [ID 1] 7.1.6 Agent CombatGroup-allies: collect obs for team allies-Marine
+2026-12-05 18:27:15.534 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:341 - [ID 1] 7.1 Agent CombatGroup-allies: query status
+2026-12-05 18:27:15.534 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:351 - [ID 1] 7.1.2 Agent CombatGroup-allies: Obs prepared, try calling LLM api
+2026-12-05 18:27:15.534 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:303 - [ID 1] LLMAgent CombatGroup-allies: Start waiting for response
+2026-12-05 18:27:15.534 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:361 - [ID 1] 7.2 All Agent waiting for response
+2026-12-05 18:27:15.535 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent:query:321 - [ID 1] LLMAgent CombatGroup-allies: Get response 
+2026-12-05 18:27:15.535 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:484 - [ID 1] 7.3.1 Agent CombatGroup-allies: executing status
+2026-12-05 18:27:15.536 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:545 - [ID 1] LLMAgent CombatGroup-allies, get_func(): func avaliable, func 12/Attack_screen (3/queued [2]; 0/screen [0, 0]) pysc2_args ['now', (82, 72)]
+2026-12-05 18:27:15.536 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent:get_func:577 - [ID 1] LLMAgent CombatGroup-allies get_func(): Get Func 12, FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.536 +08:00 | INFO     | llm_pysc2.agents.llm_pysc2_agent_main:step:606 - [ID 1] 7.3.4 Agent CombatGroup-allies: agent.get_func(obs): get FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+2026-12-05 18:27:15.536 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:627 - [ID 1] 7.4 Agent CombatGroup-allies Func Call: FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+Successfully save episode obs in /home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/agents/../../llm_log/20261205182714-1/obs-list-episode1-lose.pkl
+Successfully delete temp obs directory
+2026-12-05 18:27:15.573 +08:00 | SUCCESS  | llm_pysc2.agents.llm_pysc2_agent_main:step:234 - [ID 1] ---------- -------------------------------------------------- Step 67 -------------------------------------------------- ----------
+2026-12-05 18:27:15.573 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent:update:235 - [ID 1] Agent CombatGroup-allies team allies-Marine head unit 4295491585 do not exist
+2026-12-05 18:27:15.573 +08:00 | INFO     | llm_pysc2.agents.main_agent_funcs:main_agent_func_critical_data_log:1440 - [ID 1] GameTime 0:20 Loop14 Main Status = [1]0 (_is_waiting_query) [2]0 (_is_waiting_response) [3]0 (_is_executing_actions) 
+2026-12-05 18:27:15.573 +08:00 | WARNING  | llm_pysc2.agents.llm_pysc2_agent_main:step:303 - [ID 1] All agent disabled! return no_op()
+RequestQuit command received.
+DataHandler: unable to parse websocket frame.
+Closing Application...
+CloseHandler: 127.0.0.1:60838 disconnected
+llm-pysc2/intents (offline, engine sc2): win rate 0.00 (95% CI 0.00-0.79) over 1 episodes; results {'defeat': 1}
+logs in /home/dyt/RL_hw/results/stage2/llm_bridge/real-attempt-02

@@ -1,0 +1,28 @@
+{
+  "source": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat",
+  "until": "lower",
+  "ok": true,
+  "stages": {
+    "parse": "passed",
+    "check": "passed",
+    "lower": "passed"
+  },
+  "diagnostics": [],
+  "notes": [
+    "oracle: allied order actions are emitted as Galaxy orders"
+  ],
+  "net": {
+    "places": 5,
+    "transitions": 3,
+    "arcs": 6,
+    "silent": 0,
+    "dispatch": {
+      "event": 1,
+      "polled": 2
+    },
+    "halting": true,
+    "states": 6,
+    "complete": true,
+    "dead_transitions": []
+  }
+}

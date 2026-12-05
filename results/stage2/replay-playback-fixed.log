@@ -1,0 +1,32 @@
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/dyt/RL_hw/work/runtime/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 40393 -dataDir /home/dyt/RL_hw/work/runtime/StarCraftII/ -tempDir /tmp/sc-370hfesc/ -dataVersion B89B5D6FA7CBF6452E721311BFBC6CB2'
+Starting up...
+Startup Phase 1 complete
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:40393
+Startup Phase 3 complete. Ready for commands.
+ConnectHandler: Request from 127.0.0.1:59404 accepted
+ReadyHandler: 127.0.0.1:59404 ready
+Could not find map name for file: /tmp/sc-370hfesc/StarCraft II/TempReplayInfo.SC2Replay
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Starting replay 'TempStartReplay.SC2Replay'
+Game has started.
+Using default stable ids, none found at: /home/dyt/RL_hw/work/runtime/StarCraftII/stableid.json
+Successfully loaded stable ids: GameData\stableid.json
+{"status": "passed", "replay": "/home/dyt/RL_hw/results/stage2/marl_run/plan-attempt01/replays/01_event_redeploy_plan_ep0_2026-12-05-10-27-57.SC2Replay", "map_name": "\u8fd9\u53ea\u662f\u53e6\u4e00\u5f20\u300a\u661f\u9645\u4e89\u9738II\u300b\u5730\u56fe", "game_version": "4.10.0.75689", "base_build": 75689, "duration_loops": 456, "initial_loop": 0, "stepped_loop": 8, "observed_raw_units": 8, "scope": "Real headless SC2 replay loaded and stepped; no new policy episode or training."}
+DataHandler: unable to parse websocket frame.
+CloseHandler: 127.0.0.1:59404 disconnected

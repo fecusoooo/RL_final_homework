@@ -1,0 +1,15 @@
+{"0": "time=0.00, ave_time=0.00, token_in=817, ave_token_in=817.00, token_out=32, ave_token_out = 32.00"}
+{"1": "time=0.00, ave_time=0.00, token_in=876, ave_token_in=846.50, token_out=32, ave_token_out = 32.00"}
+{"2": "time=0.00, ave_time=0.00, token_in=900, ave_token_in=864.33, token_out=32, ave_token_out = 32.00"}
+{"3": "time=0.00, ave_time=0.00, token_in=900, ave_token_in=873.25, token_out=32, ave_token_out = 32.00"}
+{"4": "time=0.00, ave_time=0.00, token_in=905, ave_token_in=879.60, token_out=32, ave_token_out = 32.00"}
+{"5": "time=0.00, ave_time=0.00, token_in=875, ave_token_in=878.83, token_out=32, ave_token_out = 32.00"}
+{"6": "time=0.00, ave_time=0.00, token_in=851, ave_token_in=874.86, token_out=32, ave_token_out = 32.00"}
+{"7": "time=0.00, ave_time=0.00, token_in=928, ave_token_in=881.50, token_out=32, ave_token_out = 32.00"}
+{"8": "time=0.00, ave_time=0.00, token_in=951, ave_token_in=889.22, token_out=34, ave_token_out = 32.22"}
+{"9": "time=0.00, ave_time=0.00, token_in=958, ave_token_in=896.10, token_out=34, ave_token_out = 32.40"}
+{"10": "time=0.00, ave_time=0.00, token_in=958, ave_token_in=901.73, token_out=34, ave_token_out = 32.55"}
+{"11": "time=0.00, ave_time=0.00, token_in=954, ave_token_in=906.08, token_out=34, ave_token_out = 32.67"}
+{"12": "time=0.00, ave_time=0.00, token_in=958, ave_token_in=910.08, token_out=34, ave_token_out = 32.77"}
+{"13": "time=0.00, ave_time=0.00, token_in=931, ave_token_in=911.57, token_out=34, ave_token_out = 32.86"}
+{"14": "time=0.00, ave_time=0.00, token_in=930, ave_token_in=912.80, token_out=34, ave_token_out = 32.93"}

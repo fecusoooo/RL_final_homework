@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "replay": "/home/dyt/RL_hw/results/stage2/marl_run/plan-attempt01/replays/01_event_redeploy_plan_ep0_2026-12-05-10-27-57.SC2Replay",
+  "map_name": "\u8fd9\u53ea\u662f\u53e6\u4e00\u5f20\u300a\u661f\u9645\u4e89\u9738II\u300b\u5730\u56fe",
+  "game_version": "4.10.0.75689",
+  "base_build": 75689,
+  "duration_loops": 456,
+  "initial_loop": 0,
+  "stepped_loop": 8,
+  "observed_raw_units": 8,
+  "scope": "Real headless SC2 replay loaded and stepped; no new policy episode or training."
+}

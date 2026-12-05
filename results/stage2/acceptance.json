@@ -1,0 +1,24 @@
+{
+  "stage": 2,
+  "status": "passed",
+  "case": "EventRedeploy",
+  "tutorial_not_original": true,
+  "source_sha256": "37d7c8094ddfd6c3f0a408d4276b248520f77c58201df05a0c82c5be180a91bc",
+  "checks": [
+    {"id": "dual-frontend-and-dynamic-trace", "status": "passed", "evidence": ["results/stage2/trace/summary.json", "results/stage2/trace/dynamic_calls.json", "results/stage2/trace/breakpoints.json"], "note": "Same tutorial accepted by both frontends with equal AST; actual pipeline breakpoint locals and call types retained."},
+    {"id": "strict-and-pattern-boundaries", "status": "passed", "evidence": ["results/stage2/trace/summary.json", "results/stage2/trace/commands.jsonl"], "note": "Main case has no pattern. TypedFeint companion has three witnesses. Independent ghost actor negative case exits 1 with T001/T061, without editing tutorial input."},
+    {"id": "net-interchange-and-views", "status": "passed", "evidence": ["results/stage2/trace/summary.json", "results/stage2/trace/harness_recovery.json"], "note": "Six analyzed strategic states; PNML readback; plain skeleton reachability 5 vs 5 with SNAKES, no skip. Both SVG views actually opened. These are not gameplay proofs."},
+    {"id": "lower-compile-pack-readback", "status": "passed", "evidence": ["results/stage2/compiler/result.json", "results/stage2/trace/control_ownership.json"], "note": "All five pipeline stages passed; galaxycc and StormLib used. Optional plaxtony skipped. Oracle is a lowering-only comparison, not a policy score."},
+    {"id": "real-marl-rounds", "status": "passed", "evidence": ["results/stage2/marl_run/plan-attempt01/summary.json", "results/stage2/marl_run/plan-attempt01/steps.jsonl"], "note": "Three actual SC2 4.10 rounds, correct shapes/spawns, fresh tags, no process restart or timeout, all policy defeats honestly retained."},
+    {"id": "replay-playback", "status": "passed", "evidence": ["results/stage2/replay-playback.json"], "note": "A saved replay was loaded by real SC2 and stepped from game loop 0 to 8."},
+    {"id": "real-feature-layer-bridge", "status": "passed", "evidence": ["results/stage2/llm_bridge/acceptance.json", "results/stage2/llm_bridge/bundle-contract.json", "results/stage2/downstream-contracts.json"], "note": "Non-oracle gameover map, actual SC2, offline script client, real Defeat and zero protocol action errors. Different seed/interface/reset from MARL: not an algorithm comparison."}
+  ],
+  "completed_policy_episodes": {"marl_script": 3, "llm_pysc2_offline_script": 1},
+  "policy_victories": 0,
+  "formal_rl_training_runs": 0,
+  "paid_inference_calls": 0,
+  "source_fixes_in_stage": [],
+  "retained_failures": ["trace collector marking canonicalization", "trace collector nominal type mapping", "bridge StormLib environment omission", "replay check absl flags initialization"],
+  "next_stage": 3,
+  "authorization": "Proceed to stage 3 without another user prompt; stop after stage 3 acceptance and saving."
+}

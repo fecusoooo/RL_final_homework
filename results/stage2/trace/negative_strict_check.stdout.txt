@@ -1,0 +1,2 @@
+[ERROR] T001_UNKNOWN_NAME: unknown name 'ghost' in action move
+[ERROR] T061_ARGUMENT_TYPES: action 'move' got (Any, Region), expected (Force, Region) or (Force, Route) or (Force, Location)

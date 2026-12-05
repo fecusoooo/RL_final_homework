@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/run_configs/__init__.py", line 35, in get
+    if FLAGS.sc2_run_config is None:  # Find the highest priority as default.
+  File "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/absl/flags/_flagvalues.py", line 544, in __getattr__
+    raise _exceptions.UnparsedFlagAccessError(
+absl.flags._exceptions.UnparsedFlagAccessError: Trying to access flag --sc2_run_config before flags were parsed.

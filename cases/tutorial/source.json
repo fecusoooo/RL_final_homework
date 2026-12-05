@@ -1,0 +1,10 @@
+{
+  "classification": "Unmodified upstream tutorial baselines; not original student maps",
+  "repository": "https://github.com/rlcourse-2026-sc2/StratagemDSL-RL.git",
+  "revision": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map",
+  "files": [
+    {"path": "01_event_redeploy.strat", "upstream_path": "examples/learning/01_event_redeploy.strat", "sha256": "37d7c8094ddfd6c3f0a408d4276b248520f77c58201df05a0c82c5be180a91bc", "use": "single-case end-to-end debugging"},
+    {"path": "03_typed_feint.strat", "upstream_path": "examples/learning/03_typed_feint.strat", "sha256": "8bd5aa05d378a3cda2715cf8a214c713572666888e06439274bf8c96e9ae228a", "use": "typed pattern witness comparison"}
+  ]
+}

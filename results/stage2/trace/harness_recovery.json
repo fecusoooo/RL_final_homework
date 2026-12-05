@@ -1,0 +1,24 @@
+{
+  "failures": [
+    {
+      "command": "/bin/bash -lc 'source env/activate-sc2.sh && python tools/trace_case.py analyze'",
+      "exit": 1,
+      "failure": "Collector asserted raw plain marking tuples equal to SNAKES tuples without canonicalizing place order.",
+      "evidence": "runner_failures.jsonl entry 1; net_cross_check.stdout.txt already reported ok=true, 5 vs 5.",
+      "fix": "Apply tuple(sorted(marking)) exactly as the R1 cross_check implementation does; no R1 change, no acceptance relaxation."
+    },
+    {
+      "command": "/bin/bash -lc 'source env/activate-sc2.sh && python tools/trace_case.py analyze-resume'",
+      "exit": 1,
+      "failure": "Collector passed raw entity kinds (force/asset/region) instead of canonical nominal types (Force/Asset/Region) into PatternChecker.",
+      "evidence": "runner_failures.jsonl entry 2; registry/builtins.py:22-27 and semantics/validator.py:64 define the correct conversion.",
+      "fix": "Use ENTITY_KIND_TYPE, matching the production Validator; no tutorial or R1 edit."
+    }
+  ],
+  "resume_boundary": "Successful CLI parse/check/net executions are reused; after net_reachability.json exists, successful net enumeration is also reused. No repeated pack.",
+  "visual_readback": {
+    "method": "functions.read :img, actual rasterization and visual inspection",
+    "PlanGraph": "Observed approach and fail_watch initial branches; event react to exploit; polled finish to green success win; lose to red loss.",
+    "PetriNet": "Observed tokens in approach and fail_watch, three transition bars react/finish/lose, win and loss terminal places."
+  }
+}

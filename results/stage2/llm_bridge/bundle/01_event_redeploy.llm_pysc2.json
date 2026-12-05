@@ -1,0 +1,296 @@
+{
+  "format": "stratagemdsl.llm-pysc2-task.v1",
+  "strategy": "EventRedeploy",
+  "source": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage2/llm_bridge/bundle/01_event_redeploy.SC2Map",
+    "name": "01_event_redeploy",
+    "base_map": "sdjx_te.SC2Map",
+    "width": 80,
+    "height": 80,
+    "bounds": [
+      10,
+      8,
+      70,
+      60
+    ],
+    "gameover": true,
+    "oracle": false
+  },
+  "interface": {
+    "screen": 128,
+    "minimap": 64,
+    "camera_width": 24,
+    "raw_resolution": 80,
+    "minimap_scale": 0.8,
+    "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "terran",
+    "enemy": "protoss"
+  },
+  "objective": {
+    "success": "destroyed(base)",
+    "failure": "not (alive(allies))"
+  },
+  "forces": [
+    {
+      "name": "allies",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "unit_types": [
+        "Marine"
+      ],
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          25.96,
+          38.5798
+        ],
+        "minimap": [
+          20,
+          33
+        ]
+      }
+    },
+    {
+      "name": "guards",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "unit_types": [
+        "Zealot"
+      ],
+      "composition": [
+        [
+          "Zealot",
+          3
+        ]
+      ],
+      "count": 3,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          36.7597,
+          49.73
+        ],
+        "minimap": [
+          29,
+          24
+        ]
+      }
+    },
+    {
+      "name": "base",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "critical",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          54.99,
+          47.18
+        ],
+        "minimap": [
+          43,
+          26
+        ]
+      }
+    }
+  ],
+  "regions": [
+    {
+      "name": "gate",
+      "role": "observation_zone",
+      "world": [
+        54.99,
+        47.18
+      ],
+      "radius": 8.0,
+      "minimap": [
+        43,
+        26
+      ],
+      "minimap_radius": 6.4
+    }
+  ],
+  "plan": {
+    "start": [
+      "approach",
+      "fail_watch"
+    ],
+    "phases": [
+      {
+        "id": "approach",
+        "purpose": "Approach the observation zone",
+        "actors": [
+          "allies"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(allies, gate)"
+        ],
+        "ally_actors": [
+          "allies"
+        ]
+      },
+      {
+        "id": "exploit",
+        "purpose": "Attack while observing the result",
+        "actors": [
+          "allies"
+        ],
+        "terminal": null,
+        "orders": [
+          "attack(allies, base)"
+        ],
+        "ally_actors": [
+          "allies"
+        ]
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm the objective",
+        "actors": [],
+        "terminal": "success",
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Observe allied defeat",
+        "actors": [],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "loss",
+        "purpose": "Record failure",
+        "actors": [],
+        "terminal": "failure",
+        "orders": [],
+        "ally_actors": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "react",
+        "inputs": [
+          [
+            "approach",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "exploit"
+        ],
+        "event": "enter(allies, gate)",
+        "guard": "alive(allies)",
+        "actions": [
+          "retarget(guards, base)"
+        ]
+      },
+      {
+        "id": "finish",
+        "inputs": [
+          [
+            "exploit",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "win"
+        ],
+        "event": null,
+        "guard": "(destroyed(base) and not (not (alive(allies))))",
+        "actions": []
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          [
+            "fail_watch",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "loss"
+        ],
+        "event": null,
+        "guard": "not (alive(allies))",
+        "actions": []
+      }
+    ],
+    "brief": "Start: approach, fail_watch\n- phase approach [allies (ally)]: Approach the observation zone Orders: move(allies, gate).\n    then exploit on enter(allies, gate) if alive(allies) -- this makes: retarget(guards, base)\n- phase exploit [allies (ally)]: Attack while observing the result Orders: attack(allies, base).\n    then win if (destroyed(base) and not (not (alive(allies))))",
+    "force_plans": {
+      "allies": [
+        {
+          "phase": "approach",
+          "purpose": "Approach the observation zone",
+          "order": "move(allies, gate)",
+          "action": "move",
+          "target": "gate",
+          "starts": "at the start",
+          "target_minimap": [
+            43,
+            26
+          ],
+          "target_world": [
+            54.99,
+            47.18
+          ]
+        },
+        {
+          "phase": "exploit",
+          "purpose": "Attack while observing the result",
+          "order": "attack(allies, base)",
+          "action": "attack",
+          "target": "base",
+          "starts": "after approach on enter(allies, gate) when alive(allies)",
+          "target_minimap": [
+            43,
+            26
+          ],
+          "target_world": [
+            54.99,
+            47.18
+          ],
+          "target_is": "structure"
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "world": "Terrain of sdjx_te.SC2Map (80 x 80 cells). Ground units change level only through ramps; higher level = higher ground (units below cannot see up without vision).\nPlateaus:\n  P1: level 3, x 35..68, y 35..59, ramps R4\n  P2: level 2, x 13..42, y 31..59, ramps R3, R4\n  P3: level 2, x 13..42, y 8..24, ramps R1, R2\n  P4: level 2, x 59..64, y 29..34, ramps none (unreachable on foot)\n  P5: level 1, x 17..69, y 8..42, ramps R1, R2, R3\nRamps:\n  R1: at (43, 8.5), joins P3 and P5\n  R2: at (30.3, 18.3), joins P3 and P5\n  R3: at (33.3, 34.7), joins P2 and P5\n  R4: at (36.7, 51.3), joins P1 and P2",
+    "minimap": "Terrain in minimap pixels (0..63, x right, y DOWN; 1 pixel = 1.25 cells). Ground units change level only through ramps.\nPlateaus:\n  P1: level 3, minimap x 28..55, y 16..36, ramps R4\n  P2: level 2, minimap x 10..34, y 16..39, ramps R3, R4\n  P3: level 2, minimap x 10..34, y 44..57, ramps R1, R2\n  P4: level 2, minimap x 47..52, y 36..40, ramps none\n  P5: level 1, minimap x 13..56, y 29..57, ramps R1, R2, R3\nRamps:\n  R1: minimap [34, 57], joins P3 and P5\n  R2: minimap [24, 49], joins P3 and P5\n  R3: minimap [26, 36], joins P2 and P5\n  R4: minimap [29, 22], joins P1 and P2"
+  }
+}

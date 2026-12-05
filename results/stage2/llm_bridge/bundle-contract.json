@@ -1,0 +1,195 @@
+{
+  "status": "passed",
+  "checks": {
+    "tutorial_input_sha256_unchanged": true,
+    "format_v1": true,
+    "non_oracle_gameover_map": true,
+    "interface": true,
+    "forces": true,
+    "objective": true,
+    "plan": true,
+    "world_minimap_coordinate_transform": true,
+    "real_initial_force_counts": true,
+    "cli_exit_zero": true,
+    "real_player_defeat": true,
+    "terminal_step_and_loop": true,
+    "real_actions_no_protocol_errors": true,
+    "replay_saved": true,
+    "environment_closed": true
+  },
+  "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)",
+  "map_dimensions": [
+    80,
+    80
+  ],
+  "interface": {
+    "screen": 128,
+    "minimap": 64,
+    "camera_width": 24,
+    "raw_resolution": 80,
+    "minimap_scale": 0.8,
+    "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)"
+  },
+  "forces": [
+    {
+      "name": "allies",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "unit_types": [
+        "Marine"
+      ],
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          25.96,
+          38.5798
+        ],
+        "minimap": [
+          20,
+          33
+        ]
+      }
+    },
+    {
+      "name": "guards",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "unit_types": [
+        "Zealot"
+      ],
+      "composition": [
+        [
+          "Zealot",
+          3
+        ]
+      ],
+      "count": 3,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          36.7597,
+          49.73
+        ],
+        "minimap": [
+          29,
+          24
+        ]
+      }
+    },
+    {
+      "name": "base",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "critical",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          54.99,
+          47.18
+        ],
+        "minimap": [
+          43,
+          26
+        ]
+      }
+    }
+  ],
+  "objective": {
+    "success": "destroyed(base)",
+    "failure": "not (alive(allies))"
+  },
+  "plan_start": [
+    "approach",
+    "fail_watch"
+  ],
+  "plan_transitions": [
+    {
+      "id": "react",
+      "inputs": [
+        [
+          "approach",
+          "normal"
+        ]
+      ],
+      "outputs": [
+        "exploit"
+      ],
+      "event": "enter(allies, gate)",
+      "guard": "alive(allies)",
+      "actions": [
+        "retarget(guards, base)"
+      ]
+    },
+    {
+      "id": "finish",
+      "inputs": [
+        [
+          "exploit",
+          "normal"
+        ]
+      ],
+      "outputs": [
+        "win"
+      ],
+      "event": null,
+      "guard": "(destroyed(base) and not (not (alive(allies))))",
+      "actions": []
+    },
+    {
+      "id": "lose",
+      "inputs": [
+        [
+          "fail_watch",
+          "normal"
+        ]
+      ],
+      "outputs": [
+        "loss"
+      ],
+      "event": null,
+      "guard": "not (alive(allies))",
+      "actions": []
+    }
+  ],
+  "real_minimap_projection_error_px": [
+    0.34,
+    0.34,
+    0.34
+  ],
+  "real_spawn_calibration_error_world_cells": {
+    "allies": 0.22,
+    "guards": 0.13,
+    "base": 0.59
+  },
+  "real_initial_counts": {
+    "Marine_owner1": 4,
+    "Zealot_owner2": 3,
+    "Nexus_owner2": 1
+  },
+  "note": "Packed map does not script allied move/attack. Offline scripted agent emits actual feature actions. Runtime event/plan tracking is advisory observation, not direct access to Galaxy trigger execution."
+}

@@ -1,0 +1,3 @@
+[OK] no diagnostics
+
+No strategic pattern declared.

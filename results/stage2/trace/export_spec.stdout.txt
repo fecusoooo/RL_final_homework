@@ -1,0 +1,4 @@
+[OK] 01_event_redeploy: terran vs protoss, n_agents=4 n_ally_assets=0 n_enemies=4 regions=1 limit=400
+     map  /home/dyt/RL_hw/results/stage2/compiler/01_event_redeploy.SC2Map
+     spec /home/dyt/RL_hw/results/stage2/marl/01_event_redeploy/01_event_redeploy.sc2te.json
+1/1 exported to /home/dyt/RL_hw/results/stage2/marl

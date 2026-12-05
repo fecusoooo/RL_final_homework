@@ -1,0 +1,26 @@
+usage: strat llm-pysc2 [-h] [--frontend {lark,antlr,auto}] [-o OUT_DIR]
+                       [--base-map BASE_MAP] [--map MAP] [--oracle] [--loose]
+                       [--compiler-root COMPILER_ROOT] [--screen SCREEN]
+                       [--minimap MINIMAP] [--camera-width CAMERA_WIDTH]
+                       source
+
+positional arguments:
+  source                .strat file
+
+options:
+  -h, --help            show this help message and exit
+  --frontend {lark,antlr,auto}
+  -o OUT_DIR, --out-dir OUT_DIR
+                        artifact directory (default build/<stem>)
+  --base-map BASE_MAP   base .SC2Map (default: guessed from the file name,
+                        like pack)
+  --map MAP             use this already built --gameover map instead of
+                        packing (needs --base-map)
+  --oracle              the map also scripts allied orders (plan baseline)
+  --loose               skip strict SC2 executability rules
+  --compiler-root COMPILER_ROOT
+                        galaxycc root (default vendor/galaxy_compiler)
+  --screen SCREEN       feature screen size LLM-PySC2 will use
+  --minimap MINIMAP     feature minimap size LLM-PySC2 will use
+  --camera-width CAMERA_WIDTH
+                        camera width in world cells

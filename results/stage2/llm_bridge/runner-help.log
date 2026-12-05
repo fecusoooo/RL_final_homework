@@ -1,0 +1,69 @@
+usage: stratagem_run [-h] --bundle BUNDLE [--engine {sc2,fake}]
+                     [--condition {llm,intents}] [--layout {per-force,single}]
+                     [--model MODEL] [--api-base API_BASE] [--api-key API_KEY]
+                     [--temperature TEMPERATURE] [--extra-body EXTRA_BODY]
+                     [--no-thinking] [--llm-timeout LLM_TIMEOUT]
+                     [--llm-wait LLM_WAIT] [--llm-retries LLM_RETRIES]
+                     [--communication]
+                     [--decision-frequency DECISION_FREQUENCY]
+                     [--max-actions MAX_ACTIONS] [--episodes EPISODES]
+                     [--max-minutes MAX_MINUTES] [--step-mul STEP_MUL]
+                     [--bot BOT] [--sc2-version SC2_VERSION] [--realtime]
+                     [--visualize] [--seed SEED] [--no-fast-setup]
+                     [--replays REPLAYS] [-o OUT_DIR]
+
+Play a StratagemDSL map with LLM-PySC2 agents.
+
+  strat llm-pysc2 examples/demos/cerulean_lure_zerg_vs_protoss.strat -o build/cerulean     # in StratagemDSL
+  python -m llm_pysc2.bin.stratagem_run --bundle build/cerulean/cerulean_lure_zerg_vs_protoss.llm_pysc2.json       --condition intents --model gpt-4o-mini --api-base https://api.openai.com/v1 --api-key sk-... --episodes 5
+
+  --engine fake      no StarCraft II needed: a protocol-level stand-in (llm_pysc2.stratagem.fake_sc2)
+  --model offline    no LLM needed: a scripted plan follower answers the prompts
+
+options:
+  -h, --help            show this help message and exit
+  --bundle BUNDLE       <stem>.llm_pysc2.json written by `strat llm-pysc2`
+  --engine {sc2,fake}
+  --condition {llm,intents}
+                        llm: objective, map and situation; intents: plus the
+                        plan and its estimated progress
+  --layout {per-force,single}
+                        one LLM agent per allied force, or one agent for all
+                        of them
+  --model MODEL         LLM name (any OpenAI-compatible name works); 'offline'
+                        = scripted plan follower, no API
+  --api-base API_BASE
+  --api-key API_KEY
+  --temperature TEMPERATURE
+  --extra-body EXTRA_BODY
+                        JSON merged into every request, e.g. '{"thinking":
+                        {"type": "disabled"}}'
+  --no-thinking         turn reasoning off for DeepSeek/GLM ({"thinking":
+                        {"type": "disabled"}}) and Qwen ({"enable_thinking":
+                        false}); faster, fewer tokens
+  --llm-timeout LLM_TIMEOUT
+                        seconds before one LLM call counts as failed (default
+                        45; raise it for thinking models)
+  --llm-wait LLM_WAIT   seconds the game waits for answers per step before
+                        moving on (default 15; the game is paused meanwhile
+                        unless --realtime)
+  --llm-retries LLM_RETRIES
+                        attempts per LLM call (default 5)
+  --communication       LLM-PySC2 agent-to-agent messages
+  --decision-frequency DECISION_FREQUENCY
+                        max LLM decision loops per game second (default 1)
+  --max-actions MAX_ACTIONS
+                        max actions per team per decision (default 3)
+  --episodes EPISODES
+  --max-minutes MAX_MINUTES
+  --step-mul STEP_MUL
+  --bot BOT             difficulty of the built-in player 2 (the map script
+                        commands the stratagem's enemy forces)
+  --sc2-version SC2_VERSION
+  --realtime
+  --visualize
+  --seed SEED
+  --no-fast-setup       group units at the normal step_mul (slower start, as
+                        stock LLM-PySC2)
+  --replays REPLAYS     save one replay per episode here (real game only)
+  -o OUT_DIR, --out-dir OUT_DIR

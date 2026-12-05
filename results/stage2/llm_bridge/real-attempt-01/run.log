@@ -1,0 +1,58 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/dyt/RL_hw/work/runtime/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 46419 -dataDir /home/dyt/RL_hw/work/runtime/StarCraftII/ -tempDir /tmp/sc-qrcrlvg3/ -dataVersion B89B5D6FA7CBF6452E721311BFBC6CB2'
+Starting up...
+Startup Phase 1 complete
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:46419
+Startup Phase 3 complete. Ready for commands.
+ConnectHandler: Request from 127.0.0.1:46924 accepted
+ReadyHandler: 127.0.0.1:46924 ready
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface enabled
+Configure: score interface enabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Game has started.
+Using default stable ids, none found at: /home/dyt/RL_hw/work/runtime/StarCraftII/stableid.json
+Successfully loaded stable ids: GameData\stableid.json
+Sending ResponseJoinGame
+DataHandler: unable to parse websocket frame.
+RequestQuit command received.
+CloseHandler: 127.0.0.1:46924 disconnected
+Closing Application...
+ResponseThread: No connection, dropping the response.
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/bin/stratagem_run.py", line 103, in <module>
+    sys.exit(main())
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/bin/stratagem_run.py", line 87, in main
+    summary, out = run(args.bundle, engine=args.engine, episodes=args.episodes, condition=args.condition,
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/stratagem/runner.py", line 172, in run
+    agent = StratagemMainAgent(bundle, condition=condition, layout=layout, model_name=model_name,
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/stratagem/agent.py", line 51, in __init__
+    self.runtime = StratagemRuntime(self.bundle)
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/stratagem/runtime.py", line 66, in __init__
+    self.profile = load_profile(base)
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/stratagemdsl/packaging/terrain.py", line 327, in load_profile
+    with open_archive(map_path, library=stormlib) as archive:
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/stratagemdsl/packaging/mpq.py", line 146, in open_archive
+    return Archive(library if library is not None else paths.stormlib_path(),path,readonly)
+  File "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/stratagemdsl/packaging/mpq.py", line 30, in __init__
+    raise StormLibUnavailable(f"StormLib not found: {library}. Set STORMLIB_PATH to the native library for your OS, "
+stratagemdsl.packaging.mpq.StormLibUnavailable: StormLib not found: /home/dyt/RL_hw/.conda/llm/lib/python3.10/assets/native/libstorm.so. Set STORMLIB_PATH to the native library for your OS, set MPQEDITOR_PATH to MPQEditor.exe, or run without --map.

@@ -1,0 +1,16 @@
+digraph PlanGraph {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  "__start__" [shape=point];
+  "__start__" -> "approach";
+  "__start__" -> "fail_watch";
+  "approach" [shape=box, label="approach\nApproach the observation zone"];
+  "exploit" [shape=box, label="exploit\nAttack while observing the result"];
+  "win" [shape=box, peripheries=2, color="#2e7d32", label="win\nConfirm the objective"];
+  "fail_watch" [shape=box, label="fail_watch\nObserve allied defeat"];
+  "loss" [shape=box, peripheries=2, color="#c62828", label="loss\nRecord failure"];
+  "approach" -> "exploit" [label="react\non enter(allies, gate)\nwhen alive(allies)\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "exploit" -> "win" [label="finish\nwhen (destroyed(base) and not (not (alive(allies))))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "fail_watch" -> "loss" [label="lose\nwhen not (alive(allies))\np=0\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+}

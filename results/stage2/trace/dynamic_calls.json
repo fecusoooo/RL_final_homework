@@ -1,0 +1,994 @@
+[
+  {
+    "event": "call",
+    "symbol": "parse",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 34,
+    "inputs": {
+      "path": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 4,
+        "preview": "lark"
+      },
+      "check_agreement": {
+        "type": "builtins.bool",
+        "value": true
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "parse_file",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 33,
+    "inputs": {
+      "path": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 4,
+        "preview": "lark"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 19,
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 1706,
+        "preview": "strategy EventRedeploy {\n  world {\n    force allies { side = ally; role = \"main_attack\"; }\n    force guards { side = enemy; role = \"mobile_defense\"; }\n    asset"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 4,
+        "preview": "lark"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py",
+    "line": 331,
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 1706,
+        "preview": "strategy EventRedeploy {\n  world {\n    force allies { side = ally; role = \"main_attack\"; }\n    force guards { side = enemy; role = \"mobile_defense\"; }\n    asset"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py",
+    "line": 336,
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 30,
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "parse_file",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 34,
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "parse_file",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 33,
+    "inputs": {
+      "path": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 5,
+        "preview": "antlr"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 19,
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 1706,
+        "preview": "strategy EventRedeploy {\n  world {\n    force allies { side = ally; role = \"main_attack\"; }\n    force guards { side = enemy; role = \"mobile_defense\"; }\n    asset"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 5,
+        "preview": "antlr"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py",
+    "line": 86,
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 1706,
+        "preview": "strategy EventRedeploy {\n  world {\n    force allies { side = ally; role = \"main_attack\"; }\n    force guards { side = enemy; role = \"mobile_defense\"; }\n    asset"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py",
+    "line": 325,
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "parse_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 25,
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "parse_file",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 34,
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "parse",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 42,
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "validate",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 45,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      },
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "validate",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 39,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.semantics.validator.Validator"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "analyze",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 291,
+    "inputs": {
+      "net": {
+        "type": "stratagemdsl.net.model.PetriNet",
+        "name": "EventRedeploy"
+      },
+      "limit": {
+        "type": "builtins.int",
+        "value": 50000
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "analyze",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 293,
+    "output": {
+      "type": "stratagemdsl.net.analysis.NetReport"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 319,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "output": {
+      "type": "builtins.str",
+      "length": 21,
+      "preview": "Point(25.96, 38.5798)"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "output": {
+      "type": "builtins.str",
+      "length": 21,
+      "preview": "Point(36.7597, 49.73)"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "output": {
+      "type": "builtins.str",
+      "length": 19,
+      "preview": "Point(54.99, 47.18)"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "output": {
+      "type": "builtins.str",
+      "length": 19,
+      "preview": "Point(54.99, 47.18)"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      },
+      "call": {
+        "type": "stratagemdsl.core.model.CallExpr",
+        "name": "retarget"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 31,
+    "output": {
+      "type": "builtins.bool",
+      "value": true
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "output": {
+      "type": "builtins.str",
+      "length": 19,
+      "preview": "Point(54.99, 47.18)"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      },
+      "call": {
+        "type": "stratagemdsl.core.model.CallExpr",
+        "name": "attack"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 31,
+    "output": {
+      "type": "builtins.bool",
+      "value": false
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      },
+      "call": {
+        "type": "stratagemdsl.core.model.CallExpr",
+        "name": "move"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 31,
+    "output": {
+      "type": "builtins.bool",
+      "value": false
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 552,
+    "output": {
+      "type": "builtins.str",
+      "length": 6690,
+      "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "validate",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 49,
+    "output": {
+      "type": "stratagemdsl.core.diagnostics.DiagnosticBag"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "validate",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 61,
+    "output": {
+      "type": "stratagemdsl.semantics.validator.Validator"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "lower",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 64,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 319,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "output": {
+      "type": "builtins.str",
+      "length": 21,
+      "preview": "Point(25.96, 38.5798)"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      },
+      "call": {
+        "type": "stratagemdsl.core.model.CallExpr",
+        "name": "retarget"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 31,
+    "output": {
+      "type": "builtins.bool",
+      "value": true
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      },
+      "call": {
+        "type": "stratagemdsl.core.model.CallExpr",
+        "name": "attack"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 31,
+    "output": {
+      "type": "builtins.bool",
+      "value": false
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      },
+      "call": {
+        "type": "stratagemdsl.core.model.CallExpr",
+        "name": "move"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "_is_environment_action",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 31,
+    "output": {
+      "type": "builtins.bool",
+      "value": false
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 552,
+    "output": {
+      "type": "builtins.str",
+      "length": 6690,
+      "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "lower",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 77,
+    "output": {
+      "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "compile_galaxy",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 80,
+    "inputs": {
+      "galaxy": {
+        "type": "builtins.str",
+        "length": 6690,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+      },
+      "compiler_root": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "source_path": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "compile_galaxy_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/__init__.py",
+    "line": 47,
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 6690,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+      },
+      "compiler_root": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "source_path": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "backends": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "compile_galaxy_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/galaxycc_adapter.py",
+    "line": 36,
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 6690,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+      },
+      "compiler_root": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "source_path": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "compile_galaxy_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/galaxycc_adapter.py",
+    "line": 95,
+    "output": {
+      "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "compile_galaxy_source",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/__init__.py",
+    "line": 78,
+    "output": {
+      "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "compile_galaxy",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 89,
+    "output": {
+      "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "pack",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 92,
+    "inputs": {
+      "galaxy": {
+        "type": "builtins.str",
+        "length": 6690,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+      },
+      "compiled": {
+        "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+      },
+      "out_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/results/stage2/compiler/01_event_redeploy.SC2Map"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      },
+      "stormlib": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "pack_and_verify",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/mpq.py",
+    "line": 161,
+    "inputs": {
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      },
+      "out_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/results/stage2/compiler/01_event_redeploy.SC2Map"
+      },
+      "galaxy": {
+        "type": "builtins.str",
+        "length": 6690,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+      },
+      "trigger_xml": {
+        "type": "builtins.str",
+        "length": 101216,
+        "preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<TriggerData>\n    <Root>\n        <Item Type=\"Variable\" Id=\"FFFF0001\"/>\n        <Item Type=\"Variable\" Id=\"FFFF0002\"/>\n    "
+      },
+      "objects_xml": {
+        "type": "builtins.str",
+        "length": 477,
+        "preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PlacedObjects Version=\"27\">\n    <ObjectPoint Id=\"1000000039\" Position=\"54.99,47.18,0\" Scale=\"1,1,1\" Type=\"Normal\" Name=\""
+      },
+      "library": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "pack_and_verify",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/mpq.py",
+    "line": 189,
+    "output": {
+      "type": "builtins.dict",
+      "length": 9
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "pack",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 94,
+    "output": {
+      "type": "builtins.dict",
+      "length": 9
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "validate",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 39,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.semantics.validator.Validator"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "analyze",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 291,
+    "inputs": {
+      "net": {
+        "type": "stratagemdsl.net.model.PetriNet",
+        "name": "EventRedeploy"
+      },
+      "limit": {
+        "type": "builtins.int",
+        "value": 50000
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "analyze",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 293,
+    "output": {
+      "type": "stratagemdsl.net.analysis.NetReport"
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "validate",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 49,
+    "output": {
+      "type": "stratagemdsl.core.diagnostics.DiagnosticBag"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "EventRedeploy"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 319,
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "emit",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 552,
+    "output": {
+      "type": "builtins.str",
+      "length": 6690,
+      "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 5 places, 3 transitions\n\nvoid InitLibs () {"
+    }
+  },
+  {
+    "event": "call",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "EventRedeploy"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "symbol": "build_net",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "EventRedeploy"
+    }
+  }
+]

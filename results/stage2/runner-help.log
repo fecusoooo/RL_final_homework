@@ -1,0 +1,22 @@
+usage: run_scene.py [-h] --output OUTPUT [--policy {plan,direct,idle}]
+                    [--target TARGET] [--direct-force DIRECT_FORCE]
+                    [--episodes EPISODES] [--seed SEED]
+                    scenario
+
+Run scripted policies in real SC2; preserve raw observations, reset evidence
+and replays. This is an engineering scenario check, not RL training or LLM
+inference. Plan phases in the trace are estimates from the existing adapter,
+not game-internal marking.
+
+positional arguments:
+  scenario
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --policy {plan,direct,idle}
+  --target TARGET       Required enemy force/asset for the direct policy
+  --direct-force DIRECT_FORCE
+                        Only this allied force attacks; all other allies stop
+  --episodes EPISODES
+  --seed SEED

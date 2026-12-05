@@ -1,0 +1,38 @@
+{
+  "net": {
+    "places": 5,
+    "transitions": 3,
+    "arcs": 6,
+    "silent": 0,
+    "dispatch": {
+      "event": 1,
+      "polled": 2
+    },
+    "halting": true
+  },
+  "components": 2,
+  "states": 6,
+  "complete": true,
+  "dead_transitions": [],
+  "never_marked": [],
+  "bounds": {
+    "approach": 1,
+    "exploit": 1,
+    "win": 1,
+    "fail_watch": 1,
+    "loss": 1
+  },
+  "terminals_reachable": [
+    "loss",
+    "win"
+  ],
+  "global_stuck": null,
+  "immediate_cycles": [],
+  "unbounded": [],
+  "capacity_blocked": [],
+  "snakes_cross_check": {
+    "ok": true,
+    "markings": 5,
+    "snakes_markings": 5
+  }
+}

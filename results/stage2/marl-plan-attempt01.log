@@ -1,0 +1,37 @@
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/dyt/RL_hw/work/runtime/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 40601 -dataDir /home/dyt/RL_hw/work/runtime/StarCraftII/ -tempDir /tmp/sc-p8dfmdv0/ -dataVersion B89B5D6FA7CBF6452E721311BFBC6CB2'
+Starting up...
+Startup Phase 1 complete
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:40601
+Startup Phase 3 complete. Ready for commands.
+ConnectHandler: Request from 127.0.0.1:32928 accepted
+ReadyHandler: 127.0.0.1:32928 ready
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Game has started.
+Using default stable ids, none found at: /home/dyt/RL_hw/work/runtime/StarCraftII/stableid.json
+Successfully loaded stable ids: GameData\stableid.json
+Sending ResponseJoinGame
+{"episode": 0, "step": 50, "forces": {"allies": {"alive": 2, "slots": 4, "spawned": 4, "at": [48.9, 50.1], "regions": ["gate"]}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [54.3, 44.7], "regions": ["gate"]}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}}
+{"episode": 0, "outcome": "failure", "steps": 57, "reward": 1.1301115241635686, "initial_tags": ["4294967297", "4295229441", "4295491585", "4295753729", "4296015873", "4296278017", "4296540161", "4296802305"], "overlap_with_previous_initial_tags": [], "initial_game_loop": 0, "final_game_loop": 456, "reset_mode": "respawn", "initial_forces": {"allies": {"alive": 4, "slots": 4, "spawned": 4, "at": [26.1, 38.6], "regions": []}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [37.1, 50.0], "regions": []}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}, "final_forces": {"allies": {"alive": 0, "slots": 4, "spawned": 4, "at": null, "regions": []}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [49.2, 49.3], "regions": ["gate"]}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}, "event_counts": {"died:allies:None": 4, "enter:allies:gate": 1, "enter:guards:gate": 1, "leave:allies:gate": 1}, "estimated_plan_fired": ["react", "lose"], "player_results": [], "replay": "/home/dyt/RL_hw/results/stage2/marl_run/plan-attempt01/replays/01_event_redeploy_plan_ep0_2026-12-05-10-27-57.SC2Replay", "replay_sha256": "95c579ea659cecb8c9595310a84b681f878857409f0ab8d6dca48d6527bc868e", "env_stats": {"battles_won": 0, "battles_game": 1, "battles_draw": 0, "win_rate": 0.0, "timeouts": 0, "restarts": 0}}
+{"episode": 1, "step": 50, "forces": {"allies": {"alive": 2, "slots": 4, "spawned": 4, "at": [47.4, 50.4], "regions": ["gate"]}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [51.9, 45.4], "regions": ["gate"]}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}}
+{"episode": 1, "outcome": "failure", "steps": 57, "reward": 1.5613382899628248, "initial_tags": ["4294967298", "4295229442", "4295491586", "4295753730", "4297064449", "4297326593", "4297588737", "4297850881"], "overlap_with_previous_initial_tags": [], "initial_game_loop": 458, "final_game_loop": 914, "reset_mode": "respawn", "initial_forces": {"allies": {"alive": 4, "slots": 4, "spawned": 4, "at": [26.1, 38.6], "regions": []}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [37.1, 50.0], "regions": []}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}, "final_forces": {"allies": {"alive": 0, "slots": 4, "spawned": 4, "at": null, "regions": []}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [47.6, 49.2], "regions": ["gate"]}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}, "event_counts": {"died:allies:None": 4, "enter:allies:gate": 1, "enter:guards:gate": 1, "leave:allies:gate": 1}, "estimated_plan_fired": ["react", "lose"], "player_results": [], "replay": "/home/dyt/RL_hw/results/stage2/marl_run/plan-attempt01/replays/01_event_redeploy_plan_ep1_2026-12-05-10-27-57.SC2Replay", "replay_sha256": "e74686e37cb9c1ede48556b77d54443c9d4db41e06fe23c7070fbda62a1e7791", "env_stats": {"battles_won": 0, "battles_game": 2, "battles_draw": 0, "win_rate": 0.0, "timeouts": 0, "restarts": 0}}
+{"episode": 2, "step": 50, "forces": {"allies": {"alive": 2, "slots": 4, "spawned": 4, "at": [48.0, 50.3], "regions": ["gate"]}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [54.9, 44.8], "regions": ["gate"]}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}}
+{"episode": 2, "outcome": "failure", "steps": 58, "reward": 1.12267657992565, "initial_tags": ["4294967299", "4295229443", "4295491587", "4295753731", "4296015874", "4296278018", "4296540162", "4296802306"], "overlap_with_previous_initial_tags": [], "initial_game_loop": 916, "final_game_loop": 1380, "reset_mode": "respawn", "initial_forces": {"allies": {"alive": 4, "slots": 4, "spawned": 4, "at": [26.1, 38.6], "regions": []}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [37.1, 50.0], "regions": []}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}, "final_forces": {"allies": {"alive": 0, "slots": 4, "spawned": 4, "at": null, "regions": []}, "guards": {"alive": 3, "slots": 3, "spawned": 3, "at": [47.9, 49.5], "regions": ["gate"]}, "base": {"alive": 1, "slots": 1, "spawned": 1, "at": [54.5, 47.5], "regions": []}}, "event_counts": {"died:allies:None": 4, "enter:allies:gate": 1, "enter:guards:gate": 1, "leave:allies:gate": 1}, "estimated_plan_fired": ["react", "lose"], "player_results": [], "replay": "/home/dyt/RL_hw/results/stage2/marl_run/plan-attempt01/replays/01_event_redeploy_plan_ep2_2026-12-05-10-27-57.SC2Replay", "replay_sha256": "faa3ba0fa9a741804e66399ce2447eba9178894191a1f64dff5e5579f4018a16", "env_stats": {"battles_won": 0, "battles_game": 3, "battles_draw": 0, "win_rate": 0.0, "timeouts": 0, "restarts": 0}}
+DataHandler: unable to parse websocket frame.
+CloseHandler: 127.0.0.1:32928 disconnected

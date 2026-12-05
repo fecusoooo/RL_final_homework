@@ -1,0 +1,14 @@
+{
+  "react": {
+    "kind": "event",
+    "trigger": "gt_react"
+  },
+  "lose": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "finish": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  }
+}

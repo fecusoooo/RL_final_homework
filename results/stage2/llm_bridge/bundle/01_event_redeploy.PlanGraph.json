@@ -1,0 +1,188 @@
+{
+  "name": "EventRedeploy",
+  "places": [
+    {
+      "id": "approach",
+      "kind": "phase",
+      "origin": "approach",
+      "label": "Approach the observation zone",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "exploit",
+      "kind": "phase",
+      "origin": "exploit",
+      "label": "Attack while observing the result",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "win",
+      "kind": "phase",
+      "origin": "win",
+      "label": "Confirm the objective",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "fail_watch",
+      "kind": "phase",
+      "origin": "fail_watch",
+      "label": "Observe allied defeat",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "loss",
+      "kind": "phase",
+      "origin": "loss",
+      "label": "Record failure",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "failure",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "react",
+      "origin": "react",
+      "dispatch": "event",
+      "label": "on enter(allies, gate)\nwhen alive(allies)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "finish",
+      "origin": "finish",
+      "dispatch": "polled",
+      "label": "when (destroyed(base) and not (not (alive(allies))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "lose",
+      "origin": "lose",
+      "dispatch": "polled",
+      "label": "when not (alive(allies))\np=0",
+      "priority": 0,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    }
+  ],
+  "arcs": [
+    {
+      "place": "approach",
+      "transition": "react",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "exploit",
+      "transition": "react",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "exploit",
+      "transition": "finish",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "win",
+      "transition": "finish",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "fail_watch",
+      "transition": "lose",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "loss",
+      "transition": "lose",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    }
+  ],
+  "lowering_ok": true,
+  "lowering_error": "",
+  "analysis": {
+    "net": {
+      "places": 5,
+      "transitions": 3,
+      "arcs": 6,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "polled": 2
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 6,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "approach": 1,
+      "exploit": 1,
+      "win": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "diagnostics": []
+}

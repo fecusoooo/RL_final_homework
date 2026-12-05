@@ -1,0 +1,305 @@
+{
+  "format": "stratagemdsl.sc2te-scenario.v1",
+  "name": "EventRedeploy",
+  "stem": "01_event_redeploy",
+  "source": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat",
+  "strategy_source": "strategy EventRedeploy {\n  world {\n    force allies { side = ally; role = \"main_attack\"; }\n    force guards { side = enemy; role = \"mobile_defense\"; }\n    asset base { side = enemy; role = \"critical\"; }\n    region gate { role = \"observation_zone\"; }\n  }\n  intent {\n    primary destroyed(base);\n    success destroyed(base);\n    failure not alive(allies);\n  }\n  plan {\n    start [approach, fail_watch];\n    phase approach {\n      purpose \"Approach the observation zone\";\n      actors [allies]; focus [base];\n      do { move(allies, gate); }\n    }\n    phase exploit {\n      purpose \"Attack while observing the result\";\n      actors [allies]; focus [base];\n      do { attack(allies, base); }\n    }\n    phase win { purpose \"Confirm the objective\"; terminal success; }\n    phase fail_watch { purpose \"Observe allied defeat\"; }\n    phase loss { purpose \"Record failure\"; terminal failure; }\n    transition react: approach -> exploit {\n      on enter(allies, gate);\n      when alive(allies);\n      do { retarget(guards, base); }\n      priority 10;\n    }\n    transition finish: exploit -> win {\n      when destroyed(base) and not (not alive(allies));\n      priority 10;\n    }\n    transition lose: fail_watch -> loss {\n      when not alive(allies); priority 0;\n    }\n  }\n  binding sc2 {\n    allies = unit_group(owner=1, unit_type=\"Marine\", count=4,\n                        spawn=point_xy(25.96, 38.5798));\n    guards = unit_group(owner=2, unit_type=\"Zealot\", count=3,\n                        spawn=point_xy(36.7597, 49.73));\n    base = unit(owner=2, unit_type=\"Nexus\", at=point_xy(54.99, 47.18));\n    gate = circle(center=point_xy(54.99, 47.18), radius=8);\n    __setup__ = setup(terminal_policy=\"first_wins\");\n  }\n}\n",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage2/compiler/01_event_redeploy.SC2Map",
+    "file": "01_event_redeploy.SC2Map",
+    "base_map": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map",
+    "width": 80,
+    "height": 80,
+    "bounds": [
+      10,
+      8,
+      70,
+      60
+    ],
+    "gameover": false,
+    "oracle": false,
+    "sha256": "54ccc4f4ca7eb07a967f08e6db6777ef088785ccb95fafddec1112b2c603bb1d"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "T",
+    "enemy": "P",
+    "ally_name": "terran",
+    "enemy_name": "protoss"
+  },
+  "forces": [
+    {
+      "name": "allies",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "unit_types": [
+        "Marine"
+      ],
+      "spawn": [
+        25.96,
+        38.58
+      ],
+      "initial": true,
+      "controlled": true,
+      "air": false
+    },
+    {
+      "name": "guards",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "composition": [
+        [
+          "Zealot",
+          3
+        ]
+      ],
+      "count": 3,
+      "unit_types": [
+        "Zealot"
+      ],
+      "spawn": [
+        36.76,
+        49.73
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    },
+    {
+      "name": "base",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "critical",
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Nexus"
+      ],
+      "spawn": [
+        54.99,
+        47.18
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    }
+  ],
+  "regions": [
+    {
+      "name": "gate",
+      "role": "observation_zone",
+      "center": [
+        54.99,
+        47.18
+      ],
+      "radius": 8.0
+    }
+  ],
+  "intent": {
+    "pattern": null,
+    "success": {
+      "kind": "call",
+      "name": "destroyed",
+      "args": [
+        {
+          "kind": "name",
+          "name": "base"
+        }
+      ]
+    },
+    "failure": {
+      "kind": "unary",
+      "op": "not",
+      "operand": {
+        "kind": "call",
+        "name": "alive",
+        "args": [
+          {
+            "kind": "name",
+            "name": "allies"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "kind": "call",
+      "name": "destroyed",
+      "args": [
+        {
+          "kind": "name",
+          "name": "base"
+        }
+      ]
+    },
+    "secondary": null,
+    "text": {
+      "success": "destroyed(base)",
+      "failure": "not (alive(allies))",
+      "primary": "destroyed(base)"
+    }
+  },
+  "derived": {},
+  "unit_stats": {
+    "Marine": {
+      "hp": 45,
+      "shield": 0,
+      "range_ground": 5,
+      "range_air": 5,
+      "sight": 9.0,
+      "speed": 3.15,
+      "radius": 0.375,
+      "air": false,
+      "structure": false,
+      "family": "Marine"
+    },
+    "Nexus": {
+      "hp": 1000,
+      "shield": 1000,
+      "range_ground": 0.0,
+      "range_air": 0.0,
+      "sight": 11,
+      "speed": 0.0,
+      "radius": 2.75,
+      "air": false,
+      "structure": true,
+      "family": "Nexus"
+    },
+    "Zealot": {
+      "hp": 100,
+      "shield": 50,
+      "range_ground": 0.6,
+      "range_air": 0,
+      "sight": 9.0,
+      "speed": 3.15,
+      "radius": 0.5,
+      "air": false,
+      "structure": false,
+      "family": "Zealot"
+    }
+  },
+  "plan": {
+    "start": [
+      "approach",
+      "fail_watch"
+    ],
+    "phases": [
+      {
+        "id": "approach",
+        "purpose": "Approach the observation zone",
+        "terminal": null,
+        "actors": [
+          "allies"
+        ],
+        "ally_orders": [
+          "move(allies, gate)"
+        ],
+        "orders": [
+          "move(allies, gate)"
+        ]
+      },
+      {
+        "id": "exploit",
+        "purpose": "Attack while observing the result",
+        "terminal": null,
+        "actors": [
+          "allies"
+        ],
+        "ally_orders": [
+          "attack(allies, base)"
+        ],
+        "orders": [
+          "attack(allies, base)"
+        ]
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm the objective",
+        "terminal": "success",
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Observe allied defeat",
+        "terminal": null,
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      },
+      {
+        "id": "loss",
+        "purpose": "Record failure",
+        "terminal": "failure",
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "react",
+        "inputs": [
+          "approach"
+        ],
+        "outputs": [
+          "exploit"
+        ],
+        "event": "enter(allies, gate)",
+        "guard": "alive(allies)"
+      },
+      {
+        "id": "finish",
+        "inputs": [
+          "exploit"
+        ],
+        "outputs": [
+          "win"
+        ],
+        "event": null,
+        "guard": "(destroyed(base) and not (not (alive(allies))))"
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          "fail_watch"
+        ],
+        "outputs": [
+          "loss"
+        ],
+        "event": null,
+        "guard": "not (alive(allies))"
+      }
+    ]
+  },
+  "sizes": {
+    "n_agents": 4,
+    "n_ally_assets": 0,
+    "n_enemies": 4
+  },
+  "env": {
+    "limit": 400,
+    "step_mul": 8
+  },
+  "warnings": []
+}

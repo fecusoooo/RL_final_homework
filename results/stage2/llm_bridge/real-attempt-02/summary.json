@@ -1,0 +1,36 @@
+{
+  "episodes": 1,
+  "results": {
+    "defeat": 1
+  },
+  "win_rate": 0.0,
+  "win_rate_ci95": [
+    0.0,
+    0.7935
+  ],
+  "mean_game_seconds": 20.8,
+  "mean_decisions": 14.0,
+  "mean_llm_calls": 15.0,
+  "mean_input_tokens": 13692.0,
+  "mean_output_tokens": 494.0,
+  "invalid_answers": 0,
+  "calibration_warnings": [],
+  "agent": "llm-pysc2/intents",
+  "settings": {
+    "bundle": "/home/dyt/RL_hw/results/stage2/llm_bridge/bundle/01_event_redeploy.llm_pysc2.json",
+    "map": "/home/dyt/RL_hw/results/stage2/llm_bridge/bundle/01_event_redeploy.SC2Map",
+    "engine": "sc2",
+    "condition": "intents",
+    "layout": "per-force",
+    "model": "offline",
+    "episodes": 1,
+    "max_minutes": 3.0,
+    "step_mul": 8,
+    "bot": "very_easy",
+    "races": {
+      "ally": "terran",
+      "enemy": "protoss"
+    },
+    "fast_setup": true
+  }
+}

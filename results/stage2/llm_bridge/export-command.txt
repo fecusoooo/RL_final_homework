@@ -1,0 +1,1 @@
+.conda/sc2/bin/strat llm-pysc2 cases/tutorial/01_event_redeploy.strat --base-map work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map -o results/stage2/llm_bridge/bundle 

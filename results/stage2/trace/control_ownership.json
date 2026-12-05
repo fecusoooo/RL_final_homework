@@ -1,0 +1,100 @@
+{
+  "decisions": [
+    {
+      "oracle": false,
+      "action": {
+        "name": "move",
+        "args": [
+          {
+            "name": "allies"
+          },
+          {
+            "name": "gate"
+          }
+        ]
+      },
+      "emit_in_environment": false
+    },
+    {
+      "oracle": false,
+      "action": {
+        "name": "attack",
+        "args": [
+          {
+            "name": "allies"
+          },
+          {
+            "name": "base"
+          }
+        ]
+      },
+      "emit_in_environment": false
+    },
+    {
+      "oracle": false,
+      "action": {
+        "name": "retarget",
+        "args": [
+          {
+            "name": "guards"
+          },
+          {
+            "name": "base"
+          }
+        ]
+      },
+      "emit_in_environment": true
+    },
+    {
+      "oracle": true,
+      "action": {
+        "name": "move",
+        "args": [
+          {
+            "name": "allies"
+          },
+          {
+            "name": "gate"
+          }
+        ]
+      },
+      "emit_in_environment": true
+    },
+    {
+      "oracle": true,
+      "action": {
+        "name": "attack",
+        "args": [
+          {
+            "name": "allies"
+          },
+          {
+            "name": "base"
+          }
+        ]
+      },
+      "emit_in_environment": true
+    },
+    {
+      "oracle": true,
+      "action": {
+        "name": "retarget",
+        "args": [
+          {
+            "name": "guards"
+          },
+          {
+            "name": "base"
+          }
+        ]
+      },
+      "emit_in_environment": true
+    }
+  ],
+  "implementation": {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22,
+    "source": "    def _is_environment_action(self, call: CallExpr) -> bool:\n        if call.name in api.ALWAYS_EMIT:\n            return True  # v0.4 script/environment actions and rewrites\n        actor = self._action_actor(call)\n        if actor is None:\n            return call.name in {\"spawn\"}\n        side = self._side(actor).lower()\n        if self.oracle and side == \"ally\":\n            return True\n        return side == \"enemy\"\n"
+  },
+  "boundary": "Actual lowering and function-return evidence only, not a gameplay claim; oracle map was not compiled or packed."
+}

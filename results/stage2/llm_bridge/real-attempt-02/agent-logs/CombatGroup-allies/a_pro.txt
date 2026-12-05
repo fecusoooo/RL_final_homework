@@ -1,0 +1,15 @@
+{"0": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"1": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"2": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"3": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"4": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"5": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"6": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"7": "Actions:\n\tTeam allies-Marine:\n\t\t<Move_Minimap([43, 26])>"}
+{"8": "Actions:\n\tTeam allies-Marine:\n\t\t<Attack_Unit(0x1001c0001)>"}
+{"9": "Actions:\n\tTeam allies-Marine:\n\t\t<Attack_Unit(0x1001c0001)>"}
+{"10": "Actions:\n\tTeam allies-Marine:\n\t\t<Attack_Unit(0x1001c0001)>"}
+{"11": "Actions:\n\tTeam allies-Marine:\n\t\t<Attack_Unit(0x1001c0001)>"}
+{"12": "Actions:\n\tTeam allies-Marine:\n\t\t<Attack_Unit(0x1001c0001)>"}
+{"13": "Actions:\n\tTeam allies-Marine:\n\t\t<Attack_Unit(0x1001c0001)>"}
+{"14": "Actions:\n\tTeam allies-Marine:\n\t\t<Attack_Unit(0x1001c0001)>"}

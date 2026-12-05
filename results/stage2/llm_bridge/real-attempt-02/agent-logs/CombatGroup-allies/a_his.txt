@@ -1,0 +1,30 @@
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop0;   step13;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop1;   step17;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop2;   step21;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop3;   step25;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop4;   step29;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop5;   step33;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop6;   step38;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop7;   step43;   [   Success  ]  FunctionCall(function=<_Functions.Move_minimap: 332>, arguments=[[<Queued.now: 0>], [43.0, 26.0]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop8;   step48;   [   Success  ]  FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [93, 72]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop9;   step52;   [   Success  ]  FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop10;   step54;   [   Success  ]  FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop11;   step57;   [   Success  ]  FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop12;   step60;   [   Success  ]  FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop13;   step63;   [   Success  ]  FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])
+----------------------------------------------------------------------------------------------------
+CombatGroup-allies;   loop14;   step66;   [   Success  ]  FunctionCall(function=<_Functions.Attack_screen: 12>, arguments=[[<Queued.now: 0>], [82, 72]])

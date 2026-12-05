@@ -1,0 +1,164 @@
+[
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 157,
+    "stage": "parse",
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      }
+    }
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 161,
+    "stage": "check",
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      }
+    }
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 165,
+    "stage": "lower",
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      }
+    }
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 167,
+    "stage": "compile",
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      }
+    }
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 177,
+    "stage": "pack",
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      }
+    }
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 177,
+    "stage": "pack",
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map"
+      }
+    }
+  }
+]

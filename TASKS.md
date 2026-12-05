@@ -24,7 +24,7 @@
 | ⑥ 强化学习实验及场景验证 | G5 及用户授权 | 真实训练、独立评测、消融、泛化和失败分析 | G6；等待用户授权⑦ |
 | ⑦ 最终报告、交互式 HTML 和答辩 | G6 及用户授权 | 报告、离线可用 HTML、演示/答辩材料、复现归档 | G7；最终交付 |
 
-当前G1已验收，证据见 `results/stage1/acceptance.json`；G2–G7未验收。按授权继续②，不以fake替代真机场景门禁。
+当前G1、G2已验收，证据分别见results/stage1/acceptance.json和results/stage2/acceptance.json；G3–G7未验收。按授权继续③，G3保存后停止。
 
 ## 2. 阶段①：项目理解和环境配置
 
@@ -48,15 +48,15 @@
 
 ### 工作包
 
-- [ ] 2.1 在工作区复制 `examples/learning/01_event_redeploy.strat` 作**教程调试基线**，保持原文对照；使用显式底图 `sdjx_te.SC2Map`，不依赖文件名猜测。
-- [ ] 2.2 跟踪 Lark/ANTLR 两条解析路线：tokens/CST → Strategy AST，保存 AST JSON、关键断点状态、每层输入输出类型及异常位置。
-- [ ] 2.3 跟踪 Registry → Validator → strict execution 检查；分别保留合法输入和必要的最小错误输入，不用关闭 strict 的方式掩盖失败。
-- [ ] 2.4 跟踪 PlanGraph → PetriNet → token game；导出 DOT/Mermaid/PNML，记录 SNAKES 实际执行/跳过状态；解释分析预算和抽象边界。
-- [ ] 2.5 跟踪 Galaxy lowerer、vendor compiler、Triggers/PlacedObjects XML、MPQ 打包及读回校验；保存 `transition_lowering.json`、`result.json` 与哈希。
-- [ ] 2.6 明确区分己方意图和敌方脚本命令；比较 `oracle=False` 与脚本接管的诊断对照，不能把后者当学习成果。
-- [ ] 2.7 导出 `.sc2te.json` 与 `.llm_pysc2.json`，逐项核对单位槽位、动作、观测/state、reward 返回类型、终止和 reset 契约。
-- [ ] 2.8 先离线接口排错，再真实 SC2 加载、执行、胜负、至少连续三回合 reset/重开观察。保存至少一份可播放回放与逐步事件；LLM 支路可用明确标注的离线脚本验证，不必联网推理。
-- [ ] 2.9 阅读 `03_typed_feint.strat` 的角色绑定作主题桥接；它仍是教材，不算原创地图。输出全链路证据索引，完成G2验收、提交后按授权继续③。
+- [x] 2.1 教程01与03的未修改副本已存cases/tutorial/并有来源/哈希；主案例显式使用sdjx_te，不计入原创五图。
+- [x] 2.2 双前端实际AST相等，动态调用与五阶段断点局部状态存于trace/dynamic_calls.json、breakpoints.json。
+- [x] 2.3 strict正例通过；独立ghost actor负例实际退出1，记录T001/T061，未修改教程或关闭strict。
+- [x] 2.4 网完整分析6个战略状态，PNML读回及SNAKES plain骨架5对5通过且无skip；两种SVG实际打开，抽象边界已写明。
+- [x] 2.5 主案例实际完成Galaxy→XML→MPQ打包/读回，所有层passed，transition_lowering/result及原始产物保存于results/stage2/compiler/。
+- [x] 2.6 non-oracle/oracle实际lower及控制权函数返回对照完成；默认己方move/attack不下发，敌方retarget下发。oracle未伪装成游戏/学习成果。
+- [x] 2.7 两类任务描述与实际下游接口均通过，槽位/动作/观测/state/坐标/终止/reset差异见results/stage2/downstream-contracts.json。
+- [x] 2.8 MARL真实SC2连续三回合完成，初始槽位和新tag验证、restarts=0，逐步事件及3份回放已保存；策略三局失败如实保留，不等于流程失败。
+- [x] 2.9 03教程Feint绑定检查有三条静态witness，主案例无pattern明确标NONE；G2证据包已完成，保存后按授权继续③。
 
 ### G2 验收
 
@@ -189,3 +189,5 @@ M05 的兵力、单位家族、区域语义编号和动作/观测维度应与迁
 2026-12-05 后续授权：连续完成阶段①②③，中间不等待用户；本轮从独立工作区和隔离环境开始，不进入阶段④或正式训练。
 
 阶段①完成：G1证据已汇总；真实SC2场景及教程地图尚未运行，属于下一阶段。可选plaxtony未安装；无付费调用、无正式训练。开始阶段②，不等待用户追加命令。
+
+阶段②完成：四个脚本策略真实对局均失败，流程验收通过且保留负结果；无学习训练。首次回放读取、bridge环境变量和证据采集器错误均保留。G2保存后连续进入五图设计/生成，不等待用户命令。

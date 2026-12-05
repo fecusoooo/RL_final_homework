@@ -287,3 +287,33 @@ G1通过，七项证据条目见results/stage1/acceptance.json。主环境从新
 ### S2预注册（尚未执行）
 
 主案例为原始01_event_redeploy.strat的明确标注教程副本，底图sdjx_te；保存双AST、strict诊断、Petri/PNML/SNAKES、Galaxy/XML/MPQ读回与接口导出。真实SC2使用step_mul=8、difficulty=1、seed=11、非oracle计划基线，连续3局并保存回放/逐步事件/新tag。另用LLM-PySC2的offline脚本验证任务包，明确非LLM推理。无训练；每次失败保留，不能关闭strict或改用fake来通过真机验收。
+
+### S2-001：教程编译与真实MARL三局（已执行）
+
+教程副本来源/哈希见cases/tutorial/source.json，非原创图。主链产物位于results/stage2/compiler/，parse/check/lower/compile/pack全部passed，零diagnostics；galaxycc与StormLib实际执行，map SHA256为54ccc4f4ca7eb07a967f08e6db6777ef088785ccb95fafddec1112b2c603bb1d。父侧并行导出到marl_input也实际成功，保留为独立重复构建记录，不覆盖主链。
+
+实际命令：`source env/activate-sc2.sh; python tools/run_scene.py results/stage2/marl/01_event_redeploy/01_event_redeploy.sc2te.json --output results/stage2/marl_run/plan-attempt01 --policy plan --episodes 3 --seed 11`。
+
+实际SC2为4.10.0.75689；4个智能体、13动作、obs73、state108；三局均failure，步数57/57/58，timeout0、restarts0；回合起点game_loop为0/458/916，后两次初始tag与前局无交集，初始槽位每次恢复4 Marines、3 Zealots、1 Nexus。共保存3份SC2Replay、steps/episodes JSONL及真实raw观测位置图。正总回报分别约1.130/1.561/1.123，不代表胜利；未改教程制造胜局。summary状态completed、进程退出0说明流程完成，不表示策略有效。
+
+日志results/stage2/marl-plan-attempt01.log；结构化证据results/stage2/marl_run/plan-attempt01/summary.json。计划标识/转移是adapter估计，原始单位和订单来自真实SC2；常规刷兵模式的每份回放累计包含保存前整局游戏，用记录的game_loop范围区分回合。关闭时SC2输出了WebSocket清理消息，未出现Python运行失败；原日志保留。
+
+### S2-002：保存回放的真实引擎回读
+
+首次独立Python回读脚本在SC2启动前报absl.flags.UnparsedFlagAccessError（尚未初始化FLAGS），见results/stage2/replay-playback.log。阅读run_configs.get前置条件后明确flags.FLAGS初始化，第二次真实SC2成功加载首局已保存回放并从loop0步进到8，观测8个raw单位；回放记录总长456 loops、版本4.10.0.75689。证据results/stage2/replay-playback.json及replay-playback-fixed.log，退出0。它证明保存回放可被真实引擎加载/步进，不等于又跑了一个策略回合，原始失败未覆盖。
+
+运行时可观测性边界：本次玩家1的raw观测中敌方orders字段为空，不能由此推断敌军没有执行指令。保留位置/血量/入区轨迹；estimated_plan_fired不是读取游戏内部marking。后续计策验证以实际事件与状态为依据，不伪称已直接观测敌方内部命令。
+
+### S2-003：LLM-PySC2真实支路（已执行）
+
+非oracle的gameover任务包实际导出并通过契约检查；真实SC2 4.10/Base75689、offline脚本客户端、intents、step_mul8，最终一局由SC2 player_result明确给出Defeat，loop465（20.8游戏秒），非timeout/fake。保存67帧、Move_minimap/Attack_screen等真实动作、0个协议动作错误、回放与完整日志；脚本客户端查询15次不等于15次真实LLM调用，网络模型及付费调用均为0。
+
+首次运行遗漏STORMLIB_PATH，在真实游戏join后失败，保留real-attempt-01；第二次使用现有激活脚本，real-attempt-02完成且finally关闭SC2，未改R1/R2/R3源码或依赖。契约、精确命令和路径见results/stage2/llm_bridge/acceptance.json、bundle-contract.json、environment-after.json。
+
+协议区别明确记录：该独立支路使用seed42和9个fast-setup loops；MARL主线使用seed11且为刷兵模式。因此此处只验证两种接口，不将二者时长/输赢当成配对的算法性能比较。G2尚待编译动态跟踪/网与pattern证据整合，不因单个支路完成提前进入③。
+
+### S2-004：编译动态追踪与阶段验收
+
+CaseTrace已完成双AST、strict、五阶段动态断点与调用类型、完整编译打包、PNML读回、SNAKES5对5、SVG实际查看及oracle-only-lower对照；主索引results/stage2/trace/summary.json。03 Feint三条witness通过，独立ghost actor负例实际exit1/T001/T061。采集器两次自身错误（标识顺序未规范化、把force当Force）及正确修复、续跑边界保留在harness_recovery.json；未重复打包或修改上游源码。
+
+G2验收通过，汇总results/stage2/acceptance.json。四个真实脚本对局、一次真实回放回读；0场训练、0次付费调用。Bridge公开证据的56个文本文件做过凭据字段检查，未发现命中的待审值；此检查不是全仓库安全审计。保存后按授权进入③，不等待用户。

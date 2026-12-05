@@ -1,0 +1,594 @@
+{
+  "analysis": {
+    "net": {
+      "places": 5,
+      "transitions": 3,
+      "arcs": 6,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "polled": 2
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 6,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "approach": 1,
+      "exploit": 1,
+      "win": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "components": [
+    {
+      "places": [
+        "approach",
+        "exploit",
+        "win"
+      ],
+      "transitions": [
+        "react",
+        "finish"
+      ],
+      "states": 3,
+      "edges": 2,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": "{'react', 'finish'}",
+      "marked": "{'win', 'approach', 'exploit'}",
+      "bound": {
+        "approach": 1,
+        "exploit": 1,
+        "win": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "win": [
+          "react",
+          "finish"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "react": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "allies"
+                  ],
+                  [
+                    "name",
+                    "gate"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "react"
+            ]
+          ]
+        ],
+        "finish": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "allies"
+                  ],
+                  [
+                    "name",
+                    "gate"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "react"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "finish"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "places": [
+        "fail_watch",
+        "loss"
+      ],
+      "transitions": [
+        "lose"
+      ],
+      "states": 2,
+      "edges": 1,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": "{'lose'}",
+      "marked": "{'fail_watch', 'loss'}",
+      "bound": {
+        "fail_watch": 1,
+        "loss": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "loss": [
+          "lose"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "lose": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "lose"
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "cross_check": {
+    "ok": true,
+    "ours": 5,
+    "snakes": 5,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "ours_plain_markings": [
+    [
+      [
+        "approach",
+        1
+      ],
+      [
+        "exploit^",
+        1
+      ],
+      [
+        "fail_watch",
+        1
+      ],
+      [
+        "loss^",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "approach",
+        1
+      ],
+      [
+        "exploit^",
+        1
+      ],
+      [
+        "halt",
+        1
+      ],
+      [
+        "loss",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "exploit",
+        1
+      ],
+      [
+        "fail_watch",
+        1
+      ],
+      [
+        "loss^",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "exploit",
+        1
+      ],
+      [
+        "halt",
+        1
+      ],
+      [
+        "loss",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "fail_watch",
+        1
+      ],
+      [
+        "halt",
+        1
+      ],
+      [
+        "loss^",
+        1
+      ],
+      [
+        "win",
+        1
+      ]
+    ]
+  ],
+  "snakes_plain_markings": [
+    [
+      [
+        "approach",
+        1
+      ],
+      [
+        "exploit^",
+        1
+      ],
+      [
+        "fail_watch",
+        1
+      ],
+      [
+        "loss^",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "approach",
+        1
+      ],
+      [
+        "exploit^",
+        1
+      ],
+      [
+        "halt",
+        1
+      ],
+      [
+        "loss",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "exploit",
+        1
+      ],
+      [
+        "fail_watch",
+        1
+      ],
+      [
+        "loss^",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "exploit",
+        1
+      ],
+      [
+        "halt",
+        1
+      ],
+      [
+        "loss",
+        1
+      ],
+      [
+        "win^",
+        1
+      ]
+    ],
+    [
+      [
+        "fail_watch",
+        1
+      ],
+      [
+        "halt",
+        1
+      ],
+      [
+        "loss^",
+        1
+      ],
+      [
+        "win",
+        1
+      ]
+    ]
+  ],
+  "pnml_readback": {
+    "places": {
+      "approach": 1,
+      "exploit": 0,
+      "win": 0,
+      "fail_watch": 1,
+      "loss": 0
+    },
+    "transitions": [
+      "react",
+      "finish",
+      "lose"
+    ],
+    "arcs": [
+      [
+        "approach",
+        "react",
+        1,
+        "normal"
+      ],
+      [
+        "react",
+        "exploit",
+        1,
+        "normal"
+      ],
+      [
+        "exploit",
+        "finish",
+        1,
+        "normal"
+      ],
+      [
+        "finish",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "fail_watch",
+        "lose",
+        1,
+        "normal"
+      ],
+      [
+        "lose",
+        "loss",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "plain_pnml_readback": {
+    "places": {
+      "approach": 1,
+      "approach^": 0,
+      "exploit": 0,
+      "exploit^": 1,
+      "win": 0,
+      "win^": 1,
+      "fail_watch": 1,
+      "fail_watch^": 0,
+      "loss": 0,
+      "loss^": 1,
+      "halt": 0
+    },
+    "transitions": [
+      "react#f",
+      "react#s",
+      "finish#f",
+      "finish#s",
+      "lose#f",
+      "lose#s"
+    ],
+    "arcs": [
+      [
+        "approach",
+        "react#f",
+        1,
+        "normal"
+      ],
+      [
+        "exploit^",
+        "react#f",
+        1,
+        "normal"
+      ],
+      [
+        "halt",
+        "react#f",
+        1,
+        "inhibit"
+      ],
+      [
+        "react#f",
+        "exploit",
+        1,
+        "normal"
+      ],
+      [
+        "approach",
+        "react#s",
+        1,
+        "normal"
+      ],
+      [
+        "exploit^",
+        "react#s",
+        1,
+        "inhibit"
+      ],
+      [
+        "halt",
+        "react#s",
+        1,
+        "inhibit"
+      ],
+      [
+        "exploit",
+        "finish#f",
+        1,
+        "normal"
+      ],
+      [
+        "win^",
+        "finish#f",
+        1,
+        "normal"
+      ],
+      [
+        "halt",
+        "finish#f",
+        1,
+        "inhibit"
+      ],
+      [
+        "finish#f",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "finish#f",
+        "halt",
+        1,
+        "normal"
+      ],
+      [
+        "exploit",
+        "finish#s",
+        1,
+        "normal"
+      ],
+      [
+        "win^",
+        "finish#s",
+        1,
+        "inhibit"
+      ],
+      [
+        "halt",
+        "finish#s",
+        1,
+        "inhibit"
+      ],
+      [
+        "fail_watch",
+        "lose#f",
+        1,
+        "normal"
+      ],
+      [
+        "loss^",
+        "lose#f",
+        1,
+        "normal"
+      ],
+      [
+        "halt",
+        "lose#f",
+        1,
+        "inhibit"
+      ],
+      [
+        "lose#f",
+        "loss",
+        1,
+        "normal"
+      ],
+      [
+        "lose#f",
+        "halt",
+        1,
+        "normal"
+      ],
+      [
+        "fail_watch",
+        "lose#s",
+        1,
+        "normal"
+      ],
+      [
+        "loss^",
+        "lose#s",
+        1,
+        "inhibit"
+      ],
+      [
+        "halt",
+        "lose#s",
+        1,
+        "inhibit"
+      ]
+    ]
+  },
+  "limits": {
+    "analysis_per_component": 50000,
+    "cross_check_ours": 20000,
+    "snakes": 200000
+  },
+  "boundary": "SNAKES compares untimed guard-free P/T skeleton only; no priorities, maximal progress, SC2 geometry, event truth or gameplay proof."
+}

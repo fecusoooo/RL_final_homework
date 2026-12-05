@@ -234,3 +234,17 @@ R2 env 的 `obs_plan_phase`、`reward_phase` 和 `plan_tracking` 已存在；R2 
 ### F11：无付费本地模型路线已实际运行（RUN-OFFLINE）
 
 Qwen2.5-Coder-1.5B-Instruct，revision 2e1fd397ee46e1388853d2af2c993145b0f1098a；CPU/8线程真实生成了17 tokens的加法函数，生成耗时5.148秒。权重经公开镜像取得、来源与SHA256完整记录，不宣称独立官方签名验证。此smoke只证明本地生成可用，不是五图生成；.conda/llm包含从工作快照构建的wheel，后续源码补丁不会自动同步进该环境。
+
+## 9. 阶段②真实案例发现
+
+### F12：流程通过不等于策略获胜（RUN-SC2）
+
+未修改的01_event_redeploy教程经严格完整流水线生成，在SC2 4.10.0.75689用上游PlanFollower实际运行三局，三局失败、无超时、无SC2整进程重启。reset后初始兵力恢复且tag更新；逐局回放及raw观测均已保存。三局累计reward仍为正，因此本项目报告将独立列胜负与回报，不能把正reward/编译通过称为获胜。该有限脚本结果不证明地图不可解，更不代表任何RL算法结果。详见S2-001与results/stage2/marl_run/plan-attempt01/summary.json。
+
+### F13：两种下游实际可运行但不是相同评测条件（RUN-SC2）
+
+MARL主线按单位控制、普通刷兵地图、seed11；LLM-PySC2支路按部队/feature-layer控制、gameover地图、offline脚本、seed42并有9个编组loops。后者真实终局Defeat，协议动作错误0，非LLM推理。接口兼容性已分别实测，但不能据这两个不同设置宣称算法性能差异。结果与失败配置见S2-003。MARL首局回放还由真实SC2重新加载并步进，非仅保存文件。
+
+### F14：教程结构验证的实际边界（RUN-OFFLINE）
+
+01双AST相等、strict通过，战略网分析6状态；plain展开后的可达标识为5，SNAKES也是5且无skip，二者不能混作同一种状态计数。PNML读回与两图可视化已验证。主案例无pattern（NONE），03 Feint静态三条witness通过；未知actor负例T001/T061按预期失败。证据采集器自身的标识排序/名义类型错误已修正并保留记录，未修改R1/R2。来源results/stage2/trace/summary.json及harness_recovery.json；不据此宣布任意程序解析等价、完整游戏语义正确或计策必胜。

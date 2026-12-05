@@ -1,0 +1,5 @@
+[SymbolTable] Loaded cache from /home/dyt/RL_hw/work/repos/StratagemDSL-RL/vendor/galaxy_compiler/database/symbol_cache.json
+[OK] 01_event_redeploy: terran vs protoss, n_agents=4 n_ally_assets=0 n_enemies=4 regions=1 limit=400
+     map  results/stage2/marl_input/01_event_redeploy/01_event_redeploy.SC2Map
+     spec results/stage2/marl_input/01_event_redeploy/01_event_redeploy.sc2te.json
+1/1 exported to results/stage2/marl_input

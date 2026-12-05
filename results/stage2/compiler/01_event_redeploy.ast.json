@@ -1,0 +1,460 @@
+{
+  "name": "EventRedeploy",
+  "world": [
+    {
+      "kind": "force",
+      "name": "allies",
+      "properties": {
+        "side": "ally",
+        "role": "main_attack"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "guards",
+      "properties": {
+        "side": "enemy",
+        "role": "mobile_defense"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "base",
+      "properties": {
+        "side": "enemy",
+        "role": "critical"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "gate",
+      "properties": {
+        "role": "observation_zone"
+      }
+    }
+  ],
+  "initial": [],
+  "intent": {
+    "pattern": null,
+    "primary": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "base"
+        }
+      ]
+    },
+    "secondary": null,
+    "success": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "base"
+        }
+      ]
+    },
+    "failure": {
+      "op": "not",
+      "operand": {
+        "name": "alive",
+        "args": [
+          {
+            "name": "allies"
+          }
+        ]
+      }
+    },
+    "pattern_bindings": {}
+  },
+  "derived": [],
+  "plan": {
+    "start": [
+      "approach",
+      "fail_watch"
+    ],
+    "nodes": [
+      {
+        "id": "approach",
+        "purpose": "Approach the observation zone",
+        "actors": [
+          "allies"
+        ],
+        "focus": [
+          "base"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "allies"
+                },
+                {
+                  "name": "gate"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "exploit",
+        "purpose": "Attack while observing the result",
+        "actors": [
+          "allies"
+        ],
+        "focus": [
+          "base"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "attack",
+              "args": [
+                {
+                  "name": "allies"
+                },
+                {
+                  "name": "base"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm the objective",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "success",
+        "repeatable": false
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Observe allied defeat",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "loss",
+        "purpose": "Record failure",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "failure",
+        "repeatable": false
+      }
+    ],
+    "transitions": [
+      {
+        "id": "react",
+        "source": "approach",
+        "target": "exploit",
+        "event": {
+          "name": "enter",
+          "args": [
+            {
+              "name": "allies"
+            },
+            {
+              "name": "gate"
+            }
+          ]
+        },
+        "guard": {
+          "name": "alive",
+          "args": [
+            {
+              "name": "allies"
+            }
+          ]
+        },
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "retarget",
+              "args": [
+                {
+                  "name": "guards"
+                },
+                {
+                  "name": "base"
+                }
+              ]
+            }
+          ]
+        },
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "approach",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "exploit",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "source": "exploit",
+        "target": "win",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "destroyed",
+            "args": [
+              {
+                "name": "base"
+              }
+            ]
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "not",
+              "operand": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "allies"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "exploit",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "win",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "lose",
+        "source": "fail_watch",
+        "target": "loss",
+        "event": null,
+        "guard": {
+          "op": "not",
+          "operand": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "allies"
+              }
+            ]
+          }
+        },
+        "actions": null,
+        "priority": 0,
+        "inputs": [
+          {
+            "place": "fail_watch",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "loss",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  "backend": "sc2",
+  "bindings": [
+    {
+      "name": "allies",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Marine"
+          },
+          {
+            "name": "count",
+            "value": 4.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 25.96
+                },
+                {
+                  "name": null,
+                  "value": 38.5798
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "guards",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Zealot"
+          },
+          {
+            "name": "count",
+            "value": 3.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 36.7597
+                },
+                {
+                  "name": null,
+                  "value": 49.73
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "base",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Nexus"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 54.99
+                },
+                {
+                  "name": null,
+                  "value": 47.18
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gate",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 54.99
+                },
+                {
+                  "name": null,
+                  "value": 47.18
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "__setup__",
+      "value": {
+        "name": "setup",
+        "args": [
+          {
+            "name": "terminal_policy",
+            "value": "first_wins"
+          }
+        ]
+      }
+    }
+  ]
+}

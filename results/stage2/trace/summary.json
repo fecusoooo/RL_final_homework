@@ -1,0 +1,526 @@
+{
+  "case": "01_event_redeploy",
+  "tutorial_not_original": true,
+  "source_sha256": "37d7c8094ddfd6c3f0a408d4276b248520f77c58201df05a0c82c5be180a91bc",
+  "base_map_sha256": "e3a739185b99b43365f26c25c3800391e2957d88bcb5666b3febb1efcb68efe6",
+  "commands": "results/stage2/trace/commands.jsonl",
+  "dynamic_calls": "results/stage2/trace/dynamic_calls.json",
+  "breakpoints": "results/stage2/trace/breakpoints.json",
+  "pipeline": {
+    "source": "/home/dyt/RL_hw/cases/tutorial/01_event_redeploy.strat",
+    "until": "pack",
+    "ok": true,
+    "stages": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed",
+      "pack": "passed"
+    },
+    "diagnostics": [],
+    "notes": [
+      "agent-side action not emitted: attack",
+      "agent-side action not emitted: move"
+    ],
+    "net": {
+      "places": 5,
+      "transitions": 3,
+      "arcs": 6,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "polled": 2
+      },
+      "halting": true,
+      "states": 6,
+      "complete": true,
+      "dead_transitions": []
+    },
+    "galaxy_checker": "galaxycc",
+    "map": {
+      "status": "passed",
+      "backend": "stormlib",
+      "point_references": 0,
+      "added_objects": 3,
+      "preserved_members": 31,
+      "objects_preserved_exactly": false,
+      "replaced_members": [
+        "MapScript.galaxy",
+        "Triggers",
+        "Objects"
+      ],
+      "map_sha256": "54ccc4f4ca7eb07a967f08e6db6777ef088785ccb95fafddec1112b2c603bb1d",
+      "bytes": 168867
+    },
+    "routes": {
+      "legs": 3,
+      "status": {
+        "ok": 2,
+        "already_there": 1
+      },
+      "warnings": [],
+      "files": [
+        "01_event_redeploy.routes.json",
+        "01_event_redeploy.routes.svg",
+        "01_event_redeploy.routes.png"
+      ]
+    }
+  },
+  "parser_equal": true,
+  "strict": true,
+  "net": {
+    "net": {
+      "places": 5,
+      "transitions": 3,
+      "arcs": 6,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "polled": 2
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 6,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "approach": 1,
+      "exploit": 1,
+      "win": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "snakes": {
+    "ok": true,
+    "ours": 5,
+    "snakes": 5,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "primary_pattern_status": "NONE",
+  "typed_pattern_status": "PASS",
+  "negative_expected_exit": 1,
+  "map_readback": {
+    "MapScript.galaxy": {
+      "bytes": 6690,
+      "sha256": "8d97b302e745b75e21f7ea28a28eef697c20893a8bde0abcbbf8d782c5a66d63",
+      "exact_equal": true
+    },
+    "Triggers": {
+      "bytes": 101216,
+      "sha256": "bf43aef1df91ce3ebf63dc953e5d821535e73da0300cf3e895f47e7f82b0a03c",
+      "exact_equal": true
+    },
+    "Objects": {
+      "bytes": 1503,
+      "sha256": "ebdf7ccf2a107ab380ec9154b621c7da20002b5083f311ec9b3d5aec17e7cca4",
+      "xml_parse": "passed",
+      "merge_verification": "compiler/result.json map fields"
+    }
+  },
+  "svg_readback": [
+    {
+      "file": "results/stage2/compiler/01_event_redeploy.PetriNet.svg",
+      "root": "{http://www.w3.org/2000/svg}svg",
+      "bytes": 6525,
+      "text_labels": [
+        "approach",
+        "●",
+        "react",
+        "on enter(allies, gate)",
+        "when alive(allies)",
+        "p=10",
+        "exploit",
+        "finish",
+        "when (destroyed(base) and not (not (alive(allies))))",
+        "p=10",
+        "win",
+        "fail_watch",
+        "●",
+        "lose",
+        "when not (alive(allies))",
+        "p=0",
+        "loss"
+      ]
+    },
+    {
+      "file": "results/stage2/compiler/01_event_redeploy.PlanGraph.svg",
+      "root": "{http://www.w3.org/2000/svg}svg",
+      "bytes": 6820,
+      "text_labels": [
+        "approach",
+        "Approach the observation zone",
+        "fail_watch",
+        "Observe allied defeat",
+        "exploit",
+        "Attack while observing the result",
+        "react",
+        "on enter(allies, gate)",
+        "when alive(allies)",
+        "p=10",
+        "[event trigger]",
+        "loss",
+        "Record failure",
+        "lose",
+        "when not (alive(allies))",
+        "p=0",
+        "[periodic poll]",
+        "win",
+        "Confirm the objective",
+        "finish",
+        "when (destroyed(base) and not (not (alive(allies))))",
+        "p=10",
+        "[periodic poll]"
+      ]
+    },
+    {
+      "file": "results/stage2/compiler/01_event_redeploy.routes.svg",
+      "root": "{http://www.w3.org/2000/svg}svg",
+      "bytes": 34007,
+      "text_labels": [
+        "EventRedeploy on sdjx_te.SC2Map",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "gate",
+        "allies (25.96, 38.5798)",
+        "guards (36.7597, 49.73)",
+        "base (54.99, 47.18)",
+        "Legs (cells; dashed = air; ramps crossed)",
+        "allies: spawn allies → gate  [ok, 26.6, R4]  phase approach",
+        "guards: spawn guards → base  [ok, 15.4, R4]  transition react"
+      ]
+    }
+  ],
+  "spec": "results/stage2/marl/01_event_redeploy/01_event_redeploy.sc2te.json",
+  "hashes": {
+    "cases/tutorial/01_event_redeploy.strat": {
+      "sha256": "37d7c8094ddfd6c3f0a408d4276b248520f77c58201df05a0c82c5be180a91bc",
+      "bytes": 1706
+    },
+    "cases/tutorial/03_typed_feint.strat": {
+      "sha256": "8bd5aa05d378a3cda2715cf8a214c713572666888e06439274bf8c96e9ae228a",
+      "bytes": 2523
+    },
+    "work/repos/StratagemDSL-RL/assets/base_maps/sdjx_te.SC2Map": {
+      "sha256": "e3a739185b99b43365f26c25c3800391e2957d88bcb5666b3febb1efcb68efe6",
+      "bytes": 158860
+    },
+    "tools/trace_case.py": {
+      "sha256": "371cadbb4edc6353790e7ad015426d838a5074c8cf3d31e62b432c2bfef26193",
+      "bytes": 14780
+    },
+    "results/stage2/compiler/01_event_redeploy.PetriNet.dot": {
+      "sha256": "98f24b242cee949e5268d50c1169ac96746c86728ba78e2a0077ca758bc31fc7",
+      "bytes": 1241
+    },
+    "results/stage2/compiler/01_event_redeploy.PetriNet.svg": {
+      "sha256": "3689409220cddbe893920218bc8e484535bfa46bb58b4412b8a0083ec347cadf",
+      "bytes": 6525
+    },
+    "results/stage2/compiler/01_event_redeploy.PlacedObjects.xml": {
+      "sha256": "0521bb48a3453ad7fc470666f6dddd67f389d167491d489092177e3b6277ac0c",
+      "bytes": 477
+    },
+    "results/stage2/compiler/01_event_redeploy.PlanGraph.dot": {
+      "sha256": "392662ca40b44d1ef0d31b85c92c3bed58a132a8f50d4714af0fab83a039b621",
+      "bytes": 1060
+    },
+    "results/stage2/compiler/01_event_redeploy.PlanGraph.json": {
+      "sha256": "0d8dfbe67e2103aa0ef76cb5ae2962014e9736b2a1c12fdfc65692cd97245402",
+      "bytes": 3868
+    },
+    "results/stage2/compiler/01_event_redeploy.PlanGraph.mmd": {
+      "sha256": "f4a884001be5ee016e22ef039431c6b53bfb8823d1c6a0296ac019d134b86d85",
+      "bytes": 932
+    },
+    "results/stage2/compiler/01_event_redeploy.PlanGraph.svg": {
+      "sha256": "af10053b74085999c6afd4a10bc8e3248f7231bd950543eb7e274c67145bcfea",
+      "bytes": 6820
+    },
+    "results/stage2/compiler/01_event_redeploy.SC2Map": {
+      "sha256": "54ccc4f4ca7eb07a967f08e6db6777ef088785ccb95fafddec1112b2c603bb1d",
+      "bytes": 168867
+    },
+    "results/stage2/compiler/01_event_redeploy.TriggerText.txt": {
+      "sha256": "c36abc068f74b706177c47ac3e54c5dee525ccd08786f9875cd28a593fe67c0c",
+      "bytes": 8146
+    },
+    "results/stage2/compiler/01_event_redeploy.Triggers.xml": {
+      "sha256": "bf43aef1df91ce3ebf63dc953e5d821535e73da0300cf3e895f47e7f82b0a03c",
+      "bytes": 101216
+    },
+    "results/stage2/compiler/01_event_redeploy.agent_intents.json": {
+      "sha256": "92e2c96faece6a68ef869336f777252adbad50e54b5a00a0fe0abff922c1748d",
+      "bytes": 3805
+    },
+    "results/stage2/compiler/01_event_redeploy.ast.json": {
+      "sha256": "a09303c32aa0312f4659772b8d03cb8015bd64ced8508d43c5d51404ef3d3c59",
+      "bytes": 9098
+    },
+    "results/stage2/compiler/01_event_redeploy.galaxy": {
+      "sha256": "8d97b302e745b75e21f7ea28a28eef697c20893a8bde0abcbbf8d782c5a66d63",
+      "bytes": 6690
+    },
+    "results/stage2/compiler/01_event_redeploy.net.json": {
+      "sha256": "aab90b1ffc5d1cd6b7f64584875394f0b3a93714380bd7c7cafd4825af55142e",
+      "bytes": 526
+    },
+    "results/stage2/compiler/01_event_redeploy.pnml": {
+      "sha256": "be4302ab5e3ae1b86eebae71d3b2d7e75e1cea5fa9ccb7a8b7ad7bd420956b82",
+      "bytes": 3116
+    },
+    "results/stage2/compiler/01_event_redeploy.routes.json": {
+      "sha256": "da68d8b1b800fec09c9654465654b213654db1181b1b642107f3a698ef7e8bb3",
+      "bytes": 3278
+    },
+    "results/stage2/compiler/01_event_redeploy.routes.png": {
+      "sha256": "c99e2846b82e733203b0b954ecce62eb48184429994e53a5bca996cc4e211fe2",
+      "bytes": 59406
+    },
+    "results/stage2/compiler/01_event_redeploy.routes.svg": {
+      "sha256": "ae8cfcf5b02d6cb902106adf637ad695717018fe5e49a521a7c85af3ba5ee49d",
+      "bytes": 34007
+    },
+    "results/stage2/compiler/diagnostics.txt": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "results/stage2/compiler/galaxy_check.json": {
+      "sha256": "811e1269d4e74027b2cf20dc16caf0601f94e13f0e778b8129f952dced5df99c",
+      "bytes": 83
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.PetriNet.dot": {
+      "sha256": "98f24b242cee949e5268d50c1169ac96746c86728ba78e2a0077ca758bc31fc7",
+      "bytes": 1241
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.PetriNet.svg": {
+      "sha256": "3689409220cddbe893920218bc8e484535bfa46bb58b4412b8a0083ec347cadf",
+      "bytes": 6525
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.PlanGraph.dot": {
+      "sha256": "392662ca40b44d1ef0d31b85c92c3bed58a132a8f50d4714af0fab83a039b621",
+      "bytes": 1060
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.PlanGraph.json": {
+      "sha256": "0d8dfbe67e2103aa0ef76cb5ae2962014e9736b2a1c12fdfc65692cd97245402",
+      "bytes": 3868
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.PlanGraph.mmd": {
+      "sha256": "f4a884001be5ee016e22ef039431c6b53bfb8823d1c6a0296ac019d134b86d85",
+      "bytes": 932
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.PlanGraph.svg": {
+      "sha256": "af10053b74085999c6afd4a10bc8e3248f7231bd950543eb7e274c67145bcfea",
+      "bytes": 6820
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.agent_intents.json": {
+      "sha256": "92e2c96faece6a68ef869336f777252adbad50e54b5a00a0fe0abff922c1748d",
+      "bytes": 3805
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.ast.json": {
+      "sha256": "a09303c32aa0312f4659772b8d03cb8015bd64ced8508d43c5d51404ef3d3c59",
+      "bytes": 9098
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.galaxy": {
+      "sha256": "06fbc6164ddafb02d543606471a70c42039da8b29b00685f645e34dc1185f842",
+      "bytes": 6955
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.net.json": {
+      "sha256": "aab90b1ffc5d1cd6b7f64584875394f0b3a93714380bd7c7cafd4825af55142e",
+      "bytes": 526
+    },
+    "results/stage2/compiler/oracle/01_event_redeploy.pnml": {
+      "sha256": "be4302ab5e3ae1b86eebae71d3b2d7e75e1cea5fa9ccb7a8b7ad7bd420956b82",
+      "bytes": 3116
+    },
+    "results/stage2/compiler/oracle/diagnostics.txt": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "results/stage2/compiler/oracle/pattern_report.txt": {
+      "sha256": "254d27ef9e3cc77dc06da7c8fa367b8dd6e6ee0c013ea7280fd7746f9c4c73f3",
+      "bytes": 30
+    },
+    "results/stage2/compiler/oracle/result.json": {
+      "sha256": "be6ff16f35ba4ba6749a5f1de64faa944ec1fd560a00e75b5b0397216029ecc0",
+      "bytes": 532
+    },
+    "results/stage2/compiler/oracle/transition_lowering.json": {
+      "sha256": "576576b13703dd0299645eabb33531eedbfdb4e37cacedcb859ce7cf0b679027",
+      "bytes": 205
+    },
+    "results/stage2/compiler/pattern_report.txt": {
+      "sha256": "254d27ef9e3cc77dc06da7c8fa367b8dd6e6ee0c013ea7280fd7746f9c4c73f3",
+      "bytes": 30
+    },
+    "results/stage2/compiler/result.json": {
+      "sha256": "f1c45ad9b7144d20d4a2494d0f414470db68a5b3555a6cada7789082f8a07b12",
+      "bytes": 1271
+    },
+    "results/stage2/compiler/transition_lowering.json": {
+      "sha256": "576576b13703dd0299645eabb33531eedbfdb4e37cacedcb859ce7cf0b679027",
+      "bytes": 205
+    },
+    "results/stage2/trace/01_event_redeploy.antlr.ast.json": {
+      "sha256": "a09303c32aa0312f4659772b8d03cb8015bd64ced8508d43c5d51404ef3d3c59",
+      "bytes": 9098
+    },
+    "results/stage2/trace/01_event_redeploy.lark.ast.json": {
+      "sha256": "a09303c32aa0312f4659772b8d03cb8015bd64ced8508d43c5d51404ef3d3c59",
+      "bytes": 9098
+    },
+    "results/stage2/trace/01_event_redeploy.plain.pnml": {
+      "sha256": "608264accd31129270102d0f6b838e5f2d41854919a5224301fb0c1d971d1e5e",
+      "bytes": 7145
+    },
+    "results/stage2/trace/01_event_redeploy.pnml": {
+      "sha256": "be4302ab5e3ae1b86eebae71d3b2d7e75e1cea5fa9ccb7a8b7ad7bd420956b82",
+      "bytes": 3116
+    },
+    "results/stage2/trace/breakpoints.json": {
+      "sha256": "a0e267bb36766763683c0656e477fd8ba765618bc64ca6ffda09e6883210b73f",
+      "bytes": 4131
+    },
+    "results/stage2/trace/commands.jsonl": {
+      "sha256": "6eafb5f2818852969a82d9fb666313a640b69e33252c531b017a2a3f2e312423",
+      "bytes": 3115
+    },
+    "results/stage2/trace/control_ownership.json": {
+      "sha256": "4a961c8e73b98f7b797d34414478c1b81c0e867d4bc758628349464220b6fe34",
+      "bytes": 2272
+    },
+    "results/stage2/trace/dynamic_calls.json": {
+      "sha256": "c7250079bbb51c220b566f8ea261ff54e2fc86e7f063946645ca3c5dffce0cb5",
+      "bytes": 26471
+    },
+    "results/stage2/trace/export_spec.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/stage2/trace/export_spec.stdout.txt": {
+      "sha256": "75cb5e5072ac0118ec1d8440687e952f3c76edf449df73c5b0681cca0b2cff6b",
+      "bytes": 322
+    },
+    "results/stage2/trace/harness_recovery.json": {
+      "sha256": "613b2e0010b8aa126920f9e6d7302da5fae3adfcc255916f635716dd87ccd66c",
+      "bytes": 1617
+    },
+    "results/stage2/trace/map_readback.json": {
+      "sha256": "227cd61f271a669696f22b7de7e9b6543cda5e9f0f615098a3c744eed91dacc8",
+      "bytes": 513
+    },
+    "results/stage2/trace/negative_strict_check.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/stage2/trace/negative_strict_check.stdout.txt": {
+      "sha256": "d7842a59639d5b626fe89d8fd67de73fcff519ea531e44555109cdd878706bc9",
+      "bytes": 189
+    },
+    "results/stage2/trace/negative_unknown_actor.strat": {
+      "sha256": "818e14f350f1f6346dd3d7d2910f517f719562c00259f619f0f6b2732b1c31e7",
+      "bytes": 1705
+    },
+    "results/stage2/trace/net_cross_check.stderr.txt": {
+      "sha256": "6ec0ed780466839e6108419d23827f7100b3bb71cc545cd2b3da6615419329b6",
+      "bytes": 76
+    },
+    "results/stage2/trace/net_cross_check.stdout.txt": {
+      "sha256": "c68812ca216c130abd68fd53a0e8970772bcb854a065b0311f53c3e9ba942f15",
+      "bytes": 618
+    },
+    "results/stage2/trace/net_reachability.json": {
+      "sha256": "0daa6a6e69824bd817dfd012ee02c50ca0a4dc07b61bc0c59fe6903110f630dc",
+      "bytes": 8548
+    },
+    "results/stage2/trace/oracle.diff": {
+      "sha256": "1226da339e4d7c74ec58e79cdfa7f6240e1a475d5a5caa9a782c330578afa1cc",
+      "bytes": 1036
+    },
+    "results/stage2/trace/parse_antlr.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/stage2/trace/parse_antlr.stdout.txt": {
+      "sha256": "c70c21ce74189b02ddac7388ab2a557088f62180f1681230953775f79c09d87d",
+      "bytes": 80
+    },
+    "results/stage2/trace/parse_lark.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/stage2/trace/parse_lark.stdout.txt": {
+      "sha256": "454a89efe8266db52a94f1c21c051247e6082193a8656c20f6cea05fbf6a6f0e",
+      "bytes": 79
+    },
+    "results/stage2/trace/parser_agreement.json": {
+      "sha256": "047196f7c256fc3186a299952888e1ce9559054545e2b37e492b6a30a545b83f",
+      "bytes": 92
+    },
+    "results/stage2/trace/pattern_witnesses.json": {
+      "sha256": "fbedda703fdb445bbca3036f0b2ff19386a3a449ae5e282fd3cb57ee48185c51",
+      "bytes": 4446
+    },
+    "results/stage2/trace/pipeline_execution.json": {
+      "sha256": "c2712e7ef07d5bd420f9ce4cfabc84702da0be8cb8f42d7d301f2db9ae20a8ea",
+      "bytes": 1427
+    },
+    "results/stage2/trace/runner_failures.jsonl": {
+      "sha256": "4b9ed30394a458e7b76bdabb87bc9e9d12faaa3aaaad29334eff960ba8a9fc20",
+      "bytes": 695
+    },
+    "results/stage2/trace/spec_ready.json": {
+      "sha256": "3b44f01966ee83d07020225c411e6fb44802c0cf0296a971d3df09fab2b748b0",
+      "bytes": 185
+    },
+    "results/stage2/trace/strict_check.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/stage2/trace/strict_check.stdout.txt": {
+      "sha256": "de14ca40585980c8e050452706e3427712e2b9e372a82bd38592835f483301a0",
+      "bytes": 52
+    },
+    "results/stage2/trace/strict_pack.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/stage2/trace/strict_pack.stdout.txt": {
+      "sha256": "6db8c43370f5aaf7eae261b95c0a7b4a29d6fe13370ee90997e5c1c815d57673",
+      "bytes": 1396
+    },
+    "results/stage2/trace/svg_readback.json": {
+      "sha256": "66a622c7d70c79637c42c5799557928bfaef533a400a05c990e8a6fc97d52b3a",
+      "bytes": 1826
+    },
+    "results/stage2/trace/typed_pattern_report.txt": {
+      "sha256": "79fccf2d10cadff8995035a3a51bdc720f05a66d300ab835418fba0977d92aba",
+      "bytes": 779
+    },
+    "results/stage2/marl/01_event_redeploy/01_event_redeploy.sc2te.json": {
+      "sha256": "2e0e1281763dea7b82bc0ce1bf66670ccc2c5e59b4146b5108be0942ee1d10df",
+      "bytes": 7602
+    }
+  },
+  "boundaries": [
+    "No SC2 process launched by this runner; map readback is not gameplay proof.",
+    "Oracle control comparison is source-level and dynamic function-return evidence only.",
+    "SNAKES is guard-free structural comparison, not event or geometry verification.",
+    "Plaxtony optional checker skip is recorded in compiler/galaxy_check.json.",
+    "The 03 case is only a typed pattern witness, never a second original scenario."
+  ]
+}

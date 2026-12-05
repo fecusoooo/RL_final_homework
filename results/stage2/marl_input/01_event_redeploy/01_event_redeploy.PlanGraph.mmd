@@ -1,0 +1,17 @@
+flowchart LR
+  start((" ")):::startKind
+  start --> n_approach
+  start --> n_fail_watch
+  n_approach["approach: Approach the observation zone"]
+  n_exploit["exploit: Attack while observing the result"]
+  n_win(["win: Confirm the objective"])
+  n_fail_watch["fail_watch: Observe allied defeat"]
+  n_loss[/"loss: Record failure"/]
+  n_approach -->|"react<br/>on enter(allies, gate)<br/>when alive(allies)<br/>p=10<br/>[event trigger]"| n_exploit
+  n_exploit -->|"finish<br/>when (destroyed(base) and not (not (alive(allies))))<br/>p=10<br/>[periodic poll]"| n_win
+  n_fail_watch -->|"lose<br/>when not (alive(allies))<br/>p=0<br/>[periodic poll]"| n_loss
+  linkStyle 2 stroke:#000000,stroke-width:2px;
+  linkStyle 3 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 4 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  classDef startKind fill:#333,stroke:#333;
+  classDef warnNode stroke:#e65100,stroke-width:3px;

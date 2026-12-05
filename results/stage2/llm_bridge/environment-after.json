@@ -1,0 +1,38 @@
+{
+  "status": "unchanged_packages",
+  "prior_evidence": "env/llm-environment.json",
+  "python": "3.10.22",
+  "python_executable": "/home/dyt/RL_hw/.conda/llm/bin/python",
+  "source_modifications": [],
+  "reinstall_performed": false,
+  "baseline_R3_SHA": "20a8f4debb2cf7b977f0f9340db97da9abce56f1",
+  "baseline_installed_R1_SHA": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "distributions": {
+    "llm-pysc2": "0.1",
+    "stratagemdsl": "0.6.0",
+    "numpy": "1.26.4",
+    "protobuf": "3.20.3",
+    "websocket-client": "1.9.2"
+  },
+  "freeze": "results/stage2/llm_bridge/environment-after-freeze.txt",
+  "freeze_difference_from_stage1": {
+    "omitted_by_default_pip_freeze_not_uninstalled": [
+      "pip @ file:///home/conda/feedstock_root/build_artifacts/pip_1785914405025/work",
+      "setuptools==84.0.0",
+      "wheel==0.48.0"
+    ],
+    "added": []
+  },
+  "freeze_command": ".conda/llm/bin/python -m pip freeze",
+  "freeze_difference_note": "Python 3.10 pip freeze excludes pip, setuptools, wheel by default; these lines are a snapshot-format difference, not removals. No install/uninstall command was run in this branch.",
+  "runtime_environment_change": {
+    "STORMLIB_PATH": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/native/libstorm.so",
+    "SC2PATH": "/home/dyt/RL_hw/work/runtime/StarCraftII",
+    "LD_LIBRARY_PATH": "unset",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "NUMEXPR_NUM_THREADS": "4"
+  },
+  "reason": "Attempt 01 omitted native-library environment and failed with StormLibUnavailable after real SC2 joined. Attempt 02 sourced the existing env/activate-sc2.sh; no source or dependency fix was needed."
+}

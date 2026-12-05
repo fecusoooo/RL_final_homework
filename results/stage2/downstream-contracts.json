@@ -1,0 +1,51 @@
+{
+  "scope": "Observed interfaces for the unchanged EventRedeploy tutorial; not a policy-performance comparison",
+  "tutorial_sha256": "37d7c8094ddfd6c3f0a408d4276b248520f77c58201df05a0c82c5be180a91bc",
+  "marl": {
+    "spec_format": "stratagemdsl.sc2te-scenario.v1",
+    "spec": "results/stage2/marl/01_event_redeploy/01_event_redeploy.sc2te.json",
+    "environment": "StratagemTacticsEnv",
+    "agent_granularity": "one agent per allied force unit",
+    "n_agents": 4,
+    "n_enemies_including_assets": 4,
+    "n_actions": 13,
+    "obs_shape": 73,
+    "state_shape": 108,
+    "reset_return": "observations, state",
+    "step_return": "scalar reward, terminated, numeric info",
+    "action_interface": "SC2 raw unit commands via discrete environment actions",
+    "gameover": false,
+    "oracle": false,
+    "reset": "kill remaining player units and await trigger respawn; observed no process restart and fresh tags",
+    "seed": 11,
+    "completed_episodes": 3,
+    "outcomes": {"failure": 3},
+    "evidence": "results/stage2/marl_run/plan-attempt01/summary.json"
+  },
+  "llm_pysc2": {
+    "bundle_format": "stratagemdsl.llm-pysc2-task.v1",
+    "bundle": "results/stage2/llm_bridge/bundle/01_event_redeploy.llm_pysc2.json",
+    "agent_granularity": "per allied force, controlling its unit team through feature actions",
+    "screen": 128,
+    "minimap": 64,
+    "raw_resolution": 80,
+    "world_to_minimap_scale": 0.8,
+    "action_interface": "observed Move_minimap and Attack_screen; zero protocol action errors",
+    "client": "offline scripted client, not a language model",
+    "gameover": true,
+    "oracle": false,
+    "termination": "actual SC2 player_result Defeat and LAST timestep",
+    "seed": 42,
+    "setup_game_loops": 9,
+    "completed_episodes": 1,
+    "outcomes": {"defeat": 1},
+    "evidence": "results/stage2/llm_bridge/acceptance.json"
+  },
+  "boundaries": [
+    "Different action granularity, reset/termination modes, setup timing and seeds: do not compare these samples as controlled algorithm scores.",
+    "Both maps are non-oracle; allied movement and attack are issued by external scripted policies.",
+    "Plan tracker phases are estimates, not observations of internal Galaxy marking.",
+    "Enemy raw orders were empty in the participant observation; absence of that field is not proof of absent enemy commands.",
+    "No RL learner, real model agent or paid API was used in these scene checks."
+  ]
+}
