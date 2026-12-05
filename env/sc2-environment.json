@@ -1,0 +1,28 @@
+{
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+  "executable": "/home/dyt/RL_hw/.conda/sc2/bin/python",
+  "modules": {
+    "stratagemdsl": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/__init__.py",
+    "smac": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/__init__.py",
+    "pysc2": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/__init__.py"
+  },
+  "versions": {
+    "lark": "1.2.2",
+    "antlr4-python3-runtime": "4.13.2",
+    "pydantic": "2.13.5",
+    "pytest": "9.1.1",
+    "snakes": "0.9.33",
+    "numpy": "1.23.5",
+    "protobuf": "3.20.3",
+    "pysc2": "4.0.0",
+    "torch": "2.5.1+cpu",
+    "sacred": "0.8.7"
+  },
+  "stormlib": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/native/libstorm.so",
+  "stormlib_loaded": true,
+  "galaxy_checkers": [
+    "galaxycc"
+  ],
+  "torch_device": "cpu",
+  "env_class": "StratagemTacticsEnv"
+}

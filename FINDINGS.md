@@ -1,6 +1,6 @@
 # 研究发现、来源与证据索引
 
-最后维护：2026-12-05。当前仅整体分析；以下严格区分 SRC（源码事实）、REF（参考材料陈述）、OBS（本机盘点）、HYP（待验证问题）。**没有本项目 RUN-OFFLINE、RUN-SC2 或 RUN-RL 证据，也没有本轮确认并修复的缺陷。** 标记规则见 AGENTS.md，执行记录见 EXPERIMENTS.md。
+最后维护：2026-12-05。初始条目来自整体分析；本轮已获阶段①②③执行授权，将按实际证据追加环境与场景发现。SRC、REF、OBS、HYP及运行证据严格分开；尚无正式RL训练结果。标记规则见AGENTS.md，执行记录见EXPERIMENTS.md。
 
 ## 1. 固定来源
 
@@ -214,3 +214,15 @@ R2 env 的 `obs_plan_phase`、`reward_phase` 和 `plan_tracking` 已存在；R2 
 ## 本轮维护记录
 
 2026-12-05：完成两论文全部可提取文本及参考 HTML 的静态分析整合，建立固定来源、源码事实、十一问映射和候选研究线索；保留图像/版本/复现边界。规划文档已验收并保存；无新增运行性证据，不存在训练结果或已验证修复。
+
+2026-12-05 后续授权：连续实施阶段①②③。历史SRC/REF不自动升级为RUN证据；H01–H04仍是候选，不借环境/地图工作提前展开十一问研究或大范围缺陷修复。
+
+## 8. 阶段①实测环境发现
+
+### F08：本机隔离环境已获得运行证据（OBS / RUN-OFFLINE）
+
+`.conda/sc2` 为Python3.10.22；strat0.6.0、Graphviz14.1.2、StormLib加载、StratagemTacticsEnv导入与pip check均实际通过。模块路径确认指向工作副本/隔离site-packages，而不是原始目录或base；详见env/sc2-environment.json和S1-001。仅galaxycc可用，plaxtony明确跳过。
+
+### F09：PyMARL2旧配置入口与新环境的兼容修正（SRC / RUN-OFFLINE）
+
+固定上游8ccac7c5的main.py使用无Loader的yaml.load，实际CLI启动报TypeError；工作副本改safe_load及collections.abc.Mapping，并按上游MARL示例注册sc2te_strat。非训练print_config已成功，补丁提交5bbdc24e11，根补丁路径patches/pymarl2/0001-sc2-environment-compat.patch，SHA256为d6c472b54ad58fb879212eaf32df23f897c62512e584dba5c79d1194d3604c72。必要环境修正，不宣称原创算法或阶段⑤成果。

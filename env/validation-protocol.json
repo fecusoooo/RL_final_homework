@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "authorized_stages": [1, 2, 3],
+  "stop_after_stage": 3,
+  "theme": "Feint / 声东击西",
+  "engine": "sc2",
+  "intended_game_version": "4.10",
+  "difficulty": "1",
+  "step_mul": 8,
+  "seed": 11,
+  "episodes_per_scenario_policy": 3,
+  "policies": ["plan_follower", "direct_objective"],
+  "oracle": false,
+  "reward_tuple": false,
+  "formal_rl_training": false,
+  "paid_inference_allowed": false,
+  "save_replays": true,
+  "save_step_events": true,
+  "interpretation": "Engineering playability and finite-policy counterfactual checks only; not learned-policy scores or proof of universal stratagem necessity."
+}

@@ -6,6 +6,8 @@
 
 # Future isolated dependency checkouts; deliver pinned revisions and patches.
 /work/repos/
+/work/runtime/
+/work/downloads/
 
 # Local environments, caches, secrets and heavyweight run products.
 /.conda/

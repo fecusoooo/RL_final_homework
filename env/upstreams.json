@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "purpose": "Pinned source inputs; original top-level checkouts stay read-only.",
+  "working_branch": "course/stages-1-3",
+  "repositories": [
+    {
+      "name": "StratagemDSL-RL",
+      "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-RL.git",
+      "revision": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+      "path": "work/repos/StratagemDSL-RL"
+    },
+    {
+      "name": "StratagemDSL-MARL",
+      "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-MARL.git",
+      "revision": "8a9801f815eda776becd7192e3d1b2bd44073684",
+      "path": "work/repos/StratagemDSL-MARL"
+    },
+    {
+      "name": "LLM-PySC2",
+      "url": "https://github.com/rlcourse-2026-sc2/LLM-PySC2.git",
+      "revision": "20a8f4debb2cf7b977f0f9340db97da9abce56f1",
+      "path": "work/repos/LLM-PySC2"
+    },
+    {
+      "name": "smac",
+      "url": "https://github.com/oxwhirl/smac.git",
+      "revision": "d6aab33f76abc3849c50463a8592a84f59a5ef84",
+      "path": "work/repos/smac"
+    },
+    {
+      "name": "sc2te_env",
+      "url": "https://github.com/yungongWang/sc2te_env.git",
+      "revision": "c422ed9b892e27d17ae822e57373cafb809f2ef5",
+      "path": "work/repos/sc2te_env"
+    },
+    {
+      "name": "pymarl2",
+      "url": "https://github.com/hijkzzz/pymarl2.git",
+      "revision": "8ccac7c5aa134422a2e3009be735d23cdf8ce2f8",
+      "path": "work/repos/pymarl2",
+      "working_revision": "5bbdc24e110349309b2d29fe6568f887604f8309",
+      "patches": ["patches/pymarl2/0001-sc2-environment-compat.patch"]
+    }
+  ]
+}

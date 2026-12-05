@@ -1,0 +1,109 @@
+From 5bbdc24e110349309b2d29fe6568f887604f8309 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Sat, 5 Dec 2026 17:34:14 +0800
+Subject: [PATCH] fix: enable Python 3.10 Stratagem environment setup
+
+- Use safe YAML loading and collections.abc.Mapping for configuration composition.
+- Register the existing StratagemTacticsEnv and pin the real SC2 validation environment settings.
+- Verified via Sacred print_config only; no learner or game run started.
+---
+ src/config/envs/sc2te_strat.yaml | 26 ++++++++++++++++++++++++++
+ src/envs/__init__.py             |  2 ++
+ src/main.py                      |  8 ++++----
+ 3 files changed, 32 insertions(+), 4 deletions(-)
+ create mode 100644 src/config/envs/sc2te_strat.yaml
+
+diff --git a/src/config/envs/sc2te_strat.yaml b/src/config/envs/sc2te_strat.yaml
+new file mode 100644
+index 0000000..723e39f
+--- /dev/null
++++ b/src/config/envs/sc2te_strat.yaml
+@@ -0,0 +1,26 @@
++# Based on StratagemDSL-MARL/examples/pymarl/sc2te_strat.yaml.
++# Set scenario and a unique map_name on the command line; no training is run by setup.
++env: sc2te_strat
++
++env_args:
++  scenario: null
++  map_name: null
++  engine: sc2
++  game_version: "4.10"
++  difficulty: "1"
++  step_mul: 8
++  seed: 11
++  reward_tuple: false
++  info_detail: false
++  termination: intent
++  failure_first: true
++  plan_tracking: "on"
++  obs_plan_phase: false
++  state_plan_phase: false
++  reward_phase: 0.0
++  region_actions: true
++  force_actions: true
++  ability_actions: []
++
++test_greedy: true
++test_nepisode: 32
+diff --git a/src/envs/__init__.py b/src/envs/__init__.py
+index 4439a6d..d6aa9fd 100644
+--- a/src/envs/__init__.py
++++ b/src/envs/__init__.py
+@@ -7,6 +7,7 @@ from .multiagentenv import MultiAgentEnv
+ from .starcraft import StarCraft2Env
+ from .matrix_game import OneStepMatrixGame
+ from .stag_hunt import StagHunt
++from smac.env.sc2_tactics.stratagem import StratagemTacticsEnv
+ 
+ try:
+     gfootball = True
+@@ -20,6 +21,7 @@ def env_fn(env, **kwargs) -> MultiAgentEnv:
+ 
+ REGISTRY = {}
+ REGISTRY["sc2"] = partial(env_fn, env=StarCraft2Env)
++REGISTRY["sc2te_strat"] = partial(env_fn, env=StratagemTacticsEnv)
+ REGISTRY["stag_hunt"] = partial(env_fn, env=StagHunt)
+ REGISTRY["one_step_matrix_game"] = partial(env_fn, env=OneStepMatrixGame)
+ 
+diff --git a/src/main.py b/src/main.py
+index 3cb6d2f..3b51513 100644
+--- a/src/main.py
++++ b/src/main.py
+@@ -1,6 +1,6 @@
+ import numpy as np
+ import os
+-import collections
++from collections.abc import Mapping
+ from os.path import dirname, abspath, join
+ from copy import deepcopy
+ from sacred import Experiment, SETTINGS
+@@ -48,7 +48,7 @@ def _get_config(params, arg_name, subfolder):
+     if config_name is not None:
+         with open(os.path.join(os.path.dirname(__file__), "config", subfolder, "{}.yaml".format(config_name)), "r") as f:
+             try:
+-                config_dict = yaml.load(f)
++                config_dict = yaml.safe_load(f)
+             except yaml.YAMLError as exc:
+                 assert False, "{}.yaml error: {}".format(config_name, exc)
+         return config_dict
+@@ -56,7 +56,7 @@ def _get_config(params, arg_name, subfolder):
+ 
+ def recursive_dict_update(d, u):
+     for k, v in u.items():
+-        if isinstance(v, collections.Mapping):
++        if isinstance(v, Mapping):
+             d[k] = recursive_dict_update(d.get(k, {}), v)
+         else:
+             d[k] = v
+@@ -87,7 +87,7 @@ if __name__ == '__main__':
+     # Get the defaults from default.yaml
+     with open(os.path.join(os.path.dirname(__file__), "config", "default.yaml"), "r") as f:
+         try:
+-            config_dict = yaml.load(f)
++            config_dict = yaml.safe_load(f)
+         except yaml.YAMLError as exc:
+             assert False, "default.yaml error: {}".format(exc)
+ 
+-- 
+2.34.1
+

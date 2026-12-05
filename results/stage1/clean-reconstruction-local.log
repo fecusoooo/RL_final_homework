@@ -1,0 +1,110 @@
+Cloning into '/tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2'...
+done.
+Switched to a new branch 'reconstruction-check'
+CREATED pymarl2 8ccac7c5aa134422a2e3009be735d23cdf8ce2f8
+APPLIED patches/pymarl2/0001-sc2-environment-compat.patch
+/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/sacred/dependencies.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+No module named 'gfootball'
+[DEBUG 17:39:29] git.cmd Popen(['git', 'version'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 17:39:29] git.cmd Popen(['git', 'version'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 17:39:29] git.util sys.platform='linux', git_executable='git'
+[DEBUG 17:39:29] git.cmd Popen(['git', 'diff', '--cached', '--abbrev=40', '--full-index', '--raw'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 17:39:29] git.cmd Popen(['git', 'diff', '--abbrev=40', '--full-index', '--raw'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 17:39:29] git.cmd Popen(['git', 'cat-file', '--batch-check'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2, stdin=<valid stream>, shell=False, universal_newlines=False)
+[DEBUG 17:39:29] git.util sys.platform='linux', git_executable='git'
+[DEBUG 17:39:29] git.cmd Popen(['git', 'diff', '--cached', '--abbrev=40', '--full-index', '--raw'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 17:39:29] git.cmd Popen(['git', 'diff', '--abbrev=40', '--full-index', '--raw'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2, stdin=None, shell=False, universal_newlines=False)
+[DEBUG 17:39:29] git.cmd Popen(['git', 'cat-file', '--batch-check'], cwd=/tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2, stdin=<valid stream>, shell=False, universal_newlines=False)
+[INFO 17:39:29] root Saving to FileStorageObserver in /tmp/rlhw-local-reconstruct-2vv_iyrj/work/repos/pymarl2/results/sacred/stage1_rebuilt/qmix_env=8_adam_td_lambda.
+[DEBUG 17:39:29] pymarl Using capture mode "no"
+[INFO 17:39:29] pymarl Running command 'print_config'
+[INFO 17:39:29] pymarl Started
+[DEBUG 17:39:29] pymarl Starting Heartbeat
+[DEBUG 17:39:29] print_config Started
+Configuration ([34mmodified[0m, [32madded[0m, [31mtypechanged[0m, [2mdoc[0m):
+  action_selector = 'epsilon_greedy'
+  agent = 'n_rnn'
+  agent_output_type = 'q'
+  batch_size = 128
+  batch_size_run = 8
+  buffer_cpu_only = True
+  buffer_size = 5000
+  checkpoint_path = ''
+  critic_lr = 0.0005
+  env = 'sc2te_strat'
+  epsilon_anneal_time = 100000
+  epsilon_finish = 0.05
+  epsilon_start = 1.0
+  evaluate = False
+  gain = 0.01
+  gamma = 0.99
+  grad_norm_clip = 10
+  hypernet_embed = 64
+  label = 'default_label'
+  learner = 'nq_learner'
+  learner_log_interval = 2000
+  load_step = 0
+  local_results_path = 'results'
+  log_interval = 2000
+  lr = 0.001
+  mac = 'n_mac'
+  mixer = 'qmix'
+  mixing_embed_dim = 32
+  name = 'qmix_env=8_adam_td_lambda'
+  obs_agent_id = True
+  obs_last_action = True
+  optim_alpha = 0.99
+  optim_eps = 1e-05
+  optimizer = 'adam'
+  per_alpha = 0.6
+  per_beta = 0.4
+  q_lambda = False
+  repeat_id = 1
+  return_priority = False
+  rnn_hidden_dim = 64
+  run = 'default'
+  runner = 'parallel'
+  runner_log_interval = 2000
+  save_model = False
+  save_model_interval = 2000000
+  save_replay = False
+[34m  seed = 11[0m
+  t_max = 10050000
+  target_update_interval = 200
+  td_lambda = 0.6
+  test_greedy = True
+  test_interval = 2000
+  test_nepisode = 32
+[34m  use_cuda = False[0m
+  use_layer_norm = False
+  use_orthogonal = False
+  use_per = False
+  use_tensorboard = False
+[34m  env_args:[0m
+    ability_actions = []
+    difficulty = '1'
+    engine = 'sc2'
+    failure_first = True
+    force_actions = True
+    game_version = '4.10'
+    info_detail = False
+[34m    map_name = 'stage1_rebuilt'[0m
+    obs_plan_phase = False
+    plan_tracking = 'on'
+    region_actions = True
+    reward_phase = 0.0
+    reward_tuple = False
+    scenario = None
+    seed = 11
+    state_plan_phase = False
+    step_mul = 8
+    termination = 'intent'
+[DEBUG 17:39:29] print_config Finished after 0:00:00.
+[INFO 17:39:29] pymarl Completed after 0:00:00
+[DEBUG 17:39:29] pymarl Stopping Heartbeat
+KEEP pymarl2 8ccac7c5aa134422a2e3009be735d23cdf8ce2f8
+KEEP PATCH patches/pymarl2/0001-sc2-environment-compat.patch
+CLEAN_RECONSTRUCTION_OK: local object cache, pristine pinned commit + stored patch; configuration resolved; second invocation idempotent; no training

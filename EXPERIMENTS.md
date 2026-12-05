@@ -1,6 +1,6 @@
 # 实验与执行记录
 
-最后维护：2026-12-05。**正式实验数：0；项目测试、DSL 解析/检查/编译/打包、fake 运行、真实 SC2、RL 训练及真实 LLM 调用均未执行。** 本轮只有资料读取、只读盘点及成果仓库/文档管理。README 和论文的数字不属于这里的实验结果。
+最后维护：2026-12-05。首次规划未运行项目实验；本轮已获阶段①②③授权，开始环境配置、单案例和五图场景验证，结果按下列执行记录追加。正式RL训练未授权，训练结果仍为零；论文/README数字不计作本项目结果。
 
 计划中的实验方案见 TASKS.md；本文件只把实际执行的操作写入“已执行”，预注册模板不代表运行成功。
 
@@ -245,3 +245,31 @@ GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTim
 ## 本轮维护记录
 
 2026-12-05：完成 ENV-001–004、READ-001、VCS-001–002 和 DOC-001；文档验收6/6检查组通过，规划提交已通过SSH推送。首次提交失败与HTTPS超时均保留。正式实验为零；本轮停止，不进入环境配置或实现。
+
+## 10. 执行批次 S123：授权与预注册
+
+用户明确授权连续完成阶段①②③，中间不等待命令，阶段③后停止。本批次先配置独立检出/隔离环境及官方SC2；环境/游戏工具日志保留 `results/stage1/`，单案例证据保留 `results/stage2/`，五图及场景证据保留 `results/stage3/`。重型游戏/模型/依赖留本地忽略目录。禁止付费服务，不运行正式RL训练。
+
+S1-SETUP（进行中）：固定三仓库基线，在 `work/repos/` 克隆独立分支；独立Python3.10环境；免费官方SC2与原生库；锁定额外SMAC/sc2te/训练框架来源。成功标准为实际CLI/import/原生库/SC2最小启动，并保存可复现配置；失败保留日志，不能用已有base冒充新环境。
+
+### S1-001：独立源码和Python环境（已执行）
+
+- `git clone --no-hardlinks --no-checkout <原始目录> work/repos/<仓库>`，再切到 `course/stages-1-3 <固定SHA>`：三个核心仓库成功；另获取SMAC、sc2te_env、pymarl2并固定SHA，见 `env/upstreams.json` 和 `results/stage1/{source-checkouts,external-checkouts}.log`。未写原始仓库。
+- `conda create -y -p "$PWD/.conda/sc2" --override-channels -c conda-forge python=3.10 pip 'setuptools<81' graphviz`：成功，实际Python3.10.22；日志 `results/stage1/conda-sc2.log`。
+- `source env/activate-sc2.sh` 后执行 `python -m pip install --report env/sc2-install-report.json -r env/sc2-requirements.in -e './work/repos/StratagemDSL-RL[net]' ./work/repos/smac`，接着运行MARL安装器 `--sc2te ./work/repos/sc2te_env --link`，以及CPU版 `torch==2.5.1+cpu` 安装：成功，完整日志 `results/stage1/pip-sc2.log`。未使用GPU训练或修改base。
+- 最小环境验证：`strat --version` 返回0.6.0；`dot -V` 返回14.1.2；`pip check` 无冲突；StormLib经ctypes实际加载；StratagemTacticsEnv成功导入；Graphviz真实输出SVG。实际解释器、各包版本和模块路径保存在 `env/sc2-environment.json`，日志 `results/stage1/environment-smoke.log`。
+- Galaxy后端当前实际可用galaxycc；plaxtony未安装，不将其计入双后端验证。两DSL解析器已安装，案例解析在阶段②执行。
+
+### S1-002：PyMARL2命令行兼容性（初次失败）
+
+命令 `python work/repos/pymarl2/src/main.py --config=qmix --env-config=sc2 --help` 退出1：`TypeError: load() missing 1 required positional argument: 'Loader'`，源码main.py:90，日志 `results/stage1/pymarl-help-initial.log`。此命令不训练。源码还使用Python3.10已移除的collections.Mapping；仅在独立工作副本改为safe_load与collections.abc.Mapping，并接入已有MARL环境注册。修复验证待后续实际输出记录；这是必要环境兼容改动，不属于已完成阶段⑤原创研究。
+
+本轮启动时GPU已有较高利用率，因此环境验证和本地模型优先CPU；S1阶段不安装CUDA训练栈、不抢占现有GPU任务。SC2运行时及独立LLM环境由并行安装任务处理中。
+
+S1-002后续：修复后首次命令把 `--help` 与 Sacred 的 `with` 混用，退出1并给出Usage，见 `results/stage1/pymarl-help-fixed.log`；这是命令参数错误，未当成成功。改用合法非训练命令 `python work/repos/pymarl2/src/main.py --config=qmix --env-config=sc2te_strat print_config with env_args.map_name=stage1_validation use_cuda=False` 后退出0，确认配置组合、sc2te_strat注册、scalar reward、SC2 4.10与CPU设置；日志 `results/stage1/pymarl-config-fixed.log`。该输出里的t_max仅是未执行的算法默认值，未启动任何训练。
+
+随后成功导出 `env/sc2-requirements.lock.txt`、`env/sc2-conda-explicit.txt`，并执行 `python tools/prepare_sources.py`，六个现有固定基线均以KEEP保留，未改其已有工作内容；日志 `results/stage1/source-reconstruction-keep.log`。
+
+S1-003重建验证：向临时目录再次从GitHub克隆pymarl2的尝试在120秒超时，仅输出Cloning，日志 `results/stage1/clean-reconstruction.log`。保留网络失败，不将其计为重建通过；改用已下载的同一Git对象缓存，在新的临时检出中切回固定上游SHA再应用根补丁，仍需实际配置命令成功和第二次幂等调用后才验收。
+
+S1-003后续已通过：新临时检出使用本地Git对象缓存，但明确切回未修改上游 `8ccac7c5aa` 后应用已保存补丁，实际print_config退出0；第二次调用输出KEEP PATCH，确认幂等。日志 `results/stage1/clean-reconstruction-local.log` 末行为 `CLEAN_RECONSTRUCTION_OK`。这证明固定源码+补丁的本地重建，不把此前网络克隆失败改写为成功；临时目录已清理。
