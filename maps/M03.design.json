@@ -1,0 +1,52 @@
+{
+  "id": "M03",
+  "name": "Two Signal Power Raid",
+  "source": "maps/m03_two_signals.strat",
+  "base_map": "wwjz_te.SC2Map",
+  "originality": "Assistant-authored placement, signal synchronization and combat lanes on provided terrain; no reference-student map, text or data reused. No claim of original terrain or a new learning algorithm.",
+  "interface_contract": "maps/designs.json#/common_interface",
+  "geometry": {
+    "real": [55.5, 56.5],
+    "fake": [28.5, 22.5],
+    "main": [72.5, 63.5],
+    "defenders": [53.5, 53.5],
+    "decoy_signal_region": "rally_zone at (20.5,42.5), radius 3",
+    "relay_signal_region": "escape_zone at (38.5,58.5), radius 3",
+    "feint_radius": 12,
+    "coverage_radius": 22,
+    "reason": "Main approaches the northeastern node from the east; defenders withdraw southwest through the central ramp toward the Nexus. Two separate air routes gather independent arrivals before the decoy's final southern feint."
+  },
+  "mechanism": {
+    "concurrent_watchers": ["signal_decoy", "signal_relay"],
+    "signals": ["enter(decoy,rally_zone)", "enter(relay,escape_zone)"],
+    "synchronization": "Each one-shot start phase has its own enter event and input to join rendezvous all. Both watchers are active from initialization, so relay's earlier second_signal is retained rather than being lost before a later phase activates.",
+    "joined_gate": "joined releases feint once, only after both distinct inputs; when alive(main) is checked.",
+    "induce": "Final enter(decoy,feint_zone) with alive(main) and count(defenders)==6 retargets defenders to fake in that same transition.",
+    "exploit": "All six defenders must remain alive and zero may remain in defense_zone before main attacks real.",
+    "termination": "Success is physical destroyed(real); failure is not alive(main). Signals are not substituted for either physical result.",
+    "initial_defense": "hold(defenders) runs once in signal_decoy, never after the retarget."
+  },
+  "llm_assistance": {
+    "review": "results/stage3/llm/M01/review.json",
+    "scope": "Local guard proposal only, not whole-map automatic generation.",
+    "reviewer": "Main coding assistant, not a human reviewer.",
+    "accepted_component": "count(defenders)==6 on induce",
+    "rejected_component": "The main assistant removed the proposed count_in(defenders, defense_zone)==0 from induce because it requires the consequence before the cause. Clearance remains an exploit condition."
+  },
+  "validation": {
+    "final_build": "results/stage3/M03/build-v3/build.json",
+    "acceptance": "results/stage3/M03/acceptance.json",
+    "plan": "results/stage3/M03/plan-v3/summary.json",
+    "direct_main_only": "results/stage3/M03/direct-v3/summary.json",
+    "observed_outcomes": {"plan_success": "3/3", "direct_success": "0/3"},
+    "observed_signals": "All final episodes: relay enters escape_zone at step 4, decoy enters rally_zone at step 9, estimated joined fires once at step 9, final decoy feint occurs at step 19, six intact guards have cleared at step 32. Thus the earlier second signal does not deadlock the join.",
+    "physical_outcome": "First Pylon damage at steps 42/43/42, destruction at 75/76/75; all four Marines and six defenders survive. Direct main-only attacks cause some target damage but fail without inducing withdrawal.",
+    "measurement_boundary": "Arrival events come from observed SC2 state; raw positions, health, orders and replays establish physical behavior. Markings and transition names are upstream plan-tracker estimates, not game-internal token introspection.",
+    "claim_boundary": "Finite scripted engineering playability and counterfactual evidence only; not training or an algorithm-independent necessity theorem."
+  },
+  "retained_versions": [
+    {"version": 1, "build": "results/stage3/M03/build-v1/build.json", "result": "Initial strict build and exports passed; no runtime was attempted before the shared guard refinement."},
+    {"version": 2, "build": "results/stage3/M03/build-v2/build.json", "result": "Assistant-reviewed guard added. Real plan 3/3 and direct 0/3; first_signal precedes second_signal."},
+    {"version": 3, "build": "results/stage3/M03/build-v3/build.json", "result": "Relay starts closer to its distinct region, explicitly exercising second_signal before first_signal. Real plan 3/3 and direct 0/3; all earlier artifacts retained."}
+  ]
+}

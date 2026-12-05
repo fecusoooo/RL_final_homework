@@ -1,0 +1,34 @@
+{
+  "first_signal": {
+    "kind": "event",
+    "trigger": "gt_first_signal"
+  },
+  "second_signal": {
+    "kind": "event",
+    "trigger": "gt_second_signal"
+  },
+  "induce": {
+    "kind": "event",
+    "trigger": "gt_induce"
+  },
+  "lose": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "joined": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "exploit": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "finish": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "rendezvous.sync": {
+    "kind": "immediate",
+    "message": "join rendezvous all"
+  }
+}

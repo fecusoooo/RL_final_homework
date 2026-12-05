@@ -1,0 +1,794 @@
+{
+  "schema_version": 1,
+  "map": "M04",
+  "status": "accepted for G3 engineering playability and finite scripted counterfactual",
+  "final_version": 2,
+  "source": "maps/m04_bounded_retry.strat",
+  "source_sha256": "b1e850d86b6bce742b806ccd34e3665b3450c6f96368880db14f82f08917e324",
+  "frozen_source": "results/stage3/M04/build-v2/m04_bounded_retry.strat",
+  "frozen_source_sha256": "b1e850d86b6bce742b806ccd34e3665b3450c6f96368880db14f82f08917e324",
+  "design_card": "maps/M04.design.json",
+  "fixed_contract": "maps/designs.json",
+  "all_versions": [
+    {
+      "version": 1,
+      "build_manifest": "results/stage3/M04/build-v1/build.json",
+      "build_status": "failed",
+      "build_error": "RuntimeError: coordinates exited 1; see retained output",
+      "source_snapshot": "results/stage3/M04/build-v1/m04_bounded_retry.strat",
+      "source_sha256": "2eaa2d5e898aa03495f88cea45a85ce9c3c03e7d7a72d20b4c5931d19034ae9e",
+      "build_log": "results/stage3/M04/build-v1.log",
+      "build_command": "/bin/bash -c 'source env/activate-sc2.sh; python tools/build_map.py maps/m04_bounded_retry.strat --base-map \"$STRAT_BASE_MAPS/adcc_te.SC2Map\" --output results/stage3/M04/build-v1'",
+      "runtime_attempts": {},
+      "not_run_reason": "Coordinate rejection; no SC2 runtime attempted."
+    },
+    {
+      "version": 2,
+      "build_manifest": "results/stage3/M04/build-v2/build.json",
+      "build_status": "passed",
+      "build_error": null,
+      "source_snapshot": "results/stage3/M04/build-v2/m04_bounded_retry.strat",
+      "source_sha256": "b1e850d86b6bce742b806ccd34e3665b3450c6f96368880db14f82f08917e324",
+      "build_log": "results/stage3/M04/build-v2.log",
+      "build_command": "/bin/bash -c 'source env/activate-sc2.sh; python tools/build_map.py maps/m04_bounded_retry.strat --base-map \"$STRAT_BASE_MAPS/adcc_te.SC2Map\" --output results/stage3/M04/build-v2'",
+      "runtime_attempts": {
+        "plan": {
+          "summary": "results/stage3/M04/plan-v2/summary.json",
+          "status": "completed",
+          "outcomes": {
+            "success": 3
+          },
+          "command": [
+            "/home/dyt/RL_hw/.conda/sc2/bin/python",
+            "tools/run_scene.py",
+            "results/stage3/M04/build-v2/marl/m04_bounded_retry.sc2te.json",
+            "--output",
+            "results/stage3/M04/plan-v2",
+            "--policy",
+            "plan",
+            "--episodes",
+            "3",
+            "--seed",
+            "11"
+          ],
+          "log": "results/stage3/M04/plan-v2.log",
+          "raw_steps": "results/stage3/M04/plan-v2/steps.jsonl",
+          "replays": [
+            "results/stage3/M04/plan-v2/replays/m04_bounded_retry_plan_ep0_2026-12-05-11-56-47.SC2Replay",
+            "results/stage3/M04/plan-v2/replays/m04_bounded_retry_plan_ep1_2026-12-05-11-56-47.SC2Replay",
+            "results/stage3/M04/plan-v2/replays/m04_bounded_retry_plan_ep2_2026-12-05-11-56-47.SC2Replay"
+          ]
+        },
+        "direct": {
+          "summary": "results/stage3/M04/direct-v2/summary.json",
+          "status": "completed",
+          "outcomes": {
+            "failure": 3
+          },
+          "command": [
+            "/home/dyt/RL_hw/.conda/sc2/bin/python",
+            "tools/run_scene.py",
+            "results/stage3/M04/build-v2/marl/m04_bounded_retry.sc2te.json",
+            "--output",
+            "results/stage3/M04/direct-v2",
+            "--policy",
+            "direct",
+            "--target",
+            "real",
+            "--direct-force",
+            "main",
+            "--episodes",
+            "3",
+            "--seed",
+            "11"
+          ],
+          "log": "results/stage3/M04/direct-v2.log",
+          "raw_steps": "results/stage3/M04/direct-v2/steps.jsonl",
+          "replays": [
+            "results/stage3/M04/direct-v2/replays/m04_bounded_retry_direct_ep0_2026-12-05-11-56-53.SC2Replay",
+            "results/stage3/M04/direct-v2/replays/m04_bounded_retry_direct_ep1_2026-12-05-11-56-53.SC2Replay",
+            "results/stage3/M04/direct-v2/replays/m04_bounded_retry_direct_ep2_2026-12-05-11-56-53.SC2Replay"
+          ]
+        }
+      },
+      "not_run_reason": null
+    }
+  ],
+  "exports": {
+    "build_manifest": "results/stage3/M04/build-v2/build.json",
+    "marl_spec": "results/stage3/M04/build-v2/marl/m04_bounded_retry.sc2te.json",
+    "marl_map": "results/stage3/M04/build-v2/marl/m04_bounded_retry.SC2Map",
+    "marl_map_sha256": "4e3483d8d6661224fb3064e67d2940e75a58ab7dbb428a28cfda249990c28803",
+    "marl_gameover": false,
+    "marl_oracle": false,
+    "llm_bundle": "results/stage3/M04/build-v2/llm/m04_bounded_retry.llm_pysc2.json",
+    "llm_map": "results/stage3/M04/build-v2/llm/m04_bounded_retry.SC2Map",
+    "llm_gameover": true,
+    "llm_oracle": false,
+    "llm_runtime_tested": false,
+    "llm_note": "Independent gameover export built; actual 3+3 runtime uses the MARL map, not the LLM bundle."
+  },
+  "static_validation": {
+    "coordinates": "passed",
+    "strict_routes": "passed",
+    "pipeline": true,
+    "pattern": {
+      "pattern": "Feint",
+      "checked": true,
+      "passed": true,
+      "witness_codes": [
+        "C101_FEINT_THREAT_TO_RELOCATION",
+        "C102_FEINT_RELOCATION_TO_WEAKENING",
+        "C103_FEINT_WEAKENING_TO_EXPLOIT"
+      ]
+    },
+    "sizes": {
+      "n_agents": 6,
+      "n_ally_assets": 0,
+      "n_enemies": 8
+    },
+    "net": {
+      "net": {
+        "places": 11,
+        "transitions": 7,
+        "arcs": 19,
+        "silent": 0,
+        "dispatch": {
+          "polled": 4,
+          "event": 3
+        },
+        "halting": true
+      },
+      "components": 2,
+      "states": 28,
+      "complete": true,
+      "dead_transitions": [],
+      "never_marked": [],
+      "bounds": {
+        "budget": 3,
+        "signals": 3,
+        "prepare": 1,
+        "feint": 1,
+        "return_leg": 1,
+        "spent": 1,
+        "wait_strike": 1,
+        "strike": 1,
+        "win": 1,
+        "fail_watch": 1,
+        "loss": 1
+      },
+      "terminals_reachable": [
+        "loss",
+        "win"
+      ],
+      "global_stuck": null,
+      "immediate_cycles": [],
+      "unbounded": [],
+      "capacity_blocked": []
+    },
+    "warnings": [
+      "[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'spent' has no outgoing transition"
+    ]
+  },
+  "runtime": {
+    "plan": {
+      "status": "completed",
+      "outcomes": {
+        "success": 3
+      },
+      "summary": "results/stage3/M04/plan-v2/summary.json",
+      "raw_steps": "results/stage3/M04/plan-v2/steps.jsonl",
+      "episodes": "results/stage3/M04/plan-v2/episodes.jsonl",
+      "trajectory_analysis": "results/stage3/M04/plan-v2/trajectory-analysis.json",
+      "position_images": [
+        "results/stage3/M04/plan-v2/raw-start.png",
+        "results/stage3/M04/plan-v2/raw-end.png"
+      ],
+      "replays": [
+        {
+          "episode": 0,
+          "path": "results/stage3/M04/plan-v2/replays/m04_bounded_retry_plan_ep0_2026-12-05-11-56-47.SC2Replay",
+          "sha256": "70c780f01f1f0eb735df27904cf22cb656ff88cc0e9b31d220cf11f5f279d177",
+          "outcome": "success",
+          "steps": 64
+        },
+        {
+          "episode": 1,
+          "path": "results/stage3/M04/plan-v2/replays/m04_bounded_retry_plan_ep1_2026-12-05-11-56-47.SC2Replay",
+          "sha256": "1fc132758c4b1a76187c4c1e9f41c0820384ce71bbe63ce4a0899d83a6ac1326",
+          "outcome": "success",
+          "steps": 65
+        },
+        {
+          "episode": 2,
+          "path": "results/stage3/M04/plan-v2/replays/m04_bounded_retry_plan_ep2_2026-12-05-11-56-47.SC2Replay",
+          "sha256": "dccc6d9fe85c62bc6bc73128f0dbed2f4948c077cdb609b82b9055097b1f57bb",
+          "outcome": "success",
+          "steps": 64
+        }
+      ],
+      "actual_game_version": "4.10.0.75689",
+      "actual_base_build": 75689,
+      "seed": 11,
+      "n_episodes": 3,
+      "physical_milestones": [
+        {
+          "episode": 0,
+          "first_enter_events": {
+            "decoy:feint_zone": 3,
+            "decoy:escape_zone": 5,
+            "decoy:rally_zone": 11,
+            "defenders:feint_zone": 23
+          },
+          "first_intact_guard_clearance_step": 17,
+          "first_real_damage_step": 31,
+          "real_destroyed_step": 64,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 3
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 1
+            },
+            "spent": {
+              "min": 0,
+              "max": 1
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 3,
+              "transition": "induce"
+            },
+            {
+              "step": 11,
+              "transition": "again"
+            },
+            {
+              "step": 17,
+              "transition": "induce"
+            },
+            {
+              "step": 17,
+              "transition": "exploit"
+            },
+            {
+              "step": 22,
+              "transition": "again"
+            },
+            {
+              "step": 27,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exhausted"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 1,
+          "first_enter_events": {
+            "decoy:feint_zone": 3,
+            "decoy:escape_zone": 5,
+            "decoy:rally_zone": 11,
+            "defenders:feint_zone": 23
+          },
+          "first_intact_guard_clearance_step": 18,
+          "first_real_damage_step": 32,
+          "real_destroyed_step": 65,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 3
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 1
+            },
+            "spent": {
+              "min": 0,
+              "max": 1
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 3,
+              "transition": "induce"
+            },
+            {
+              "step": 11,
+              "transition": "again"
+            },
+            {
+              "step": 17,
+              "transition": "induce"
+            },
+            {
+              "step": 18,
+              "transition": "exploit"
+            },
+            {
+              "step": 22,
+              "transition": "again"
+            },
+            {
+              "step": 27,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exhausted"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 2,
+          "first_enter_events": {
+            "decoy:feint_zone": 3,
+            "decoy:escape_zone": 5,
+            "decoy:rally_zone": 11,
+            "defenders:feint_zone": 23,
+            "relay:escape_zone": 40
+          },
+          "first_intact_guard_clearance_step": 17,
+          "first_real_damage_step": 31,
+          "real_destroyed_step": 64,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 3
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 1
+            },
+            "spent": {
+              "min": 0,
+              "max": 1
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 3,
+              "transition": "induce"
+            },
+            {
+              "step": 11,
+              "transition": "again"
+            },
+            {
+              "step": 17,
+              "transition": "induce"
+            },
+            {
+              "step": 17,
+              "transition": "exploit"
+            },
+            {
+              "step": 22,
+              "transition": "again"
+            },
+            {
+              "step": 27,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exhausted"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        }
+      ]
+    },
+    "direct": {
+      "status": "completed",
+      "outcomes": {
+        "failure": 3
+      },
+      "summary": "results/stage3/M04/direct-v2/summary.json",
+      "raw_steps": "results/stage3/M04/direct-v2/steps.jsonl",
+      "episodes": "results/stage3/M04/direct-v2/episodes.jsonl",
+      "trajectory_analysis": "results/stage3/M04/direct-v2/trajectory-analysis.json",
+      "position_images": [
+        "results/stage3/M04/direct-v2/raw-start.png",
+        "results/stage3/M04/direct-v2/raw-end.png"
+      ],
+      "replays": [
+        {
+          "episode": 0,
+          "path": "results/stage3/M04/direct-v2/replays/m04_bounded_retry_direct_ep0_2026-12-05-11-56-53.SC2Replay",
+          "sha256": "64c23a0468f8880ffbf981d4b2cc1130c20adbcd5899c4700428ddf28d8a4d65",
+          "outcome": "failure",
+          "steps": 24
+        },
+        {
+          "episode": 1,
+          "path": "results/stage3/M04/direct-v2/replays/m04_bounded_retry_direct_ep1_2026-12-05-11-56-53.SC2Replay",
+          "sha256": "5edd61a3ba669f55907abb4c3487140065ae5ce7c95c5da7445092b8271aae6b",
+          "outcome": "failure",
+          "steps": 25
+        },
+        {
+          "episode": 2,
+          "path": "results/stage3/M04/direct-v2/replays/m04_bounded_retry_direct_ep2_2026-12-05-11-56-53.SC2Replay",
+          "sha256": "073c3a1dbd507d4e145fb03f411bf392a34d149d1411e2b29f87af07d68c3903",
+          "outcome": "failure",
+          "steps": 24
+        }
+      ],
+      "actual_game_version": "4.10.0.75689",
+      "actual_base_build": 75689,
+      "seed": 11,
+      "n_episodes": 3,
+      "physical_milestones": [
+        {
+          "episode": 0,
+          "first_enter_events": {},
+          "first_intact_guard_clearance_step": null,
+          "first_real_damage_step": null,
+          "real_destroyed_step": null,
+          "first_damage_guard_state": null,
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 0
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 0
+            },
+            "spent": {
+              "min": 0,
+              "max": 0
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 0
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 0,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 24,
+              "transition": "lose"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "failure",
+          "hit_after_intact_clearance": false
+        },
+        {
+          "episode": 1,
+          "first_enter_events": {},
+          "first_intact_guard_clearance_step": null,
+          "first_real_damage_step": null,
+          "real_destroyed_step": null,
+          "first_damage_guard_state": null,
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 0
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 0
+            },
+            "spent": {
+              "min": 0,
+              "max": 0
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 0
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 0,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 25,
+              "transition": "lose"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "failure",
+          "hit_after_intact_clearance": false
+        },
+        {
+          "episode": 2,
+          "first_enter_events": {},
+          "first_intact_guard_clearance_step": null,
+          "first_real_damage_step": null,
+          "real_destroyed_step": null,
+          "first_damage_guard_state": null,
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 0
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 0
+            },
+            "spent": {
+              "min": 0,
+              "max": 0
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 0
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 0,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 24,
+              "transition": "lose"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "failure",
+          "hit_after_intact_clearance": false
+        }
+      ]
+    }
+  },
+  "mechanism_evidence": "results/stage3/M04/mechanism-evidence.json",
+  "mechanism_findings": {
+    "bounded_cycles": "All final episodes observe feint entries at 3,17,27 with return entries at 11,22,32. Estimated again fires twice and exhausted once.",
+    "weighted_read_gate": "?signals*2 releases main at 17/18/17, never after only one signal. All six guards are outside coverage at the corresponding step.",
+    "estimated_budget": "Across every recorded plan frame budget is within [0,3], signals within [0,3], and budget+signals=3; these are tracker estimates, not game-internal telemetry.",
+    "static_budget_bound": "Complete net analysis bounds both budget and signals at 3, reports no unbounded places, no capacity-blocked transitions, no immediate cycles. Source consumes one budget only on physical feint entry and never replenishes it.",
+    "plan_physical_success": "Pylon first damage at 31/32/31 and destruction at 64/65/64 after intact clearance. Four Marines and six Stalkers survive.",
+    "counterfactual": "All three direct runs lose main, never damage real, never induce a feint, and never clear intact guard coverage."
+  },
+  "llm_assistance": {
+    "review": "results/stage3/llm/M01/review.json",
+    "scope": "Local proposal refined by the main coding assistant; no claim of human review or whole-map LLM generation.",
+    "accepted": "alive(main) and count(defenders) == 6 on final induce",
+    "rejected": "Post-retarget coverage-clearance predicate on induce; retained only at exploit."
+  },
+  "boundaries": [
+    "All failed build attempts and all successful or failed game episodes are retained; no cherry-picked successes.",
+    "Physical evidence comes from SC2 raw observations and replays. Plan phases, transitions and markings are estimates; compiler net bounds are static, not game telemetry.",
+    "No oracle, mock, modified terminal goal, RL training, learner selection, paid API or model call by this worker.",
+    "Only the fixed main-only direct policy under this seed and episode budget was tested; no universal necessity claim."
+  ],
+  "checks_run": [
+    "tools/build_map.py in a separate process per version",
+    "tools/run_scene.py real SC2, plan 3 episodes and direct main-only 3 episodes for each runtime version",
+    "tools/analyze_scene.py on each runtime export",
+    "Narrow raw-trace event, identity, budget and physical-milestone extraction"
+  ],
+  "checks_not_run": [
+    "No repository software build/lint/test/formatter suite.",
+    "No separate LLM-PySC2 game run."
+  ]
+}

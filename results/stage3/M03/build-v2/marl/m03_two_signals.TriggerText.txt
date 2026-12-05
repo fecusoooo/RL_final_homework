@@ -1,0 +1,482 @@
+gv_plan_outcome = 0 <int>
+
+gv_net_m_signal_decoy = 0 <int>
+
+gv_net_seen_signal_decoy = false <bool>
+
+gv_net_m_signal_relay = 0 <int>
+
+gv_net_seen_signal_relay = false <bool>
+
+gv_net_m_rendezvous = 0 <int>
+
+gv_net_seen_rendezvous = false <bool>
+
+gv_net_m_feint = 0 <int>
+
+gv_net_seen_feint = false <bool>
+
+gv_net_m_observe = 0 <int>
+
+gv_net_seen_observe = false <bool>
+
+gv_net_m_strike = 0 <int>
+
+gv_net_seen_strike = false <bool>
+
+gv_net_m_win = 0 <int>
+
+gv_net_seen_win = false <bool>
+
+gv_net_m_fail_watch = 0 <int>
+
+gv_net_seen_fail_watch = false <bool>
+
+gv_net_m_loss = 0 <int>
+
+gv_net_seen_loss = false <bool>
+
+gv_net_m_rendezvous_in_first_signal = 0 <int>
+
+gv_net_seen_rendezvous_in_first_signal = false <bool>
+
+gv_net_m_rendezvous_in_second_signal = 0 <int>
+
+gv_net_seen_rendezvous_in_second_signal = false <bool>
+
+gv_decoy = (Empty unit group) <unitgroup>
+
+gv_relay = (Empty unit group) <unitgroup>
+
+gv_main = (Empty unit group) <unitgroup>
+
+gv_defenders = (Empty unit group) <unitgroup>
+
+gv_fake = (Empty unit group) <unitgroup>
+
+gv_real = (Empty unit group) <unitgroup>
+
+gv_feint_zone = (Region(1000000077, 12.0)) <region>
+
+gv_rally_zone = (Region(1000000082, 3.0)) <region>
+
+gv_escape_zone = (Region(1000000087, 3.0)) <region>
+
+gv_defense_zone = (Region(1000000092, 22.0)) <region>
+
+Trigger: MapInit
+    Events:
+        [Game] Map initialization
+    Local Variables:
+    Conditions:
+    Actions:
+        [Visibility] Disable Fog Of War visibility
+        [Visibility] Disable Black Mask visibility
+        [Tech Tree] Disable tech tree requirements for player 1
+        [Tech Tree] Disable tech tree requirements for player 2
+        [Custom] Call self-defined function gf_Spawn()
+        [Unit] Order all units in gv_defenders to (((stop, 0))) (Replace Existing Orders)
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: Reset
+    Events:
+        [Unit] Any Unit dies
+    Local Variables:
+    Conditions:
+        [Logic] And
+            Conditions:
+                [Logic] (Number of Living units in (Any units in (Entire map) owned by player 1 matching (Excluded:Missile,Dead,Hidden), with at most Any Amount)) == 0
+                [Logic] (Number of Living units in (Any units in (Entire map) owned by player 2 matching (Excluded:Missile,Dead,Hidden), with at most Any Amount)) == 0
+    Actions:
+        [Custom] Call self-defined function gf_Spawn()
+        [Unit] Order all units in gv_defenders to (((stop, 0))) (Replace Existing Orders)
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: first_signal
+    Events:
+        [Unit] Any Unit Enters gv_rally_zone
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_decoy) == true
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_first_signal() And ((Number of Living units in gv_main) > 0))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_first_signal() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_first_signal()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: second_signal
+    Events:
+        [Unit] Any Unit Enters gv_escape_zone
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_relay) == true
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_second_signal() And ((Number of Living units in gv_main) > 0))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_second_signal() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_second_signal()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: induce
+    Events:
+        [Unit] Any Unit Enters gv_feint_zone
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_decoy) == true
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_induce() And (((Number of Living units in gv_main) > 0) And ((Number of Living units in gv_defenders) == 6)))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_induce() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_induce()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: net_tick
+    Events:
+        [Timer] Every 1.0 seconds of Game Time
+    Local Variables:
+        lv_c0 <bool>
+        lv_c1 <bool>
+        lv_c2 <bool>
+        lv_c3 <bool>
+    Conditions:
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_lose() And (Not (((Number of Living units in gv_main) > 0))))
+        [Variable] Set lv_c1 = (Call self-defined function gf_net_en_joined() And ((Number of Living units in gv_main) > 0))
+        [Variable] Set lv_c2 = (Call self-defined function gf_net_en_exploit() And ((((Number of Living units in gv_defenders) == 6) And ((Number of Living units in (Units in gv_defenders within gv_defense_zone, with at most Any Amount)) == 0)) And ((Number of Living units in gv_main) > 0)))
+        [Variable] Set lv_c3 = (Call self-defined function gf_net_en_finish() And (((Number of Living units in gv_real) == 0) And (Not ((Not (((Number of Living units in gv_main) > 0)))))))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_lose() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_lose()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c1 == true
+                        [Logic] Call self-defined function gf_net_en_joined() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_joined()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c2 == true
+                        [Logic] Call self-defined function gf_net_en_exploit() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_exploit()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c3 == true
+                        [Logic] Call self-defined function gf_net_en_finish() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_finish()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+FuncDef: Spawn
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_decoy = (Empty unit group)
+        [Unit] Create 1 Medivac for player 1 at 1000000668 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_decoy
+        [Variable] Set gv_relay = (Empty unit group)
+        [Unit] Create 1 Medivac for player 1 at 1000000683 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_relay
+        [Variable] Set gv_main = (Empty unit group)
+        [Unit] Create 4 Marine for player 1 at 1000000698 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_main
+        [Variable] Set gv_defenders = (Empty unit group)
+        [Unit] Create 6 Stalker for player 2 at 1000000713 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_defenders
+        [Variable] Set gv_fake = (Empty unit group)
+        [Unit] Create 1 Nexus for player 2 at 1000000077 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_fake
+        [Variable] Set gv_real = (Empty unit group)
+        [Unit] Create 1 Pylon for player 2 at 1000000092 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_real
+        [Custom] Call self-defined function gf_net_reset()
+
+FuncDef: net_en_first_signal
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_signal_decoy >= 1))
+
+FuncDef: net_en_second_signal
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_signal_relay >= 1))
+
+FuncDef: net_en_joined
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_rendezvous >= 1))
+
+FuncDef: net_en_induce
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_feint >= 1))
+
+FuncDef: net_en_exploit
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_observe >= 1))
+
+FuncDef: net_en_finish
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_strike >= 1))
+
+FuncDef: net_en_lose
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_fail_watch >= 1))
+
+FuncDef: net_en_rendezvous_sync
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return (((gv_plan_outcome == 0) And (gv_net_m_rendezvous_in_first_signal >= 1)) And (gv_net_m_rendezvous_in_second_signal >= 1))
+
+FuncDef: net_fire_first_signal
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_signal_decoy = (gv_net_m_signal_decoy - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_rendezvous_in_first_signal == false
+            Then:
+                [Variable] Set gv_net_seen_rendezvous_in_first_signal = true
+                [Variable] Set gv_net_m_rendezvous_in_first_signal = (gv_net_m_rendezvous_in_first_signal + 1)
+                [UI] Display (ActorMessage(first_signal: signal_decoy -> rendezvous.in.first_signal)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_second_signal
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_signal_relay = (gv_net_m_signal_relay - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_rendezvous_in_second_signal == false
+            Then:
+                [Variable] Set gv_net_seen_rendezvous_in_second_signal = true
+                [Variable] Set gv_net_m_rendezvous_in_second_signal = (gv_net_m_rendezvous_in_second_signal + 1)
+                [UI] Display (ActorMessage(second_signal: signal_relay -> rendezvous.in.second_signal)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_joined
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_rendezvous = (gv_net_m_rendezvous - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_feint == false
+            Then:
+                [Variable] Set gv_net_seen_feint = true
+                [Variable] Set gv_net_m_feint = (gv_net_m_feint + 1)
+                [UI] Display (ActorMessage(joined: rendezvous -> feint)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_induce
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_feint = (gv_net_m_feint - 1)
+        [Unit] Order all units in gv_defenders to (((move, 0)) targeting 1000000077) (Replace Existing Orders)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_observe == false
+            Then:
+                [Variable] Set gv_net_seen_observe = true
+                [Variable] Set gv_net_m_observe = (gv_net_m_observe + 1)
+                [UI] Display (ActorMessage(induce: feint -> observe)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_exploit
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_observe = (gv_net_m_observe - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_strike == false
+            Then:
+                [Variable] Set gv_net_seen_strike = true
+                [Variable] Set gv_net_m_strike = (gv_net_m_strike + 1)
+                [UI] Display (ActorMessage(exploit: observe -> strike)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_finish
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_strike = (gv_net_m_strike - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_win == false
+            Then:
+                [Variable] Set gv_net_seen_win = true
+                [Variable] Set gv_net_m_win = (gv_net_m_win + 1)
+                [Variable] Set gv_plan_outcome = 1
+                [Variable] Set gv_net_m_signal_decoy = 0
+                [Variable] Set gv_net_m_signal_relay = 0
+                [Variable] Set gv_net_m_rendezvous = 0
+                [Variable] Set gv_net_m_feint = 0
+                [Variable] Set gv_net_m_observe = 0
+                [Variable] Set gv_net_m_strike = 0
+                [Variable] Set gv_net_m_fail_watch = 0
+                [Variable] Set gv_net_m_loss = 0
+                [Variable] Set gv_net_m_rendezvous_in_first_signal = 0
+                [Variable] Set gv_net_m_rendezvous_in_second_signal = 0
+                [UI] Display (ActorMessage(finish: strike -> win)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_lose
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_fail_watch = (gv_net_m_fail_watch - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_loss == false
+            Then:
+                [Variable] Set gv_net_seen_loss = true
+                [Variable] Set gv_net_m_loss = (gv_net_m_loss + 1)
+                [Variable] Set gv_plan_outcome = 2
+                [Variable] Set gv_net_m_signal_decoy = 0
+                [Variable] Set gv_net_m_signal_relay = 0
+                [Variable] Set gv_net_m_rendezvous = 0
+                [Variable] Set gv_net_m_feint = 0
+                [Variable] Set gv_net_m_observe = 0
+                [Variable] Set gv_net_m_strike = 0
+                [Variable] Set gv_net_m_win = 0
+                [Variable] Set gv_net_m_fail_watch = 0
+                [Variable] Set gv_net_m_rendezvous_in_first_signal = 0
+                [Variable] Set gv_net_m_rendezvous_in_second_signal = 0
+                [UI] Display (ActorMessage(lose: fail_watch -> loss)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_rendezvous_sync
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_rendezvous_in_first_signal = (gv_net_m_rendezvous_in_first_signal - 1)
+        [Variable] Set gv_net_m_rendezvous_in_second_signal = (gv_net_m_rendezvous_in_second_signal - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_rendezvous == false
+            Then:
+                [Variable] Set gv_net_seen_rendezvous = true
+                [Variable] Set gv_net_m_rendezvous = (gv_net_m_rendezvous + 1)
+                [UI] Display (ActorMessage(rendezvous.sync: rendezvous.in.first_signal, rendezvous.in.second_signal -> rendezvous)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_settle
+    Return Type: void
+    Parameters:
+    Local Variables:
+        lv_steps = 0 <int>
+    Actions:
+        [General] While (Conditions) are true, do (Actions)
+            Conditions:
+                [Logic] lv_steps < 10000
+            Actions:
+                [Variable] Modify lv_steps: + 1
+                [General] If (Conditions) then do (Actions) else do (Actions)
+                    If:
+                        [Logic] Call self-defined function gf_net_en_rendezvous_sync() == true
+                    Then:
+                        [Custom] Call self-defined function gf_net_fire_rendezvous_sync()
+                        [General] Continue
+                    Else:
+                [General] Break
+
+FuncDef: net_reset
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_plan_outcome = 0
+        [Variable] Set gv_net_m_signal_decoy = 1
+        [Variable] Set gv_net_seen_signal_decoy = true
+        [UI] Display (ActorMessage(start: signal_decoy)) for (All players) to Debug area
+        [Variable] Set gv_net_m_signal_relay = 1
+        [Variable] Set gv_net_seen_signal_relay = true
+        [UI] Display (ActorMessage(start: signal_relay)) for (All players) to Debug area
+        [Variable] Set gv_net_m_rendezvous = 0
+        [Variable] Set gv_net_seen_rendezvous = false
+        [Variable] Set gv_net_m_feint = 0
+        [Variable] Set gv_net_seen_feint = false
+        [Variable] Set gv_net_m_observe = 0
+        [Variable] Set gv_net_seen_observe = false
+        [Variable] Set gv_net_m_strike = 0
+        [Variable] Set gv_net_seen_strike = false
+        [Variable] Set gv_net_m_win = 0
+        [Variable] Set gv_net_seen_win = false
+        [Variable] Set gv_net_m_fail_watch = 1
+        [Variable] Set gv_net_seen_fail_watch = true
+        [UI] Display (ActorMessage(start: fail_watch)) for (All players) to Debug area
+        [Variable] Set gv_net_m_loss = 0
+        [Variable] Set gv_net_seen_loss = false
+        [Variable] Set gv_net_m_rendezvous_in_first_signal = 0
+        [Variable] Set gv_net_seen_rendezvous_in_first_signal = false
+        [Variable] Set gv_net_m_rendezvous_in_second_signal = 0
+        [Variable] Set gv_net_seen_rendezvous_in_second_signal = false

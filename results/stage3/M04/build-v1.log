@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/tools/build_map.py", line 51, in main
+    command("coordinates", [strat, "mapinfo", str(base), "--check", str(snapshot), "-o", str(out / "terrain-check.txt")])
+  File "/home/dyt/RL_hw/tools/build_map.py", line 46, in command
+    raise RuntimeError(f"{label} exited {run.returncode}; see retained output")
+RuntimeError: coordinates exited 1; see retained output
+
+{"status": "failed", "output": "/home/dyt/RL_hw/results/stage3/M04/build-v1", "error": "RuntimeError: coordinates exited 1; see retained output"}

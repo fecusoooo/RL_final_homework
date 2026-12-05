@@ -7,12 +7,13 @@
     "The raw proposal passed dual parsing, strict validation, bound Feint witnesses, routes, compilation and packing, but the plan tracker reported no transition firing and the real scripted episode timed out at 600 steps with all defenders still in coverage."
   ],
   "accepted_component": "count(defenders) == 6",
-  "human_correction": "Remove the post-relocation count_in condition from induce; keep it only in the later exposed/exploit condition.",
+  "coding_assistant_correction": "Remove the post-relocation count_in condition from induce; keep it only in the later exposed/exploit condition.",
   "corrected_guard": "alive(main) and count(defenders) == 6",
   "scope": "Local LLM-assisted guard refinement, not autonomous generation of the complete map and not evidence of learning gains.",
-  "verification_status": "Raw candidate: static PASS, real SC2 timeout. Human-corrected M01/M05 v02: static builds PASS, plan 3/3 success and direct main-only attack 0/3 success on each map.",
+  "verification_status": "Raw candidate: static PASS, real SC2 timeout. Coding-assistant-corrected M01/M05 v02: static builds PASS, plan 3/3 success and direct main-only attack 0/3 success on each map.",
   "raw_build": "results/stage3/llm/M01/raw_build/build.json",
   "raw_runtime": "results/stage3/llm/M01/raw_plan/summary.json",
   "raw_runtime_observations": {"outcome": "timeout", "steps": 600, "reward": 0.0, "estimated_transitions_fired": [], "defenders_alive": 6, "real_target_alive": true},
-  "corrected_runtime_evidence": ["results/stage3/M01/plan_v02/summary.json", "results/stage3/M01/direct_v02/summary.json", "results/stage3/M05/plan_v02/summary.json", "results/stage3/M05/direct_v02/summary.json"]
+  "corrected_runtime_evidence": ["results/stage3/M01/plan_v02/summary.json", "results/stage3/M01/direct_v02/summary.json", "results/stage3/M05/plan_v02/summary.json", "results/stage3/M05/direct_v02/summary.json"],
+  "review_actor": "Main AI coding assistant, not a human user's line-by-line review; original prompts/logs retain their contemporaneous wording."
 }

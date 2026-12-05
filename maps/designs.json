@@ -3,6 +3,7 @@
   "status": "mechanism and evaluation contract frozen before first original-map runtime; geometry may be corrected with retained failed versions",
   "theme": "Feint / 声东击西",
   "originality": "Independently authored task logic and bindings on provided terrain assets; no claim to original terrain or new RL algorithms. No reference-student map, source, result or layout is reused.",
+  "authorship": "Scenario design, code and engineering review were performed by the AI coding assistant and delegated coding tasks under the user's goals and authorization. The user did not perform line-by-line human review. Local Qwen generation is separately recorded; raw historical prompts/logs are not rewritten.",
   "common_interface": {
     "world_declaration_order": ["decoy", "relay", "main", "defenders", "fake", "real", "feint_zone", "rally_zone", "escape_zone", "defense_zone"],
     "allied_forces": {"decoy": {"unit": "Medivac", "count": 1}, "relay": {"unit": "Medivac", "count": 1}, "main": {"unit": "Marine", "count": 4}},

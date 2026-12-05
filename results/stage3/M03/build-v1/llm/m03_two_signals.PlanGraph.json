@@ -1,0 +1,410 @@
+{
+  "name": "TwoSignalPowerRaid",
+  "places": [
+    {
+      "id": "signal_decoy",
+      "kind": "phase",
+      "origin": "signal_decoy",
+      "label": "Record the western aircraft arrival independently",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "signal_relay",
+      "kind": "phase",
+      "origin": "signal_relay",
+      "label": "Record the northern aircraft arrival even when it arrives first",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "rendezvous",
+      "kind": "join",
+      "origin": "rendezvous",
+      "label": "join all",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "feint",
+      "kind": "phase",
+      "origin": "feint",
+      "label": "Only the joined signals release the final credible feint",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "observe",
+      "kind": "phase",
+      "origin": "observe",
+      "label": "Withdraw west while all six guards leave the northeastern coverage",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "strike",
+      "kind": "phase",
+      "origin": "strike",
+      "label": "Attack the physical power node from the eastern lane",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "win",
+      "kind": "phase",
+      "origin": "win",
+      "label": "Confirm physical destruction",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "fail_watch",
+      "kind": "phase",
+      "origin": "fail_watch",
+      "label": "Watch physical loss independently",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "loss",
+      "kind": "phase",
+      "origin": "loss",
+      "label": "Record physical defeat",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "failure",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "rendezvous.in.first_signal",
+      "kind": "join_input",
+      "origin": "rendezvous",
+      "label": "first_signal arrived at rendezvous",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "rendezvous.in.second_signal",
+      "kind": "join_input",
+      "origin": "rendezvous",
+      "label": "second_signal arrived at rendezvous",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "first_signal",
+      "origin": "first_signal",
+      "dispatch": "event",
+      "label": "on enter(decoy, rally_zone)\nwhen alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "second_signal",
+      "origin": "second_signal",
+      "dispatch": "event",
+      "label": "on enter(relay, escape_zone)\nwhen alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "joined",
+      "origin": "joined",
+      "dispatch": "polled",
+      "label": "when alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "induce",
+      "origin": "induce",
+      "dispatch": "event",
+      "label": "on enter(decoy, feint_zone)\nwhen alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "exploit",
+      "origin": "exploit",
+      "dispatch": "polled",
+      "label": "when (exposed and alive(main))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "finish",
+      "origin": "finish",
+      "dispatch": "polled",
+      "label": "when (destroyed(real) and not (not (alive(main))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "lose",
+      "origin": "lose",
+      "dispatch": "polled",
+      "label": "when not (alive(main))\np=0",
+      "priority": 0,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "rendezvous.sync",
+      "origin": null,
+      "dispatch": "immediate",
+      "label": "join rendezvous all",
+      "priority": -1,
+      "silent": true,
+      "lowering_kind": "immediate",
+      "error_message": "join rendezvous all",
+      "dead": false,
+      "warnings": []
+    }
+  ],
+  "arcs": [
+    {
+      "place": "signal_decoy",
+      "transition": "first_signal",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "rendezvous.in.first_signal",
+      "transition": "first_signal",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "signal_relay",
+      "transition": "second_signal",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "rendezvous.in.second_signal",
+      "transition": "second_signal",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "rendezvous",
+      "transition": "joined",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint",
+      "transition": "joined",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint",
+      "transition": "induce",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "observe",
+      "transition": "induce",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "observe",
+      "transition": "exploit",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "exploit",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "finish",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "win",
+      "transition": "finish",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "fail_watch",
+      "transition": "lose",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "loss",
+      "transition": "lose",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "rendezvous.in.first_signal",
+      "transition": "rendezvous.sync",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "rendezvous.in.second_signal",
+      "transition": "rendezvous.sync",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "rendezvous",
+      "transition": "rendezvous.sync",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    }
+  ],
+  "lowering_ok": true,
+  "lowering_error": "",
+  "analysis": {
+    "net": {
+      "places": 11,
+      "transitions": 8,
+      "arcs": 17,
+      "silent": 1,
+      "dispatch": {
+        "event": 3,
+        "polled": 4,
+        "immediate": 1
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 16,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "signal_decoy": 1,
+      "signal_relay": 1,
+      "rendezvous": 1,
+      "feint": 1,
+      "observe": 1,
+      "strike": 1,
+      "win": 1,
+      "rendezvous.in.first_signal": 1,
+      "rendezvous.in.second_signal": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "diagnostics": []
+}

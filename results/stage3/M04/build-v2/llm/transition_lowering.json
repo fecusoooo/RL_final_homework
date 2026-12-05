@@ -1,0 +1,30 @@
+{
+  "induce": {
+    "kind": "event",
+    "trigger": "gt_induce"
+  },
+  "again": {
+    "kind": "event",
+    "trigger": "gt_evt_enter_again"
+  },
+  "exhausted": {
+    "kind": "event",
+    "trigger": "gt_evt_enter_again"
+  },
+  "lose": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "begin": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "exploit": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "finish": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  }
+}

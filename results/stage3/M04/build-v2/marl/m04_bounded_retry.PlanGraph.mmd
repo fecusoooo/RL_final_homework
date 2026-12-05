@@ -1,0 +1,42 @@
+flowchart LR
+  start((" ")):::startKind
+  start --> n_prepare
+  start --> n_wait_strike
+  start --> n_fail_watch
+  n_budget[("budget: Remaining physical feint entries [3/3]")]
+  n_signals[("signals: Completed credible feints [0/3]")]
+  n_prepare["prepare: Hold the original defense exactly once before the repeatable"]
+  n_feint["feint: Fly into the stimulus region for one budgeted feint"]
+  n_return_leg["return_leg: Leave the stimulus region and return north before another en"]
+  n_spent["spent: No credits remain; keep the decoy safely north"]
+  class n_spent warnNode
+  n_wait_strike["wait_strike: Wait for two signals and physical clearance"]
+  n_strike["strike: Destroy the physical node after the weighted read gate opens"]
+  n_win(["win: Confirm physical destruction"])
+  n_fail_watch["fail_watch: Watch physical loss independently"]
+  n_loss[/"loss: Record physical defeat"/]
+  n_prepare -->|"begin<br/>when alive(main)<br/>p=10<br/>[periodic poll]"| n_feint
+  n_t_induce[["induce<br/>on enter(decoy, feint_zone)<br/>when (alive(main) and (count(defenders) == 6))<br/>p=10<br/>[event trigger]"]]
+  n_feint --> n_t_induce
+  n_budget --> n_t_induce
+  n_t_induce --> n_return_leg
+  n_t_induce --> n_signals
+  n_t_again[["again<br/>on enter(decoy, rally_zone)<br/>when alive(main)<br/>p=10<br/>[event trigger]"]]
+  n_return_leg --> n_t_again
+  n_budget -.-> n_t_again
+  n_t_again --> n_feint
+  n_t_exhausted[["exhausted<br/>on enter(decoy, rally_zone)<br/>when alive(main)<br/>p=20<br/>[event trigger]"]]
+  n_return_leg --> n_t_exhausted
+  n_budget --o n_t_exhausted
+  n_t_exhausted --> n_spent
+  n_t_exploit[["exploit<br/>when (exposed and alive(main))<br/>p=10<br/>[periodic poll]"]]
+  n_wait_strike --> n_t_exploit
+  n_signals -.-> n_t_exploit
+  n_t_exploit --> n_strike
+  n_strike -->|"finish<br/>when (destroyed(real) and not (not (alive(main))))<br/>p=10<br/>[periodic poll]"| n_win
+  n_fail_watch -->|"lose<br/>when not (alive(main))<br/>p=0<br/>[periodic poll]"| n_loss
+  linkStyle 3 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 17 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 18 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  classDef startKind fill:#333,stroke:#333;
+  classDef warnNode stroke:#e65100,stroke-width:3px;

@@ -1,0 +1,60 @@
+{
+  "stage": 3,
+  "status": "passed",
+  "verified_at": "2026-12-05T12:48:07.065386+00:00",
+  "maps": 5,
+  "final_scripted_episodes": 30,
+  "final_replays_verified_by_hash": 30,
+  "all_final_builds_and_bound_patterns_pass": true,
+  "all_final_plan_runs": "3/3 success each",
+  "all_final_direct_runs": "0/3 success each",
+  "raw_intact_clearance_before_damage": true,
+  "shared_runtime_interface": {
+    "n_agents": 6,
+    "n_enemies": 8,
+    "n_regions": 4,
+    "n_actions": 21,
+    "obs_shape": 162,
+    "state_shape": 252,
+    "unit_families": [
+      "Medivac",
+      "Marine",
+      "Stalker",
+      "Nexus",
+      "Pylon"
+    ],
+    "action_names": [
+      "noop",
+      "stop",
+      "move_north",
+      "move_south",
+      "move_east",
+      "move_west",
+      "move_to:defense_zone",
+      "move_to:escape_zone",
+      "move_to:feint_zone",
+      "move_to:rally_zone",
+      "attack_force:defenders",
+      "attack_force:fake",
+      "attack_force:real",
+      "attack:enemy_0",
+      "attack:enemy_1",
+      "attack:enemy_2",
+      "attack:enemy_3",
+      "attack:enemy_4",
+      "attack:enemy_5",
+      "attack:enemy_6",
+      "attack:enemy_7"
+    ]
+  },
+  "M01_M05_phase_interface_matches": true,
+  "manifest": "maps/manifest.json",
+  "retained_warning": "M04 P016_NONTERMINAL_DEAD_END: spent is deliberate decoy parking, with independent strike/failure branches.",
+  "known_skips": [
+    "Optional plaxtony checker not installed.",
+    "Original-map LLM bundles exported but not all replayed through LLM-PySC2."
+  ],
+  "formal_rl_training_runs": 0,
+  "project_paid_API_calls": 0,
+  "next_action": "Save and stop. Stage 4 requires new user authorization."
+}

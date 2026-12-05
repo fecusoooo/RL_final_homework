@@ -1,0 +1,10 @@
+map wwjz_te.SC2Map (80 x 80)
+force      context             from -> to                  status  cells  ramps
+decoy      phase signal_decoy  spawn decoy -> rally_zone   air     9.0    -
+relay      phase signal_relay  spawn relay -> escape_zone  air     13.1   -
+decoy      phase feint         rally_zone -> feint_zone    air     9.5    -
+decoy      phase observe       feint_zone -> rally_zone    air     18.5   -
+main       phase strike        spawn main -> real          ok      17.5   R5
+defenders  transition induce   spawn defenders -> fake     ok      38.1   R2
+  /home/dyt/RL_hw/results/stage3/M03/build-v1/routes/m03_two_signals.routes.json
+  /home/dyt/RL_hw/results/stage3/M03/build-v1/routes/m03_two_signals.routes.svg

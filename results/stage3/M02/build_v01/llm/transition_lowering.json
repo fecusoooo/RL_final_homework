@@ -1,0 +1,26 @@
+{
+  "staged": {
+    "kind": "event",
+    "trigger": "gt_staged"
+  },
+  "induce": {
+    "kind": "event",
+    "trigger": "gt_induce"
+  },
+  "exploit": {
+    "kind": "event",
+    "trigger": "gt_exploit"
+  },
+  "lose": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "cleared": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "finish": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  }
+}

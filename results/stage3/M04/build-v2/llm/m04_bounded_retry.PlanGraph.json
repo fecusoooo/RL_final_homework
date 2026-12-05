@@ -1,0 +1,415 @@
+{
+  "name": "BoundedRetryPowerRaid",
+  "places": [
+    {
+      "id": "budget",
+      "kind": "resource",
+      "origin": "budget",
+      "label": "Remaining physical feint entries",
+      "tokens": 3,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "bound": 3,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "signals",
+      "kind": "resource",
+      "origin": "signals",
+      "label": "Completed credible feints",
+      "tokens": 0,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "bound": 3,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "prepare",
+      "kind": "phase",
+      "origin": "prepare",
+      "label": "Hold the original defense exactly once before the repeatable cycle",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "feint",
+      "kind": "phase",
+      "origin": "feint",
+      "label": "Fly into the stimulus region for one budgeted feint",
+      "tokens": 0,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "return_leg",
+      "kind": "phase",
+      "origin": "return_leg",
+      "label": "Leave the stimulus region and return north before another entry",
+      "tokens": 0,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "spent",
+      "kind": "phase",
+      "origin": "spent",
+      "label": "No credits remain; keep the decoy safely north",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": [
+        "[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'spent' has no outgoing transition"
+      ]
+    },
+    {
+      "id": "wait_strike",
+      "kind": "phase",
+      "origin": "wait_strike",
+      "label": "Wait for two signals and physical clearance",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "strike",
+      "kind": "phase",
+      "origin": "strike",
+      "label": "Destroy the physical node after the weighted read gate opens",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "win",
+      "kind": "phase",
+      "origin": "win",
+      "label": "Confirm physical destruction",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "fail_watch",
+      "kind": "phase",
+      "origin": "fail_watch",
+      "label": "Watch physical loss independently",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "loss",
+      "kind": "phase",
+      "origin": "loss",
+      "label": "Record physical defeat",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "failure",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "begin",
+      "origin": "begin",
+      "dispatch": "polled",
+      "label": "when alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "induce",
+      "origin": "induce",
+      "dispatch": "event",
+      "label": "on enter(decoy, feint_zone)\nwhen (alive(main) and (count(defenders) == 6))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "again",
+      "origin": "again",
+      "dispatch": "event",
+      "label": "on enter(decoy, rally_zone)\nwhen alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "exhausted",
+      "origin": "exhausted",
+      "dispatch": "event",
+      "label": "on enter(decoy, rally_zone)\nwhen alive(main)\np=20",
+      "priority": 20,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "exploit",
+      "origin": "exploit",
+      "dispatch": "polled",
+      "label": "when (exposed and alive(main))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "finish",
+      "origin": "finish",
+      "dispatch": "polled",
+      "label": "when (destroyed(real) and not (not (alive(main))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "lose",
+      "origin": "lose",
+      "dispatch": "polled",
+      "label": "when not (alive(main))\np=0",
+      "priority": 0,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    }
+  ],
+  "arcs": [
+    {
+      "place": "prepare",
+      "transition": "begin",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint",
+      "transition": "begin",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint",
+      "transition": "induce",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "budget",
+      "transition": "induce",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "return_leg",
+      "transition": "induce",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "signals",
+      "transition": "induce",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "return_leg",
+      "transition": "again",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "budget",
+      "transition": "again",
+      "direction": "in",
+      "weight": 1,
+      "kind": "read"
+    },
+    {
+      "place": "feint",
+      "transition": "again",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "return_leg",
+      "transition": "exhausted",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "budget",
+      "transition": "exhausted",
+      "direction": "in",
+      "weight": 1,
+      "kind": "inhibit"
+    },
+    {
+      "place": "spent",
+      "transition": "exhausted",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "wait_strike",
+      "transition": "exploit",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "signals",
+      "transition": "exploit",
+      "direction": "in",
+      "weight": 2,
+      "kind": "read"
+    },
+    {
+      "place": "strike",
+      "transition": "exploit",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "finish",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "win",
+      "transition": "finish",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "fail_watch",
+      "transition": "lose",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "loss",
+      "transition": "lose",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    }
+  ],
+  "lowering_ok": true,
+  "lowering_error": "",
+  "analysis": {
+    "net": {
+      "places": 11,
+      "transitions": 7,
+      "arcs": 19,
+      "silent": 0,
+      "dispatch": {
+        "polled": 4,
+        "event": 3
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 28,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "budget": 3,
+      "signals": 3,
+      "prepare": 1,
+      "feint": 1,
+      "return_leg": 1,
+      "spent": 1,
+      "wait_strike": 1,
+      "strike": 1,
+      "win": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "diagnostics": [
+    "[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'spent' has no outgoing transition"
+  ]
+}

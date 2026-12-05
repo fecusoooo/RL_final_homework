@@ -1,0 +1,10 @@
+map gmzz_te.SC2Map (80 x 80)
+force      context            from -> to                  status         cells  ramps
+main       phase stage        spawn main -> rally_zone    ok             16.1   -
+decoy      phase feint        spawn decoy -> feint_zone   air            26.7   -
+decoy      phase observe      feint_zone -> escape_zone   air            32.4   -
+main       phase bypass       rally_zone -> defense_zone  ok             8.5    -
+main       phase strike       defense_zone -> real        already_there  -      -
+defenders  transition induce  spawn defenders -> fake     ok             33.7   R4/R5
+  /home/dyt/RL_hw/results/stage3/M02/build_v01/routes/m02_choke_bypass.routes.json
+  /home/dyt/RL_hw/results/stage3/M02/build_v01/routes/m02_choke_bypass.routes.svg

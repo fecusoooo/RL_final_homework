@@ -1,0 +1,213 @@
+{
+  "run": "results/stage3/M04/direct-v2",
+  "engine": "sc2",
+  "policy": "direct",
+  "map_sha256": "4e3483d8d6661224fb3064e67d2940e75a58ab7dbb428a28cfda249990c28803",
+  "outcomes": {
+    "failure": 3
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "first_enter_events": {},
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "budget": {
+          "min": 0,
+          "max": 3
+        },
+        "signals": {
+          "min": 0,
+          "max": 0
+        },
+        "prepare": {
+          "min": 0,
+          "max": 0
+        },
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "return_leg": {
+          "min": 0,
+          "max": 0
+        },
+        "spent": {
+          "min": 0,
+          "max": 0
+        },
+        "wait_strike": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 0,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 24,
+          "transition": "lose"
+        }
+      ],
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        67.0,
+        26.0
+      ],
+      "outcome": "failure",
+      "hit_after_intact_clearance": false
+    },
+    {
+      "episode": 1,
+      "first_enter_events": {},
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "budget": {
+          "min": 0,
+          "max": 3
+        },
+        "signals": {
+          "min": 0,
+          "max": 0
+        },
+        "prepare": {
+          "min": 0,
+          "max": 0
+        },
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "return_leg": {
+          "min": 0,
+          "max": 0
+        },
+        "spent": {
+          "min": 0,
+          "max": 0
+        },
+        "wait_strike": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 0,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 25,
+          "transition": "lose"
+        }
+      ],
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        67.0,
+        26.0
+      ],
+      "outcome": "failure",
+      "hit_after_intact_clearance": false
+    },
+    {
+      "episode": 2,
+      "first_enter_events": {},
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "budget": {
+          "min": 0,
+          "max": 3
+        },
+        "signals": {
+          "min": 0,
+          "max": 0
+        },
+        "prepare": {
+          "min": 0,
+          "max": 0
+        },
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "return_leg": {
+          "min": 0,
+          "max": 0
+        },
+        "spent": {
+          "min": 0,
+          "max": 0
+        },
+        "wait_strike": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 0,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 24,
+          "transition": "lose"
+        }
+      ],
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        67.0,
+        26.0
+      ],
+      "outcome": "failure",
+      "hit_after_intact_clearance": false
+    }
+  ],
+  "boundary": "Raw sampled-state evidence for these scripted episodes; estimated markings are not game-internal values, and finite policy controls do not prove universal necessity."
+}

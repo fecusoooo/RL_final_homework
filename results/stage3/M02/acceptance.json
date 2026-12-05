@@ -1,0 +1,962 @@
+{
+  "schema_version": 1,
+  "map": "M02",
+  "status": "passed",
+  "scope": "G3 engineering playability and fixed-script counterfactual only",
+  "source": "maps/m02_choke_bypass.strat",
+  "source_sha256": "405e87302d341634ca6b5210387d270f5370b6acf7ae1930759b366096743159",
+  "design_card": "maps/M02.design.json",
+  "final_build": "results/stage3/M02/build_v02/build.json",
+  "final_spec": "results/stage3/M02/build_v02/marl/m02_choke_bypass.sc2te.json",
+  "llm_bundle": "results/stage3/M02/build_v02/llm/m02_choke_bypass.llm_pysc2.json",
+  "temporal_evidence": {
+    "analyzer": "tools/analyze_scene.py",
+    "plan": "results/stage3/M02/plan_v02/temporal-evidence.json",
+    "direct_artifact": "results/stage3/M02/direct_v02/temporal-evidence.json",
+    "plan_first_intact_clearance_steps": [47, 47, 47],
+    "plan_first_real_damage_steps": [65, 66, 66],
+    "plan_real_destroyed_steps": [99, 100, 99],
+    "plan_first_hit_guard_state_each_episode": {"alive": 6, "inside_coverage": 0, "main_alive": 4},
+    "direct": {"artifact": "results/stage3/M02/direct_v02/temporal-evidence.json", "clearance_observed": false, "target_damage_observed": false, "target_destruction_observed": false},
+    "boundary": "Raw sampled-state evidence; estimated transition markings are not internal game telemetry. No game rerun."
+  },
+  "build_status": "passed",
+  "pattern": {
+    "pattern": "Feint",
+    "checked": true,
+    "passed": true,
+    "witness_codes": [
+      "C101_FEINT_THREAT_TO_RELOCATION",
+      "C102_FEINT_RELOCATION_TO_WEAKENING",
+      "C103_FEINT_WEAKENING_TO_EXPLOIT"
+    ]
+  },
+  "sizes": {
+    "n_agents": 6,
+    "n_ally_assets": 0,
+    "n_enemies": 8
+  },
+  "protocol": {
+    "seed": 11,
+    "episodes_per_final_policy": 3,
+    "step_mul": 8,
+    "episode_limit": 600,
+    "oracle": false,
+    "gameover_marl": false,
+    "fog": false,
+    "terminal_policy": "first_wins",
+    "actual_game_version": "4.10.0.75689"
+  },
+  "attempts": [
+    {
+      "version": "v01",
+      "build_status": "passed",
+      "snapshot": "results/stage3/M02/build_v01/m02_choke_bypass.strat",
+      "build_command": "/bin/bash -c 'source env/activate-sc2.sh; python tools/build_map.py maps/m02_choke_bypass.strat --base-map work/repos/StratagemDSL-RL/assets/base_maps/gmzz_te.SC2Map --output results/stage3/M02/build_v01 --limit 600'",
+      "build_log": "results/stage3/M02/M02_build_v01.log",
+      "runs": [
+        {
+          "policy": "plan",
+          "status": "completed",
+          "outcomes": {
+            "success": 3
+          },
+          "command": [
+            "/home/dyt/RL_hw/.conda/sc2/bin/python",
+            "tools/run_scene.py",
+            "results/stage3/M02/build_v01/marl/m02_choke_bypass.sc2te.json",
+            "--output",
+            "results/stage3/M02/plan_v01",
+            "--policy",
+            "plan",
+            "--episodes",
+            "3",
+            "--seed",
+            "11"
+          ],
+          "summary": "results/stage3/M02/plan_v01/summary.json",
+          "steps": "results/stage3/M02/plan_v01/steps.jsonl",
+          "episodes_file": "results/stage3/M02/plan_v01/episodes.jsonl",
+          "log": "results/stage3/M02/M02_plan_v01.log",
+          "map_sha256": "ad77188c493768e7bcf673d83a2d8fa47d5319f50200f8f9973f6d4b9e66732a",
+          "spec_sha256": "9adea81f6827f0db85039db3a23a9973451d2306b2aa7fb1240e76eafb1c7a48",
+          "runner_sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+          "episodes": [
+            {
+              "episode": 0,
+              "outcome": "success",
+              "steps": 99,
+              "initial_game_loop": 0,
+              "final_game_loop": 792,
+              "reset_mode": "respawn",
+              "replay_sha256": "02b68347a9558b79d9d6612f81999a0aa8a875e03898abca1837523d7125263c",
+              "replay": "results/stage3/M02/plan_v01/replays/m02_choke_bypass_plan_ep0_2026-12-05-11-33-29.SC2Replay",
+              "final_main_alive": 4,
+              "final_defenders_alive": 6,
+              "final_real_alive": 0,
+              "estimated_transition_steps": {
+                "staged": 14,
+                "induce": 37,
+                "cleared": 47,
+                "exploit": 54
+              },
+              "raw_clearance": {
+                "step": 47,
+                "alive_guards": 6,
+                "radius": 18,
+                "minimum_guard_center_distance": 18.74320090361865,
+                "main_centroid": [
+                  59.8,
+                  30.3
+                ],
+                "guard_centroid": [
+                  37.8,
+                  46.1
+                ]
+              },
+              "main_minimum_health_across_episode": 45.0,
+              "ramp_raw_nearest": {
+                "R3_main": {
+                  "distance": 0.11519088700397048,
+                  "step": 57,
+                  "position": [
+                    57.412841796875,
+                    41.27685546875
+                  ]
+                },
+                "R4_guards": {
+                  "distance": 1.6643417031040562,
+                  "step": 45,
+                  "position": [
+                    40.0263671875,
+                    46.221923828125
+                  ]
+                },
+                "R5_guards": {
+                  "distance": 1.4334250011443868,
+                  "step": 57,
+                  "position": [
+                    25.40380859375,
+                    48.614501953125
+                  ]
+                }
+              },
+              "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+            },
+            {
+              "episode": 1,
+              "outcome": "success",
+              "steps": 100,
+              "initial_game_loop": 794,
+              "final_game_loop": 1594,
+              "reset_mode": "respawn",
+              "replay_sha256": "d92875cdfe6c73ed0a53fdbbddd5baef996d65ce2a83b16c333677154f4fe3b0",
+              "replay": "results/stage3/M02/plan_v01/replays/m02_choke_bypass_plan_ep1_2026-12-05-11-33-29.SC2Replay",
+              "final_main_alive": 4,
+              "final_defenders_alive": 6,
+              "final_real_alive": 0,
+              "estimated_transition_steps": {
+                "staged": 14,
+                "induce": 37,
+                "cleared": 47,
+                "exploit": 54
+              },
+              "raw_clearance": {
+                "step": 47,
+                "alive_guards": 6,
+                "radius": 18,
+                "minimum_guard_center_distance": 18.696750896385637,
+                "main_centroid": [
+                  59.9,
+                  30.3
+                ],
+                "guard_centroid": [
+                  37.8,
+                  46.1
+                ]
+              },
+              "main_minimum_health_across_episode": 45.0,
+              "ramp_raw_nearest": {
+                "R3_main": {
+                  "distance": 0.11750934401349186,
+                  "step": 57,
+                  "position": [
+                    57.400146484375,
+                    41.238525390625
+                  ]
+                },
+                "R4_guards": {
+                  "distance": 1.63665595978901,
+                  "step": 45,
+                  "position": [
+                    40.0390625,
+                    46.197265625
+                  ]
+                },
+                "R5_guards": {
+                  "distance": 2.080111870003931,
+                  "step": 56,
+                  "position": [
+                    25.705810546875,
+                    49.233154296875
+                  ]
+                }
+              },
+              "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+            },
+            {
+              "episode": 2,
+              "outcome": "success",
+              "steps": 99,
+              "initial_game_loop": 1596,
+              "final_game_loop": 2388,
+              "reset_mode": "respawn",
+              "replay_sha256": "762d776af330da200bbe4abd8cc31a5861ffbfb2b52f033c245bb1187af614e8",
+              "replay": "results/stage3/M02/plan_v01/replays/m02_choke_bypass_plan_ep2_2026-12-05-11-33-29.SC2Replay",
+              "final_main_alive": 4,
+              "final_defenders_alive": 6,
+              "final_real_alive": 0,
+              "estimated_transition_steps": {
+                "staged": 14,
+                "induce": 37,
+                "cleared": 47,
+                "exploit": 54
+              },
+              "raw_clearance": {
+                "step": 47,
+                "alive_guards": 6,
+                "radius": 18,
+                "minimum_guard_center_distance": 18.65642918288223,
+                "main_centroid": [
+                  59.9,
+                  30.3
+                ],
+                "guard_centroid": [
+                  37.8,
+                  46.1
+                ]
+              },
+              "main_minimum_health_across_episode": 45.0,
+              "ramp_raw_nearest": {
+                "R3_main": {
+                  "distance": 0.14527985400938645,
+                  "step": 59,
+                  "position": [
+                    57.35986328125,
+                    41.432373046875
+                  ]
+                },
+                "R4_guards": {
+                  "distance": 1.655093939036917,
+                  "step": 45,
+                  "position": [
+                    40.02880859375,
+                    46.212890625
+                  ]
+                },
+                "R5_guards": {
+                  "distance": 2.1981967222103727,
+                  "step": 57,
+                  "position": [
+                    25.749267578125,
+                    49.352783203125
+                  ]
+                }
+              },
+              "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+            }
+          ]
+        }
+      ],
+      "failures": "No build or planned-policy failure; direct-policy losses are fully reported as intended counterfactual outcomes.",
+      "superseded": "Shared reviewed guard refinement; direct not run on superseded source."
+    },
+    {
+      "version": "v02",
+      "build_status": "passed",
+      "snapshot": "results/stage3/M02/build_v02/m02_choke_bypass.strat",
+      "build_command": "/bin/bash -c 'source env/activate-sc2.sh; python tools/build_map.py maps/m02_choke_bypass.strat --base-map work/repos/StratagemDSL-RL/assets/base_maps/gmzz_te.SC2Map --output results/stage3/M02/build_v02 --limit 600'",
+      "build_log": "results/stage3/M02/M02_build_v02.log",
+      "runs": [
+        {
+          "policy": "plan",
+          "status": "completed",
+          "outcomes": {
+            "success": 3
+          },
+          "command": [
+            "/home/dyt/RL_hw/.conda/sc2/bin/python",
+            "tools/run_scene.py",
+            "results/stage3/M02/build_v02/marl/m02_choke_bypass.sc2te.json",
+            "--output",
+            "results/stage3/M02/plan_v02",
+            "--policy",
+            "plan",
+            "--episodes",
+            "3",
+            "--seed",
+            "11"
+          ],
+          "summary": "results/stage3/M02/plan_v02/summary.json",
+          "steps": "results/stage3/M02/plan_v02/steps.jsonl",
+          "episodes_file": "results/stage3/M02/plan_v02/episodes.jsonl",
+          "log": "results/stage3/M02/M02_plan_v02.log",
+          "map_sha256": "473d17db2769349945bcce0f68a3e7331b83752d7d008ca4972a6a70c33f3454",
+          "spec_sha256": "8b9ee2df696560f73932f0190a6b43e3f748079b205fa7be0a5a81f1220b842d",
+          "runner_sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+          "episodes": [
+            {
+              "episode": 0,
+              "outcome": "success",
+              "steps": 99,
+              "initial_game_loop": 0,
+              "final_game_loop": 792,
+              "reset_mode": "respawn",
+              "replay_sha256": "471431b2c38a3dc74396be784773e75cd031095962d6f3ba253a133534e3a38c",
+              "replay": "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep0_2026-12-05-11-40-35.SC2Replay",
+              "final_main_alive": 4,
+              "final_defenders_alive": 6,
+              "final_real_alive": 0,
+              "estimated_transition_steps": {
+                "staged": 14,
+                "induce": 37,
+                "cleared": 47,
+                "exploit": 54
+              },
+              "raw_clearance": {
+                "step": 47,
+                "alive_guards": 6,
+                "radius": 18,
+                "minimum_guard_center_distance": 18.74320090361865,
+                "main_centroid": [
+                  59.8,
+                  30.3
+                ],
+                "guard_centroid": [
+                  37.8,
+                  46.1
+                ]
+              },
+              "main_minimum_health_across_episode": 45.0,
+              "ramp_raw_nearest": {
+                "R3_main": {
+                  "distance": 0.11519088700397048,
+                  "step": 57,
+                  "position": [
+                    57.412841796875,
+                    41.27685546875
+                  ]
+                },
+                "R4_guards": {
+                  "distance": 1.6643417031040562,
+                  "step": 45,
+                  "position": [
+                    40.0263671875,
+                    46.221923828125
+                  ]
+                },
+                "R5_guards": {
+                  "distance": 1.4334250011443868,
+                  "step": 57,
+                  "position": [
+                    25.40380859375,
+                    48.614501953125
+                  ]
+                }
+              },
+              "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+            },
+            {
+              "episode": 1,
+              "outcome": "success",
+              "steps": 100,
+              "initial_game_loop": 794,
+              "final_game_loop": 1594,
+              "reset_mode": "respawn",
+              "replay_sha256": "9682255cc3512dc8362c4ee2570aafacfdc830c933cb39e6096d29f2ce8c7e98",
+              "replay": "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep1_2026-12-05-11-40-35.SC2Replay",
+              "final_main_alive": 4,
+              "final_defenders_alive": 6,
+              "final_real_alive": 0,
+              "estimated_transition_steps": {
+                "staged": 14,
+                "induce": 37,
+                "cleared": 47,
+                "exploit": 54
+              },
+              "raw_clearance": {
+                "step": 47,
+                "alive_guards": 6,
+                "radius": 18,
+                "minimum_guard_center_distance": 18.696750896385637,
+                "main_centroid": [
+                  59.9,
+                  30.3
+                ],
+                "guard_centroid": [
+                  37.8,
+                  46.1
+                ]
+              },
+              "main_minimum_health_across_episode": 45.0,
+              "ramp_raw_nearest": {
+                "R3_main": {
+                  "distance": 0.11750934401349186,
+                  "step": 57,
+                  "position": [
+                    57.400146484375,
+                    41.238525390625
+                  ]
+                },
+                "R4_guards": {
+                  "distance": 1.63665595978901,
+                  "step": 45,
+                  "position": [
+                    40.0390625,
+                    46.197265625
+                  ]
+                },
+                "R5_guards": {
+                  "distance": 2.080111870003931,
+                  "step": 56,
+                  "position": [
+                    25.705810546875,
+                    49.233154296875
+                  ]
+                }
+              },
+              "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+            },
+            {
+              "episode": 2,
+              "outcome": "success",
+              "steps": 99,
+              "initial_game_loop": 1596,
+              "final_game_loop": 2388,
+              "reset_mode": "respawn",
+              "replay_sha256": "2a2d2b49575ae469a337ac822a6135462fec718a4bd955dfd0dd3cd542236311",
+              "replay": "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep2_2026-12-05-11-40-35.SC2Replay",
+              "final_main_alive": 4,
+              "final_defenders_alive": 6,
+              "final_real_alive": 0,
+              "estimated_transition_steps": {
+                "staged": 14,
+                "induce": 37,
+                "cleared": 47,
+                "exploit": 54
+              },
+              "raw_clearance": {
+                "step": 47,
+                "alive_guards": 6,
+                "radius": 18,
+                "minimum_guard_center_distance": 18.65642918288223,
+                "main_centroid": [
+                  59.9,
+                  30.3
+                ],
+                "guard_centroid": [
+                  37.8,
+                  46.1
+                ]
+              },
+              "main_minimum_health_across_episode": 45.0,
+              "ramp_raw_nearest": {
+                "R3_main": {
+                  "distance": 0.14527985400938645,
+                  "step": 59,
+                  "position": [
+                    57.35986328125,
+                    41.432373046875
+                  ]
+                },
+                "R4_guards": {
+                  "distance": 1.655093939036917,
+                  "step": 45,
+                  "position": [
+                    40.02880859375,
+                    46.212890625
+                  ]
+                },
+                "R5_guards": {
+                  "distance": 2.1981967222103727,
+                  "step": 57,
+                  "position": [
+                    25.749267578125,
+                    49.352783203125
+                  ]
+                }
+              },
+              "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+            }
+          ]
+        },
+        {
+          "policy": "direct",
+          "status": "completed",
+          "outcomes": {
+            "failure": 3
+          },
+          "command": [
+            "/home/dyt/RL_hw/.conda/sc2/bin/python",
+            "tools/run_scene.py",
+            "results/stage3/M02/build_v02/marl/m02_choke_bypass.sc2te.json",
+            "--output",
+            "results/stage3/M02/direct_v02",
+            "--policy",
+            "direct",
+            "--target",
+            "real",
+            "--direct-force",
+            "main",
+            "--episodes",
+            "3",
+            "--seed",
+            "11"
+          ],
+          "summary": "results/stage3/M02/direct_v02/summary.json",
+          "steps": "results/stage3/M02/direct_v02/steps.jsonl",
+          "episodes_file": "results/stage3/M02/direct_v02/episodes.jsonl",
+          "log": "results/stage3/M02/M02_direct_v02.log",
+          "map_sha256": "473d17db2769349945bcce0f68a3e7331b83752d7d008ca4972a6a70c33f3454",
+          "spec_sha256": "8b9ee2df696560f73932f0190a6b43e3f748079b205fa7be0a5a81f1220b842d",
+          "runner_sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+          "episodes": [
+            {
+              "episode": 0,
+              "outcome": "failure",
+              "steps": 38,
+              "initial_game_loop": 0,
+              "final_game_loop": 304,
+              "reset_mode": "respawn",
+              "replay_sha256": "47031b12a98f2fbbda48826cc76941c3d6a484ee144800595626099717bcff76",
+              "replay": "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep0_2026-12-05-11-40-40.SC2Replay",
+              "final_main_alive": 0,
+              "final_defenders_alive": 6,
+              "final_real_alive": 1,
+              "estimated_transition_steps": {
+                "lose": 38
+              },
+              "real_final_health": 200.0,
+              "real_final_shield": 200.0,
+              "first_actions": [
+                1,
+                1,
+                12,
+                12,
+                12,
+                12
+              ],
+              "counterfactual": "Only four main Marines issue attack(real); both Medivacs stop. All Marines die, real remains undamaged."
+            },
+            {
+              "episode": 1,
+              "outcome": "failure",
+              "steps": 38,
+              "initial_game_loop": 306,
+              "final_game_loop": 610,
+              "reset_mode": "respawn",
+              "replay_sha256": "8b54348b97245353b157030c2ed5c56eca93d4f7dbb2eb6c847c5b5ecd03854c",
+              "replay": "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep1_2026-12-05-11-40-41.SC2Replay",
+              "final_main_alive": 0,
+              "final_defenders_alive": 6,
+              "final_real_alive": 1,
+              "estimated_transition_steps": {
+                "lose": 38
+              },
+              "real_final_health": 200.0,
+              "real_final_shield": 200.0,
+              "first_actions": [
+                1,
+                1,
+                12,
+                12,
+                12,
+                12
+              ],
+              "counterfactual": "Only four main Marines issue attack(real); both Medivacs stop. All Marines die, real remains undamaged."
+            },
+            {
+              "episode": 2,
+              "outcome": "failure",
+              "steps": 39,
+              "initial_game_loop": 612,
+              "final_game_loop": 924,
+              "reset_mode": "respawn",
+              "replay_sha256": "e9950b046f4d053d0e99219e3aca1c64cf3302d5f09e63679a60bbd03e116176",
+              "replay": "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep2_2026-12-05-11-40-41.SC2Replay",
+              "final_main_alive": 0,
+              "final_defenders_alive": 6,
+              "final_real_alive": 1,
+              "estimated_transition_steps": {
+                "lose": 39
+              },
+              "real_final_health": 200.0,
+              "real_final_shield": 200.0,
+              "first_actions": [
+                1,
+                1,
+                12,
+                12,
+                12,
+                12
+              ],
+              "counterfactual": "Only four main Marines issue attack(real); both Medivacs stop. All Marines die, real remains undamaged."
+            }
+          ]
+        }
+      ],
+      "failures": "No build or planned-policy failure; direct-policy losses are fully reported as intended counterfactual outcomes."
+    }
+  ],
+  "final_results": {
+    "plan": {
+      "policy": "plan",
+      "status": "completed",
+      "outcomes": {
+        "success": 3
+      },
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "tools/run_scene.py",
+        "results/stage3/M02/build_v02/marl/m02_choke_bypass.sc2te.json",
+        "--output",
+        "results/stage3/M02/plan_v02",
+        "--policy",
+        "plan",
+        "--episodes",
+        "3",
+        "--seed",
+        "11"
+      ],
+      "summary": "results/stage3/M02/plan_v02/summary.json",
+      "steps": "results/stage3/M02/plan_v02/steps.jsonl",
+      "episodes_file": "results/stage3/M02/plan_v02/episodes.jsonl",
+      "log": "results/stage3/M02/M02_plan_v02.log",
+      "map_sha256": "473d17db2769349945bcce0f68a3e7331b83752d7d008ca4972a6a70c33f3454",
+      "spec_sha256": "8b9ee2df696560f73932f0190a6b43e3f748079b205fa7be0a5a81f1220b842d",
+      "runner_sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+      "episodes": [
+        {
+          "episode": 0,
+          "outcome": "success",
+          "steps": 99,
+          "initial_game_loop": 0,
+          "final_game_loop": 792,
+          "reset_mode": "respawn",
+          "replay_sha256": "471431b2c38a3dc74396be784773e75cd031095962d6f3ba253a133534e3a38c",
+          "replay": "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep0_2026-12-05-11-40-35.SC2Replay",
+          "final_main_alive": 4,
+          "final_defenders_alive": 6,
+          "final_real_alive": 0,
+          "estimated_transition_steps": {
+            "staged": 14,
+            "induce": 37,
+            "cleared": 47,
+            "exploit": 54
+          },
+          "raw_clearance": {
+            "step": 47,
+            "alive_guards": 6,
+            "radius": 18,
+            "minimum_guard_center_distance": 18.74320090361865,
+            "main_centroid": [
+              59.8,
+              30.3
+            ],
+            "guard_centroid": [
+              37.8,
+              46.1
+            ]
+          },
+          "main_minimum_health_across_episode": 45.0,
+          "ramp_raw_nearest": {
+            "R3_main": {
+              "distance": 0.11519088700397048,
+              "step": 57,
+              "position": [
+                57.412841796875,
+                41.27685546875
+              ]
+            },
+            "R4_guards": {
+              "distance": 1.6643417031040562,
+              "step": 45,
+              "position": [
+                40.0263671875,
+                46.221923828125
+              ]
+            },
+            "R5_guards": {
+              "distance": 1.4334250011443868,
+              "step": 57,
+              "position": [
+                25.40380859375,
+                48.614501953125
+              ]
+            }
+          },
+          "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+        },
+        {
+          "episode": 1,
+          "outcome": "success",
+          "steps": 100,
+          "initial_game_loop": 794,
+          "final_game_loop": 1594,
+          "reset_mode": "respawn",
+          "replay_sha256": "9682255cc3512dc8362c4ee2570aafacfdc830c933cb39e6096d29f2ce8c7e98",
+          "replay": "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep1_2026-12-05-11-40-35.SC2Replay",
+          "final_main_alive": 4,
+          "final_defenders_alive": 6,
+          "final_real_alive": 0,
+          "estimated_transition_steps": {
+            "staged": 14,
+            "induce": 37,
+            "cleared": 47,
+            "exploit": 54
+          },
+          "raw_clearance": {
+            "step": 47,
+            "alive_guards": 6,
+            "radius": 18,
+            "minimum_guard_center_distance": 18.696750896385637,
+            "main_centroid": [
+              59.9,
+              30.3
+            ],
+            "guard_centroid": [
+              37.8,
+              46.1
+            ]
+          },
+          "main_minimum_health_across_episode": 45.0,
+          "ramp_raw_nearest": {
+            "R3_main": {
+              "distance": 0.11750934401349186,
+              "step": 57,
+              "position": [
+                57.400146484375,
+                41.238525390625
+              ]
+            },
+            "R4_guards": {
+              "distance": 1.63665595978901,
+              "step": 45,
+              "position": [
+                40.0390625,
+                46.197265625
+              ]
+            },
+            "R5_guards": {
+              "distance": 2.080111870003931,
+              "step": 56,
+              "position": [
+                25.705810546875,
+                49.233154296875
+              ]
+            }
+          },
+          "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+        },
+        {
+          "episode": 2,
+          "outcome": "success",
+          "steps": 99,
+          "initial_game_loop": 1596,
+          "final_game_loop": 2388,
+          "reset_mode": "respawn",
+          "replay_sha256": "2a2d2b49575ae469a337ac822a6135462fec718a4bd955dfd0dd3cd542236311",
+          "replay": "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep2_2026-12-05-11-40-35.SC2Replay",
+          "final_main_alive": 4,
+          "final_defenders_alive": 6,
+          "final_real_alive": 0,
+          "estimated_transition_steps": {
+            "staged": 14,
+            "induce": 37,
+            "cleared": 47,
+            "exploit": 54
+          },
+          "raw_clearance": {
+            "step": 47,
+            "alive_guards": 6,
+            "radius": 18,
+            "minimum_guard_center_distance": 18.65642918288223,
+            "main_centroid": [
+              59.9,
+              30.3
+            ],
+            "guard_centroid": [
+              37.8,
+              46.1
+            ]
+          },
+          "main_minimum_health_across_episode": 45.0,
+          "ramp_raw_nearest": {
+            "R3_main": {
+              "distance": 0.14527985400938645,
+              "step": 59,
+              "position": [
+                57.35986328125,
+                41.432373046875
+              ]
+            },
+            "R4_guards": {
+              "distance": 1.655093939036917,
+              "step": 45,
+              "position": [
+                40.02880859375,
+                46.212890625
+              ]
+            },
+            "R5_guards": {
+              "distance": 2.1981967222103727,
+              "step": 57,
+              "position": [
+                25.749267578125,
+                49.352783203125
+              ]
+            }
+          },
+          "success_physical_evidence": "All four Marines survive at full health, all six guards survive at fake, real Pylon absent at terminal frame."
+        }
+      ]
+    },
+    "direct": {
+      "policy": "direct",
+      "status": "completed",
+      "outcomes": {
+        "failure": 3
+      },
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "tools/run_scene.py",
+        "results/stage3/M02/build_v02/marl/m02_choke_bypass.sc2te.json",
+        "--output",
+        "results/stage3/M02/direct_v02",
+        "--policy",
+        "direct",
+        "--target",
+        "real",
+        "--direct-force",
+        "main",
+        "--episodes",
+        "3",
+        "--seed",
+        "11"
+      ],
+      "summary": "results/stage3/M02/direct_v02/summary.json",
+      "steps": "results/stage3/M02/direct_v02/steps.jsonl",
+      "episodes_file": "results/stage3/M02/direct_v02/episodes.jsonl",
+      "log": "results/stage3/M02/M02_direct_v02.log",
+      "map_sha256": "473d17db2769349945bcce0f68a3e7331b83752d7d008ca4972a6a70c33f3454",
+      "spec_sha256": "8b9ee2df696560f73932f0190a6b43e3f748079b205fa7be0a5a81f1220b842d",
+      "runner_sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+      "episodes": [
+        {
+          "episode": 0,
+          "outcome": "failure",
+          "steps": 38,
+          "initial_game_loop": 0,
+          "final_game_loop": 304,
+          "reset_mode": "respawn",
+          "replay_sha256": "47031b12a98f2fbbda48826cc76941c3d6a484ee144800595626099717bcff76",
+          "replay": "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep0_2026-12-05-11-40-40.SC2Replay",
+          "final_main_alive": 0,
+          "final_defenders_alive": 6,
+          "final_real_alive": 1,
+          "estimated_transition_steps": {
+            "lose": 38
+          },
+          "real_final_health": 200.0,
+          "real_final_shield": 200.0,
+          "first_actions": [
+            1,
+            1,
+            12,
+            12,
+            12,
+            12
+          ],
+          "counterfactual": "Only four main Marines issue attack(real); both Medivacs stop. All Marines die, real remains undamaged."
+        },
+        {
+          "episode": 1,
+          "outcome": "failure",
+          "steps": 38,
+          "initial_game_loop": 306,
+          "final_game_loop": 610,
+          "reset_mode": "respawn",
+          "replay_sha256": "8b54348b97245353b157030c2ed5c56eca93d4f7dbb2eb6c847c5b5ecd03854c",
+          "replay": "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep1_2026-12-05-11-40-41.SC2Replay",
+          "final_main_alive": 0,
+          "final_defenders_alive": 6,
+          "final_real_alive": 1,
+          "estimated_transition_steps": {
+            "lose": 38
+          },
+          "real_final_health": 200.0,
+          "real_final_shield": 200.0,
+          "first_actions": [
+            1,
+            1,
+            12,
+            12,
+            12,
+            12
+          ],
+          "counterfactual": "Only four main Marines issue attack(real); both Medivacs stop. All Marines die, real remains undamaged."
+        },
+        {
+          "episode": 2,
+          "outcome": "failure",
+          "steps": 39,
+          "initial_game_loop": 612,
+          "final_game_loop": 924,
+          "reset_mode": "respawn",
+          "replay_sha256": "e9950b046f4d053d0e99219e3aca1c64cf3302d5f09e63679a60bbd03e116176",
+          "replay": "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep2_2026-12-05-11-40-41.SC2Replay",
+          "final_main_alive": 0,
+          "final_defenders_alive": 6,
+          "final_real_alive": 1,
+          "estimated_transition_steps": {
+            "lose": 39
+          },
+          "real_final_health": 200.0,
+          "real_final_shield": 200.0,
+          "first_actions": [
+            1,
+            1,
+            12,
+            12,
+            12,
+            12
+          ],
+          "counterfactual": "Only four main Marines issue attack(real); both Medivacs stop. All Marines die, real remains undamaged."
+        }
+      ]
+    }
+  },
+  "llm_assistance": {
+    "review": "results/stage3/llm/M01/review.json",
+    "accepted_assistant_corrected_component": "count(defenders) == 6 in induce; reviewed and corrected by the main coding assistant, not user line-by-line review",
+    "not_autonomous_whole_map_generation": true
+  },
+  "limitations": [
+    "Only one fixed seed and three respawn episodes per final script; no cross-seed or learned-policy claim.",
+    "estimated_plan_fired and marking are tracker estimates; raw SC2 positions, health, orders and asset destruction are the physical evidence.",
+    "A failed fixed direct-main policy is not an algorithm-independent proof that deception is necessary.",
+    "bypass enters the coverage boundary before R3; the subsequent strike continues across R3. Full decoy escape-zone arrival is not required and was not observed.",
+    "The observed Pylon center snaps from declared (55.5,55.5) to (56,56). Coverage measurements use the declared region center.",
+    "No training, real model call by this worker, eleven-question analysis, commit or push was performed."
+  ],
+  "acceptance_checks": {
+    "at_least_one_real_plan_win": true,
+    "plan_three_of_three": true,
+    "direct_zero_of_three": true,
+    "intact_guards_clear_before_approach": true,
+    "raw_R3_main_and_westward_guard_routes": true,
+    "common_6_agents_8_enemies": true,
+    "no_hidden_plan_win_predicate": true,
+    "all_attempts_retained": true
+  }
+}

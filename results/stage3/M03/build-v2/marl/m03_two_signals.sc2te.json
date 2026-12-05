@@ -1,0 +1,565 @@
+{
+  "format": "stratagemdsl.sc2te-scenario.v1",
+  "name": "TwoSignalPowerRaid",
+  "stem": "m03_two_signals",
+  "source": "/home/dyt/RL_hw/results/stage3/M03/build-v2/m03_two_signals.strat",
+  "strategy_source": "// Original M03: two different aircraft record independent arrivals before the final feint.\nstrategy TwoSignalPowerRaid {\n  world {\n    force decoy { side = ally; role = \"decoy\"; }\n    force relay { side = ally; role = \"reserve_scout\"; }\n    force main { side = ally; role = \"main_attack\"; }\n    force defenders { side = enemy; role = \"mobile_defense\"; }\n    asset fake { side = enemy; role = \"fake_target\"; }\n    asset real { side = enemy; role = \"real_target\"; }\n    region feint_zone { role = \"stimulus\"; }\n    region rally_zone { role = \"staging\"; }\n    region escape_zone { role = \"withdrawal\"; }\n    region defense_zone { role = \"coverage\"; }\n  }\n  intent {\n    pattern Feint {\n      decoy = decoy; fake_target = fake; defenders = defenders;\n      main_force = main; real_target = real;\n    }\n    primary destroyed(real);\n    success destroyed(real);\n    failure not alive(main);\n  }\n  semantics {\n    derive exposed = count(defenders) == 6 and count_in(defenders, defense_zone) == 0;\n  }\n  plan {\n    start [signal_decoy, signal_relay, fail_watch];\n    phase signal_decoy {\n      purpose \"Record the western aircraft arrival independently\";\n      actors [decoy, defenders]; focus [rally_zone];\n      do parallel { hold(defenders); move(decoy, rally_zone); }\n    }\n    phase signal_relay {\n      purpose \"Record the northern aircraft arrival even when it arrives first\";\n      actors [relay]; focus [escape_zone];\n      do { move(relay, escape_zone); }\n    }\n    join rendezvous all;\n    phase feint {\n      purpose \"Only the joined signals release the final credible feint\";\n      actors [decoy]; focus [fake];\n      do { move(decoy, feint_zone); }\n    }\n    phase observe {\n      purpose \"Withdraw west while all six guards leave the northeastern coverage\";\n      actors [decoy, relay]; focus [real];\n      do parallel { move(decoy, rally_zone); hold(relay); }\n    }\n    phase strike {\n      purpose \"Attack the physical power node from the eastern lane\";\n      actors [main]; focus [real];\n      do { attack(main, real); }\n    }\n    phase win { purpose \"Confirm physical destruction\"; terminal success; }\n    phase fail_watch { purpose \"Watch physical loss independently\"; }\n    phase loss { purpose \"Record physical defeat\"; terminal failure; }\n    transition first_signal: signal_decoy -> rendezvous {\n      on enter(decoy, rally_zone); when alive(main); priority 10;\n    }\n    transition second_signal: signal_relay -> rendezvous {\n      on enter(relay, escape_zone); when alive(main); priority 10;\n    }\n    transition joined: rendezvous -> feint { when alive(main); priority 10; }\n    transition induce: feint -> observe {\n      on enter(decoy, feint_zone); when alive(main) and count(defenders) == 6;\n      do { retarget(defenders, fake); } priority 10;\n    }\n    transition exploit: observe -> strike { when exposed and alive(main); priority 10; }\n    transition finish: strike -> win {\n      when destroyed(real) and not (not alive(main)); priority 10;\n    }\n    transition lose: fail_watch -> loss { when not alive(main); priority 0; }\n  }\n  binding sc2 {\n    decoy = unit_group(owner=1, unit_type=\"Medivac\", count=1, spawn=point_xy(20.5, 54.5));\n    relay = unit_group(owner=1, unit_type=\"Medivac\", count=1, spawn=point_xy(22.5, 56.5));\n    main = unit_group(owner=1, unit_type=\"Marine\", count=4, spawn=point_xy(72.5, 63.5));\n    defenders = unit_group(owner=2, unit_type=\"Stalker\", count=6, spawn=point_xy(53.5, 53.5));\n    fake = unit(owner=2, unit_type=\"Nexus\", at=point_xy(28.5, 22.5));\n    real = unit(owner=2, unit_type=\"Pylon\", at=point_xy(55.5, 56.5));\n    feint_zone = circle(center=point_xy(28.5, 22.5), radius=12);\n    rally_zone = circle(center=point_xy(20.5, 42.5), radius=3);\n    escape_zone = circle(center=point_xy(38.5, 58.5), radius=3);\n    defense_zone = circle(center=point_xy(55.5, 56.5), radius=22);\n    __setup__ = setup(terminal_policy=\"first_wins\", fog=false);\n  }\n}\n",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage3/M03/build-v2/marl/m03_two_signals.SC2Map",
+    "file": "m03_two_signals.SC2Map",
+    "base_map": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/wwjz_te.SC2Map",
+    "width": 80,
+    "height": 80,
+    "bounds": [
+      2,
+      0,
+      78,
+      68
+    ],
+    "gameover": false,
+    "oracle": false,
+    "sha256": "3f003f6bf5b661f0bbe5eba320ae8b71b36d158e1dda5e906d6b0712c0ffcd4e"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "T",
+    "enemy": "P",
+    "ally_name": "terran",
+    "enemy_name": "protoss"
+  },
+  "forces": [
+    {
+      "name": "decoy",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "decoy",
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Medivac"
+      ],
+      "spawn": [
+        20.5,
+        54.5
+      ],
+      "initial": true,
+      "controlled": true,
+      "air": true
+    },
+    {
+      "name": "relay",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "reserve_scout",
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Medivac"
+      ],
+      "spawn": [
+        22.5,
+        56.5
+      ],
+      "initial": true,
+      "controlled": true,
+      "air": true
+    },
+    {
+      "name": "main",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "unit_types": [
+        "Marine"
+      ],
+      "spawn": [
+        72.5,
+        63.5
+      ],
+      "initial": true,
+      "controlled": true,
+      "air": false
+    },
+    {
+      "name": "defenders",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "composition": [
+        [
+          "Stalker",
+          6
+        ]
+      ],
+      "count": 6,
+      "unit_types": [
+        "Stalker"
+      ],
+      "spawn": [
+        53.5,
+        53.5
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    },
+    {
+      "name": "fake",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "fake_target",
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Nexus"
+      ],
+      "spawn": [
+        28.5,
+        22.5
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    },
+    {
+      "name": "real",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "real_target",
+      "composition": [
+        [
+          "Pylon",
+          1
+        ]
+      ],
+      "count": 1,
+      "unit_types": [
+        "Pylon"
+      ],
+      "spawn": [
+        55.5,
+        56.5
+      ],
+      "initial": true,
+      "controlled": false,
+      "air": false
+    }
+  ],
+  "regions": [
+    {
+      "name": "defense_zone",
+      "role": "coverage",
+      "center": [
+        55.5,
+        56.5
+      ],
+      "radius": 22.0
+    },
+    {
+      "name": "escape_zone",
+      "role": "withdrawal",
+      "center": [
+        38.5,
+        58.5
+      ],
+      "radius": 3.0
+    },
+    {
+      "name": "feint_zone",
+      "role": "stimulus",
+      "center": [
+        28.5,
+        22.5
+      ],
+      "radius": 12.0
+    },
+    {
+      "name": "rally_zone",
+      "role": "staging",
+      "center": [
+        20.5,
+        42.5
+      ],
+      "radius": 3.0
+    }
+  ],
+  "intent": {
+    "pattern": "Feint",
+    "success": {
+      "kind": "call",
+      "name": "destroyed",
+      "args": [
+        {
+          "kind": "name",
+          "name": "real"
+        }
+      ]
+    },
+    "failure": {
+      "kind": "unary",
+      "op": "not",
+      "operand": {
+        "kind": "call",
+        "name": "alive",
+        "args": [
+          {
+            "kind": "name",
+            "name": "main"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "kind": "call",
+      "name": "destroyed",
+      "args": [
+        {
+          "kind": "name",
+          "name": "real"
+        }
+      ]
+    },
+    "secondary": null,
+    "text": {
+      "success": "destroyed(real)",
+      "failure": "not (alive(main))",
+      "primary": "destroyed(real)"
+    }
+  },
+  "derived": {
+    "exposed": {
+      "kind": "binary",
+      "op": "and",
+      "left": {
+        "kind": "binary",
+        "op": "==",
+        "left": {
+          "kind": "call",
+          "name": "count",
+          "args": [
+            {
+              "kind": "name",
+              "name": "defenders"
+            }
+          ]
+        },
+        "right": {
+          "kind": "number",
+          "value": 6.0
+        }
+      },
+      "right": {
+        "kind": "binary",
+        "op": "==",
+        "left": {
+          "kind": "call",
+          "name": "count_in",
+          "args": [
+            {
+              "kind": "name",
+              "name": "defenders"
+            },
+            {
+              "kind": "name",
+              "name": "defense_zone"
+            }
+          ]
+        },
+        "right": {
+          "kind": "number",
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "unit_stats": {
+    "Marine": {
+      "hp": 45,
+      "shield": 0,
+      "range_ground": 5,
+      "range_air": 5,
+      "sight": 9.0,
+      "speed": 3.15,
+      "radius": 0.375,
+      "air": false,
+      "structure": false,
+      "family": "Marine"
+    },
+    "Medivac": {
+      "hp": 150,
+      "shield": 0,
+      "range_ground": 0.0,
+      "range_air": 0.0,
+      "sight": 10.0,
+      "speed": 3.5,
+      "radius": 0.75,
+      "air": true,
+      "structure": false,
+      "family": "Medivac"
+    },
+    "Nexus": {
+      "hp": 1000,
+      "shield": 1000,
+      "range_ground": 0.0,
+      "range_air": 0.0,
+      "sight": 11,
+      "speed": 0.0,
+      "radius": 2.75,
+      "air": false,
+      "structure": true,
+      "family": "Nexus"
+    },
+    "Pylon": {
+      "hp": 200,
+      "shield": 200,
+      "range_ground": 0.0,
+      "range_air": 0.0,
+      "sight": 9.0,
+      "speed": 0.0,
+      "radius": 1.0,
+      "air": false,
+      "structure": true,
+      "family": "Pylon"
+    },
+    "Stalker": {
+      "hp": 80,
+      "shield": 80,
+      "range_ground": 6,
+      "range_air": 6,
+      "sight": 10,
+      "speed": 4.13,
+      "radius": 0.625,
+      "air": false,
+      "structure": false,
+      "family": "Stalker"
+    }
+  },
+  "plan": {
+    "start": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "phases": [
+      {
+        "id": "signal_decoy",
+        "purpose": "Record the western aircraft arrival independently",
+        "terminal": null,
+        "actors": [
+          "decoy",
+          "defenders"
+        ],
+        "ally_orders": [
+          "move(decoy, rally_zone)"
+        ],
+        "orders": [
+          "hold(defenders)",
+          "move(decoy, rally_zone)"
+        ]
+      },
+      {
+        "id": "signal_relay",
+        "purpose": "Record the northern aircraft arrival even when it arrives first",
+        "terminal": null,
+        "actors": [
+          "relay"
+        ],
+        "ally_orders": [
+          "move(relay, escape_zone)"
+        ],
+        "orders": [
+          "move(relay, escape_zone)"
+        ]
+      },
+      {
+        "id": "feint",
+        "purpose": "Only the joined signals release the final credible feint",
+        "terminal": null,
+        "actors": [
+          "decoy"
+        ],
+        "ally_orders": [
+          "move(decoy, feint_zone)"
+        ],
+        "orders": [
+          "move(decoy, feint_zone)"
+        ]
+      },
+      {
+        "id": "observe",
+        "purpose": "Withdraw west while all six guards leave the northeastern coverage",
+        "terminal": null,
+        "actors": [
+          "decoy",
+          "relay"
+        ],
+        "ally_orders": [
+          "move(decoy, rally_zone)",
+          "hold(relay)"
+        ],
+        "orders": [
+          "move(decoy, rally_zone)",
+          "hold(relay)"
+        ]
+      },
+      {
+        "id": "strike",
+        "purpose": "Attack the physical power node from the eastern lane",
+        "terminal": null,
+        "actors": [
+          "main"
+        ],
+        "ally_orders": [
+          "attack(main, real)"
+        ],
+        "orders": [
+          "attack(main, real)"
+        ]
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm physical destruction",
+        "terminal": "success",
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Watch physical loss independently",
+        "terminal": null,
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      },
+      {
+        "id": "loss",
+        "purpose": "Record physical defeat",
+        "terminal": "failure",
+        "actors": [],
+        "ally_orders": [],
+        "orders": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "first_signal",
+        "inputs": [
+          "signal_decoy"
+        ],
+        "outputs": [
+          "rendezvous"
+        ],
+        "event": "enter(decoy, rally_zone)",
+        "guard": "alive(main)"
+      },
+      {
+        "id": "second_signal",
+        "inputs": [
+          "signal_relay"
+        ],
+        "outputs": [
+          "rendezvous"
+        ],
+        "event": "enter(relay, escape_zone)",
+        "guard": "alive(main)"
+      },
+      {
+        "id": "joined",
+        "inputs": [
+          "rendezvous"
+        ],
+        "outputs": [
+          "feint"
+        ],
+        "event": null,
+        "guard": "alive(main)"
+      },
+      {
+        "id": "induce",
+        "inputs": [
+          "feint"
+        ],
+        "outputs": [
+          "observe"
+        ],
+        "event": "enter(decoy, feint_zone)",
+        "guard": "(alive(main) and (count(defenders) == 6))"
+      },
+      {
+        "id": "exploit",
+        "inputs": [
+          "observe"
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": null,
+        "guard": "(exposed and alive(main))"
+      },
+      {
+        "id": "finish",
+        "inputs": [
+          "strike"
+        ],
+        "outputs": [
+          "win"
+        ],
+        "event": null,
+        "guard": "(destroyed(real) and not (not (alive(main))))"
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          "fail_watch"
+        ],
+        "outputs": [
+          "loss"
+        ],
+        "event": null,
+        "guard": "not (alive(main))"
+      }
+    ]
+  },
+  "sizes": {
+    "n_agents": 6,
+    "n_ally_assets": 0,
+    "n_enemies": 8
+  },
+  "env": {
+    "limit": 600,
+    "step_mul": 8
+  },
+  "warnings": []
+}

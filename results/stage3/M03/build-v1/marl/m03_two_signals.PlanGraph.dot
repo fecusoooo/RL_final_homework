@@ -1,0 +1,25 @@
+digraph PlanGraph {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  "__start__" [shape=point];
+  "__start__" -> "signal_decoy";
+  "__start__" -> "signal_relay";
+  "__start__" -> "fail_watch";
+  "signal_decoy" [shape=box, label="signal_decoy\nRecord the western aircraft arrival independentl…"];
+  "signal_relay" [shape=box, label="signal_relay\nRecord the northern aircraft arrival even when i…"];
+  "rendezvous" [shape=diamond, label="rendezvous\njoin all"];
+  "feint" [shape=box, label="feint\nOnly the joined signals release the final credib…"];
+  "observe" [shape=box, label="observe\nWithdraw west while all six guards leave the nor…"];
+  "strike" [shape=box, label="strike\nAttack the physical power node from the eastern …"];
+  "win" [shape=box, peripheries=2, color="#2e7d32", label="win\nConfirm physical destruction"];
+  "fail_watch" [shape=box, label="fail_watch\nWatch physical loss independently"];
+  "loss" [shape=box, peripheries=2, color="#c62828", label="loss\nRecord physical defeat"];
+  "signal_decoy" -> "rendezvous" [label="first_signal\non enter(decoy, rally_zone)\nwhen alive(main)\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "signal_relay" -> "rendezvous" [label="second_signal\non enter(relay, escape_zone)\nwhen alive(main)\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "rendezvous" -> "feint" [label="joined\nwhen alive(main)\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "feint" -> "observe" [label="induce\non enter(decoy, feint_zone)\nwhen alive(main)\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "observe" -> "strike" [label="exploit\nwhen (exposed and alive(main))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "strike" -> "win" [label="finish\nwhen (destroyed(real) and not (not (alive(main))))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "fail_watch" -> "loss" [label="lose\nwhen not (alive(main))\np=0\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+}

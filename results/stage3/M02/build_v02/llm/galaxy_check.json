@@ -1,0 +1,7 @@
+{
+  "checker": "galaxycc",
+  "skipped": [
+    "plaxtony"
+  ],
+  "diagnostics": []
+}

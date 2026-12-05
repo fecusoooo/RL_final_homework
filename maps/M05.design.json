@@ -17,7 +17,7 @@
     {"version": "v01", "build": "results/stage3/M05/build_v01", "plan": "results/stage3/M05/plan_v01", "direct": "results/stage3/M05/direct_v01", "result": "plan 3/3 success; direct 0/3 success", "placement_observation": "Requested Pylon (22,60), observed actual (21,61); no unverified claim about engine-internal cause."},
     {"version": "v02", "change": "Align Pylon and coverage center with observed (21,61); use the same reviewed intact-defender induction guard as final M01.", "build": "results/stage3/M05/build_v02", "plan": "results/stage3/M05/plan_v02", "direct": "results/stage3/M05/direct_v02", "result": "plan 3/3 success; direct 0/3 success; actual initial Pylon remains exactly (21,61)."}
   ],
-  "llm_assistance": "Shared human-reviewed guard component from results/stage3/llm/M01/review.json; model did not independently author this layout.",
+  "llm_assistance": "Shared coding-assistant-reviewed guard component from results/stage3/llm/M01/review.json; the local model did not independently author this layout.",
   "mechanism_evidence": "results/stage3/M05/plan-evidence.json",
   "observed_sequence_first_episode_steps": {"decoy_entry": 10, "all_six_guards_outside_coverage": 25, "first_real_target_damage": 43, "real_target_destroyed": 76},
   "first_damage_state_all_final_plan_episodes": "Six defenders alive, zero inside coverage, four main Marines alive.",

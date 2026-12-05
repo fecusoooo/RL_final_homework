@@ -1,0 +1,308 @@
+{
+  "name": "ChokeBypassPowerRaid",
+  "places": [
+    {
+      "id": "stage",
+      "kind": "phase",
+      "origin": "stage",
+      "label": "Stage east across P1, remaining south of the guarded R3 choke",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "feint",
+      "kind": "phase",
+      "origin": "feint",
+      "label": "Signal at the northwest Nexus while the main force waits on high ground",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "observe",
+      "kind": "phase",
+      "origin": "observe",
+      "label": "Let all six guards descend R4 westward before releasing the southern approach",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "bypass",
+      "kind": "phase",
+      "origin": "bypass",
+      "label": "Approach through R3 on the eastern lane, away from the R4 withdrawal lane",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "strike",
+      "kind": "phase",
+      "origin": "strike",
+      "label": "Destroy the Pylon after entering its now vacant coverage from the south",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "win",
+      "kind": "phase",
+      "origin": "win",
+      "label": "Confirm physical objective destruction",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "fail_watch",
+      "kind": "phase",
+      "origin": "fail_watch",
+      "label": "Monitor loss of the strike force independently",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "loss",
+      "kind": "phase",
+      "origin": "loss",
+      "label": "Record strike-force defeat",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "failure",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "staged",
+      "origin": "staged",
+      "dispatch": "event",
+      "label": "on enter(main, rally_zone)\nwhen alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "induce",
+      "origin": "induce",
+      "dispatch": "event",
+      "label": "on enter(decoy, feint_zone)\nwhen alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "cleared",
+      "origin": "cleared",
+      "dispatch": "polled",
+      "label": "when (exposed and alive(main))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "exploit",
+      "origin": "exploit",
+      "dispatch": "event",
+      "label": "on enter(main, defense_zone)\nwhen alive(main)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "finish",
+      "origin": "finish",
+      "dispatch": "polled",
+      "label": "when (destroyed(real) and not (not (alive(main))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "lose",
+      "origin": "lose",
+      "dispatch": "polled",
+      "label": "when not (alive(main))\np=0",
+      "priority": 0,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    }
+  ],
+  "arcs": [
+    {
+      "place": "stage",
+      "transition": "staged",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint",
+      "transition": "staged",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint",
+      "transition": "induce",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "observe",
+      "transition": "induce",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "observe",
+      "transition": "cleared",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "bypass",
+      "transition": "cleared",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "bypass",
+      "transition": "exploit",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "exploit",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "finish",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "win",
+      "transition": "finish",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "fail_watch",
+      "transition": "lose",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "loss",
+      "transition": "lose",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    }
+  ],
+  "lowering_ok": true,
+  "lowering_error": "",
+  "analysis": {
+    "net": {
+      "places": 8,
+      "transitions": 6,
+      "arcs": 12,
+      "silent": 0,
+      "dispatch": {
+        "event": 3,
+        "polled": 3
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 12,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "stage": 1,
+      "feint": 1,
+      "observe": 1,
+      "bypass": 1,
+      "strike": 1,
+      "win": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "diagnostics": []
+}

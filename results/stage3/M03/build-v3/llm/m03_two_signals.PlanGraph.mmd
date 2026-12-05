@@ -1,0 +1,30 @@
+flowchart LR
+  start((" ")):::startKind
+  start --> n_signal_decoy
+  start --> n_signal_relay
+  start --> n_fail_watch
+  n_signal_decoy["signal_decoy: Record the western aircraft arrival independently"]
+  n_signal_relay["signal_relay: Record the northern aircraft arrival even when it arrives fi"]
+  n_rendezvous{"rendezvous: join all"}
+  n_feint["feint: Only the joined signals release the final credible feint"]
+  n_observe["observe: Withdraw west while all six guards leave the northeastern co"]
+  n_strike["strike: Attack the physical power node from the eastern lane"]
+  n_win(["win: Confirm physical destruction"])
+  n_fail_watch["fail_watch: Watch physical loss independently"]
+  n_loss[/"loss: Record physical defeat"/]
+  n_signal_decoy -->|"first_signal<br/>on enter(decoy, rally_zone)<br/>when alive(main)<br/>p=10<br/>[event trigger]"| n_rendezvous
+  n_signal_relay -->|"second_signal<br/>on enter(relay, escape_zone)<br/>when alive(main)<br/>p=10<br/>[event trigger]"| n_rendezvous
+  n_rendezvous -->|"joined<br/>when alive(main)<br/>p=10<br/>[periodic poll]"| n_feint
+  n_feint -->|"induce<br/>on enter(decoy, feint_zone)<br/>when (alive(main) and (count(defenders) == 6))<br/>p=10<br/>[event trigger]"| n_observe
+  n_observe -->|"exploit<br/>when (exposed and alive(main))<br/>p=10<br/>[periodic poll]"| n_strike
+  n_strike -->|"finish<br/>when (destroyed(real) and not (not (alive(main))))<br/>p=10<br/>[periodic poll]"| n_win
+  n_fail_watch -->|"lose<br/>when not (alive(main))<br/>p=0<br/>[periodic poll]"| n_loss
+  linkStyle 3 stroke:#000000,stroke-width:2px;
+  linkStyle 4 stroke:#000000,stroke-width:2px;
+  linkStyle 5 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 6 stroke:#000000,stroke-width:2px;
+  linkStyle 7 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 8 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 9 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  classDef startKind fill:#333,stroke:#333;
+  classDef warnNode stroke:#e65100,stroke-width:3px;

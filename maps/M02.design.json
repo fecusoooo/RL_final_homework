@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "M02",
+  "name": "Choke Bypass Power Raid / 隘口绕行",
+  "status": "final v02: real SC2 plan 3/3 success, direct main-only attack 0/3 success",
+  "source": "maps/m02_choke_bypass.strat",
+  "source_sha256": "405e87302d341634ca6b5210387d270f5370b6acf7ae1930759b366096743159",
+  "temporal_evidence": {
+    "plan": "results/stage3/M02/plan_v02/temporal-evidence.json",
+    "direct": "results/stage3/M02/direct_v02/temporal-evidence.json",
+    "plan_sequence_by_episode": [[47, 65, 99], [47, 66, 100], [47, 66, 99]],
+    "sequence_fields": ["first_intact_guard_clearance_step", "first_real_damage_step", "real_destroyed_step"],
+    "first_damage_guard_state_all_episodes": {"alive": 6, "inside_coverage": 0, "main_alive": 4},
+    "direct_observation": "No complete guard clearance, target damage or target destruction in any of the three direct episodes."
+  },
+  "base": {
+    "path": "work/repos/StratagemDSL-RL/assets/base_maps/gmzz_te.SC2Map",
+    "sha256": "dff62b63571d1a56d3d9127cb706f561aaed60c6f5ff69dc8ebb65778415a71e",
+    "terrain_analysis": "results/stage3/terrain/gmzz_te.txt",
+    "provenance": "Provided terrain asset, not original terrain; original force placement, objectives, phase sequence and bindings. No reference-student map or results reused."
+  },
+  "independent_design": [
+    "Unlike M01's immediate air feint, main first traverses the southeastern P1 high plateau to a safe eastern rally position. Arrival releases the feint; the air scout remains stopped until that observed event.",
+    "The two ground routes have different topological branches: main uses R3 (P1 to P2), whereas the defenders leave P2 west through R4 and continue toward the northwest P3 Nexus through R5.",
+    "A dedicated bypass phase advances main from its safe rally toward the coverage boundary only after every surviving defender has left. Entering that boundary starts strike; the actual R3 crossing occurs during the continued strike approach, not necessarily inside the short bypass phase.",
+    "Direct attack uses the same physical R3 access but reaches the defended Pylon approach before relocation, so the counterfactual isolates this fixed script's timing/diversion rather than claiming an impossible direct route."
+  ],
+  "layout": {
+    "main_spawn": [47.5, 20.5],
+    "safe_rally": {"center": [61.5, 31.5], "radius": 2.5, "basis": "P1 level-3 ground, south of R3 and initially outside radius-18 defense coverage."},
+    "defenders_spawn": [51.5, 52.5],
+    "real": {"type": "Pylon", "declared_center": [55.5, 55.5], "observed_center": [56.0, 56.0], "basis": "Interior P2 ground; SC2 snaps the structure to its valid grid. Default health and shields remain 200+200."},
+    "fake": {"type": "Nexus", "center": [19.5, 56.5], "basis": "Interior P3 ground with clearance for the 2.5-cell half footprint."},
+    "decoy_spawn": [26.5, 20.5],
+    "relay_spawn": [28.5, 22.5],
+    "feint_zone": {"center": [19.5, 56.5], "radius": 10},
+    "escape_zone": {"center": [14.5, 21.5], "radius": 3},
+    "defense_zone": {"center": [55.5, 55.5], "radius": 18},
+    "ramps": {"main_R3": [57.3, 41.3], "defender_R4": [40.7, 44.7], "defender_R5": [24.3, 47.7]},
+    "validation": "Coordinate validation, strict terrain routes, bound Feint witnesses and compilation pass in both build versions. Actual raw trajectories establish movement; static pattern passage alone is not treated as evidence of strategic success."
+  },
+  "observable_conditions": [
+    {"transition": "staged", "condition": "enter(main, rally_zone) and alive(main)", "effect": "Release the northwest air feint; main holds at the safe rally."},
+    {"transition": "induce", "condition": "enter(decoy, feint_zone) and alive(main) and count(defenders) == 6", "effect": "retarget(defenders, fake) occurs in this same transition; preserves C101 causal signal binding."},
+    {"transition": "cleared", "condition": "count(defenders) == 6 and count_in(defenders, defense_zone) == 0 and alive(main)", "effect": "Release the terrain-separated main approach, not before complete coverage clearance."},
+    {"transition": "exploit", "condition": "enter(main, defense_zone) and alive(main)", "effect": "Attack real; continue through R3 toward the Pylon."},
+    {"condition": "destroyed(real)", "effect": "Task success independently of plan adherence."},
+    {"condition": "not alive(main)", "effect": "Task failure independently of plan adherence."}
+  ],
+  "common_contract": "maps/designs.json: 2 allied Medivacs, 4 allied Marines, 6 enemy Stalkers, Nexus and Pylon; n_agents=6, n_enemies=8; exact common world declaration order and four regions; all five explicit Feint bindings; first_wins, fog=false, non-oracle MARL, gameover=false; separate gameover LLM bundle.",
+  "attempts": [
+    {
+      "version": "v01",
+      "snapshot": "results/stage3/M02/build_v01/m02_choke_bypass.strat",
+      "source_sha256": "80b4661b693807707d9ba94375cb2e51e257852e6dc024c89e0742d67233f756",
+      "change": "Initial independently authored geometry and stage/feint/observe/bypass/strike logic.",
+      "build": "results/stage3/M02/build_v01/build.json",
+      "build_result": "passed",
+      "plan": "results/stage3/M02/plan_v01/summary.json",
+      "plan_results": [{"episode": 0, "outcome": "success", "steps": 99}, {"episode": 1, "outcome": "success", "steps": 100}, {"episode": 2, "outcome": "success", "steps": 99}],
+      "direct": "Not run for superseded v01; final v02 has the required full 3+3 comparison.",
+      "failures": [],
+      "superseded_reason": "Apply shared assistant-corrected local-LLM guard refinement before final validation; geometry unchanged."
+    },
+    {
+      "version": "v02",
+      "snapshot": "results/stage3/M02/build_v02/m02_choke_bypass.strat",
+      "change": "Only induce guard adds count(defenders) == 6; no geometry, counts, health, success/failure, engine or runner changes.",
+      "build": "results/stage3/M02/build_v02/build.json",
+      "build_result": "passed",
+      "plan": "results/stage3/M02/plan_v02/summary.json",
+      "plan_results": [{"episode": 0, "outcome": "success", "steps": 99}, {"episode": 1, "outcome": "success", "steps": 100}, {"episode": 2, "outcome": "success", "steps": 99}],
+      "direct": "results/stage3/M02/direct_v02/summary.json",
+      "direct_results": [{"episode": 0, "outcome": "failure", "steps": 38}, {"episode": 1, "outcome": "failure", "steps": 38}, {"episode": 2, "outcome": "failure", "steps": 39}],
+      "failures": ["All three direct-policy episodes lose all four Marines with all six defenders alive and the Pylon undamaged; these are intended counterfactual outcomes, not omitted failed attempts."]
+    }
+  ],
+  "llm_assistance": {
+    "provenance": "results/stage3/llm/M01/review.json",
+    "accepted": "Shared local Qwen proposal component count(defenders) == 6 in induce, after main coding assistant review and correction; no user line-by-line review.",
+    "rejected": "The raw model's count_in(defenders, defense_zone) == 0 prerequisite was causally inverted and is not applied to induce. Parent retains the actual raw proposal and its failed real runtime evidence.",
+    "scope": "Local guard refinement only. No claim that a model independently generated this complete map. This worker performed no model call or training."
+  },
+  "final_artifacts": {
+    "build": "results/stage3/M02/build_v02/build.json",
+    "map": "results/stage3/M02/build_v02/marl/m02_choke_bypass.SC2Map",
+    "spec": "results/stage3/M02/build_v02/marl/m02_choke_bypass.sc2te.json",
+    "llm_bundle": "results/stage3/M02/build_v02/llm/m02_choke_bypass.llm_pysc2.json",
+    "acceptance": "results/stage3/M02/acceptance.json",
+    "plan_replays": "results/stage3/M02/plan_v02/replays/",
+    "direct_replays": "results/stage3/M02/direct_v02/replays/",
+    "raw_observations": ["results/stage3/M02/plan_v02/steps.jsonl", "results/stage3/M02/direct_v02/steps.jsonl"],
+    "position_images": ["results/stage3/M02/plan_v02/raw-start.png", "results/stage3/M02/plan_v02/raw-end.png", "results/stage3/M02/direct_v02/raw-start.png", "results/stage3/M02/direct_v02/raw-end.png"]
+  },
+  "limits": [
+    "Three respawn episodes at seed 11 per final policy under SC2 4.10.0.75689; not independent seed generalization or an RL result.",
+    "Plan marking and transition names in the runner are estimates, not internal Galaxy transition telemetry; raw unit positions, health, orders and destruction provide independent physical evidence.",
+    "The fixed direct-main policy fails, but this is not algorithm-independent necessity of deception. Other policies, longer budgets or different micro-management were not tested.",
+    "The decoy begins withdrawing but the runner stops its movement once observe exits; it remains safely alive short of the escape center. Full escape-zone arrival is not asserted or a success prerequisite.",
+    "Provided terrain, original task design; no reference modifications, model training, eleven-question stage, commits or pushes."
+  ]
+}

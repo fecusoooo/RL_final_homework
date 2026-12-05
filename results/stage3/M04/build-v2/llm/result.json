@@ -1,0 +1,65 @@
+{
+  "source": "/home/dyt/RL_hw/results/stage3/M04/build-v2/m04_bounded_retry.strat",
+  "until": "pack",
+  "ok": true,
+  "stages": {
+    "parse": "passed",
+    "check": "passed",
+    "lower": "passed",
+    "compile": "passed",
+    "pack": "passed"
+  },
+  "diagnostics": [
+    "[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'spent' has no outgoing transition"
+  ],
+  "notes": [
+    "agent-side action not emitted: attack",
+    "agent-side action not emitted: hold",
+    "agent-side action not emitted: move",
+    "event enter drives 2 transitions (again, exhausted); one dispatcher fires the enabled ones by rank",
+    "gameover: a terminal phase ends the game (GameOver victory/defeat)"
+  ],
+  "net": {
+    "places": 11,
+    "transitions": 7,
+    "arcs": 19,
+    "silent": 0,
+    "dispatch": {
+      "polled": 4,
+      "event": 3
+    },
+    "halting": true,
+    "states": 28,
+    "complete": true,
+    "dead_transitions": []
+  },
+  "galaxy_checker": "galaxycc",
+  "map": {
+    "status": "passed",
+    "backend": "stormlib",
+    "point_references": 0,
+    "added_objects": 8,
+    "preserved_members": 31,
+    "objects_preserved_exactly": false,
+    "replaced_members": [
+      "MapScript.galaxy",
+      "Triggers",
+      "Objects"
+    ],
+    "map_sha256": "b54a8084b016e25dc11d5a3cb6ec3b8f71132459904368d9f8fe1005ff3e698c",
+    "bytes": 81472
+  },
+  "routes": {
+    "legs": 5,
+    "status": {
+      "air": 3,
+      "ok": 2
+    },
+    "warnings": [],
+    "files": [
+      "m04_bounded_retry.routes.json",
+      "m04_bounded_retry.routes.svg",
+      "m04_bounded_retry.routes.png"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+map,version,plan_wins,plan_episodes,direct_wins,direct_episodes,net_states,warnings
+M01,build_v02,3,3,0,3,8,
+M02,build_v02,3,3,0,3,12,
+M03,build-v3,3,3,0,3,16,
+M04,build-v2,3,3,0,3,28,[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'spent' has no outgoing transition
+M05,build_v02,3,3,0,3,8,

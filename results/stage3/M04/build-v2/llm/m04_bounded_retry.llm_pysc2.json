@@ -1,0 +1,591 @@
+{
+  "format": "stratagemdsl.llm-pysc2-task.v1",
+  "strategy": "BoundedRetryPowerRaid",
+  "source": "/home/dyt/RL_hw/results/stage3/M04/build-v2/m04_bounded_retry.strat",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage3/M04/build-v2/llm/m04_bounded_retry.SC2Map",
+    "name": "m04_bounded_retry",
+    "base_map": "adcc_te.SC2Map",
+    "width": 96,
+    "height": 96,
+    "bounds": [
+      10,
+      8,
+      86,
+      76
+    ],
+    "gameover": true,
+    "oracle": false
+  },
+  "interface": {
+    "screen": 128,
+    "minimap": 64,
+    "camera_width": 24,
+    "raw_resolution": 96,
+    "minimap_scale": 0.666667,
+    "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "terran",
+    "enemy": "protoss"
+  },
+  "objective": {
+    "success": "destroyed(real)",
+    "failure": "not (alive(main))"
+  },
+  "forces": [
+    {
+      "name": "decoy",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "decoy",
+      "unit_types": [
+        "Medivac"
+      ],
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": true,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          18.5,
+          50.5
+        ],
+        "minimap": [
+          12,
+          30
+        ]
+      }
+    },
+    {
+      "name": "relay",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "reserve_scout",
+      "unit_types": [
+        "Medivac"
+      ],
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": true,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          20.5,
+          48.5
+        ],
+        "minimap": [
+          13,
+          31
+        ]
+      }
+    },
+    {
+      "name": "main",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "unit_types": [
+        "Marine"
+      ],
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          68.5,
+          47.5
+        ],
+        "minimap": [
+          45,
+          32
+        ]
+      }
+    },
+    {
+      "name": "defenders",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "unit_types": [
+        "Stalker"
+      ],
+      "composition": [
+        [
+          "Stalker",
+          6
+        ]
+      ],
+      "count": 6,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          63.5,
+          27.5
+        ],
+        "minimap": [
+          42,
+          45
+        ]
+      }
+    },
+    {
+      "name": "fake",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "fake_target",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          26.5,
+          42.5
+        ],
+        "minimap": [
+          17,
+          35
+        ]
+      }
+    },
+    {
+      "name": "real",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "real_target",
+      "unit_types": [
+        "Pylon"
+      ],
+      "composition": [
+        [
+          "Pylon",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          66.5,
+          25.5
+        ],
+        "minimap": [
+          44,
+          47
+        ]
+      }
+    }
+  ],
+  "regions": [
+    {
+      "name": "defense_zone",
+      "role": "coverage",
+      "world": [
+        66.5,
+        25.5
+      ],
+      "radius": 22.0,
+      "minimap": [
+        44,
+        47
+      ],
+      "minimap_radius": 14.7
+    },
+    {
+      "name": "escape_zone",
+      "role": "withdrawal",
+      "world": [
+        18.5,
+        52.5
+      ],
+      "radius": 3.0,
+      "minimap": [
+        12,
+        29
+      ],
+      "minimap_radius": 2.0
+    },
+    {
+      "name": "feint_zone",
+      "role": "stimulus",
+      "world": [
+        26.5,
+        42.5
+      ],
+      "radius": 10.0,
+      "minimap": [
+        17,
+        35
+      ],
+      "minimap_radius": 6.7
+    },
+    {
+      "name": "rally_zone",
+      "role": "staging",
+      "world": [
+        20.5,
+        60.5
+      ],
+      "radius": 3.0,
+      "minimap": [
+        13,
+        23
+      ],
+      "minimap_radius": 2.0
+    }
+  ],
+  "plan": {
+    "start": [
+      "prepare",
+      "wait_strike",
+      "fail_watch"
+    ],
+    "phases": [
+      {
+        "id": "prepare",
+        "purpose": "Hold the original defense exactly once before the repeatable cycle",
+        "actors": [
+          "defenders",
+          "relay"
+        ],
+        "terminal": null,
+        "orders": [
+          "hold(defenders)",
+          "hold(relay)"
+        ],
+        "ally_actors": [
+          "relay"
+        ]
+      },
+      {
+        "id": "feint",
+        "purpose": "Fly into the stimulus region for one budgeted feint",
+        "actors": [
+          "decoy"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(decoy, feint_zone)"
+        ],
+        "ally_actors": [
+          "decoy"
+        ]
+      },
+      {
+        "id": "return_leg",
+        "purpose": "Leave the stimulus region and return north before another entry",
+        "actors": [
+          "decoy"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(decoy, rally_zone)"
+        ],
+        "ally_actors": [
+          "decoy"
+        ]
+      },
+      {
+        "id": "spent",
+        "purpose": "No credits remain; keep the decoy safely north",
+        "actors": [
+          "decoy"
+        ],
+        "terminal": null,
+        "orders": [
+          "hold(decoy)"
+        ],
+        "ally_actors": [
+          "decoy"
+        ]
+      },
+      {
+        "id": "wait_strike",
+        "purpose": "Wait for two signals and physical clearance",
+        "actors": [],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "strike",
+        "purpose": "Destroy the physical node after the weighted read gate opens",
+        "actors": [
+          "main"
+        ],
+        "terminal": null,
+        "orders": [
+          "attack(main, real)"
+        ],
+        "ally_actors": [
+          "main"
+        ]
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm physical destruction",
+        "actors": [],
+        "terminal": "success",
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Watch physical loss independently",
+        "actors": [],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "loss",
+        "purpose": "Record physical defeat",
+        "actors": [],
+        "terminal": "failure",
+        "orders": [],
+        "ally_actors": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "begin",
+        "inputs": [
+          [
+            "prepare",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "feint"
+        ],
+        "event": null,
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "induce",
+        "inputs": [
+          [
+            "feint",
+            "normal"
+          ],
+          [
+            "budget",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "return_leg",
+          "signals"
+        ],
+        "event": "enter(decoy, feint_zone)",
+        "guard": "(alive(main) and (count(defenders) == 6))",
+        "actions": [
+          "retarget(defenders, fake)"
+        ]
+      },
+      {
+        "id": "again",
+        "inputs": [
+          [
+            "return_leg",
+            "normal"
+          ],
+          [
+            "budget",
+            "read"
+          ]
+        ],
+        "outputs": [
+          "feint"
+        ],
+        "event": "enter(decoy, rally_zone)",
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "exhausted",
+        "inputs": [
+          [
+            "return_leg",
+            "normal"
+          ],
+          [
+            "budget",
+            "inhibit"
+          ]
+        ],
+        "outputs": [
+          "spent"
+        ],
+        "event": "enter(decoy, rally_zone)",
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "exploit",
+        "inputs": [
+          [
+            "wait_strike",
+            "normal"
+          ],
+          [
+            "signals",
+            "read"
+          ]
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": null,
+        "guard": "(exposed and alive(main))",
+        "actions": []
+      },
+      {
+        "id": "finish",
+        "inputs": [
+          [
+            "strike",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "win"
+        ],
+        "event": null,
+        "guard": "(destroyed(real) and not (not (alive(main))))",
+        "actions": []
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          [
+            "fail_watch",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "loss"
+        ],
+        "event": null,
+        "guard": "not (alive(main))",
+        "actions": []
+      }
+    ],
+    "brief": "Start: prepare, wait_strike, fail_watch\n- phase prepare [defenders (enemy), relay (ally)]: Hold the original defense exactly once before the repeatable cycle Orders: hold(defenders); hold(relay).\n    then feint if alive(main)\n- phase feint [decoy (ally)]: Fly into the stimulus region for one budgeted feint Orders: move(decoy, feint_zone).\n    then return_leg, marks signals on enter(decoy, feint_zone) if (alive(main) and (count(defenders) == 6)) -- this makes: retarget(defenders, fake)\n- phase return_leg [decoy (ally)]: Leave the stimulus region and return north before another entry Orders: move(decoy, rally_zone).\n    then feint on enter(decoy, rally_zone) if alive(main) once budget is marked\n    then spent on enter(decoy, rally_zone) if alive(main)\n- phase spent [decoy (ally)]: No credits remain; keep the decoy safely north Orders: hold(decoy).\n- phase strike [main (ally)]: Destroy the physical node after the weighted read gate opens Orders: attack(main, real).\n    then win if (destroyed(real) and not (not (alive(main))))",
+    "force_plans": {
+      "decoy": [
+        {
+          "phase": "feint",
+          "purpose": "Fly into the stimulus region for one budgeted feint",
+          "order": "move(decoy, feint_zone)",
+          "action": "move",
+          "target": "feint_zone",
+          "starts": "after prepare when alive(main); or after return_leg on enter(decoy, rally_zone) when alive(main) once budget is marked",
+          "target_minimap": [
+            17,
+            35
+          ],
+          "target_world": [
+            26.5,
+            42.5
+          ]
+        },
+        {
+          "phase": "return_leg",
+          "purpose": "Leave the stimulus region and return north before another entry",
+          "order": "move(decoy, rally_zone)",
+          "action": "move",
+          "target": "rally_zone",
+          "starts": "after feint, budget on enter(decoy, feint_zone) when (alive(main) and (count(defenders) == 6))",
+          "target_minimap": [
+            13,
+            23
+          ],
+          "target_world": [
+            20.5,
+            60.5
+          ]
+        },
+        {
+          "phase": "spent",
+          "purpose": "No credits remain; keep the decoy safely north",
+          "order": "hold(decoy)",
+          "action": "hold",
+          "target": null,
+          "starts": "after return_leg on enter(decoy, rally_zone) when alive(main)"
+        }
+      ],
+      "relay": [
+        {
+          "phase": "prepare",
+          "purpose": "Hold the original defense exactly once before the repeatable cycle",
+          "order": "hold(relay)",
+          "action": "hold",
+          "target": null,
+          "starts": "at the start"
+        }
+      ],
+      "main": [
+        {
+          "phase": "strike",
+          "purpose": "Destroy the physical node after the weighted read gate opens",
+          "order": "attack(main, real)",
+          "action": "attack",
+          "target": "real",
+          "starts": "after wait_strike when (exposed and alive(main)) once signals is marked",
+          "target_minimap": [
+            44,
+            47
+          ],
+          "target_world": [
+            66.5,
+            25.5
+          ],
+          "target_is": "structure"
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "world": "Terrain of adcc_te.SC2Map (96 x 96 cells). Ground units change level only through ramps; higher level = higher ground (units below cannot see up without vision).\nPlateaus:\n  P1: level 3, x 47..60, y 29..42, ramps none (unreachable on foot)\n  P2: level 3, x 43..46, y 15..18, ramps none (unreachable on foot)\n  P3: level 2, x 11..80, y 8..54, ramps R1, R2\n  P4: level 2, x 21..42, y 59..74, ramps R4, R5\n  P5: level 2, x 10..16, y 57..70, ramps R3, R5, R6\n  P6: level 2, x 41..52, y 8..10, ramps none (unreachable on foot)\n  P7: level 1, x 10..76, y 8..75, ramps R1, R2, R3, R4, R5, R6\n  P8: level 1, x 79..85, y 8..75, ramps none (unreachable on foot)\n  P9: level 1, x 57..62, y 8..14, ramps none (unreachable on foot)\nRamps:\n  R1: at (36.7, 31.3), joins P3 and P7\n  R2: at (59.7, 52.3), joins P3 and P7\n  R3: at (13.3, 56.6), joins P5 and P7\n  R4: at (33.3, 62.7), joins P4 and P7\n  R5: at (24.5, 70.9), joins P4 and P5 and P7\n  R6: at (12.4, 72.3), joins P5 and P7",
+    "minimap": "Terrain in minimap pixels (0..63, x right, y DOWN; 1 pixel = 1.50 cells). Ground units change level only through ramps.\nPlateaus:\n  P1: level 3, minimap x 31..40, y 35..44, ramps none\n  P2: level 3, minimap x 28..31, y 51..54, ramps none\n  P3: level 2, minimap x 7..54, y 27..58, ramps R1, R2\n  P4: level 2, minimap x 14..28, y 14..24, ramps R4, R5\n  P5: level 2, minimap x 6..11, y 16..26, ramps R3, R5, R6\n  P6: level 2, minimap x 27..35, y 56..58, ramps none\n  P7: level 1, minimap x 6..51, y 13..58, ramps R1, R2, R3, R4, R5, R6\n  P8: level 1, minimap x 52..57, y 13..58, ramps none\n  P9: level 1, minimap x 38..42, y 54..58, ramps none\nRamps:\n  R1: minimap [24, 43], joins P3 and P7\n  R2: minimap [39, 29], joins P3 and P7\n  R3: minimap [8, 26], joins P5 and P7\n  R4: minimap [22, 22], joins P4 and P7\n  R5: minimap [16, 16], joins P4 and P5 and P7\n  R6: minimap [8, 15], joins P5 and P7"
+  }
+}

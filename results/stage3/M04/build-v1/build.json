@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "source": "/home/dyt/RL_hw/maps/m04_bounded_retry.strat",
+  "snapshot": "/home/dyt/RL_hw/results/stage3/M04/build-v1/m04_bounded_retry.strat",
+  "base_map": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/adcc_te.SC2Map",
+  "commands": [
+    {
+      "label": "coordinates",
+      "argv": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/strat",
+        "mapinfo",
+        "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/adcc_te.SC2Map",
+        "--check",
+        "/home/dyt/RL_hw/results/stage3/M04/build-v1/m04_bounded_retry.strat",
+        "-o",
+        "/home/dyt/RL_hw/results/stage3/M04/build-v1/terrain-check.txt"
+      ],
+      "cwd": "/home/dyt/RL_hw",
+      "exit": 1
+    }
+  ],
+  "oracle": false,
+  "episode_limit": 600,
+  "error": "RuntimeError: coordinates exited 1; see retained output",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dyt/RL_hw/tools/build_map.py\", line 51, in main\n    command(\"coordinates\", [strat, \"mapinfo\", str(base), \"--check\", str(snapshot), \"-o\", str(out / \"terrain-check.txt\")])\n  File \"/home/dyt/RL_hw/tools/build_map.py\", line 46, in command\n    raise RuntimeError(f\"{label} exited {run.returncode}; see retained output\")\nRuntimeError: coordinates exited 1; see retained output\n",
+  "wall_seconds": 0.20297264121472836
+}

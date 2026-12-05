@@ -1,0 +1,14 @@
+[SymbolTable] Loaded cache from /home/dyt/RL_hw/work/repos/StratagemDSL-RL/vendor/galaxy_compiler/database/symbol_cache.json
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'spent' has no outgoing transition
+parse    passed
+check    passed
+lower    passed
+compile  passed
+pack     passed
+base map adcc_te.SC2Map
+map     /home/dyt/RL_hw/results/stage3/M04/build-v2/llm/m04_bounded_retry.SC2Map
+bundle  /home/dyt/RL_hw/results/stage3/M04/build-v2/llm/m04_bounded_retry.llm_pysc2.json
+races   ally terran vs enemy protoss; agents for decoy, relay, main
+run it with LLM-PySC2:
+  python -m llm_pysc2.bin.stratagem_run --bundle /home/dyt/RL_hw/results/stage3/M04/build-v2/llm/m04_bounded_retry.llm_pysc2.json --condition intents --model <name> --api-base <url> --api-key <key>
+  python -m llm_pysc2.bin.stratagem_run --bundle /home/dyt/RL_hw/results/stage3/M04/build-v2/llm/m04_bounded_retry.llm_pysc2.json --engine fake --model offline   # no SC2, no LLM

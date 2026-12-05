@@ -253,8 +253,24 @@ MARL主线按单位控制、普通刷兵地图、seed11；LLM-PySC2支路按部�
 
 ### F15：真实本地模型候选的静态通过与运行停滞（RUN-OFFLINE / RUN-SC2）
 
-Qwen实际回复把诱敌边守卫写成alive(main)且守军数6且覆盖区守军数0；最后一项是原设计希望在撤离之后满足的状态，却被提前用于允许撤离动作。未经人工修正的完整候选仍通过双解析、strict、Feint三条witness、路线和编译打包；真实PlanFollower一局在600步超时、零回报、14个任务单位全部存活，诱敌事件出现但估计转移未推进。输入、模型身份/输出、原候选、源码人工修订和完整失败回放均在results/stage3/llm/M01/。该证据说明此处结构检查不足以保障这个事件时序可执行，不是泛化性能结论，也未修改编译器或开展阶段⑤修复。
+Qwen实际回复把诱敌边守卫写成alive(main)且守军数6且覆盖区守军数0；最后一项是原设计希望在撤离之后满足的状态，却被提前用于允许撤离动作。未经主助手修正的完整候选仍通过双解析、strict、Feint三条witness、路线和编译打包；真实PlanFollower一局在600步超时、零回报、14个任务单位全部存活，诱敌事件出现但估计转移未推进。输入、模型身份/输出、原候选、主助手源码修订和完整失败回放均在results/stage3/llm/M01/。该证据说明此处结构检查不足以保障这个事件时序可执行，不是泛化性能结论，也未修改编译器或开展阶段⑤修复。
 
 ### F16：两张已完成地图的物理计策链与接口契约（RUN-SC2）
 
 M01/M05最终v02各计划3/3胜、main-only直攻0/3胜。raw坐标与生命分析显示六个计划胜局的首次目标受伤都发生在六名完整守军离开coverage之后；首击时主力四名均存活。M01首局步序16→47→75→109，M05为10→25→43→76。这里只支持这些固定脚本与三回合样本，不证明不存在其他无需佯攻的打法。两图实际env_info的agent/enemy/action数量、obs/state形状、单位家族、动作顺序与phase IDs完全匹配；这只是未来迁移的接口条件，不是泛化成绩。证据results/stage3/M01/plan-evidence.json、M05/plan-evidence.json及M01-M05-interface.json。
+
+### F17：隘口图的独立集结与异步阶段边界（RUN-SC2）
+
+M02不是M01换名：主力先在东南高地集结，以到达事件释放佯攻；守军向西经R4/R5撤离，主力随后经R3进攻。最终三局首击均在6名完整守军离开coverage之后（47→65/66步），三局计划胜、三局直攻败。bypass阶段进入coverage边界即可转strike，R3的实际穿越可发生在后续strike阶段，不能把phase的说明文本当动作完成屏障。细节见maps/M02.design.json与results/stage3/M02/acceptance.json；结果仅针对固定脚本，不是必要性定理。
+
+### F18：双信号的不同到达顺序均有实测（RUN-SC2）
+
+M03 v2覆盖decoy信号先到，最终v3将relay放近其独立区域，三局均relay于step4先到、decoy于step9后到；估计join只推进一次，随后step19出现最终佯攻。raw记录显示六名守军step32完整撤离，Pylon于75/76/75步摧毁。两版计划3/3、直攻0/3，早到输入没有在这些案例中丢失；不将有限时序样本称为一般并发正确性证明。源码明确使用两个不同force/事件和join all，见maps/M03.design.json及mechanism-evidence.json。
+
+### F19：预算重试有界，但计划门不是任意智能体的动作屏障（SRC / RUN-SC2）
+
+M04最终三局均真实观察到step3/17/27诱敌入区、11/22/32回程入区；估计budget从3降至0，记录帧内budget与signals均在[0,3]且和为3。静态网完整分析28状态，二者上界3，无无界库所或立即循环。加权read弧?signals*2在至少两个信号后释放计划strike；这是计划/脚本参考的进度约束，不是禁止任意外部RL策略提前发出攻击命令，未证明两次佯攻对所有策略都必要。唯一P016警告来自耗尽驻留spent，无出口为有意设计，独立strike/fail_watch仍运行。v1 main出生点落在void/blocked cell，未启动游戏，失败保留；v2移至合法点后计划3/3、直攻0/3。
+
+### G3交付结论与边界
+
+results/stage3/verify_delivery.py实际核对五个当前源与冻结快照、构建/spec/运行map哈希、严格与pattern结果、真实版本/协议、30局记录完整性及30份回放哈希，输出G3_ACCEPTED。五图各计划3/3、直攻0/3；基础运行接口均为6 agents、21 actions、obs162、state252。M01/M05的phase IDs也相等，仅建立未来迁移接口条件。正式RL训练0，五图LLM gameover版仅导出，未逐图跑LLM-PySC2。此处不启动阶段④；完整索引maps/manifest.json。

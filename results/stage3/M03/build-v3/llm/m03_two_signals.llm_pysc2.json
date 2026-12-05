@@ -1,0 +1,593 @@
+{
+  "format": "stratagemdsl.llm-pysc2-task.v1",
+  "strategy": "TwoSignalPowerRaid",
+  "source": "/home/dyt/RL_hw/results/stage3/M03/build-v3/m03_two_signals.strat",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage3/M03/build-v3/llm/m03_two_signals.SC2Map",
+    "name": "m03_two_signals",
+    "base_map": "wwjz_te.SC2Map",
+    "width": 80,
+    "height": 80,
+    "bounds": [
+      2,
+      0,
+      78,
+      68
+    ],
+    "gameover": true,
+    "oracle": false
+  },
+  "interface": {
+    "screen": 128,
+    "minimap": 64,
+    "camera_width": 24,
+    "raw_resolution": 80,
+    "minimap_scale": 0.8,
+    "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "terran",
+    "enemy": "protoss"
+  },
+  "objective": {
+    "success": "destroyed(real)",
+    "failure": "not (alive(main))"
+  },
+  "forces": [
+    {
+      "name": "decoy",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "decoy",
+      "unit_types": [
+        "Medivac"
+      ],
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": true,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          20.5,
+          54.5
+        ],
+        "minimap": [
+          16,
+          20
+        ]
+      }
+    },
+    {
+      "name": "relay",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "reserve_scout",
+      "unit_types": [
+        "Medivac"
+      ],
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": true,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          32.5,
+          58.5
+        ],
+        "minimap": [
+          26,
+          17
+        ]
+      }
+    },
+    {
+      "name": "main",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "unit_types": [
+        "Marine"
+      ],
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          72.5,
+          63.5
+        ],
+        "minimap": [
+          58,
+          13
+        ]
+      }
+    },
+    {
+      "name": "defenders",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "unit_types": [
+        "Stalker"
+      ],
+      "composition": [
+        [
+          "Stalker",
+          6
+        ]
+      ],
+      "count": 6,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          53.5,
+          53.5
+        ],
+        "minimap": [
+          42,
+          21
+        ]
+      }
+    },
+    {
+      "name": "fake",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "fake_target",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          28.5,
+          22.5
+        ],
+        "minimap": [
+          22,
+          46
+        ]
+      }
+    },
+    {
+      "name": "real",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "real_target",
+      "unit_types": [
+        "Pylon"
+      ],
+      "composition": [
+        [
+          "Pylon",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          55.5,
+          56.5
+        ],
+        "minimap": [
+          44,
+          18
+        ]
+      }
+    }
+  ],
+  "regions": [
+    {
+      "name": "defense_zone",
+      "role": "coverage",
+      "world": [
+        55.5,
+        56.5
+      ],
+      "radius": 22.0,
+      "minimap": [
+        44,
+        18
+      ],
+      "minimap_radius": 17.6
+    },
+    {
+      "name": "escape_zone",
+      "role": "withdrawal",
+      "world": [
+        38.5,
+        58.5
+      ],
+      "radius": 3.0,
+      "minimap": [
+        30,
+        17
+      ],
+      "minimap_radius": 2.4
+    },
+    {
+      "name": "feint_zone",
+      "role": "stimulus",
+      "world": [
+        28.5,
+        22.5
+      ],
+      "radius": 12.0,
+      "minimap": [
+        22,
+        46
+      ],
+      "minimap_radius": 9.6
+    },
+    {
+      "name": "rally_zone",
+      "role": "staging",
+      "world": [
+        20.5,
+        42.5
+      ],
+      "radius": 3.0,
+      "minimap": [
+        16,
+        30
+      ],
+      "minimap_radius": 2.4
+    }
+  ],
+  "plan": {
+    "start": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "phases": [
+      {
+        "id": "signal_decoy",
+        "purpose": "Record the western aircraft arrival independently",
+        "actors": [
+          "decoy",
+          "defenders"
+        ],
+        "terminal": null,
+        "orders": [
+          "hold(defenders)",
+          "move(decoy, rally_zone)"
+        ],
+        "ally_actors": [
+          "decoy"
+        ]
+      },
+      {
+        "id": "signal_relay",
+        "purpose": "Record the northern aircraft arrival even when it arrives first",
+        "actors": [
+          "relay"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(relay, escape_zone)"
+        ],
+        "ally_actors": [
+          "relay"
+        ]
+      },
+      {
+        "id": "feint",
+        "purpose": "Only the joined signals release the final credible feint",
+        "actors": [
+          "decoy"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(decoy, feint_zone)"
+        ],
+        "ally_actors": [
+          "decoy"
+        ]
+      },
+      {
+        "id": "observe",
+        "purpose": "Withdraw west while all six guards leave the northeastern coverage",
+        "actors": [
+          "decoy",
+          "relay"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(decoy, rally_zone)",
+          "hold(relay)"
+        ],
+        "ally_actors": [
+          "decoy",
+          "relay"
+        ]
+      },
+      {
+        "id": "strike",
+        "purpose": "Attack the physical power node from the eastern lane",
+        "actors": [
+          "main"
+        ],
+        "terminal": null,
+        "orders": [
+          "attack(main, real)"
+        ],
+        "ally_actors": [
+          "main"
+        ]
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm physical destruction",
+        "actors": [],
+        "terminal": "success",
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Watch physical loss independently",
+        "actors": [],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "loss",
+        "purpose": "Record physical defeat",
+        "actors": [],
+        "terminal": "failure",
+        "orders": [],
+        "ally_actors": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "first_signal",
+        "inputs": [
+          [
+            "signal_decoy",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "rendezvous"
+        ],
+        "event": "enter(decoy, rally_zone)",
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "second_signal",
+        "inputs": [
+          [
+            "signal_relay",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "rendezvous"
+        ],
+        "event": "enter(relay, escape_zone)",
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "joined",
+        "inputs": [
+          [
+            "rendezvous",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "feint"
+        ],
+        "event": null,
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "induce",
+        "inputs": [
+          [
+            "feint",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "observe"
+        ],
+        "event": "enter(decoy, feint_zone)",
+        "guard": "(alive(main) and (count(defenders) == 6))",
+        "actions": [
+          "retarget(defenders, fake)"
+        ]
+      },
+      {
+        "id": "exploit",
+        "inputs": [
+          [
+            "observe",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": null,
+        "guard": "(exposed and alive(main))",
+        "actions": []
+      },
+      {
+        "id": "finish",
+        "inputs": [
+          [
+            "strike",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "win"
+        ],
+        "event": null,
+        "guard": "(destroyed(real) and not (not (alive(main))))",
+        "actions": []
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          [
+            "fail_watch",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "loss"
+        ],
+        "event": null,
+        "guard": "not (alive(main))",
+        "actions": []
+      }
+    ],
+    "brief": "Start: signal_decoy, signal_relay, fail_watch\n- phase signal_decoy [decoy (ally), defenders (enemy)]: Record the western aircraft arrival independently Orders: hold(defenders); move(decoy, rally_zone).\n    then marks rendezvous on enter(decoy, rally_zone) if alive(main)\n- phase signal_relay [relay (ally)]: Record the northern aircraft arrival even when it arrives first Orders: move(relay, escape_zone).\n    then marks rendezvous on enter(relay, escape_zone) if alive(main)\n- phase feint [decoy (ally)]: Only the joined signals release the final credible feint Orders: move(decoy, feint_zone).\n    then observe on enter(decoy, feint_zone) if (alive(main) and (count(defenders) == 6)) -- this makes: retarget(defenders, fake)\n- phase observe [decoy (ally), relay (ally)]: Withdraw west while all six guards leave the northeastern coverage Orders: move(decoy, rally_zone); hold(relay).\n    then strike if (exposed and alive(main))\n- phase strike [main (ally)]: Attack the physical power node from the eastern lane Orders: attack(main, real).\n    then win if (destroyed(real) and not (not (alive(main))))",
+    "force_plans": {
+      "decoy": [
+        {
+          "phase": "signal_decoy",
+          "purpose": "Record the western aircraft arrival independently",
+          "order": "move(decoy, rally_zone)",
+          "action": "move",
+          "target": "rally_zone",
+          "starts": "at the start",
+          "target_minimap": [
+            16,
+            30
+          ],
+          "target_world": [
+            20.5,
+            42.5
+          ]
+        },
+        {
+          "phase": "feint",
+          "purpose": "Only the joined signals release the final credible feint",
+          "order": "move(decoy, feint_zone)",
+          "action": "move",
+          "target": "feint_zone",
+          "starts": "after rendezvous when alive(main)",
+          "target_minimap": [
+            22,
+            46
+          ],
+          "target_world": [
+            28.5,
+            22.5
+          ]
+        },
+        {
+          "phase": "observe",
+          "purpose": "Withdraw west while all six guards leave the northeastern coverage",
+          "order": "move(decoy, rally_zone)",
+          "action": "move",
+          "target": "rally_zone",
+          "starts": "after feint on enter(decoy, feint_zone) when (alive(main) and (count(defenders) == 6))",
+          "target_minimap": [
+            16,
+            30
+          ],
+          "target_world": [
+            20.5,
+            42.5
+          ]
+        }
+      ],
+      "relay": [
+        {
+          "phase": "signal_relay",
+          "purpose": "Record the northern aircraft arrival even when it arrives first",
+          "order": "move(relay, escape_zone)",
+          "action": "move",
+          "target": "escape_zone",
+          "starts": "at the start",
+          "target_minimap": [
+            30,
+            17
+          ],
+          "target_world": [
+            38.5,
+            58.5
+          ]
+        },
+        {
+          "phase": "observe",
+          "purpose": "Withdraw west while all six guards leave the northeastern coverage",
+          "order": "hold(relay)",
+          "action": "hold",
+          "target": null,
+          "starts": "after feint on enter(decoy, feint_zone) when (alive(main) and (count(defenders) == 6))"
+        }
+      ],
+      "main": [
+        {
+          "phase": "strike",
+          "purpose": "Attack the physical power node from the eastern lane",
+          "order": "attack(main, real)",
+          "action": "attack",
+          "target": "real",
+          "starts": "after observe when (exposed and alive(main))",
+          "target_minimap": [
+            44,
+            18
+          ],
+          "target_world": [
+            55.5,
+            56.5
+          ],
+          "target_is": "structure"
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "world": "Terrain of wwjz_te.SC2Map (80 x 80 cells). Ground units change level only through ramps; higher level = higher ground (units below cannot see up without vision).\nPlateaus:\n  P1: level 3, x 13..42, y 33..66, ramps R3\n  P2: level 2, x 13..46, y 11..40, ramps R2, R3\n  P3: level 2, x 53..76, y 11..40, ramps R1, R4\n  P4: level 2, x 41..46, y 57..62, ramps none (unreachable on foot)\n  P5: level 2, x 69..76, y 65..67, ramps R5\n  P6: level 1, x 35..77, y 15..67, ramps R1, R2, R4, R5\n  P7: level 1, x 2..77, y 0..67, ramps R4\nRamps:\n  R1: at (59.7, 28.3), joins P3 and P6\n  R2: at (43.3, 31.3), joins P2 and P6\n  R3: at (26.7, 34.7), joins P1 and P2\n  R4: at (73.3, 39.3), joins P3 and P6 and P7\n  R5: at (67.5, 65.6), joins P5 and P6",
+    "minimap": "Terrain in minimap pixels (0..63, x right, y DOWN; 1 pixel = 1.25 cells). Ground units change level only through ramps.\nPlateaus:\n  P1: level 3, minimap x 10..34, y 10..37, ramps R3\n  P2: level 2, minimap x 10..37, y 31..55, ramps R2, R3\n  P3: level 2, minimap x 42..61, y 31..55, ramps R1, R4\n  P4: level 2, minimap x 32..37, y 13..18, ramps none\n  P5: level 2, minimap x 55..61, y 9..12, ramps R5\n  P6: level 1, minimap x 28..62, y 9..52, ramps R1, R2, R4, R5\n  P7: level 1, minimap x 1..62, y 9..63, ramps R4\nRamps:\n  R1: minimap [47, 41], joins P3 and P6\n  R2: minimap [34, 38], joins P2 and P6\n  R3: minimap [21, 36], joins P1 and P2\n  R4: minimap [58, 32], joins P3 and P6 and P7\n  R5: minimap [54, 11], joins P5 and P6"
+  }
+}

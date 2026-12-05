@@ -1,0 +1,51 @@
+{
+  "id": "M04",
+  "name": "Bounded Retry Power Raid",
+  "source": "maps/m04_bounded_retry.strat",
+  "base_map": "adcc_te.SC2Map",
+  "originality": "Assistant-authored force placement and plan logic on a provided terrain asset; no reference-student map, text or data reused. No claim of original terrain or a new learning algorithm.",
+  "interface_contract": "maps/designs.json#/common_interface",
+  "geometry": {
+    "real": [66.5, 25.5],
+    "fake": [26.5, 42.5],
+    "main": [68.5, 47.5],
+    "defenders": [63.5, 27.5],
+    "feint_radius": 10,
+    "rally": [20.5, 60.5],
+    "rally_radius": 3,
+    "coverage_radius": 22,
+    "reason": "The main force waits northeast on the eastern level-2 plateau while the guard moves west through the southern ramp toward the fake Nexus. The aircraft returns north, outside the stimulus circle, before each subsequent entry. Main and withdrawing guards do not share the initial attack lane."
+  },
+  "mechanism": {
+    "initialization": "prepare holds defenders once; neither repeatable phase reissues hold(defenders).",
+    "budget": "budget initial=3 capacity=3; every induce consumes one token and emits one signals token.",
+    "repeatable_phases": ["feint", "return_leg"],
+    "induce": "enter(decoy, feint_zone) with alive(main) and count(defenders)==6 retargets defenders to fake in the same transition.",
+    "return": "enter(decoy, rally_zone) and alive(main) chooses again with ?budget or exhausted with !budget. The rally circle is disjoint from the feint circle.",
+    "strike_gate": "wait_strike, ?signals*2 -> strike additionally requires all six defenders alive and zero defenders inside defense_zone.",
+    "termination": "Success remains destroyed(real); failure remains not alive(main). Budget exhaustion is not victory, failure, damage or an oracle flag.",
+    "clocks": "No after or mission_time predicate is used.",
+    "intentional_warning": "P016_NONTERMINAL_DEAD_END for spent is intentional: the exhausted decoy remains parked while the independent strike and failure-monitor branches continue."
+  },
+  "llm_assistance": {
+    "review": "results/stage3/llm/M01/review.json",
+    "scope": "Local guard proposal only, not automatic whole-map generation.",
+    "reviewer": "Main coding assistant, not a human reviewer.",
+    "accepted_component": "count(defenders)==6 on induce",
+    "rejected_component": "count_in(defenders, defense_zone)==0 on induce would incorrectly demand clearance before retargeting; the main assistant removed it. Clearance is checked only at exploit."
+  },
+  "validation": {
+    "final_build": "results/stage3/M04/build-v2/build.json",
+    "acceptance": "results/stage3/M04/acceptance.json",
+    "plan": "results/stage3/M04/plan-v2/summary.json",
+    "direct_main_only": "results/stage3/M04/direct-v2/summary.json",
+    "observed_outcomes": {"plan_success": "3/3", "direct_success": "0/3"},
+    "observed_cycles": "Every plan episode has three feint entries at steps 3,17,27 and return arrivals at 11,22,32. Estimated budget spans 3 to 0; signals span 0 to 3. Main attacks only after the second signal and physical clearance.",
+    "measurement_boundary": "SC2 raw positions, health, orders and replays establish physical behavior. Petri markings and transition names are upstream plan-tracker estimates, not a read of game-internal tokens.",
+    "claim_boundary": "Engineering playability and this finite scripted counterfactual only; no training and no algorithm-independent necessity claim."
+  },
+  "retained_versions": [
+    {"version": 1, "build": "results/stage3/M04/build-v1/build.json", "result": "Coordinate rejection: original main spawn (73.5,48.5) was blocked; source snapshot and logs retained, runtime not attempted."},
+    {"version": 2, "build": "results/stage3/M04/build-v2/build.json", "result": "Moved main to (68.5,47.5), included assistant-reviewed guard; compile/export pass and real plan 3/3, direct 0/3."}
+  ]
+}

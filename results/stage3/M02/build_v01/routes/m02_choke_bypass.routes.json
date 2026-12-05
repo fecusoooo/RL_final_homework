@@ -1,0 +1,454 @@
+{
+ "strategy": "ChokeBypassPowerRaid",
+ "map": "gmzz_te.SC2Map",
+ "size": [
+  80,
+  80
+ ],
+ "locations": {
+  "decoy": {
+   "name": "decoy",
+   "x": 26.5,
+   "y": 20.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "ally"
+  },
+  "relay": {
+   "name": "relay",
+   "x": 28.5,
+   "y": 22.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "ally"
+  },
+  "main": {
+   "name": "main",
+   "x": 47.5,
+   "y": 20.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "ally"
+  },
+  "defenders": {
+   "name": "defenders",
+   "x": 51.5,
+   "y": 52.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "fake": {
+   "name": "fake",
+   "x": 19.5,
+   "y": 56.5,
+   "radius": 0.0,
+   "footprint": 2.5,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "real": {
+   "name": "real",
+   "x": 55.5,
+   "y": 55.5,
+   "radius": 0.0,
+   "footprint": 1.0,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "feint_zone": {
+   "name": "feint_zone",
+   "x": 19.5,
+   "y": 56.5,
+   "radius": 10.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  },
+  "rally_zone": {
+   "name": "rally_zone",
+   "x": 61.5,
+   "y": 31.5,
+   "radius": 2.5,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  },
+  "escape_zone": {
+   "name": "escape_zone",
+   "x": 14.5,
+   "y": 21.5,
+   "radius": 3.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  },
+  "defense_zone": {
+   "name": "defense_zone",
+   "x": 55.5,
+   "y": 55.5,
+   "radius": 18.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  }
+ },
+ "legs": [
+  {
+   "force": "main",
+   "side": "ally",
+   "unit_types": [
+    "Marine"
+   ],
+   "air": false,
+   "context": "phase stage",
+   "action": "move(main, rally_zone)",
+   "origin": "spawn:main",
+   "target": "rally_zone",
+   "status": "ok",
+   "length": 16.1,
+   "ramps": [],
+   "plateaus": [
+    "P1"
+   ],
+   "path": [
+    [
+     47.5,
+     20.5
+    ],
+    [
+     48.5,
+     21.5
+    ],
+    [
+     49.5,
+     22.5
+    ],
+    [
+     50.5,
+     23.5
+    ],
+    [
+     51.5,
+     24.5
+    ],
+    [
+     52.5,
+     25.5
+    ],
+    [
+     53.5,
+     26.5
+    ],
+    [
+     54.5,
+     27.5
+    ],
+    [
+     55.5,
+     28.5
+    ],
+    [
+     56.5,
+     29.5
+    ],
+    [
+     57.5,
+     29.5
+    ],
+    [
+     58.5,
+     30.5
+    ],
+    [
+     59.5,
+     30.5
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "decoy",
+   "side": "ally",
+   "unit_types": [
+    "Medivac"
+   ],
+   "air": true,
+   "context": "phase feint",
+   "action": "move(decoy, feint_zone)",
+   "origin": "spawn:decoy",
+   "target": "feint_zone",
+   "status": "air",
+   "length": 26.7,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     26.5,
+     20.5
+    ],
+    [
+     21.41,
+     46.68
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "decoy",
+   "side": "ally",
+   "unit_types": [
+    "Medivac"
+   ],
+   "air": true,
+   "context": "phase observe",
+   "action": "move(decoy, escape_zone)",
+   "origin": "feint_zone",
+   "target": "escape_zone",
+   "status": "air",
+   "length": 32.4,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     19.5,
+     56.5
+    ],
+    [
+     14.92,
+     24.47
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "main",
+   "side": "ally",
+   "unit_types": [
+    "Marine"
+   ],
+   "air": false,
+   "context": "phase bypass",
+   "action": "move(main, defense_zone)",
+   "origin": "rally_zone",
+   "target": "defense_zone",
+   "status": "ok",
+   "length": 8.5,
+   "ramps": [],
+   "plateaus": [
+    "P1"
+   ],
+   "path": [
+    [
+     61.5,
+     31.5
+    ],
+    [
+     60.5,
+     32.5
+    ],
+    [
+     59.5,
+     33.5
+    ],
+    [
+     58.5,
+     34.5
+    ],
+    [
+     57.5,
+     35.5
+    ],
+    [
+     56.5,
+     36.5
+    ],
+    [
+     55.5,
+     37.5
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "main",
+   "side": "ally",
+   "unit_types": [
+    "Marine"
+   ],
+   "air": false,
+   "context": "phase strike",
+   "action": "attack(main, real)",
+   "origin": "defense_zone",
+   "target": "real",
+   "status": "already_there",
+   "length": 0.0,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     55.5,
+     55.5
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "defenders",
+   "side": "enemy",
+   "unit_types": [
+    "Stalker"
+   ],
+   "air": false,
+   "context": "transition induce",
+   "action": "retarget(defenders, fake)",
+   "origin": "spawn:defenders",
+   "target": "fake",
+   "status": "ok",
+   "length": 33.7,
+   "ramps": [
+    "R4",
+    "R5"
+   ],
+   "plateaus": [
+    "P2",
+    "P6",
+    "P3"
+   ],
+   "path": [
+    [
+     51.5,
+     52.5
+    ],
+    [
+     50.5,
+     52.5
+    ],
+    [
+     49.5,
+     52.5
+    ],
+    [
+     48.5,
+     52.5
+    ],
+    [
+     47.5,
+     51.5
+    ],
+    [
+     46.5,
+     50.5
+    ],
+    [
+     45.5,
+     49.5
+    ],
+    [
+     44.5,
+     49.5
+    ],
+    [
+     43.5,
+     49.5
+    ],
+    [
+     42.5,
+     49.5
+    ],
+    [
+     41.5,
+     49.5
+    ],
+    [
+     40.5,
+     49.5
+    ],
+    [
+     39.5,
+     48.5
+    ],
+    [
+     38.5,
+     48.5
+    ],
+    [
+     37.5,
+     48.5
+    ],
+    [
+     36.5,
+     48.5
+    ],
+    [
+     35.5,
+     49.5
+    ],
+    [
+     34.5,
+     49.5
+    ],
+    [
+     33.5,
+     50.5
+    ],
+    [
+     32.5,
+     50.5
+    ],
+    [
+     31.5,
+     50.5
+    ],
+    [
+     30.5,
+     50.5
+    ],
+    [
+     29.5,
+     50.5
+    ],
+    [
+     28.5,
+     50.5
+    ],
+    [
+     27.5,
+     50.5
+    ],
+    [
+     26.5,
+     50.5
+    ],
+    [
+     25.5,
+     50.5
+    ],
+    [
+     24.5,
+     51.5
+    ],
+    [
+     23.5,
+     51.5
+    ],
+    [
+     22.5,
+     52.5
+    ],
+    [
+     21.5,
+     53.5
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "warnings": [],
+ "format": "stratagemdsl.routes.v1",
+ "scope": "ground paths approximated from cliff levels and doodads; not the engine's pathfinder"
+}

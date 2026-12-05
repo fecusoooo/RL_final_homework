@@ -1,0 +1,1 @@
+{"status": "G3_ACCEPTED", "maps": 5, "final_scripted_episodes": 30, "replays": 30, "interface": {"n_agents": 6, "n_actions": 21, "obs_shape": 162, "state_shape": 252}}

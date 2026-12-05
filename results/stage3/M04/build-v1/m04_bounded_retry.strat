@@ -1,0 +1,94 @@
+// Original M04: entry consumes one of three credits; a return leg separates feints.
+strategy BoundedRetryPowerRaid {
+  world {
+    force decoy { side = ally; role = "decoy"; }
+    force relay { side = ally; role = "reserve_scout"; }
+    force main { side = ally; role = "main_attack"; }
+    force defenders { side = enemy; role = "mobile_defense"; }
+    asset fake { side = enemy; role = "fake_target"; }
+    asset real { side = enemy; role = "real_target"; }
+    region feint_zone { role = "stimulus"; }
+    region rally_zone { role = "staging"; }
+    region escape_zone { role = "withdrawal"; }
+    region defense_zone { role = "coverage"; }
+  }
+  intent {
+    pattern Feint {
+      decoy = decoy; fake_target = fake; defenders = defenders;
+      main_force = main; real_target = real;
+    }
+    primary destroyed(real);
+    success destroyed(real);
+    failure not alive(main);
+  }
+  semantics {
+    derive exposed = count(defenders) == 6 and count_in(defenders, defense_zone) == 0;
+  }
+  plan {
+    start [prepare, wait_strike, fail_watch];
+    place budget { purpose "Remaining physical feint entries"; initial 3; capacity 3; }
+    place signals { purpose "Completed credible feints"; capacity 3; }
+    phase prepare {
+      purpose "Hold the original defense exactly once before the repeatable cycle";
+      actors [defenders, relay]; focus [real];
+      do parallel { hold(defenders); hold(relay); }
+    }
+    phase feint {
+      purpose "Fly into the stimulus region for one budgeted feint";
+      repeatable;
+      actors [decoy]; focus [fake];
+      do { move(decoy, feint_zone); }
+    }
+    phase return_leg {
+      purpose "Leave the stimulus region and return north before another entry";
+      repeatable;
+      actors [decoy]; focus [rally_zone];
+      do { move(decoy, rally_zone); }
+    }
+    phase spent {
+      purpose "No credits remain; keep the decoy safely north";
+      actors [decoy]; focus [rally_zone];
+      do { hold(decoy); }
+    }
+    phase wait_strike { purpose "Wait for two signals and physical clearance"; }
+    phase strike {
+      purpose "Destroy the physical node after the weighted read gate opens";
+      actors [main]; focus [real];
+      do { attack(main, real); }
+    }
+    phase win { purpose "Confirm physical destruction"; terminal success; }
+    phase fail_watch { purpose "Watch physical loss independently"; }
+    phase loss { purpose "Record physical defeat"; terminal failure; }
+    transition begin: prepare -> feint { when alive(main); priority 10; }
+    transition induce: feint, budget -> return_leg, signals {
+      on enter(decoy, feint_zone); when alive(main);
+      do { retarget(defenders, fake); } priority 10;
+    }
+    transition again: return_leg, ?budget -> feint {
+      on enter(decoy, rally_zone); when alive(main); priority 10;
+    }
+    transition exhausted: return_leg, !budget -> spent {
+      on enter(decoy, rally_zone); when alive(main); priority 20;
+    }
+    transition exploit: wait_strike, ?signals*2 -> strike {
+      when exposed and alive(main); priority 10;
+    }
+    transition finish: strike -> win {
+      when destroyed(real) and not (not alive(main)); priority 10;
+    }
+    transition lose: fail_watch -> loss { when not alive(main); priority 0; }
+  }
+  binding sc2 {
+    decoy = unit_group(owner=1, unit_type="Medivac", count=1, spawn=point_xy(18.5, 50.5));
+    relay = unit_group(owner=1, unit_type="Medivac", count=1, spawn=point_xy(20.5, 48.5));
+    main = unit_group(owner=1, unit_type="Marine", count=4, spawn=point_xy(73.5, 48.5));
+    defenders = unit_group(owner=2, unit_type="Stalker", count=6, spawn=point_xy(63.5, 27.5));
+    fake = unit(owner=2, unit_type="Nexus", at=point_xy(26.5, 42.5));
+    real = unit(owner=2, unit_type="Pylon", at=point_xy(66.5, 25.5));
+    feint_zone = circle(center=point_xy(26.5, 42.5), radius=10);
+    rally_zone = circle(center=point_xy(20.5, 60.5), radius=3);
+    escape_zone = circle(center=point_xy(18.5, 52.5), radius=3);
+    defense_zone = circle(center=point_xy(66.5, 25.5), radius=22);
+    __setup__ = setup(terminal_policy="first_wins", fog=false);
+  }
+}

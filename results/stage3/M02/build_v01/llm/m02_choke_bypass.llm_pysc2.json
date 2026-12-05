@@ -1,0 +1,610 @@
+{
+  "format": "stratagemdsl.llm-pysc2-task.v1",
+  "strategy": "ChokeBypassPowerRaid",
+  "source": "/home/dyt/RL_hw/results/stage3/M02/build_v01/m02_choke_bypass.strat",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage3/M02/build_v01/llm/m02_choke_bypass.SC2Map",
+    "name": "m02_choke_bypass",
+    "base_map": "gmzz_te.SC2Map",
+    "width": 80,
+    "height": 80,
+    "bounds": [
+      10,
+      8,
+      77,
+      68
+    ],
+    "gameover": true,
+    "oracle": false
+  },
+  "interface": {
+    "screen": 128,
+    "minimap": 64,
+    "camera_width": 24,
+    "raw_resolution": 80,
+    "minimap_scale": 0.8,
+    "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "terran",
+    "enemy": "protoss"
+  },
+  "objective": {
+    "success": "destroyed(real)",
+    "failure": "not (alive(main))"
+  },
+  "forces": [
+    {
+      "name": "decoy",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "decoy",
+      "unit_types": [
+        "Medivac"
+      ],
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": true,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          26.5,
+          20.5
+        ],
+        "minimap": [
+          21,
+          47
+        ]
+      }
+    },
+    {
+      "name": "relay",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "reserve_scout",
+      "unit_types": [
+        "Medivac"
+      ],
+      "composition": [
+        [
+          "Medivac",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": true,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          28.5,
+          22.5
+        ],
+        "minimap": [
+          22,
+          46
+        ]
+      }
+    },
+    {
+      "name": "main",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "unit_types": [
+        "Marine"
+      ],
+      "composition": [
+        [
+          "Marine",
+          4
+        ]
+      ],
+      "count": 4,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          47.5,
+          20.5
+        ],
+        "minimap": [
+          38,
+          47
+        ]
+      }
+    },
+    {
+      "name": "defenders",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "unit_types": [
+        "Stalker"
+      ],
+      "composition": [
+        [
+          "Stalker",
+          6
+        ]
+      ],
+      "count": 6,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          51.5,
+          52.5
+        ],
+        "minimap": [
+          41,
+          22
+        ]
+      }
+    },
+    {
+      "name": "fake",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "fake_target",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          19.5,
+          56.5
+        ],
+        "minimap": [
+          15,
+          18
+        ]
+      }
+    },
+    {
+      "name": "real",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "real_target",
+      "unit_types": [
+        "Pylon"
+      ],
+      "composition": [
+        [
+          "Pylon",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          55.5,
+          55.5
+        ],
+        "minimap": [
+          44,
+          19
+        ]
+      }
+    }
+  ],
+  "regions": [
+    {
+      "name": "defense_zone",
+      "role": "coverage",
+      "world": [
+        55.5,
+        55.5
+      ],
+      "radius": 18.0,
+      "minimap": [
+        44,
+        19
+      ],
+      "minimap_radius": 14.4
+    },
+    {
+      "name": "escape_zone",
+      "role": "withdrawal",
+      "world": [
+        14.5,
+        21.5
+      ],
+      "radius": 3.0,
+      "minimap": [
+        11,
+        46
+      ],
+      "minimap_radius": 2.4
+    },
+    {
+      "name": "feint_zone",
+      "role": "stimulus",
+      "world": [
+        19.5,
+        56.5
+      ],
+      "radius": 10.0,
+      "minimap": [
+        15,
+        18
+      ],
+      "minimap_radius": 8.0
+    },
+    {
+      "name": "rally_zone",
+      "role": "staging",
+      "world": [
+        61.5,
+        31.5
+      ],
+      "radius": 2.5,
+      "minimap": [
+        49,
+        38
+      ],
+      "minimap_radius": 2.0
+    }
+  ],
+  "plan": {
+    "start": [
+      "stage",
+      "fail_watch"
+    ],
+    "phases": [
+      {
+        "id": "stage",
+        "purpose": "Stage east across P1, remaining south of the guarded R3 choke",
+        "actors": [
+          "main",
+          "decoy",
+          "relay",
+          "defenders"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(main, rally_zone)",
+          "hold(decoy)",
+          "hold(relay)",
+          "hold(defenders)"
+        ],
+        "ally_actors": [
+          "main",
+          "decoy",
+          "relay"
+        ]
+      },
+      {
+        "id": "feint",
+        "purpose": "Signal at the northwest Nexus while the main force waits on high ground",
+        "actors": [
+          "decoy",
+          "main"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(decoy, feint_zone)",
+          "hold(main)"
+        ],
+        "ally_actors": [
+          "decoy",
+          "main"
+        ]
+      },
+      {
+        "id": "observe",
+        "purpose": "Let all six guards descend R4 westward before releasing the southern approach",
+        "actors": [
+          "decoy",
+          "main"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(decoy, escape_zone)",
+          "hold(main)"
+        ],
+        "ally_actors": [
+          "decoy",
+          "main"
+        ]
+      },
+      {
+        "id": "bypass",
+        "purpose": "Approach through R3 on the eastern lane, away from the R4 withdrawal lane",
+        "actors": [
+          "main"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(main, defense_zone)"
+        ],
+        "ally_actors": [
+          "main"
+        ]
+      },
+      {
+        "id": "strike",
+        "purpose": "Destroy the Pylon after entering its now vacant coverage from the south",
+        "actors": [
+          "main"
+        ],
+        "terminal": null,
+        "orders": [
+          "attack(main, real)"
+        ],
+        "ally_actors": [
+          "main"
+        ]
+      },
+      {
+        "id": "win",
+        "purpose": "Confirm physical objective destruction",
+        "actors": [],
+        "terminal": "success",
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "fail_watch",
+        "purpose": "Monitor loss of the strike force independently",
+        "actors": [],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "loss",
+        "purpose": "Record strike-force defeat",
+        "actors": [],
+        "terminal": "failure",
+        "orders": [],
+        "ally_actors": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "staged",
+        "inputs": [
+          [
+            "stage",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "feint"
+        ],
+        "event": "enter(main, rally_zone)",
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "induce",
+        "inputs": [
+          [
+            "feint",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "observe"
+        ],
+        "event": "enter(decoy, feint_zone)",
+        "guard": "alive(main)",
+        "actions": [
+          "retarget(defenders, fake)"
+        ]
+      },
+      {
+        "id": "cleared",
+        "inputs": [
+          [
+            "observe",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "bypass"
+        ],
+        "event": null,
+        "guard": "(exposed and alive(main))",
+        "actions": []
+      },
+      {
+        "id": "exploit",
+        "inputs": [
+          [
+            "bypass",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": "enter(main, defense_zone)",
+        "guard": "alive(main)",
+        "actions": []
+      },
+      {
+        "id": "finish",
+        "inputs": [
+          [
+            "strike",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "win"
+        ],
+        "event": null,
+        "guard": "(destroyed(real) and not (not (alive(main))))",
+        "actions": []
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          [
+            "fail_watch",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "loss"
+        ],
+        "event": null,
+        "guard": "not (alive(main))",
+        "actions": []
+      }
+    ],
+    "brief": "Start: stage, fail_watch\n- phase stage [main (ally), decoy (ally), relay (ally), defenders (enemy)]: Stage east across P1, remaining south of the guarded R3 choke Orders: move(main, rally_zone); hold(decoy); hold(relay); hold(defenders).\n    then feint on enter(main, rally_zone) if alive(main)\n- phase feint [decoy (ally), main (ally)]: Signal at the northwest Nexus while the main force waits on high ground Orders: move(decoy, feint_zone); hold(main).\n    then observe on enter(decoy, feint_zone) if alive(main) -- this makes: retarget(defenders, fake)\n- phase observe [decoy (ally), main (ally)]: Let all six guards descend R4 westward before releasing the southern approach Orders: move(decoy, escape_zone); hold(main).\n    then bypass if (exposed and alive(main))\n- phase bypass [main (ally)]: Approach through R3 on the eastern lane, away from the R4 withdrawal lane Orders: move(main, defense_zone).\n    then strike on enter(main, defense_zone) if alive(main)\n- phase strike [main (ally)]: Destroy the Pylon after entering its now vacant coverage from the south Orders: attack(main, real).\n    then win if (destroyed(real) and not (not (alive(main))))",
+    "force_plans": {
+      "decoy": [
+        {
+          "phase": "stage",
+          "purpose": "Stage east across P1, remaining south of the guarded R3 choke",
+          "order": "hold(decoy)",
+          "action": "hold",
+          "target": null,
+          "starts": "at the start"
+        },
+        {
+          "phase": "feint",
+          "purpose": "Signal at the northwest Nexus while the main force waits on high ground",
+          "order": "move(decoy, feint_zone)",
+          "action": "move",
+          "target": "feint_zone",
+          "starts": "after stage on enter(main, rally_zone) when alive(main)",
+          "target_minimap": [
+            15,
+            18
+          ],
+          "target_world": [
+            19.5,
+            56.5
+          ]
+        },
+        {
+          "phase": "observe",
+          "purpose": "Let all six guards descend R4 westward before releasing the southern approach",
+          "order": "move(decoy, escape_zone)",
+          "action": "move",
+          "target": "escape_zone",
+          "starts": "after feint on enter(decoy, feint_zone) when alive(main)",
+          "target_minimap": [
+            11,
+            46
+          ],
+          "target_world": [
+            14.5,
+            21.5
+          ]
+        }
+      ],
+      "relay": [
+        {
+          "phase": "stage",
+          "purpose": "Stage east across P1, remaining south of the guarded R3 choke",
+          "order": "hold(relay)",
+          "action": "hold",
+          "target": null,
+          "starts": "at the start"
+        }
+      ],
+      "main": [
+        {
+          "phase": "stage",
+          "purpose": "Stage east across P1, remaining south of the guarded R3 choke",
+          "order": "move(main, rally_zone)",
+          "action": "move",
+          "target": "rally_zone",
+          "starts": "at the start",
+          "target_minimap": [
+            49,
+            38
+          ],
+          "target_world": [
+            61.5,
+            31.5
+          ]
+        },
+        {
+          "phase": "feint",
+          "purpose": "Signal at the northwest Nexus while the main force waits on high ground",
+          "order": "hold(main)",
+          "action": "hold",
+          "target": null,
+          "starts": "after stage on enter(main, rally_zone) when alive(main)"
+        },
+        {
+          "phase": "observe",
+          "purpose": "Let all six guards descend R4 westward before releasing the southern approach",
+          "order": "hold(main)",
+          "action": "hold",
+          "target": null,
+          "starts": "after feint on enter(decoy, feint_zone) when alive(main)"
+        },
+        {
+          "phase": "bypass",
+          "purpose": "Approach through R3 on the eastern lane, away from the R4 withdrawal lane",
+          "order": "move(main, defense_zone)",
+          "action": "move",
+          "target": "defense_zone",
+          "starts": "after observe when (exposed and alive(main))",
+          "target_minimap": [
+            44,
+            19
+          ],
+          "target_world": [
+            55.5,
+            55.5
+          ]
+        },
+        {
+          "phase": "strike",
+          "purpose": "Destroy the Pylon after entering its now vacant coverage from the south",
+          "order": "attack(main, real)",
+          "action": "attack",
+          "target": "real",
+          "starts": "after bypass on enter(main, defense_zone) when alive(main)",
+          "target_minimap": [
+            44,
+            19
+          ],
+          "target_world": [
+            55.5,
+            55.5
+          ],
+          "target_is": "structure"
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "world": "Terrain of gmzz_te.SC2Map (80 x 80 cells). Ground units change level only through ramps; higher level = higher ground (units below cannot see up without vision).\nPlateaus:\n  P1: level 3, x 41..70, y 8..42, ramps R3\n  P2: level 2, x 37..70, y 35..64, ramps R3, R4\n  P3: level 2, x 10..30, y 35..64, ramps R2, R5\n  P4: level 2, x 37..42, y 13..18, ramps none (unreachable on foot)\n  P5: level 2, x 10..14, y 8..10, ramps R1\n  P6: level 1, x 10..48, y 8..60, ramps R1, R2, R4, R5\nRamps:\n  R1: at (16.5, 10.4), joins P5 and P6\n  R2: at (12.1, 35.8), joins P3 and P6\n  R3: at (57.3, 41.3), joins P1 and P2\n  R4: at (40.7, 44.7), joins P2 and P6\n  R5: at (24.3, 47.7), joins P3 and P6",
+    "minimap": "Terrain in minimap pixels (0..63, x right, y DOWN; 1 pixel = 1.25 cells). Ground units change level only through ramps.\nPlateaus:\n  P1: level 3, minimap x 32..56, y 29..57, ramps R3\n  P2: level 2, minimap x 29..56, y 12..36, ramps R3, R4\n  P3: level 2, minimap x 8..24, y 12..36, ramps R2, R5\n  P4: level 2, minimap x 29..34, y 48..53, ramps none\n  P5: level 2, minimap x 8..12, y 55..57, ramps R1\n  P6: level 1, minimap x 8..39, y 15..57, ramps R1, R2, R4, R5\nRamps:\n  R1: minimap [13, 55], joins P5 and P6\n  R2: minimap [9, 35], joins P3 and P6\n  R3: minimap [45, 30], joins P1 and P2\n  R4: minimap [32, 28], joins P2 and P6\n  R5: minimap [19, 25], joins P3 and P6"
+  }
+}

@@ -17,7 +17,7 @@
   "versions": [
     {"version": "v01", "build": "results/stage3/M01/build_v01", "plan": "results/stage3/M01/plan_v01", "direct": "results/stage3/M01/direct_v01", "result": "plan 3/3 success; direct 0/3 success"},
     {"version": "unreviewed_model_candidate", "build": "results/stage3/llm/M01/raw_build", "plan": "results/stage3/llm/M01/raw_plan", "result": "static and Feint PASS but real plan policy timed out at 600 steps; not the final map"},
-    {"version": "v02", "change": "Human-reviewed intact-defender guard component from actual local Qwen output; circular coverage precondition rejected.", "build": "results/stage3/M01/build_v02", "plan": "results/stage3/M01/plan_v02", "direct": "results/stage3/M01/direct_v02", "result": "plan 3/3 success; direct 0/3 success"}
+    {"version": "v02", "change": "Coding-assistant-reviewed intact-defender guard component from actual local Qwen output; circular coverage precondition rejected.", "build": "results/stage3/M01/build_v02", "plan": "results/stage3/M01/plan_v02", "direct": "results/stage3/M01/direct_v02", "result": "plan 3/3 success; direct 0/3 success"}
   ],
   "llm_assistance": "results/stage3/llm/M01/review.json",
   "mechanism_evidence": "results/stage3/M01/plan-evidence.json",

@@ -1,0 +1,430 @@
+{
+  "format": "stratagemdsl.agent-intents.v1",
+  "strategy": "ChokeBypassPowerRaid",
+  "execution": "advisory; Galaxy does not issue allied orders",
+  "intent_success": {
+    "kind": "call",
+    "name": "destroyed",
+    "args": [
+      {
+        "kind": "name",
+        "name": "real"
+      }
+    ]
+  },
+  "intent_failure": {
+    "kind": "unary",
+    "op": "not",
+    "operand": {
+      "kind": "call",
+      "name": "alive",
+      "args": [
+        {
+          "kind": "name",
+          "name": "main"
+        }
+      ]
+    }
+  },
+  "phase_intents": [
+    {
+      "phase": "stage",
+      "purpose": "Stage east across P1, remaining south of the guarded R3 choke",
+      "actors": [
+        "main",
+        "decoy",
+        "relay"
+      ],
+      "focus": [
+        "rally_zone"
+      ],
+      "actions": {
+        "mode": "parallel",
+        "items": [
+          {
+            "index": 0,
+            "actor": "main",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                },
+                {
+                  "kind": "name",
+                  "name": "rally_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          },
+          {
+            "index": 1,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          },
+          {
+            "index": 2,
+            "actor": "relay",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "relay"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "staged",
+          "target": "feint",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              },
+              {
+                "kind": "name",
+                "name": "rally_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "call",
+            "name": "alive",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "feint",
+      "purpose": "Signal at the northwest Nexus while the main force waits on high ground",
+      "actors": [
+        "decoy",
+        "main"
+      ],
+      "focus": [
+        "fake"
+      ],
+      "actions": {
+        "mode": "parallel",
+        "items": [
+          {
+            "index": 0,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                },
+                {
+                  "kind": "name",
+                  "name": "feint_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          },
+          {
+            "index": 1,
+            "actor": "main",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "induce",
+          "target": "observe",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "decoy"
+              },
+              {
+                "kind": "name",
+                "name": "feint_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "call",
+            "name": "alive",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "observe",
+      "purpose": "Let all six guards descend R4 westward before releasing the southern approach",
+      "actors": [
+        "decoy",
+        "main"
+      ],
+      "focus": [
+        "real"
+      ],
+      "actions": {
+        "mode": "parallel",
+        "items": [
+          {
+            "index": 0,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                },
+                {
+                  "kind": "name",
+                  "name": "escape_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          },
+          {
+            "index": 1,
+            "actor": "main",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "cleared",
+          "target": "bypass",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "name",
+              "name": "exposed"
+            },
+            "right": {
+              "kind": "call",
+              "name": "alive",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "bypass",
+      "purpose": "Approach through R3 on the eastern lane, away from the R4 withdrawal lane",
+      "actors": [
+        "main"
+      ],
+      "focus": [
+        "defense_zone"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "main",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                },
+                {
+                  "kind": "name",
+                  "name": "defense_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "exploit",
+          "target": "strike",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              },
+              {
+                "kind": "name",
+                "name": "defense_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "call",
+            "name": "alive",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "strike",
+      "purpose": "Destroy the Pylon after entering its now vacant coverage from the south",
+      "actors": [
+        "main"
+      ],
+      "focus": [
+        "real"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "main",
+            "call": {
+              "kind": "call",
+              "name": "attack",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                },
+                {
+                  "kind": "name",
+                  "name": "real"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "finish",
+          "target": "win",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "call",
+              "name": "destroyed",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "real"
+                }
+              ]
+            },
+            "right": {
+              "kind": "unary",
+              "op": "not",
+              "operand": {
+                "kind": "unary",
+                "op": "not",
+                "operand": {
+                  "kind": "call",
+                  "name": "alive",
+                  "args": [
+                    {
+                      "kind": "name",
+                      "name": "main"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "transition_intents": []
+}

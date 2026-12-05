@@ -1,0 +1,88 @@
+// Original M03: two different aircraft record independent arrivals before the final feint.
+strategy TwoSignalPowerRaid {
+  world {
+    force decoy { side = ally; role = "decoy"; }
+    force relay { side = ally; role = "reserve_scout"; }
+    force main { side = ally; role = "main_attack"; }
+    force defenders { side = enemy; role = "mobile_defense"; }
+    asset fake { side = enemy; role = "fake_target"; }
+    asset real { side = enemy; role = "real_target"; }
+    region feint_zone { role = "stimulus"; }
+    region rally_zone { role = "staging"; }
+    region escape_zone { role = "withdrawal"; }
+    region defense_zone { role = "coverage"; }
+  }
+  intent {
+    pattern Feint {
+      decoy = decoy; fake_target = fake; defenders = defenders;
+      main_force = main; real_target = real;
+    }
+    primary destroyed(real);
+    success destroyed(real);
+    failure not alive(main);
+  }
+  semantics {
+    derive exposed = count(defenders) == 6 and count_in(defenders, defense_zone) == 0;
+  }
+  plan {
+    start [signal_decoy, signal_relay, fail_watch];
+    phase signal_decoy {
+      purpose "Record the western aircraft arrival independently";
+      actors [decoy, defenders]; focus [rally_zone];
+      do parallel { hold(defenders); move(decoy, rally_zone); }
+    }
+    phase signal_relay {
+      purpose "Record the northern aircraft arrival even when it arrives first";
+      actors [relay]; focus [escape_zone];
+      do { move(relay, escape_zone); }
+    }
+    join rendezvous all;
+    phase feint {
+      purpose "Only the joined signals release the final credible feint";
+      actors [decoy]; focus [fake];
+      do { move(decoy, feint_zone); }
+    }
+    phase observe {
+      purpose "Withdraw west while all six guards leave the northeastern coverage";
+      actors [decoy, relay]; focus [real];
+      do parallel { move(decoy, rally_zone); hold(relay); }
+    }
+    phase strike {
+      purpose "Attack the physical power node from the eastern lane";
+      actors [main]; focus [real];
+      do { attack(main, real); }
+    }
+    phase win { purpose "Confirm physical destruction"; terminal success; }
+    phase fail_watch { purpose "Watch physical loss independently"; }
+    phase loss { purpose "Record physical defeat"; terminal failure; }
+    transition first_signal: signal_decoy -> rendezvous {
+      on enter(decoy, rally_zone); when alive(main); priority 10;
+    }
+    transition second_signal: signal_relay -> rendezvous {
+      on enter(relay, escape_zone); when alive(main); priority 10;
+    }
+    transition joined: rendezvous -> feint { when alive(main); priority 10; }
+    transition induce: feint -> observe {
+      on enter(decoy, feint_zone); when alive(main);
+      do { retarget(defenders, fake); } priority 10;
+    }
+    transition exploit: observe -> strike { when exposed and alive(main); priority 10; }
+    transition finish: strike -> win {
+      when destroyed(real) and not (not alive(main)); priority 10;
+    }
+    transition lose: fail_watch -> loss { when not alive(main); priority 0; }
+  }
+  binding sc2 {
+    decoy = unit_group(owner=1, unit_type="Medivac", count=1, spawn=point_xy(20.5, 54.5));
+    relay = unit_group(owner=1, unit_type="Medivac", count=1, spawn=point_xy(22.5, 56.5));
+    main = unit_group(owner=1, unit_type="Marine", count=4, spawn=point_xy(72.5, 63.5));
+    defenders = unit_group(owner=2, unit_type="Stalker", count=6, spawn=point_xy(53.5, 53.5));
+    fake = unit(owner=2, unit_type="Nexus", at=point_xy(28.5, 22.5));
+    real = unit(owner=2, unit_type="Pylon", at=point_xy(55.5, 56.5));
+    feint_zone = circle(center=point_xy(28.5, 22.5), radius=12);
+    rally_zone = circle(center=point_xy(20.5, 42.5), radius=3);
+    escape_zone = circle(center=point_xy(38.5, 58.5), radius=3);
+    defense_zone = circle(center=point_xy(55.5, 56.5), radius=22);
+    __setup__ = setup(terminal_policy="first_wins", fog=false);
+  }
+}
