@@ -1,0 +1,6 @@
+2026-12-05T18:00:15+08:00
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3  763G  694G   66G  92% /home
+3.0G	.conda
+8.2G	work/runtime
+3.9G	work/downloads

@@ -1,0 +1,77 @@
++ date --iso-8601=seconds
+2026-12-05T17:24:10+08:00
++ curl -L --connect-timeout 15 --max-time 40 -D work/downloads/llm/hf-api.headers -o work/downloads/llm/model-api.json https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0
+curl: (28) Failed to connect to huggingface.co port 443 after 15001 ms: Timeout was reached
++ curl -I -L --connect-timeout 15 --max-time 40 https://hf-mirror.com/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  7545    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 200 
+access-control-allow-origin: https://hf-mirror.com
+access-control-expose-headers: X-Repo-Commit,X-HF-Warning,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash,RateLimit,RateLimit-Policy
+access-control-max-age: 86400
+alt-svc: clear
+cache-control: no-store
+content-type: application/json; charset=utf-8
+cross-origin-opener-policy: same-origin
+date: Sat, 05 Dec 2026 09:24:26 GMT
+etag: W/"1d79-2vEwdDZulQDt8h79Me8xRsjAIBY"
+ratelimit: "api";r=5466;t=169
+ratelimit-policy: "fixed window";"api";q=10000;w=300
+referrer-policy: strict-origin-when-cross-origin
+server: hf-mirror
+strict-transport-security: max-age=31536000
+vary: Origin
+vary: Accept, Sec-Fetch-Mode, Sec-Fetch-Dest, Sec-Fetch-Site
+via: 1.1 Caddy
+via: 2.0 Caddy
+via: 1.1 6f7c8435839079dcf3520d9610241c08.cloudfront.net (CloudFront)
+x-amz-cf-id: 2q4Ehp_MBqNVcnthD0WUxQ7DsWlrx43d9Gt_vRV49ODfosUFWYN8_Q==
+x-amz-cf-pop: NRT12-P2
+x-cache: Miss from cloudfront
+x-powered-by: huggingface-moon
+x-request-id: Root=1-6b13d84a-2b2d88c61ac9ddf74681dd68
+content-length: 7545
+
++ lscpu
+Architecture:                       x86_64
+CPU op-mode(s):                     32-bit, 64-bit
+Address sizes:                      46 bits physical, 48 bits virtual
+Byte Order:                         Little Endian
+CPU(s):                             24
+On-line CPU(s) list:                0-23
+Vendor ID:                          GenuineIntel
+Model name:                         13th Gen Intel(R) Core(TM) i7-13700K
+CPU family:                         6
+Model:                              183
+Thread(s) per core:                 2
+Core(s) per socket:                 16
+Socket(s):                          1
+Stepping:                           1
+CPU max MHz:                        5400.0000
+CPU min MHz:                        800.0000
+BogoMIPS:                           6835.20
+Flags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities
+Virtualization:                     VT-x
+L1d cache:                          640 KiB (16 instances)
+L1i cache:                          768 KiB (16 instances)
+L2 cache:                           24 MiB (10 instances)
+L3 cache:                           30 MiB (1 instance)
+NUMA node(s):                       1
+NUMA node0 CPU(s):                  0-23
+Vulnerability Gather data sampling: Not affected
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Not affected
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec rstack overflow: Not affected
+Vulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:           Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected

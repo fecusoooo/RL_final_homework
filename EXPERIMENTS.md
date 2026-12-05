@@ -273,3 +273,17 @@ S1-002后续：修复后首次命令把 `--help` 与 Sacred 的 `with` 混用，
 S1-003重建验证：向临时目录再次从GitHub克隆pymarl2的尝试在120秒超时，仅输出Cloning，日志 `results/stage1/clean-reconstruction.log`。保留网络失败，不将其计为重建通过；改用已下载的同一Git对象缓存，在新的临时检出中切回固定上游SHA再应用根补丁，仍需实际配置命令成功和第二次幂等调用后才验收。
 
 S1-003后续已通过：新临时检出使用本地Git对象缓存，但明确切回未修改上游 `8ccac7c5aa` 后应用已保存补丁，实际print_config退出0；第二次调用输出KEEP PATCH，确认幂等。日志 `results/stage1/clean-reconstruction-local.log` 末行为 `CLEAN_RECONSTRUCTION_OK`。这证明固定源码+补丁的本地重建，不把此前网络克隆失败改写为成功；临时目录已清理。
+
+### S1-004：官方SC2与本地LLM环境（已执行）
+
+官方SC2 4.10归档4,115,224,017字节，完整ZIP CRC通过；Base75689动态库无缺失，唯一无游戏WebSocket探针1.403秒成功，随后SIGTERM清理（-15不是失败）。完整来源、命令、哈希及最终路径见env/sc2-runtime.json；原探针路径因工具BASH_SOURCE问题误落父目录，已按记录迁回，未重复握手。游戏/地图仍未验证。
+
+LLM环境最终为项目`.conda/llm`，10项imports均成功且路径隔离；本地Qwen真实smoke输入49 tokens、输出17 tokens，生成5.148秒、总计7.057秒，CPU8线程，无GPU和远端推理。原始响应在results/stage1/llm-smoke.json，模型与环境锁见env/llm-*。保留HF直连超时、镜像429和环境路径恢复记录；不把离线脚本当LLM。
+
+### S1-005：阶段①验收
+
+G1通过，七项证据条目见results/stage1/acceptance.json。主环境从新隔离prefix实际安装，源码补丁另在干净临时检出验证；未声称再完整重装第二套主环境。可选plaxtony未安装；所有库/CLI/模型/启动检查均有真实输出。`/bin/bash -n`检查主环境安装/激活脚本通过。环境checkpoint86f26cd2a4已推送，阶段最终成果按选择性提交保存；按用户授权直接进入②。
+
+### S2预注册（尚未执行）
+
+主案例为原始01_event_redeploy.strat的明确标注教程副本，底图sdjx_te；保存双AST、strict诊断、Petri/PNML/SNAKES、Galaxy/XML/MPQ读回与接口导出。真实SC2使用step_mul=8、difficulty=1、seed=11、非oracle计划基线，连续3局并保存回放/逐步事件/新tag。另用LLM-PySC2的offline脚本验证任务包，明确非LLM推理。无训练；每次失败保留，不能关闭strict或改用fake来通过真机验收。

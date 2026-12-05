@@ -1,0 +1,83 @@
++ cd /home/dyt/RL_hw
++ export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 HF_HOME=/home/dyt/RL_hw/work/runtime/llm-cache/huggingface PIP_CACHE_DIR=/home/dyt/RL_hw/work/runtime/llm-cache/pip PYTHONDONTWRITEBYTECODE=1
++ CUDA_VISIBLE_DEVICES=
++ OMP_NUM_THREADS=8
++ MKL_NUM_THREADS=8
++ OPENBLAS_NUM_THREADS=8
++ HF_HOME=/home/dyt/RL_hw/work/runtime/llm-cache/huggingface
++ PIP_CACHE_DIR=/home/dyt/RL_hw/work/runtime/llm-cache/pip
++ PYTHONDONTWRITEBYTECODE=1
++ .conda/llm/bin/python -
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+{
+  "executable": "/home/dyt/RL_hw/.conda/llm/bin/python",
+  "prefix": "/home/dyt/RL_hw/.conda/llm",
+  "python": "3.10.22",
+  "cache": {
+    "HF_HOME": "/home/dyt/RL_hw/work/runtime/llm-cache/huggingface",
+    "PIP_CACHE_DIR": "/home/dyt/RL_hw/work/runtime/llm-cache/pip"
+  },
+  "imports": {
+    "llm_pysc2": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/__init__.py"
+    },
+    "llm_pysc2.stratagem": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/stratagem/__init__.py"
+    },
+    "llm_pysc2.stratagem.runner": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/llm_pysc2/stratagem/runner.py"
+    },
+    "pysc2": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/pysc2/__init__.py"
+    },
+    "pysc2.env.sc2_env": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/pysc2/env/sc2_env.py"
+    },
+    "stratagemdsl": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/stratagemdsl/__init__.py"
+    },
+    "stratagemdsl.frontend": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/stratagemdsl/frontend/__init__.py"
+    },
+    "stratagemdsl.pipeline": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/stratagemdsl/pipeline.py"
+    },
+    "torch": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/torch/__init__.py"
+    },
+    "transformers": {
+      "status": "success",
+      "path": "/home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/transformers/__init__.py"
+    }
+  },
+  "versions": {
+    "llm-pysc2": "0.1",
+    "stratagemdsl": "0.6.0",
+    "numpy": "1.26.4",
+    "protobuf": "3.20.3",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.46.3",
+    "huggingface-hub": "0.36.0",
+    "pydantic": "2.14.4",
+    "antlr4-python3-runtime": "4.13.2",
+    "s2clientprotocol": "5.0.17.98745.0",
+    "openai": "3.65.0"
+  },
+  "torch_hardware": {
+    "cuda_build": null,
+    "cuda_available": false,
+    "threads": 8
+  },
+  "elapsed_seconds": 1.0821046903729439,
+  "success": true
+}

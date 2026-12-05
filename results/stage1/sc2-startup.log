@@ -1,0 +1,12 @@
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/dyt/work/runtime/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 53743 -displayMode 0 -dataDir /home/dyt/work/runtime/StarCraftII -tempDir /home/dyt/work/runtime/StarCraftII/Temp'
+Starting up...
+Startup Phase 1 complete
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:53743
+Startup Phase 3 complete. Ready for commands.
+ConnectHandler: Request from 127.0.0.1:33082 accepted
+ReadyHandler: 127.0.0.1:33082 ready
+CloseHandler: 127.0.0.1:33082 disconnected

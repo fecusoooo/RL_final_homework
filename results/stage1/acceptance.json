@@ -1,0 +1,19 @@
+{
+  "stage": 1,
+  "status": "passed",
+  "authorization": "User explicitly authorized continuous stages 1, 2 and 3; proceed to stage 2 after saving this gate.",
+  "checks": [
+    {"id": "source-lock", "status": "passed", "evidence": ["env/upstreams.json", "results/stage1/source-checkouts.log", "results/stage1/external-checkouts.log"]},
+    {"id": "isolated-compiler-marl", "status": "passed", "evidence": ["env/sc2-environment.json", "env/sc2-requirements.lock.txt", "env/sc2-conda-explicit.txt", "results/stage1/environment-smoke.log"]},
+    {"id": "native-tooling", "status": "passed", "evidence": ["results/stage1/environment-smoke.log", "results/stage1/graphviz-smoke.svg"], "note": "StormLib was loaded and Graphviz output viewed. galaxycc is present; optional plaxtony is not installed."},
+    {"id": "training-framework-config", "status": "passed", "evidence": ["results/stage1/pymarl-help-initial.log", "results/stage1/pymarl-config-fixed.log", "patches/pymarl2/0001-sc2-environment-compat.patch"], "note": "Sacred print_config only. No optimizer, rollout or learner was started."},
+    {"id": "clean-source-patch-replay", "status": "passed", "evidence": ["results/stage1/clean-reconstruction-local.log"], "note": "Fresh checkout of the pristine pinned commit from local Git object cache plus recorded patch; configuration execution and idempotence verified. A separate network re-clone timed out and remains recorded."},
+    {"id": "sc2-runtime", "status": "passed", "evidence": ["env/sc2-runtime.json", "results/stage1/sc2-startup-result.json", "results/stage1/sc2-relocation.log"], "note": "Official Linux 4.10 build 75689, full archive CRC and bounded no-game websocket handshake. Successful probe preceded relocation; final binary exists at the recorded project path. Game-level verification belongs to stage 2."},
+    {"id": "isolated-llm", "status": "passed", "evidence": ["env/llm-environment.json", "env/llm-model.json", "env/llm-requirements.lock", "env/llm-conda-explicit.lock", "results/stage1/llm-imports.json", "results/stage1/llm-smoke.json"], "note": "Ten imports and actual CPU-only Qwen generation succeeded; no paid or remote inference API."}
+  ],
+  "source_repositories_modified": ["work/repos/pymarl2"],
+  "original_course_repositories_modified": false,
+  "gameplay_experiments_executed": 0,
+  "formal_rl_training_runs": 0,
+  "next_stage": 2
+}

@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Type: application/zip
+ETag: "2f7776d0ae7569876aaf61e522c77688:1566358015.404329"
+Last-Modified: Tue, 20 Aug 2019 19:28:24 GMT
+Server: AkamaiNetStorage
+Content-Length: 4115224017
+Date: Sat, 05 Dec 2026 09:31:16 GMT
+Connection: keep-alive
+

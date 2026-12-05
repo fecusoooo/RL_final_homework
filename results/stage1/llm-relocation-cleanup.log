@@ -1,0 +1,8 @@
++ test -x /home/dyt/RL_hw/.conda/llm/bin/python
++ test -s /home/dyt/RL_hw/results/stage1/llm-setup-mislocated.log
++ rm -rf -- /home/dyt/.conda/llm /home/dyt/work/runtime/llm-cache
++ rm -f -- /home/dyt/results/stage1/llm-setup.log
++ rmdir -- /home/dyt/work/downloads/llm /home/dyt/work/downloads /home/dyt/work/runtime /home/dyt/work /home/dyt/results/stage1 /home/dyt/results
++ true
++ printf 'Only confirmed new environment/cache/log and empty parents removed.\n'
+Only confirmed new environment/cache/log and empty parents removed.

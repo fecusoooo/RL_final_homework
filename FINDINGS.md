@@ -226,3 +226,11 @@ R2 env 的 `obs_plan_phase`、`reward_phase` 和 `plan_tracking` 已存在；R2 
 ### F09：PyMARL2旧配置入口与新环境的兼容修正（SRC / RUN-OFFLINE）
 
 固定上游8ccac7c5的main.py使用无Loader的yaml.load，实际CLI启动报TypeError；工作副本改safe_load及collections.abc.Mapping，并按上游MARL示例注册sc2te_strat。非训练print_config已成功，补丁提交5bbdc24e11，根补丁路径patches/pymarl2/0001-sc2-environment-compat.patch，SHA256为d6c472b54ad58fb879212eaf32df23f897c62512e584dba5c79d1194d3604c72。必要环境修正，不宣称原创算法或阶段⑤成果。
+
+### F10：SC2真实运行时可启动（OBS，非地图验证）
+
+官方Linux4.10/Base75689归档完整性、ELF64依赖和WebSocket握手通过；最终SC2PATH为work/runtime/StarCraftII。探针未加载地图；工具BASH_SOURCE异常导致初次路径错误，已只迁移自建叶目录并保留原日志，不能把迁移前握手冒充最终路径的游戏验证。详情env/sc2-runtime.json，阶段②将实际创建游戏。
+
+### F11：无付费本地模型路线已实际运行（RUN-OFFLINE）
+
+Qwen2.5-Coder-1.5B-Instruct，revision 2e1fd397ee46e1388853d2af2c993145b0f1098a；CPU/8线程真实生成了17 tokens的加法函数，生成耗时5.148秒。权重经公开镜像取得、来源与SHA256完整记录，不宣称独立官方签名验证。此smoke只证明本地生成可用，不是五图生成；.conda/llm包含从工作快照构建的wheel，后续源码补丁不会自动同步进该环境。

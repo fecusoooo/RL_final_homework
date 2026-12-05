@@ -1,0 +1,13 @@
+Official sources reviewed before installation:
+https://raw.githubusercontent.com/Blizzard/s2client-proto/master/README.md
+https://raw.githubusercontent.com/Blizzard/s2client-proto/master/docs/linux.md
+https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html
+
+The guessed repository-local license path https://raw.githubusercontent.com/Blizzard/s2client-proto/master/AI_AND_MACHINE_LEARNING_LICENSE returned HTTP 404. The actual license URL was then taken from the official README and successfully read using HTTPS.
+The official README links SC2 4.10 and says entering the published archive password iagreetotheeula constitutes agreement to the AI and Machine Learning License. The assignment authorizes this installation for educational, noncommercial AI/reinforcement-learning coursework. No redistribution or general commercial-use authorization is inferred.
+
+Initial prerequisite command:
+pwd; command -v curl unzip python3 ldd timeout sha256sum; df -h .; uname -a; curl -I -L --connect-timeout 30 --max-time 90 https://blzdistsc2-a.akamaihd.net/Linux/SC2.4.10.zip
+Observed tools: /usr/bin/curl, /usr/bin/unzip, /home/dyt/miniconda3/bin/python3, /usr/bin/ldd, timeout, sha256sum.
+Observed Linux: 6.5.0-45-generic x86_64; home available space 80G.
+HEAD response: HTTP/1.1 200 OK; Accept-Ranges: bytes; Content-Length: 4115224017; Content-Type: application/zip; ETag: "2f7776d0ae7569876aaf61e522c77688:1566358015.404329"; Last-Modified: Tue, 20 Aug 2019 19:28:24 GMT; Server: AkamaiNetStorage; Date: Sat, 05 Dec 2026 09:20:03 GMT.

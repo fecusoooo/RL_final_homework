@@ -1,0 +1,55 @@
++ mkdir -p /home/dyt/RL_hw/work/runtime /home/dyt/RL_hw/work/downloads
++ test '!' -e /home/dyt/RL_hw/work/runtime/StarCraftII
++ mv /home/dyt/work/runtime/StarCraftII /home/dyt/RL_hw/work/runtime/StarCraftII
++ test '!' -e /home/dyt/RL_hw/work/downloads/sc2-4.10.zip
++ mv /home/dyt/work/downloads/sc2-4.10.zip /home/dyt/RL_hw/work/downloads/sc2-4.10.zip
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-AI_AND_MACHINE_LEARNING_LICENSE.html
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-AI_AND_MACHINE_LEARNING_LICENSE.html
++ mv /home/dyt/results/stage1/sc2-AI_AND_MACHINE_LEARNING_LICENSE.html /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-archive-integrity.log
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-archive-integrity.log
++ mv /home/dyt/results/stage1/sc2-archive-integrity.log /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-archive-verified.sha256
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-archive-verified.sha256
++ mv /home/dyt/results/stage1/sc2-archive-verified.sha256 /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-archive.sha256
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-archive.sha256
++ mv /home/dyt/results/stage1/sc2-archive.sha256 /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-binary.sha256
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-binary.sha256
++ mv /home/dyt/results/stage1/sc2-binary.sha256 /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-download-headers.txt
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-download-headers.txt
++ mv /home/dyt/results/stage1/sc2-download-headers.txt /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-install-20261205T092439Z.log
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-install-20261205T092439Z.log
++ mv /home/dyt/results/stage1/sc2-install-20261205T092439Z.log /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-ldd.log
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-ldd.log
++ mv /home/dyt/results/stage1/sc2-ldd.log /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-official-README.txt
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-official-README.txt
++ mv /home/dyt/results/stage1/sc2-official-README.txt /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-official-linux.txt
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-official-linux.txt
++ mv /home/dyt/results/stage1/sc2-official-linux.txt /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-startup-result.json
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-startup-result.json
++ mv /home/dyt/results/stage1/sc2-startup-result.json /home/dyt/RL_hw/results/stage1/
++ for entry in /home/dyt/results/stage1/sc2*
+++ basename /home/dyt/results/stage1/sc2-startup.log
++ test '!' -e /home/dyt/RL_hw/results/stage1/sc2-startup.log
++ mv /home/dyt/results/stage1/sc2-startup.log /home/dyt/RL_hw/results/stage1/
++ echo 'Owned artifacts relocated without changing contents; original logs retain historical paths. No startup repeated.'
+Owned artifacts relocated without changing contents; original logs retain historical paths. No startup repeated.

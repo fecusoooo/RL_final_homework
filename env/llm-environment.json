@@ -1,0 +1,127 @@
+{
+  "status": "ready",
+  "root": "/home/dyt/RL_hw",
+  "python_executable": "/home/dyt/RL_hw/.conda/llm/bin/python",
+  "prefix": "/home/dyt/RL_hw/.conda/llm",
+  "python_version": "3.10.22",
+  "conda_channel": "conda-forge",
+  "base_environment_modified": false,
+  "inference": {
+    "device": "cpu",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.46.3",
+    "huggingface_hub": "0.36.0",
+    "safetensors": "0.4.5",
+    "dtype": "float32",
+    "max_cpu_threads": 8,
+    "interop_threads": 1,
+    "default_seed": 42,
+    "do_sample": false,
+    "automatic_install_or_download": false,
+    "remote_inference_calls": 0,
+    "offline_loaders": true
+  },
+  "cache_paths": {
+    "conda": "/home/dyt/RL_hw/work/runtime/llm-cache/conda-pkgs",
+    "pip": "/home/dyt/RL_hw/work/runtime/llm-cache/pip",
+    "huggingface": "/home/dyt/RL_hw/work/runtime/llm-cache/huggingface"
+  },
+  "sources": {
+    "LLM-PySC2": {
+      "working_checkout": "work/repos/LLM-PySC2",
+      "revision": "20a8f4debb2cf7b977f0f9340db97da9abce56f1",
+      "installed_from_private_copy": "work/runtime/llm-cache/sources/LLM-PySC2",
+      "distribution": "llm-pysc2==0.1",
+      "wheel_sha256": "0c47bd2b43c37aaa76a0df736a887a767588ecfc75856d0f21ac4f37d46b9741"
+    },
+    "StratagemDSL-RL": {
+      "working_checkout": "work/repos/StratagemDSL-RL",
+      "revision": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+      "installed_from_private_copy": "work/runtime/llm-cache/sources/StratagemDSL-RL",
+      "distribution": "stratagemdsl==0.6.0",
+      "wheel_sha256": "e6553f5723ee0f7ea0f1c326d5fb3983684ce575fa2e449ea92532f4f3d42baf"
+    }
+  },
+  "compatibility_pins": {
+    "numpy": "1.26.4",
+    "protobuf": "3.20.3",
+    "antlr4-python3-runtime": "4.13.2",
+    "note": "Source checkouts are not editable installs; all imports resolve into the isolated prefix. Repository-declared remote API SDK dependencies were installed but no external inference APIs were called."
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "license": "apache-2.0",
+    "path": "/home/dyt/RL_hw/work/runtime/models/Qwen2.5-Coder-1.5B-Instruct",
+    "download_endpoint": "https://hf-mirror.com",
+    "weight_final_delivery_host": "cas-bridge.xethub.hf.co",
+    "weight_sha256": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+    "weight_bytes": 3087467144,
+    "provenance": "env/llm-model.json",
+    "trust_scope": "Public mirror reports the official HF repository identity/revision. Actual SHA256 and size match the mirror resolver metadata. No claim of independent upstream signature verification."
+  },
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "logical_cpus": 24,
+    "cuda_build": null,
+    "cuda_available_in_environment": false,
+    "gpu_used_for_this_task": false
+  },
+  "verification": {
+    "imports": "results/stage1/llm-imports.json",
+    "all_10_imports_successful": true,
+    "import_elapsed_seconds": 1.0821046903729439,
+    "generation": "results/stage1/llm-smoke.json",
+    "generation_log": "results/stage1/llm-smoke.log",
+    "smoke_prompt": "results/stage1/llm-smoke-prompt.txt",
+    "input_tokens": 49,
+    "output_tokens": 17,
+    "generation_seconds": 5.148010842502117,
+    "total_seconds": 7.056975860148668,
+    "process_wall_seconds": 7.64,
+    "peak_rss_kib": 9387996,
+    "exit_status": 0,
+    "warnings": "Model-supplied temperature/top_p/top_k are ignored by greedy do_sample=false; original Transformers warnings retained in smoke log.",
+    "scope": "Imports and one tiny local generation only. No repository tests, SC2 scenarios, five-map generation, or training."
+  },
+  "locks": ["env/llm-requirements.lock", "env/llm-conda-explicit.lock"],
+  "commands": {
+    "install": "/bin/bash /home/dyt/RL_hw/tools/setup_llm.sh",
+    "download_model": "/bin/bash /home/dyt/RL_hw/tools/setup_llm.sh --download-model",
+    "generate": "/home/dyt/RL_hw/.conda/llm/bin/python /home/dyt/RL_hw/tools/local_generate.py --prompt /absolute/path/prompt.txt --output /absolute/path/response.json --seed 42 --max-new-tokens 512 --threads 8",
+    "output_contract": "JSON preserves full prompt, raw_response including special tokens, response without special tokens, token IDs/counts, pinned revision, parameters, import versions and timing. Errors are recorded and exit nonzero; output is never fabricated."
+  },
+  "failures_and_recovery": [
+    {
+      "failure": "Direct huggingface.co connection timed out; first reader request also timed out.",
+      "evidence": "results/stage1/llm-download-probes.log",
+      "recovery": "Used public hf-mirror.com for the same pinned official repository identity and preserved resolver headers and file hashes."
+    },
+    {
+      "failure": "Mirror recursive tree API returned HTTP 429.",
+      "evidence": "results/stage1/llm-model-metadata.log",
+      "recovery": "Used the successful model API file inventory and immutable revision resolver URLs; resolver exposed weight SHA256/size."
+    },
+    {
+      "failure": "Tool-provided bash script execution misresolved BASH_SOURCE root to /home/dyt; first source-copy step failed because /home/dyt/work/repos/LLM-PySC2 did not exist.",
+      "evidence": "results/stage1/llm-setup-mislocated.log",
+      "original_prefix": "/home/dyt/.conda/llm",
+      "original_cache": "/home/dyt/work/runtime/llm-cache",
+      "recovery": "Reported tool defect. Used real /bin/bash, conda-cloned own environment into /home/dyt/RL_hw/.conda/llm, copied own cache, completed installation and confirmed final sys.executable/prefix/import paths. Removed only own mislocated llm leaves and own log; parent cleanup used rmdir only.",
+      "recovery_commands_and_output": "results/stage1/llm-relocation.log",
+      "cleanup_commands_and_output": "results/stage1/llm-relocation-cleanup.log"
+    }
+  ],
+  "logs": [
+    "results/stage1/llm-setup.log",
+    "results/stage1/llm-setup-mislocated.log",
+    "results/stage1/llm-relocation.log",
+    "results/stage1/llm-relocation-cleanup.log",
+    "results/stage1/llm-download-probes.log",
+    "results/stage1/llm-model-metadata.log",
+    "results/stage1/llm-model-route.log",
+    "results/stage1/llm-model-download.log",
+    "results/stage1/llm-imports.log",
+    "results/stage1/llm-smoke.log"
+  ]
+}
