@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "/home/dyt/RL_hw/tools/research_pnml_fix.py",
+      "--repo",
+      "/home/dyt/RL_hw/work/repos/StratagemDSL-RL",
+      "--output",
+      "/home/dyt/RL_hw/results/stage5/pnml/run01",
+      "--worker"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started": "2026-12-06T10:20:42.454989+00:00",
+    "finished": "2026-12-06T10:20:42.669068+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/l3_net/test_interchange.py"
+    ],
+    "cwd": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL",
+    "started": "2026-12-06T10:20:42.669222+00:00",
+    "finished": "2026-12-06T10:20:43.334040+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  }
+]

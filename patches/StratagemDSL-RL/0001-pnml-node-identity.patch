@@ -1,0 +1,332 @@
+From 9600d3f75d17197d9b0da364fb2e45bbf12a9566 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Sun, 6 Dec 2026 18:37:53 +0800
+Subject: [PATCH] fix: preserve PNML and plain-net node identity
+
+- Use disjoint document IDs and consistent arc endpoint mappings; reject ambiguous imported IDs.
+- Reserve user names before allocating plain-net auxiliary places and transition variants.
+- Preserve both exact-byte G4 counterexamples and verify real PNML/SNAKES consumers.
+- Verify 69 targeted interchange regressions; no map or Galaxy behavior change claimed.
+---
+ docs/COMMANDS.md                 |   4 ++
+ src/stratagemdsl/net/pnml.py     |  73 +++++++++++++++------
+ tests/l3_net/test_interchange.py | 109 ++++++++++++++++++++++++++++++-
+ 3 files changed, 166 insertions(+), 20 deletions(-)
+
+diff --git a/docs/COMMANDS.md b/docs/COMMANDS.md
+index 0a899cd..8f640f8 100644
+--- a/docs/COMMANDS.md
++++ b/docs/COMMANDS.md
+@@ -222,6 +222,10 @@ strat check tests/fixtures/seeds/dhls.strat --loose
+ 
+ **画出计划。** 输出 PlanGraph 和 Petri 网的 DOT、SVG、Mermaid、JSON、PNML。SVG 需要 Graphviz（`conda install -c conda-forge graphviz`），没有时只有文本格式。
+ 
++PNML 的 XML ID 是文档内唯一、按网的迭代顺序确定的序号：`n0`（网）、`page0`、`p0...`（库所）、`t0...`（转移）、`a1...`（弧）。原名保留在 `name`，所有端点共用节点映射；不要依赖旧的有损名称清洗生成的 ID。`from_pnml` 只读结构/初值，不恢复策略执行语义；重复 XML ID 或同类节点的重复显示名会明确报 `ValueError`，不猜测或静默合并。
++
++plain 展开仍是无时钟、忽略动态 guard/优先级/最大进展的结构抽象，终止锁存只禁用后续发火、不清空其他库所。容量/once/终止辅助项和 fresh/stale 变体优先使用 `p~`、`p^`、`halt`、`transition#flags`；预留全部原节点名，再按生成顺序使用首个空闲 `#1`、`#2`… 后缀并立即预留，故合法用户 `halt` 等名称与初值不会被覆盖。该命名修复不改变原网或 Galaxy lowering。
++
+ Linux / macOS（bash、zsh）：
+ 
+ ```bash
+diff --git a/src/stratagemdsl/net/pnml.py b/src/stratagemdsl/net/pnml.py
+index 647ebca..4a4f354 100644
+--- a/src/stratagemdsl/net/pnml.py
++++ b/src/stratagemdsl/net/pnml.py
+@@ -6,6 +6,10 @@ inhibitor arcs use the common `<type value="test|inhibitor"/>` arc extension
+ capacity attributes travel in a `<toolspecific tool="StratagemDSL">` block,
+ so tools that ignore it still see a faithful net *structure*.
+ 
++Document IDs use disjoint ordinal namespaces: n0 (net), page0, p0... (places),
++t0... (transitions), a1... (arcs), in IR iteration order. Names remain in
++<name>; arc endpoints use the same per-document node maps, never name cleaning.
++
+ `expand_plain(net)` removes the two non-standard place rules so external
+ P/T tools explore the same token rules:
+ 
+@@ -20,6 +24,10 @@ P/T tools explore the same token rules:
+                     clearing of other places is not expressible without
+                     reset arcs; the halted net simply stops)
+ 
++Auxiliary names prefer p~, p^, halt and transition#flags. All original node
++names are reserved first; collisions take the first free #1, #2, ... suffix.
++Every generated name is reserved immediately and all arcs use its allocation.
++
+ Guards, priorities and maximal progress are deliberately *not* expanded: the
+ plain net is the untimed, guard-free skeleton (every guard may be true).
+ """
+@@ -34,19 +42,27 @@ from stratagemdsl.net.model import IMMEDIATE, NetArc, NetPlace, NetTransition, P
+ PTNET = "http://www.pnml.org/version-2009/grammar/ptnet"
+ 
+ 
+-def _sid(x: str) -> str:
+-    return "".join(c if c.isalnum() or c in "_-" else "_" for c in x)
++def _fresh_name(preferred: str, used: set[str]) -> str:
++    name = preferred
++    suffix = 0
++    while name in used:
++        suffix += 1
++        name = f"{preferred}#{suffix}"
++    used.add(name)
++    return name
+ 
+ 
+ def to_pnml(net: PetriNet, *, plain: bool = False) -> str:
+     if plain:
+         net = expand_plain(net)
++    place_ids = {p.id: f"p{i}" for i, p in enumerate(net.places.values())}
++    transition_ids = {t.id: f"t{i}" for i, t in enumerate(net.transitions)}
+     root = ET.Element("pnml", xmlns="http://www.pnml.org/version-2009/grammar/pnml")
+-    n = ET.SubElement(root, "net", id=_sid(net.name), type=PTNET)
++    n = ET.SubElement(root, "net", id="n0", type=PTNET)
+     ET.SubElement(ET.SubElement(n, "name"), "text").text = net.name
+-    page = ET.SubElement(n, "page", id="plan")
++    page = ET.SubElement(n, "page", id="page0")
+     for p in net.places.values():
+-        el = ET.SubElement(page, "place", id="p_" + _sid(p.id))
++        el = ET.SubElement(page, "place", id=place_ids[p.id])
+         ET.SubElement(ET.SubElement(el, "name"), "text").text = p.id
+         if p.initial:
+             ET.SubElement(ET.SubElement(el, "initialMarking"), "text").text = str(p.initial)
+@@ -55,7 +71,7 @@ def to_pnml(net: PetriNet, *, plain: bool = False) -> str:
+                       capacity="" if p.capacity is None else str(p.capacity), terminal=p.terminal or "")
+     arc_no = 0
+     for t in net.transitions:
+-        el = ET.SubElement(page, "transition", id="t_" + _sid(t.id))
++        el = ET.SubElement(page, "transition", id=transition_ids[t.id])
+         ET.SubElement(ET.SubElement(el, "name"), "text").text = t.id
+         ts = ET.SubElement(el, "toolspecific", tool="StratagemDSL", version="0.6")
+         attrs = {"dispatch": t.dispatch, "priority": str(t.priority), "order": str(t.order),
+@@ -67,14 +83,14 @@ def to_pnml(net: PetriNet, *, plain: bool = False) -> str:
+         ET.SubElement(ts, "transition", **attrs)
+         for a in t.inputs:
+             arc_no += 1
+-            arc = ET.SubElement(page, "arc", id=f"a{arc_no}", source="p_" + _sid(a.place), target="t_" + _sid(t.id))
++            arc = ET.SubElement(page, "arc", id=f"a{arc_no}", source=place_ids[a.place], target=transition_ids[t.id])
+             if a.weight != 1:
+                 ET.SubElement(ET.SubElement(arc, "inscription"), "text").text = str(a.weight)
+             if a.kind != "normal":
+                 ET.SubElement(arc, "type", value="test" if a.kind == "read" else "inhibitor")
+         for a in t.outputs:
+             arc_no += 1
+-            arc = ET.SubElement(page, "arc", id=f"a{arc_no}", source="t_" + _sid(t.id), target="p_" + _sid(a.place))
++            arc = ET.SubElement(page, "arc", id=f"a{arc_no}", source=transition_ids[t.id], target=place_ids[a.place])
+             if a.weight != 1:
+                 ET.SubElement(ET.SubElement(arc, "inscription"), "text").text = str(a.weight)
+     ET.indent(root)
+@@ -84,16 +100,28 @@ def to_pnml(net: PetriNet, *, plain: bool = False) -> str:
+ def from_pnml(text: str) -> dict:
+     """Structure of a PNML document: {places: {id: m0}, transitions: [...], arcs: [...]}.
+ 
+-    Enough to round-trip what `to_pnml` writes (used by tests and tools)."""
++    Enough to round-trip what `to_pnml` writes (used by tests and tools).
++    Duplicate document IDs or same-kind display names raise ValueError rather
++    than silently merging nodes in this name-keyed structural representation.
++    """
+     root = ET.fromstring(text)
+-    ns = {"p": "http://www.pnml.org/version-2009/grammar/pnml"}
++    ids = set()
++    node_names = set()
+     places, transitions, arcs = {}, [], []
+     names = {}
+     for el in root.iter():
++        ident = el.get("id")
++        if ident is not None:
++            if ident in ids:
++                raise ValueError(f"Duplicate PNML id: {ident!r}")
++            ids.add(ident)
+         tag = el.tag.split("}")[-1]
+         if tag in ("place", "transition") and el.get("id"):
+             name_el = next((c for c in el if c.tag.split("}")[-1] == "name"), None)
+             name = next(iter(name_el)).text if name_el is not None else el.get("id")
++            if (tag, name) in node_names:
++                raise ValueError(f"Duplicate PNML {tag} name: {name!r}")
++            node_names.add((tag, name))
+             names[el.get("id")] = name
+             if tag == "place":
+                 im = next((c for c in el if c.tag.split("}")[-1] == "initialMarking"), None)
+@@ -116,14 +144,20 @@ def from_pnml(text: str) -> dict:
+ 
+ def expand_plain(net: PetriNet) -> PetriNet:
+     out = PetriNet(net.name + "_plain", halting=False, derived=net.derived)
++    used = {p.id for p in net.places.values()} | {t.id for t in net.transitions}
++    once_places = {}
++    capacity_places = {}
+     for p in net.places.values():
+         out.places[p.id] = NetPlace(p.id, p.kind, p.origin, p.initial, None, False, p.terminal, p.label)
+         if p.once:
+-            out.places[p.id + "^"] = NetPlace(p.id + "^", "control", p.origin, 0 if p.initial else 1, None)
++            name = once_places[p.id] = _fresh_name(p.id + "^", used)
++            out.places[name] = NetPlace(name, "control", p.origin, 0 if p.initial else 1, None)
+         if p.capacity is not None and not p.once:
+-            out.places[p.id + "~"] = NetPlace(p.id + "~", "control", p.origin, p.capacity - p.initial, None)
++            name = capacity_places[p.id] = _fresh_name(p.id + "~", used)
++            out.places[name] = NetPlace(name, "control", p.origin, p.capacity - p.initial, None)
+     if net.halting:
+-        out.places["halt"] = NetPlace("halt", "control", "", 0, None)
++        halt = _fresh_name("halt", used)
++        out.places[halt] = NetPlace(halt, "control", "", 0, None)
+ 
+     for t in net.transitions:
+         once_outs = [a for a in t.outputs if net.places[a.place].once]
+@@ -146,24 +180,25 @@ def expand_plain(net: PetriNet) -> PetriNet:
+                 p = net.places[place]
+                 if p.capacity is None or p.once or d == 0:
+                     continue
+-                (ins if d > 0 else outs).append(NetArc(place + "~", abs(d)))
++                (ins if d > 0 else outs).append(NetArc(capacity_places[place], abs(d)))
+             for a in t.outputs:
+                 p = net.places[a.place]
+                 if p.once:
+                     if fresh[a.place]:
+-                        ins.append(NetArc(a.place + "^", 1))
++                        ins.append(NetArc(once_places[a.place], 1))
+                         outs.append(NetArc(a.place, a.weight))
+                     else:
+-                        ins.append(NetArc(a.place + "^", 1, "inhibit"))
++                        ins.append(NetArc(once_places[a.place], 1, "inhibit"))
+                     continue
+                 outs.append(NetArc(a.place, a.weight))
+             if net.halting:
+-                ins.append(NetArc("halt", 1, "inhibit"))
++                ins.append(NetArc(halt, 1, "inhibit"))
+                 if any(net.places[a.place].terminal and fresh.get(a.place, True) for a in t.outputs):
+-                    outs.append(NetArc("halt", 1))
++                    outs.append(NetArc(halt, 1))
+             suffix = "" if not once_outs else "#" + "".join("f" if f else "s" for f in fresh_flags)
++            name = _fresh_name(t.id + suffix, used) if suffix else t.id
+             out.transitions.append(NetTransition(
+-                t.id + suffix, t.origin, t.dispatch, _merge(ins), _merge(outs), t.priority, t.order,
++                name, t.origin, t.dispatch, _merge(ins), _merge(outs), t.priority, t.order,
+                 silent=t.silent, trigger=t.trigger, guard_static=None if t.guard_static is not False else False))
+     return out
+ 
+diff --git a/tests/l3_net/test_interchange.py b/tests/l3_net/test_interchange.py
+index 31c7fb7..b6c2a5f 100644
+--- a/tests/l3_net/test_interchange.py
++++ b/tests/l3_net/test_interchange.py
+@@ -1,10 +1,12 @@
+ """Layer 3 (net): PNML interchange and the SNAKES cross-check of the token rules."""
+ from pathlib import Path
++from xml.etree import ElementTree as ET
+ 
+ import pytest
+ 
+-from stratagemdsl.frontend import parse_file
++from stratagemdsl.frontend import parse_file, parse_source
+ from stratagemdsl.net import build_net
++from stratagemdsl.net.model import IMMEDIATE, NetArc, NetPlace, NetTransition, PetriNet
+ from stratagemdsl.net.pnml import expand_plain, from_pnml, plain_reachability, to_pnml
+ from stratagemdsl.paths import REPO_ROOT
+ 
+@@ -48,3 +50,108 @@ def test_capacity_complement_follows_the_net_change_of_a_self_loop():
+     count = next(t for t in plain.transitions if t.origin == "count_kill")
+     assert "kill_watch~" not in {a.place for a in count.inputs + count.outputs}
+     assert any(dict(m).get("kills") == 2 for m in plain_reachability(plain))
++
++
++def _assert_structure(net, text):
++    ids = [el.get("id") for el in ET.fromstring(text).iter() if el.get("id") is not None]
++    assert len(ids) == len(set(ids))
++    doc = from_pnml(text)
++    assert doc["places"] == net.initial_marking()
++    assert doc["transitions"] == [t.id for t in net.transitions]
++    expected = []
++    for t in net.transitions:
++        expected.extend((a.place, t.id, a.weight, a.kind) for a in t.inputs)
++        expected.extend((t.id, a.place, a.weight, "normal") for a in t.outputs)
++    assert doc["arcs"] == expected
++
++
++@pytest.mark.parametrize("plan,states", [
++    ("""start [a, b]; phase a { purpose "a"; } phase b { purpose "b"; }
++    place j_in_ta { initial 1; capacity 1; } join j all;
++    phase done { purpose "done"; terminal success; }
++    transition ta: a, ?j_in_ta -> j { on enter(f, r); priority 10; }
++    transition tb: b -> j { on enter(f, s); priority 10; }
++    transition release: j -> done { when true; priority 10; }""", 6),
++    ("""start [halt]; phase halt { purpose "ordinary start phase"; }
++    phase done { purpose "done"; terminal success; }
++    transition go: halt -> done { on enter(f, r); priority 10; }""", 2),
++], ids=["join_read_identifier", "user_halt_initial"])
++def test_collision_sources_preserve_structure_and_reach_terminal(plan, states):
++    # Same plans as the two retained NET-01/NET-02 counterexamples; non-strict.
++    source = """strategy NetResearch {
++    world { force f { side = ally; role = "probe"; }
++    region r { role = "first"; } region s { role = "second"; } }
++    intent { primary alive(f); success alive(f); failure not alive(f); }
++    plan { """ + plan + """ }
++    binding sc2 {
++    f = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(1, 1));
++    r = circle(center=point_xy(1, 1), radius=2);
++    s = circle(center=point_xy(5, 5), radius=2);
++    __setup__ = setup(terminal_policy="first_wins"); } }"""
++    net = build_net(parse_source(source, "lark"))
++    original = net.initial_marking()
++    plain = expand_plain(net)
++    assert net.initial_marking() == original
++    assert all(plain.places[p].initial == m for p, m in original.items())
++    _assert_structure(net, to_pnml(net))
++    _assert_structure(plain, to_pnml(net, plain=True))
++    assert to_pnml(net, plain=True) == to_pnml(net, plain=True)
++    pytest.importorskip("snakes")
++    from stratagemdsl.net.snakes_bridge import snakes_reachability
++    actual = snakes_reachability(plain, 100)
++    assert actual == {tuple(sorted(m)) for m in plain_reachability(plain, 100)}
++    assert len(actual) == states
++    assert any(dict(m).get("done") == 1 for m in actual)
++
++
++@pytest.mark.parametrize("name", ["plan", "n0", "page0", "p0", "t0", "a1", "9 ü:.#"])
++def test_document_names_cannot_alias_object_ids(name):
++    net = PetriNet(name)
++    for p in ("j_in_ta", "j.in.ta", "j.in.ta^", "j_in_ta~", "a1", "ü:.#"):
++        net.places[p] = NetPlace(p, "resource", p, 1)
++    net.transitions.append(NetTransition("a1", "a1", IMMEDIATE,
++        [NetArc(p, kind="read") for p in net.places], [], 0, 0))
++    _assert_structure(net, to_pnml(net))
++
++
++@pytest.mark.parametrize("other", ["net", "page", "place", "transition", "arc"])
++def test_reader_rejects_duplicate_document_ids(other):
++    text = f'<pnml><net id="n"><page id="pg"><place id="duplicate"/>' \
++           f'<{other} id="duplicate"/></page></net></pnml>'
++    with pytest.raises(ValueError, match="Duplicate PNML id"):
++        from_pnml(text)
++
++
++@pytest.mark.parametrize("kind", ["place", "transition"])
++def test_reader_rejects_ambiguous_display_names(kind):
++    text = f'<pnml><{kind} id="a"><name><text>same</text></name></{kind}>' \
++           f'<{kind} id="b"><name><text>same</text></name></{kind}></pnml>'
++    with pytest.raises(ValueError, match=f"Duplicate PNML {kind} name"):
++        from_pnml(text)
++
++
++def test_plain_allocates_around_all_original_and_generated_names():
++    # Direct IR boundary: punctuation names need not be expressible in DSL.
++    net = PetriNet("boundary", halting=True)
++    for name in ("halt", "halt#1", "p", "p~", "p~#1", "done", "done^", "go#f#1"):
++        net.places[name] = NetPlace(name, "resource", name, int(name == "p"))
++    net.places["p"].capacity = 1
++    net.places["done"].once = True
++    net.places["done"].terminal = "success"
++    net.transitions = [
++        NetTransition("go", "go", IMMEDIATE, [NetArc("p")], [NetArc("done")], 0, 0),
++        NetTransition("go#f", "go#f", IMMEDIATE, [], [], 0, 1, guard_static=False),
++        NetTransition("done^#1", "done^#1", IMMEDIATE, [], [], 0, 2, guard_static=False),
++    ]
++    plain = expand_plain(net)
++    assert all(plain.places[p].initial == m for p, m in net.initial_marking().items())
++    assert {"p~#2", "done^#2", "halt#2"} <= plain.places.keys()
++    assert {t.id for t in plain.transitions} == {"go#f#2", "go#s", "go#f", "done^#1"}
++    assert len(plain.places) == len(net.places) + 3
++    _assert_structure(plain, to_pnml(net, plain=True))
++    pytest.importorskip("snakes")
++    from stratagemdsl.net.snakes_bridge import snakes_reachability
++    actual = snakes_reachability(plain, 100)
++    assert actual == {tuple(sorted(m)) for m in plain_reachability(plain, 100)}
++    assert len(actual) == 2
++    assert any(dict(m).get("done") == dict(m).get("halt#2") == 1 for m in actual)
+-- 
+2.34.1
+

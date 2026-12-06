@@ -1,0 +1,130 @@
+{
+  "expected": {
+    "places": {
+      "halt": 1,
+      "halt^": 0,
+      "done": 0,
+      "done^": 1,
+      "halt#1": 0
+    },
+    "transitions": [
+      "go#f",
+      "go#s"
+    ],
+    "arcs": [
+      [
+        "halt",
+        "go#f",
+        1,
+        "normal"
+      ],
+      [
+        "done^",
+        "go#f",
+        1,
+        "normal"
+      ],
+      [
+        "halt#1",
+        "go#f",
+        1,
+        "inhibit"
+      ],
+      [
+        "go#f",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "go#f",
+        "halt#1",
+        1,
+        "normal"
+      ],
+      [
+        "halt",
+        "go#s",
+        1,
+        "normal"
+      ],
+      [
+        "done^",
+        "go#s",
+        1,
+        "inhibit"
+      ],
+      [
+        "halt#1",
+        "go#s",
+        1,
+        "inhibit"
+      ]
+    ]
+  },
+  "actual": {
+    "places": {
+      "halt": 1,
+      "halt^": 0,
+      "done": 0,
+      "done^": 1,
+      "halt#1": 0
+    },
+    "transitions": [
+      "go#f",
+      "go#s"
+    ],
+    "arcs": [
+      [
+        "halt",
+        "go#f",
+        1,
+        "normal"
+      ],
+      [
+        "done^",
+        "go#f",
+        1,
+        "normal"
+      ],
+      [
+        "halt#1",
+        "go#f",
+        1,
+        "inhibit"
+      ],
+      [
+        "go#f",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "go#f",
+        "halt#1",
+        1,
+        "normal"
+      ],
+      [
+        "halt",
+        "go#s",
+        1,
+        "normal"
+      ],
+      [
+        "done^",
+        "go#s",
+        1,
+        "inhibit"
+      ],
+      [
+        "halt#1",
+        "go#s",
+        1,
+        "inhibit"
+      ]
+    ]
+  },
+  "duplicate_xml_ids": [],
+  "equal": true
+}

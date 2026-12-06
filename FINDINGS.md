@@ -320,3 +320,7 @@ G4独立审查收齐：Chain/Runtime/Grammar/Net分别由非作者子Agent核对
 ### F26：奖励频率、物理链指标与信息优势必须分开（SRC / 既有RUN-SC2再分析）
 
 原30局新度量输出在results/stage5/metrics/，15个计划胜局符合预登记采样链，15个直攻不符合；直攻各图仍有33/29/38/30/28个非零reward步。正reward不能代替目标成功。analyze_scene.py旧CLI保持、新analyze_run可复用，10次CLI和M01 import路径实际验证；每图36个旧字段不变，无新游戏。source audit见research/stage5/signal-audit.md：基础obs按局部距离筛单位但包含全region坐标/语义宏动作；phase向量来自全队共享估计，可能增加个体视距外信息，非真实Galaxy内部token。阶段bonus是首次非终态进入一次性奖励且在缩放前加入，不是潜势差分，不宣称策略不变性。
+
+### F27：交换身份修复在同输入和干净基线上成立（RUN-OFFLINE）
+
+PNML文档ordinal ID与统一端点映射消除NET-01；plain辅助名预留所有原节点后分配消除NET-02。reader对重复ID及无法无损表示的同类重复名明确拒绝，未禁用合法halt用户名或改检查规则。原反例同字节，修后普通/plain结构精确读回、用户initial保留，真实SNAKES集合6=6和2=2且到达done；69项窄回归通过无skip。R1工作提交9600d3f75d与根补丁已保存；新固定基线检出应用该补丁后再通过同样窄consumer/69项回归，明确import来自重建src。独立review尚待完成，不提前称G5验收或真实游戏修复。

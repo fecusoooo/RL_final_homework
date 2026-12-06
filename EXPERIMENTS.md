@@ -413,3 +413,9 @@ results/stage5/protocol.json锁定两切片：PNML/辅助库所身份保真、�
 ### S5-METRICS：原30局的可复现物理/信号度量（已执行）
 
 先登记results/stage5/metrics/protocol.json，随后将tools/analyze_scene.py原有CLI逻辑提取为可复用analyze_run，并增加非零reward频率、tracker事件计数、首击当时守军/主力状态约束的sampled_feint_chain_success、损失数与输入hash；不修改任何原日志。实际10次CLI输出到新metrics目录，M01 CLI/import结果相等，30局步数/回报逐局与原summary一致，五份plan证据各36个旧字段精确匹配，总耗时0.275秒。工具输出是已有RUN-SC2记录再分析，无新游戏/训练；M05仅重读已冻结工程记录，不用于选模型或调参。全部15个旧计划胜局满足明确定义采样链，15个直攻均不满足；直攻也分别有33/29/38/30/28个非零奖励步，不能把正奖励当成功。results/stage5/metrics/summary.json保留计数。
+
+### S5-PNML：两命名缺陷修复与干净基线重建（已执行）
+
+PnmlRepair在R1工作分支修复文档唯一ID/端点映射、重复ID明确拒绝、plain辅助状态/变体名避让全部原节点；旧合法用户名保留，不改Validator/五图/Galaxy。`python tools/research_pnml_fix.py --repo work/repos/StratagemDSL-RL --output results/stage5/pnml/run01 --pytest`实际消费者证据及pytest退出0，69 passed、SNAKES一条弃用warning无skip；NET-01普通/plain结构保真且6=6，NET-02保留halt.initial=1且2=2/可达done。原G4反例相同字节输入，旧失败未覆盖。
+
+Main选择性提交R1三文件为9600d3f75d，导出patches/StratagemDSL-RL/0001-pnml-node-identity.patch。预登记后已从原始本地对象建立两个新固定基线检出（reconstruction-preparation.log）；对clean R1实际apply --check/apply，再用研究脚本--repo指向clean检出执行同一窄consumer/回归，二子进程均退出0，源路径由脚本断言。证据results/stage5/pnml/reconstruction/。这是patch重建要求的独立检出验证，不重复普通工作树测试；ObserverRepair其他未提交文件未纳入该commit或重建。

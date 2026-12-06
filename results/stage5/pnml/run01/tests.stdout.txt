@@ -1,0 +1,8 @@
+.....................................................................    [100%]
+=============================== warnings summary ===============================
+tests/l3_net/test_interchange.py::test_plain_expansion_agrees_with_snakes[cerulean_hellbat_raid]
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/snakes/compat.py:45: DeprecationWarning: the imp module is deprecated in favour of importlib and slated for removal in Python 3.12; see the module's documentation for alternative uses
+    from imp import new_module
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+69 passed, 1 warning in 0.55s

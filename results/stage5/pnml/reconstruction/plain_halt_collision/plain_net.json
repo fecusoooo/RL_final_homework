@@ -1,0 +1,167 @@
+{
+  "name": "NetResearch_plain",
+  "places": {
+    "halt": {
+      "id": "halt",
+      "kind": "phase",
+      "origin": "halt",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": "ordinary start phase"
+    },
+    "halt^": {
+      "id": "halt^",
+      "kind": "control",
+      "origin": "halt",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "done": {
+      "id": "done",
+      "kind": "phase",
+      "origin": "done",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": "success",
+      "label": "done"
+    },
+    "done^": {
+      "id": "done^",
+      "kind": "control",
+      "origin": "done",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "halt#1": {
+      "id": "halt#1",
+      "kind": "control",
+      "origin": "",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    }
+  },
+  "transitions": [
+    {
+      "id": "go#f",
+      "origin": "go",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "done^",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "halt#1",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "done",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "halt#1",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 1,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "go#s",
+      "origin": "go",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "done^",
+          "weight": 1,
+          "kind": "inhibit"
+        },
+        {
+          "place": "halt#1",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [],
+      "priority": 10,
+      "order": 1,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    }
+  ],
+  "halting": false,
+  "derived": {},
+  "notes": []
+}

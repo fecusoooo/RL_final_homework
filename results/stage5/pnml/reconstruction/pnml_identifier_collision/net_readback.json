@@ -1,0 +1,162 @@
+{
+  "expected": {
+    "places": {
+      "a": 1,
+      "b": 1,
+      "j_in_ta": 1,
+      "j": 0,
+      "done": 0,
+      "j.in.ta": 0,
+      "j.in.tb": 0
+    },
+    "transitions": [
+      "ta",
+      "tb",
+      "release",
+      "j.sync"
+    ],
+    "arcs": [
+      [
+        "a",
+        "ta",
+        1,
+        "normal"
+      ],
+      [
+        "j_in_ta",
+        "ta",
+        1,
+        "read"
+      ],
+      [
+        "ta",
+        "j.in.ta",
+        1,
+        "normal"
+      ],
+      [
+        "b",
+        "tb",
+        1,
+        "normal"
+      ],
+      [
+        "tb",
+        "j.in.tb",
+        1,
+        "normal"
+      ],
+      [
+        "j",
+        "release",
+        1,
+        "normal"
+      ],
+      [
+        "release",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "j.in.ta",
+        "j.sync",
+        1,
+        "normal"
+      ],
+      [
+        "j.in.tb",
+        "j.sync",
+        1,
+        "normal"
+      ],
+      [
+        "j.sync",
+        "j",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "actual": {
+    "places": {
+      "a": 1,
+      "b": 1,
+      "j_in_ta": 1,
+      "j": 0,
+      "done": 0,
+      "j.in.ta": 0,
+      "j.in.tb": 0
+    },
+    "transitions": [
+      "ta",
+      "tb",
+      "release",
+      "j.sync"
+    ],
+    "arcs": [
+      [
+        "a",
+        "ta",
+        1,
+        "normal"
+      ],
+      [
+        "j_in_ta",
+        "ta",
+        1,
+        "read"
+      ],
+      [
+        "ta",
+        "j.in.ta",
+        1,
+        "normal"
+      ],
+      [
+        "b",
+        "tb",
+        1,
+        "normal"
+      ],
+      [
+        "tb",
+        "j.in.tb",
+        1,
+        "normal"
+      ],
+      [
+        "j",
+        "release",
+        1,
+        "normal"
+      ],
+      [
+        "release",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "j.in.ta",
+        "j.sync",
+        1,
+        "normal"
+      ],
+      [
+        "j.in.tb",
+        "j.sync",
+        1,
+        "normal"
+      ],
+      [
+        "j.sync",
+        "j",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "duplicate_xml_ids": [],
+  "equal": true
+}

@@ -1,0 +1,86 @@
+{
+  "name": "NetResearch",
+  "places": {
+    "halt": {
+      "id": "halt",
+      "kind": "phase",
+      "origin": "halt",
+      "initial": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "ordinary start phase"
+    },
+    "done": {
+      "id": "done",
+      "kind": "phase",
+      "origin": "done",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "label": "done"
+    }
+  },
+  "transitions": [
+    {
+      "id": "go",
+      "origin": "go",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "done",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 1,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "f"
+          },
+          {
+            "name": "r"
+          }
+        ]
+      },
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    }
+  ],
+  "halting": true,
+  "derived": {},
+  "notes": [
+    "first_wins: the first marked terminal place halts the net"
+  ]
+}

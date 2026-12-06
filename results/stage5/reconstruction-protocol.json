@@ -1,0 +1,16 @@
+{
+  "id": "S5-CLEAN-RECONSTRUCTION",
+  "goal": "After reviewed core commits, apply ordered exported patches onto new exact upstream checkouts and exercise the affected consumers with imports proven to come from those clean reconstructed sources.",
+  "baseline_preparation": [
+    "git clone --no-hardlinks --no-checkout StratagemDSL-RL work/repos/stage5-clean/StratagemDSL-RL",
+    "git -C work/repos/stage5-clean/StratagemDSL-RL switch --detach a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+    "git clone --no-hardlinks --no-checkout StratagemDSL-MARL work/repos/stage5-clean/StratagemDSL-MARL",
+    "git -C work/repos/stage5-clean/StratagemDSL-MARL switch --detach 8a9801f815eda776becd7192e3d1b2bd44073684"
+  ],
+  "source_transport": "Existing local original git objects, no network clone or source overwrite; baseline SHA fixed explicitly.",
+  "status_at_registration": "Preparation only; patches and verification not executed yet",
+  "acceptance": "Patch application to clean baselines succeeds; relevant consumer regression runs on reconstructed import paths; all errors retained; root delivery retains baselines, ordered patches and replay instructions.",
+  "budget_seconds": 300,
+  "new_sc2_training": false,
+  "original_sources_modified": false
+}

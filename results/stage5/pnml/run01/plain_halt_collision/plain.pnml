@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n0" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch_plain</text>
+    </name>
+    <page id="page0">
+      <place id="p0">
+        <name>
+          <text>halt</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="halt" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p1">
+        <name>
+          <text>halt^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="halt" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p2">
+        <name>
+          <text>done</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="done" once="false" capacity="" terminal="success" />
+        </toolspecific>
+      </place>
+      <place id="p3">
+        <name>
+          <text>done^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="done" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p4">
+        <name>
+          <text>halt#1</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t0">
+        <name>
+          <text>go#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p0" target="t0" />
+      <arc id="a2" source="p3" target="t0" />
+      <arc id="a3" source="p4" target="t0">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a4" source="t0" target="p2" />
+      <arc id="a5" source="t0" target="p4" />
+      <transition id="t1">
+        <name>
+          <text>go#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a6" source="p0" target="t1" />
+      <arc id="a7" source="p3" target="t1">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a8" source="p4" target="t1">
+        <type value="inhibitor" />
+      </arc>
+    </page>
+  </net>
+</pnml>

@@ -1,0 +1,50 @@
+{
+  "expected": {
+    "places": {
+      "halt": 1,
+      "done": 0
+    },
+    "transitions": [
+      "go"
+    ],
+    "arcs": [
+      [
+        "halt",
+        "go",
+        1,
+        "normal"
+      ],
+      [
+        "go",
+        "done",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "actual": {
+    "places": {
+      "halt": 1,
+      "done": 0
+    },
+    "transitions": [
+      "go"
+    ],
+    "arcs": [
+      [
+        "halt",
+        "go",
+        1,
+        "normal"
+      ],
+      [
+        "go",
+        "done",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "duplicate_xml_ids": [],
+  "equal": true
+}

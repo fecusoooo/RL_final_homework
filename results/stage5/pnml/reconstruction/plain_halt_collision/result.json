@@ -1,0 +1,19 @@
+{
+  "source": "results/stage4/net/run03/plain_halt_collision/input.strat",
+  "input_sha256": "cb59b72f3cada72ed61d8c86608c10e8db4c9d8efa9e8ba25e4741e7239102fc",
+  "checks": {
+    "original_net_unchanged": true,
+    "original_initials_preserved": true,
+    "net_ids_unique": true,
+    "net_structure_equal": true,
+    "plain_ids_unique": true,
+    "plain_structure_equal": true,
+    "snakes_equal_untruncated": true,
+    "snakes_terminal_reached": true
+  },
+  "state_counts": {
+    "ours": 2,
+    "snakes": 2
+  },
+  "passed": true
+}

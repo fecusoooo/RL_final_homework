@@ -1,0 +1,17 @@
+{
+  "id": "S5-PNML",
+  "parent": "results/stage5/protocol.json",
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "hypothesis": "Disjoint document ordinal IDs and reserved auxiliary IR names preserve distinct nodes, endpoints, original initial markings and real terminal reachability.",
+  "prior_evidence_read_before_edit": ["research/stage4/net/Q05_Q11.md", "research/stage4/net/findings.json", "research/stage4/review-net.md", "results/stage4/net/run02/pnml_identifier_collision/pnml_readback.json", "results/stage4/net/run03/plain_halt_collision/exception.txt"],
+  "frozen_inputs": ["results/stage4/net/run02/pnml_identifier_collision/input.strat", "results/stage4/net/run03/plain_halt_collision/input.strat"],
+  "baseline_policy": "The existing actual baseline failures are ground truth and are retained read-only, not rerun merely to confirm. The new runner accepts --repo for independent clean-baseline/patch replay by Main; baseline exits 1 rather than hiding known failures.",
+  "inputs_policy": "No strict-validity claim and no additional strict input required for these structural consumers. Tests also include explicitly labelled direct-IR punctuation/reserved-name boundaries, not passed off as original DSL sources.",
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; python tools/research_pnml_fix.py --repo work/repos/StratagemDSL-RL --output results/stage5/pnml/run01 --pytest'",
+  "checks": ["to_pnml + from_pnml exact arcs/types/weights/initials in ordinary and plain documents", "all document IDs unique including net/page/arcs", "old duplicate-ID document rejected explicitly", "expand_plain leaves original net unchanged and preserves user initials", "real SNAKES reaches done; actual marking sets equal and under limit", "only tests/l3_net/test_interchange.py including existing corpus coverage and new regressions"],
+  "budgets": {"offline_wall_seconds_max": 300, "initial_command_timeout_seconds": 180, "state_limit_each_engine": 100, "gpu": false, "sc2": false, "paid": false, "training": false},
+  "recording": "Runner writes per-run protocol before subprocess with complete commands and all source/input/old evidence SHA256, timestamps, stdout/stderr/exit, generated PNML/IR, expected and actual structures, full marking sets and exceptions. Never replace a failed run.",
+  "failure_policy": "Preserve any failure; fix actual issue then register targeted follow-up in a fresh directory, no broad reruns or weakened assertions.",
+  "implementation_ownership": "AI assistant implementation and documentation; ordinary engineering correction, not a new algorithm.",
+  "lsp": "references requested for to_pnml/from_pnml/expand_plain; no Python language server installed. Exact located source/test/CLI/view callers reviewed; signatures unchanged and no hardcoded ID consumers found."
+}

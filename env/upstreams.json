@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "purpose": "Pinned source inputs; original top-level checkouts stay read-only.",
-  "working_branch": "course/stages-1-3",
+  "purpose": "Pinned source inputs and ordered replayable patches; original top-level checkouts stay read-only. working_branch is the branch for new checkouts.",
+  "working_branch": "course/stages-4-6",
   "repositories": [
     {
       "name": "StratagemDSL-RL",
       "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-RL.git",
       "revision": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
-      "path": "work/repos/StratagemDSL-RL"
+      "path": "work/repos/StratagemDSL-RL",
+      "working_revision": "9600d3f75d17197d9b0da364fb2e45bbf12a9566",
+      "patches": ["patches/StratagemDSL-RL/0001-pnml-node-identity.patch"]
     },
     {
       "name": "StratagemDSL-MARL",

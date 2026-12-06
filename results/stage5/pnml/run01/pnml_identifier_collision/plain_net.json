@@ -1,0 +1,541 @@
+{
+  "name": "NetResearch_plain",
+  "places": {
+    "a": {
+      "id": "a",
+      "kind": "phase",
+      "origin": "a",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": "a"
+    },
+    "a^": {
+      "id": "a^",
+      "kind": "control",
+      "origin": "a",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "b": {
+      "id": "b",
+      "kind": "phase",
+      "origin": "b",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": "b"
+    },
+    "b^": {
+      "id": "b^",
+      "kind": "control",
+      "origin": "b",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "j_in_ta": {
+      "id": "j_in_ta",
+      "kind": "resource",
+      "origin": "j_in_ta",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "j_in_ta~": {
+      "id": "j_in_ta~",
+      "kind": "control",
+      "origin": "j_in_ta",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "j": {
+      "id": "j",
+      "kind": "join",
+      "origin": "j",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": "join all"
+    },
+    "j^": {
+      "id": "j^",
+      "kind": "control",
+      "origin": "j",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "done": {
+      "id": "done",
+      "kind": "phase",
+      "origin": "done",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": "success",
+      "label": "done"
+    },
+    "done^": {
+      "id": "done^",
+      "kind": "control",
+      "origin": "done",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "j.in.ta": {
+      "id": "j.in.ta",
+      "kind": "join_input",
+      "origin": "j",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": "ta arrived at j"
+    },
+    "j.in.ta^": {
+      "id": "j.in.ta^",
+      "kind": "control",
+      "origin": "j",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "j.in.tb": {
+      "id": "j.in.tb",
+      "kind": "join_input",
+      "origin": "j",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": "tb arrived at j"
+    },
+    "j.in.tb^": {
+      "id": "j.in.tb^",
+      "kind": "control",
+      "origin": "j",
+      "initial": 1,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "halt": {
+      "id": "halt",
+      "kind": "control",
+      "origin": "",
+      "initial": 0,
+      "capacity": null,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    }
+  },
+  "transitions": [
+    {
+      "id": "ta#f",
+      "origin": "ta",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "a",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j_in_ta",
+          "weight": 1,
+          "kind": "read"
+        },
+        {
+          "place": "j.in.ta^",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "j.in.ta",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 1,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "ta#s",
+      "origin": "ta",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "a",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j_in_ta",
+          "weight": 1,
+          "kind": "read"
+        },
+        {
+          "place": "j.in.ta^",
+          "weight": 1,
+          "kind": "inhibit"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [],
+      "priority": 10,
+      "order": 1,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "tb#f",
+      "origin": "tb",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "b",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j.in.tb^",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "j.in.tb",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 2,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "s"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "tb#s",
+      "origin": "tb",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "b",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j.in.tb^",
+          "weight": 1,
+          "kind": "inhibit"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [],
+      "priority": 10,
+      "order": 2,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "s"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "release#f",
+      "origin": "release",
+      "dispatch": "immediate",
+      "inputs": [
+        {
+          "place": "j",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "done^",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "done",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 3,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "immediate"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "release#s",
+      "origin": "release",
+      "dispatch": "immediate",
+      "inputs": [
+        {
+          "place": "j",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "done^",
+          "weight": 1,
+          "kind": "inhibit"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [],
+      "priority": 10,
+      "order": 3,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "immediate"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "j.sync#f",
+      "origin": null,
+      "dispatch": "immediate",
+      "inputs": [
+        {
+          "place": "j.in.ta",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j.in.tb",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j^",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "j",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": -1,
+      "order": 4,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": true,
+      "trigger": [
+        "immediate"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "j.sync#s",
+      "origin": null,
+      "dispatch": "immediate",
+      "inputs": [
+        {
+          "place": "j.in.ta",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j.in.tb",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j^",
+          "weight": 1,
+          "kind": "inhibit"
+        },
+        {
+          "place": "halt",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [],
+      "priority": -1,
+      "order": 4,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": true,
+      "trigger": [
+        "immediate"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    }
+  ],
+  "halting": false,
+  "derived": {},
+  "notes": []
+}
