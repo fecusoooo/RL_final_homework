@@ -1,0 +1,17 @@
+{
+  "id": "S5-RESEARCH",
+  "prerequisite": "results/stage4/acceptance.json: accepted; root commit 34ce87b702 pushed",
+  "source_baselines": {"R1": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71", "R2": "8a9801f815eda776becd7192e3d1b2bd44073684"},
+  "working_branch": "course/stages-4-6",
+  "selected_slices": [
+    {"id": "S5-PNML", "hypothesis": "Collision-free document IDs and independently allocated auxiliary place names preserve legal node identity, arc endpoints and initial marking through both interchange paths.", "repro": ["results/stage4/net/run02/pnml_identifier_collision", "results/stage4/net/run03/plain_halt_collision"], "primary_endpoint": "Same source yields unique document IDs, exact structural roundtrip, preserved user halt initial marking and a real SNAKES successor to terminal, without weakening Validator or changing Galaxy semantics."},
+    {"id": "S5-OBSERVED-DEATH", "hypothesis": "Reliable observed death evidence can resolve the enemy-empty UNKNOWN for plan consumers while mere disappearance or an incomplete roster stays unknown.", "repro": ["results/stage4/runtime/M01-run/steps.jsonl", "results/stage4/runtime/M03-run/steps.jsonl", "results/stage4/runtime/M04-run/steps.jsonl"], "primary_endpoint": "Old and revised observers receive the same actual raw inputs; confirmed enemy objective destruction can reach terminal in the revised observer, while fog disappearance/unseen/incomplete-roster cases cannot fabricate zero count or a win."}
+  ],
+  "ownership": "Original top-level repositories and G3 maps/results remain read-only. Core edits only in independent work/repos checkouts; parent integrates selective commits and ordered replayable root patches.",
+  "verification": "Reuse existing tests; add only deterministic consumer-visible regressions for previously uncovered paths. Baseline versus modified version uses identical retained inputs. Real SC2 for observation behavior; no VM substituted for game evidence.",
+  "budgets": {"sc2_maps_allowed": ["M01", "M03", "M04"], "sc2_diagnostic_episodes_max": 12, "steps_per_episode_max": 600, "sc2_wall_seconds_max": 600, "offline_experiment_seconds_per_slice_max": 300, "concurrent_sc2_processes_max": 1},
+  "seeds": {"diagnostic_sc2": 406, "deterministic_offline": "Explicit inputs, no random search needed"},
+  "non_goals": ["Do not claim a new RL algorithm", "Do not fix every grammar design choice or manufacture a defect", "H01 physical path/visibility and H02 full timing calibration remain separate unresolved investigations unless new evidence requires them for the chosen fixes", "No general observation/internal-state synchronization guarantee", "No original-map alteration, M05 training/tuning, paid calls or stage-seven delivery work"],
+  "reward_observation_contract_for_later_rl": "Phase reward and phase observation are existing estimated-plan features. Neither receives diagnostic telemetry. Audit information source and one-time phase bonus; hold actions, map, termination and budget fixed in the later 2x2 ablation. No potential-based shaping or policy-invariance theorem is claimed.",
+  "gate": "Independent review, corrected consumer regressions, source commits, ordered root patches and clean-baseline replay before G5 acceptance and any RL training."
+}

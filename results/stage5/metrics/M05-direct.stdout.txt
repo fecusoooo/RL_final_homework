@@ -1,0 +1,1 @@
+{"output": "results/stage5/metrics/M05-direct.json", "outcomes": {"failure": 3}, "hit_after_intact_clearance": [false, false, false]}

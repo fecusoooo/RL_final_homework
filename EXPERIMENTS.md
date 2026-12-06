@@ -403,3 +403,13 @@ GrammarReview发现属性/绑定溢出未存重解析完整AST，已收窄文句
 ### G4验收保存
 
 全部十一问已交付；独立ChainReview、RuntimeReview、GrammarReview、NetReview及Main语义复核完成。文法保存范围、时基/原始摘录说明已修，net采集器记账仅作单例窄验证，未额外重跑成功实验。results/stage4/acceptance.json记录每问入口、审查处理、实际计数、失败和限制；G4通过后按连续授权进入⑤，正式RL仍0。
+
+G4保存已执行：完整研究检查点ca1503748b及门禁/目录/审查提交34ce87b702通过选择性工具保存；普通SSH push返回8ceba37→34ce87b main成功。
+
+## 15. S5研究协议（执行前登记）
+
+results/stage5/protocol.json锁定两切片：PNML/辅助库所身份保真、明确死亡证据的计划观测。主终点是同输入consumer正确性，不预设学习收益；H01物理反例、H02完整时钟校准和其余语法合同另列未决，不冒称已修。SC2仅M01/M03/M04、seed406、最多12诊断回合/600秒/单进程，不碰M05或付费资源。`git -C work/repos/<R1,R2> switch -c course/stages-4-6`实际成功；原始顶层仓库不改。
+
+### S5-METRICS：原30局的可复现物理/信号度量（已执行）
+
+先登记results/stage5/metrics/protocol.json，随后将tools/analyze_scene.py原有CLI逻辑提取为可复用analyze_run，并增加非零reward频率、tracker事件计数、首击当时守军/主力状态约束的sampled_feint_chain_success、损失数与输入hash；不修改任何原日志。实际10次CLI输出到新metrics目录，M01 CLI/import结果相等，30局步数/回报逐局与原summary一致，五份plan证据各36个旧字段精确匹配，总耗时0.275秒。工具输出是已有RUN-SC2记录再分析，无新游戏/训练；M05仅重读已冻结工程记录，不用于选模型或调参。全部15个旧计划胜局满足明确定义采样链，15个直攻均不满足；直攻也分别有33/29/38/30/28个非零奖励步，不能把正奖励当成功。results/stage5/metrics/summary.json保留计数。

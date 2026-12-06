@@ -1,0 +1,136 @@
+{
+  "status": "passed",
+  "new_game_runs": 0,
+  "new_training_runs": 0,
+  "rows": [
+    {
+      "map": "M01",
+      "policy": "plan",
+      "episodes": 3,
+      "wins": 3,
+      "sampled_chain_successes": 3,
+      "steps": 326,
+      "nonzero_reward_steps": 100,
+      "feint_entries": 3
+    },
+    {
+      "map": "M01",
+      "policy": "direct",
+      "episodes": 3,
+      "wins": 0,
+      "sampled_chain_successes": 0,
+      "steps": 108,
+      "nonzero_reward_steps": 33,
+      "feint_entries": 0
+    },
+    {
+      "map": "M02",
+      "policy": "plan",
+      "episodes": 3,
+      "wins": 3,
+      "sampled_chain_successes": 3,
+      "steps": 298,
+      "nonzero_reward_steps": 100,
+      "feint_entries": 3
+    },
+    {
+      "map": "M02",
+      "policy": "direct",
+      "episodes": 3,
+      "wins": 0,
+      "sampled_chain_successes": 0,
+      "steps": 115,
+      "nonzero_reward_steps": 29,
+      "feint_entries": 0
+    },
+    {
+      "map": "M03",
+      "policy": "plan",
+      "episodes": 3,
+      "wins": 3,
+      "sampled_chain_successes": 3,
+      "steps": 226,
+      "nonzero_reward_steps": 100,
+      "feint_entries": 3
+    },
+    {
+      "map": "M03",
+      "policy": "direct",
+      "episodes": 3,
+      "wins": 0,
+      "sampled_chain_successes": 0,
+      "steps": 79,
+      "nonzero_reward_steps": 38,
+      "feint_entries": 0
+    },
+    {
+      "map": "M04",
+      "policy": "plan",
+      "episodes": 3,
+      "wins": 3,
+      "sampled_chain_successes": 3,
+      "steps": 193,
+      "nonzero_reward_steps": 98,
+      "feint_entries": 9
+    },
+    {
+      "map": "M04",
+      "policy": "direct",
+      "episodes": 3,
+      "wins": 0,
+      "sampled_chain_successes": 0,
+      "steps": 73,
+      "nonzero_reward_steps": 30,
+      "feint_entries": 0
+    },
+    {
+      "map": "M05",
+      "policy": "plan",
+      "episodes": 3,
+      "wins": 3,
+      "sampled_chain_successes": 3,
+      "steps": 227,
+      "nonzero_reward_steps": 97,
+      "feint_entries": 3
+    },
+    {
+      "map": "M05",
+      "policy": "direct",
+      "episodes": 3,
+      "wins": 0,
+      "sampled_chain_successes": 0,
+      "steps": 76,
+      "nonzero_reward_steps": 28,
+      "feint_entries": 0
+    }
+  ],
+  "prior_field_checks": [
+    {
+      "map": "M01",
+      "prior_evidence": "results/stage3/M01/plan-evidence.json",
+      "matched_prior_episode_fields": 36
+    },
+    {
+      "map": "M02",
+      "prior_evidence": "results/stage3/M02/plan_v02/temporal-evidence.json",
+      "matched_prior_episode_fields": 36
+    },
+    {
+      "map": "M03",
+      "prior_evidence": "results/stage3/M03/plan-v3/trajectory-analysis.json",
+      "matched_prior_episode_fields": 36
+    },
+    {
+      "map": "M04",
+      "prior_evidence": "results/stage3/M04/plan-v2/trajectory-analysis.json",
+      "matched_prior_episode_fields": 36
+    },
+    {
+      "map": "M05",
+      "prior_evidence": "results/stage3/M05/plan-evidence.json",
+      "matched_prior_episode_fields": 36
+    }
+  ],
+  "m01_cli_import_equal": true,
+  "wall_seconds": 0.2752312757074833
+}

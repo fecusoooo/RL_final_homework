@@ -1,0 +1,13 @@
+{
+  "id": "S5-METRICS",
+  "engine": "OBS/read-only analysis of frozen RUN-SC2 records",
+  "input": "maps/manifest.json final plan/direct records only; original 30 episodes are not rerun or overwritten",
+  "goal": "Expose reusable existing scene analysis with explicit nonzero reward frequency, observed event counts, first-hit guard state and physical feint-chain criterion for later RL/counterfactual analysis.",
+  "physical_chain_criterion": "Recorded decoy feint-zone entry precedes or equals intact-guard coverage clearance, which precedes or equals real-target first damage; at first damage all initial guards remain alive and outside coverage, some main units live, and the episode succeeds. This is a sampled evidence metric, not strategic understanding or algorithm-independent necessity.",
+  "success": "New outputs for all final five-map plan/direct runs preserve all prior metric values; new rates reproduce directly from step records and total return; CLI and importable analysis use the same implementation.",
+  "budget_seconds": 60,
+  "seed": "Historical seed11 records, no new random run",
+  "limitations": "Fixed fog=false maps, raw unit field excerpts and tracker-derived events; no native SC2 event log or internal marking truth inferred.",
+  "new_sc2_runs": 0,
+  "new_rl_runs": 0
+}

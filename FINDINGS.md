@@ -316,3 +316,7 @@ NET-01：合法用户j_in_ta与join辅助j.in.ta经_sid都成p_j_in_ta，真实P
 M03/M04及小网原研究97行完整State/fired配对无VM差异；上游差分另覆盖M03 143步、M04 145步与12次reset。M04spent耗尽后既可finish也可lose，P016不是全局死锁；any/atleast按到达token而非不同来源计数，是已实跑的现有语义，不擅自称bug。run03采集器漏计2行已单独纠正，run04仅验证记账修订不增加独立机制覆盖。
 
 G4独立审查收齐：Chain/Runtime/Grammar/Net分别由非作者子Agent核对；语义包由Main非作者复核。GrammarReview的完整后AST保存范围过述、RuntimeReview的时基/原始字段范围已纠正，旧review保留原判定不改写。G4结论是调查证据合格，不是上述上游缺陷已修；下一阶段才实施修复。
+
+### F26：奖励频率、物理链指标与信息优势必须分开（SRC / 既有RUN-SC2再分析）
+
+原30局新度量输出在results/stage5/metrics/，15个计划胜局符合预登记采样链，15个直攻不符合；直攻各图仍有33/29/38/30/28个非零reward步。正reward不能代替目标成功。analyze_scene.py旧CLI保持、新analyze_run可复用，10次CLI和M01 import路径实际验证；每图36个旧字段不变，无新游戏。source audit见research/stage5/signal-audit.md：基础obs按局部距离筛单位但包含全region坐标/语义宏动作；phase向量来自全队共享估计，可能增加个体视距外信息，非真实Galaxy内部token。阶段bonus是首次非终态进入一次性奖励且在缩放前加入，不是潜势差分，不宣称策略不变性。

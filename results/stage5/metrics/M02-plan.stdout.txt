@@ -1,0 +1,1 @@
+{"output": "results/stage5/metrics/M02-plan.json", "outcomes": {"success": 3}, "hit_after_intact_clearance": [true, true, true]}
