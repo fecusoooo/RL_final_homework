@@ -1,0 +1,7 @@
+{
+  "pysc2": "/home/dyt/RL_hw/work/repos/LLM-PySC2/pysc2/__init__.py",
+  "stratagemdsl": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/__init__.py",
+  "observe": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py",
+  "plansim": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/plansim.py",
+  "runtime": "/home/dyt/RL_hw/work/repos/LLM-PySC2/llm_pysc2/stratagem/runtime.py"
+}

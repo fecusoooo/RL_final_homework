@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n0" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>CeruleanLureZergVsProtoss</text>
+    </name>
+    <page id="page0">
+      <place id="p0">
+        <name>
+          <text>deploy</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="deploy" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p1">
+        <name>
+          <text>guard_pulled</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="guard_pulled" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p2">
+        <name>
+          <text>strike</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="strike" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p3">
+        <name>
+          <text>nexus_siege</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="nexus_siege" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p4">
+        <name>
+          <text>nexus_destroyed</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="nexus_destroyed" once="true" capacity="1" terminal="success" />
+        </toolspecific>
+      </place>
+      <place id="p5">
+        <name>
+          <text>failure_watch</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="failure_watch" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p6">
+        <name>
+          <text>lure_failed</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="lure_failed" once="true" capacity="1" terminal="failure" />
+        </toolspecific>
+      </place>
+      <transition id="t0">
+        <name>
+          <text>bait_spotted</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" event="enter(zergling_bait, east_lure_zone)" guard="(((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) &lt; 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p0" target="t0" />
+      <arc id="a2" source="t0" target="p1" />
+      <transition id="t1">
+        <name>
+          <text>guard_drawn_off</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="2" silent="false" guard="((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))" />
+        </toolspecific>
+      </transition>
+      <arc id="a3" source="p1" target="t1" />
+      <arc id="a4" source="t1" target="p2" />
+      <transition id="t2">
+        <name>
+          <text>nexus_alarm</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="20" order="3" silent="false" event="unit_attacked(protoss_nexus, roach_strike)" guard="not ((destroyed(zerg_hatchery) or defeated(roach_strike)))" />
+        </toolspecific>
+      </transition>
+      <arc id="a5" source="p2" target="t2" />
+      <arc id="a6" source="t2" target="p3" />
+      <transition id="t3">
+        <name>
+          <text>nexus_falls_fast</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="4" silent="false" guard="(destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))" />
+        </toolspecific>
+      </transition>
+      <arc id="a7" source="p2" target="t3" />
+      <arc id="a8" source="t3" target="p4" />
+      <transition id="t4">
+        <name>
+          <text>nexus_falls</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="5" silent="false" guard="(destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))" />
+        </toolspecific>
+      </transition>
+      <arc id="a9" source="p3" target="t4" />
+      <arc id="a10" source="t4" target="p4" />
+      <transition id="t5">
+        <name>
+          <text>plan_lost</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="0" order="6" silent="false" guard="(destroyed(zerg_hatchery) or defeated(roach_strike))" />
+        </toolspecific>
+      </transition>
+      <arc id="a11" source="p5" target="t5" />
+      <arc id="a12" source="t5" target="p6" />
+    </page>
+  </net>
+</pnml>

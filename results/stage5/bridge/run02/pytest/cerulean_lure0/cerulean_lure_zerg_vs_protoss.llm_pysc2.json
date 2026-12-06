@@ -1,0 +1,522 @@
+{
+  "format": "stratagemdsl.llm-pysc2-task.v1",
+  "strategy": "CeruleanLureZergVsProtoss",
+  "source": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/examples/demos/cerulean_lure_zerg_vs_protoss.strat",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage5/bridge/run02/pytest/cerulean_lure0/cerulean_lure_zerg_vs_protoss.SC2Map",
+    "name": "cerulean_lure_zerg_vs_protoss",
+    "base_map": "cerulean_fall_le.SC2Map",
+    "width": 72,
+    "height": 72,
+    "bounds": [
+      0,
+      0,
+      72,
+      72
+    ],
+    "gameover": true,
+    "oracle": false
+  },
+  "interface": {
+    "screen": 128,
+    "minimap": 64,
+    "camera_width": 24,
+    "raw_resolution": 72,
+    "minimap_scale": 0.888889,
+    "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "zerg",
+    "enemy": "protoss"
+  },
+  "objective": {
+    "success": "destroyed(protoss_nexus)",
+    "failure": "(destroyed(zerg_hatchery) or defeated(roach_strike))"
+  },
+  "forces": [
+    {
+      "name": "zergling_bait",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "bait",
+      "unit_types": [
+        "Zergling"
+      ],
+      "composition": [
+        [
+          "Zergling",
+          12
+        ]
+      ],
+      "count": 12,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          22.0,
+          22.0
+        ],
+        "minimap": [
+          19,
+          44
+        ]
+      }
+    },
+    {
+      "name": "roach_strike",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "strike",
+      "unit_types": [
+        "Roach"
+      ],
+      "composition": [
+        [
+          "Roach",
+          8
+        ]
+      ],
+      "count": 8,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          14.0,
+          25.0
+        ],
+        "minimap": [
+          12,
+          41
+        ]
+      }
+    },
+    {
+      "name": "zerg_hatchery",
+      "kind": "asset",
+      "side": "ally",
+      "owner": 1,
+      "role": "protected",
+      "unit_types": [
+        "Hatchery"
+      ],
+      "composition": [
+        [
+          "Hatchery",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          16.5,
+          18.5
+        ],
+        "minimap": [
+          14,
+          47
+        ]
+      }
+    },
+    {
+      "name": "protoss_guard",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "base_guard",
+      "unit_types": [
+        "Stalker",
+        "Zealot"
+      ],
+      "composition": [
+        [
+          "Stalker",
+          4
+        ],
+        [
+          "Zealot",
+          4
+        ]
+      ],
+      "count": 8,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          48.0,
+          56.0
+        ],
+        "minimap": [
+          42,
+          14
+        ]
+      }
+    },
+    {
+      "name": "protoss_nexus",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "critical",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          44.5,
+          61.5
+        ],
+        "minimap": [
+          39,
+          9
+        ]
+      }
+    }
+  ],
+  "regions": [
+    {
+      "name": "decoy_ground",
+      "role": "redirect",
+      "world": [
+        66.0,
+        40.0
+      ],
+      "radius": 4.0,
+      "minimap": [
+        58,
+        28
+      ],
+      "minimap_radius": 3.6
+    },
+    {
+      "name": "east_lure_zone",
+      "role": "lure",
+      "world": [
+        52.0,
+        51.0
+      ],
+      "radius": 3.0,
+      "minimap": [
+        46,
+        18
+      ],
+      "minimap_radius": 2.7
+    },
+    {
+      "name": "west_staging",
+      "role": "staging",
+      "world": [
+        24.0,
+        47.0
+      ],
+      "radius": 3.0,
+      "minimap": [
+        21,
+        22
+      ],
+      "minimap_radius": 2.7
+    }
+  ],
+  "plan": {
+    "start": [
+      "deploy",
+      "failure_watch"
+    ],
+    "phases": [
+      {
+        "id": "deploy",
+        "purpose": "Roaches hide below the west ramp while the Zerglings run to the top of the east ramp.",
+        "actors": [
+          "zergling_bait",
+          "roach_strike"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(roach_strike, west_staging)",
+          "move(zergling_bait, east_lure_zone)"
+        ],
+        "ally_actors": [
+          "zergling_bait",
+          "roach_strike"
+        ]
+      },
+      {
+        "id": "guard_pulled",
+        "purpose": "The Protoss guard chases the bait down the east ramp; the bait keeps running east.",
+        "actors": [
+          "zergling_bait",
+          "protoss_guard"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(zergling_bait, decoy_ground)"
+        ],
+        "ally_actors": [
+          "zergling_bait"
+        ]
+      },
+      {
+        "id": "strike",
+        "purpose": "With the guard far away, the Roaches climb the west ramp and attack the Nexus.",
+        "actors": [
+          "roach_strike"
+        ],
+        "terminal": null,
+        "orders": [
+          "attack(roach_strike, protoss_nexus)"
+        ],
+        "ally_actors": [
+          "roach_strike"
+        ]
+      },
+      {
+        "id": "nexus_siege",
+        "purpose": "The guard is recalled once the Nexus is hit; the Roaches keep pressure on the Nexus.",
+        "actors": [
+          "roach_strike",
+          "protoss_guard"
+        ],
+        "terminal": null,
+        "orders": [
+          "attack(roach_strike, protoss_nexus)"
+        ],
+        "ally_actors": [
+          "roach_strike"
+        ]
+      },
+      {
+        "id": "nexus_destroyed",
+        "purpose": "Nexus destroyed while the Hatchery and the strike force survive.",
+        "actors": [
+          "roach_strike"
+        ],
+        "terminal": "success",
+        "orders": [],
+        "ally_actors": [
+          "roach_strike"
+        ]
+      },
+      {
+        "id": "failure_watch",
+        "purpose": "Independently watch for the loss of the Hatchery or the strike force.",
+        "actors": [],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "lure_failed",
+        "purpose": "Hatchery lost or Roaches wiped out; the plan has failed.",
+        "actors": [],
+        "terminal": "failure",
+        "orders": [],
+        "ally_actors": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "bait_spotted",
+        "inputs": [
+          [
+            "deploy",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "guard_pulled"
+        ],
+        "event": "enter(zergling_bait, east_lure_zone)",
+        "guard": "(((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) < 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))",
+        "actions": [
+          "move(protoss_guard, decoy_ground)"
+        ]
+      },
+      {
+        "id": "guard_drawn_off",
+        "inputs": [
+          [
+            "guard_pulled",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": null,
+        "guard": "((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))",
+        "actions": []
+      },
+      {
+        "id": "nexus_alarm",
+        "inputs": [
+          [
+            "strike",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "nexus_siege"
+        ],
+        "event": "unit_attacked(protoss_nexus, roach_strike)",
+        "guard": "not ((destroyed(zerg_hatchery) or defeated(roach_strike)))",
+        "actions": [
+          "attack(protoss_guard, roach_strike)"
+        ]
+      },
+      {
+        "id": "nexus_falls_fast",
+        "inputs": [
+          [
+            "strike",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "nexus_destroyed"
+        ],
+        "event": null,
+        "guard": "(destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))",
+        "actions": []
+      },
+      {
+        "id": "nexus_falls",
+        "inputs": [
+          [
+            "nexus_siege",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "nexus_destroyed"
+        ],
+        "event": null,
+        "guard": "(destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))",
+        "actions": []
+      },
+      {
+        "id": "plan_lost",
+        "inputs": [
+          [
+            "failure_watch",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "lure_failed"
+        ],
+        "event": null,
+        "guard": "(destroyed(zerg_hatchery) or defeated(roach_strike))",
+        "actions": []
+      }
+    ],
+    "brief": "Start: deploy, failure_watch\n- phase deploy [zergling_bait (ally), roach_strike (ally)]: Roaches hide below the west ramp while the Zerglings run to the top of the east ramp. Orders: move(roach_strike, west_staging); move(zergling_bait, east_lure_zone).\n    then guard_pulled on enter(zergling_bait, east_lure_zone) if (((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) < 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike)))) -- this makes: move(protoss_guard, decoy_ground)\n- phase guard_pulled [zergling_bait (ally), protoss_guard (enemy)]: The Protoss guard chases the bait down the east ramp; the bait keeps running east. Orders: move(zergling_bait, decoy_ground).\n    then strike if ((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\n- phase strike [roach_strike (ally)]: With the guard far away, the Roaches climb the west ramp and attack the Nexus. Orders: attack(roach_strike, protoss_nexus).\n    then nexus_siege on unit_attacked(protoss_nexus, roach_strike) if not ((destroyed(zerg_hatchery) or defeated(roach_strike))) -- this makes: attack(protoss_guard, roach_strike)\n    then nexus_destroyed if (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\n- phase nexus_siege [roach_strike (ally), protoss_guard (enemy)]: The guard is recalled once the Nexus is hit; the Roaches keep pressure on the Nexus. Orders: attack(roach_strike, protoss_nexus).\n    then nexus_destroyed if (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))",
+    "force_plans": {
+      "zergling_bait": [
+        {
+          "phase": "deploy",
+          "purpose": "Roaches hide below the west ramp while the Zerglings run to the top of the east ramp.",
+          "order": "move(zergling_bait, east_lure_zone)",
+          "action": "move",
+          "target": "east_lure_zone",
+          "starts": "at the start",
+          "target_minimap": [
+            46,
+            18
+          ],
+          "target_world": [
+            52.0,
+            51.0
+          ]
+        },
+        {
+          "phase": "guard_pulled",
+          "purpose": "The Protoss guard chases the bait down the east ramp; the bait keeps running east.",
+          "order": "move(zergling_bait, decoy_ground)",
+          "action": "move",
+          "target": "decoy_ground",
+          "starts": "after deploy on enter(zergling_bait, east_lure_zone) when (((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) < 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))",
+          "target_minimap": [
+            58,
+            28
+          ],
+          "target_world": [
+            66.0,
+            40.0
+          ]
+        }
+      ],
+      "roach_strike": [
+        {
+          "phase": "deploy",
+          "purpose": "Roaches hide below the west ramp while the Zerglings run to the top of the east ramp.",
+          "order": "move(roach_strike, west_staging)",
+          "action": "move",
+          "target": "west_staging",
+          "starts": "at the start",
+          "target_minimap": [
+            21,
+            22
+          ],
+          "target_world": [
+            24.0,
+            47.0
+          ]
+        },
+        {
+          "phase": "strike",
+          "purpose": "With the guard far away, the Roaches climb the west ramp and attack the Nexus.",
+          "order": "attack(roach_strike, protoss_nexus)",
+          "action": "attack",
+          "target": "protoss_nexus",
+          "starts": "after guard_pulled when ((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))",
+          "target_minimap": [
+            39,
+            9
+          ],
+          "target_world": [
+            44.5,
+            61.5
+          ],
+          "target_is": "structure"
+        },
+        {
+          "phase": "nexus_siege",
+          "purpose": "The guard is recalled once the Nexus is hit; the Roaches keep pressure on the Nexus.",
+          "order": "attack(roach_strike, protoss_nexus)",
+          "action": "attack",
+          "target": "protoss_nexus",
+          "starts": "after strike on unit_attacked(protoss_nexus, roach_strike) when not ((destroyed(zerg_hatchery) or defeated(roach_strike)))",
+          "target_minimap": [
+            39,
+            9
+          ],
+          "target_world": [
+            44.5,
+            61.5
+          ],
+          "target_is": "structure"
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "world": "Terrain of cerulean_fall_le.SC2Map (72 x 72 cells). Ground units change level only through ramps; higher level = higher ground (units below cannot see up without vision).\nPlateaus:\n  P1: level 3, x 1..32, y 0..32, ramps R1\n  P2: level 2, x 27..60, y 45..71, ramps R4, R5, R7\n  P3: level 2, x 24..54, y 0..22, ramps R1, R2\n  P4: level 2, x 61..71, y 0..26, ramps R3\n  P5: level 2, x 15..28, y 65..71, ramps R6\n  P6: level 2, x 0..4, y 5..30, ramps none (unreachable on foot)\n  P7: level 1, x 0..71, y 11..71, ramps R2, R3, R4, R5, R6, R7\n  P8: level 1, x 55..65, y 0..6, ramps none (unreachable on foot)\nRamps:\n  R1: at (31.3, 14.7), joins P1 and P3\n  R2: at (48.3, 20.3), joins P3 and P7\n  R3: at (61.7, 20.3), joins P4 and P7\n  R4: at (58.3, 47.7), joins P2 and P7\n  R5: at (30.7, 54.7), joins P2 and P7\n  R6: at (16.7, 66.7), joins P5 and P7\n  R7: at (49.5, 68.9), joins P2 and P7",
+    "minimap": "Terrain in minimap pixels (0..63, x right, y DOWN; 1 pixel = 1.12 cells). Ground units change level only through ramps.\nPlateaus:\n  P1: level 3, minimap x 0..29, y 34..63, ramps R1\n  P2: level 2, minimap x 24..54, y 0..24, ramps R4, R5, R7\n  P3: level 2, minimap x 21..48, y 43..63, ramps R1, R2\n  P4: level 2, minimap x 54..63, y 40..63, ramps R3\n  P5: level 2, minimap x 13..25, y 0..6, ramps R6\n  P6: level 2, minimap x 0..4, y 36..59, ramps none\n  P7: level 1, minimap x 0..63, y 0..54, ramps R2, R3, R4, R5, R6, R7\n  P8: level 1, minimap x 48..58, y 57..63, ramps none\nRamps:\n  R1: minimap [27, 50], joins P1 and P3\n  R2: minimap [42, 45], joins P3 and P7\n  R3: minimap [54, 45], joins P4 and P7\n  R4: minimap [51, 21], joins P2 and P7\n  R5: minimap [27, 15], joins P2 and P7\n  R6: minimap [14, 4], joins P5 and P7\n  R7: minimap [44, 2], joins P2 and P7"
+  }
+}

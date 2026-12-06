@@ -1,0 +1,38 @@
+{
+  "label": "RUN-OFFLINE",
+  "status": "assigned R3 provider migration and narrow consumer regressions passed; not a G5 approval",
+  "attempts": [
+    {"path": "results/stage5/bridge/run01", "exit_code": 1, "reason": "Missing pytest in isolated llm interpreter; failed before tests, retained unchanged"},
+    {"path": "results/stage5/bridge/run02", "exit_code": 0, "result": "8 passed, 1 warning in 16.89s", "wall_seconds": 17.603253584355116}
+  ],
+  "coverage": [
+    "Two parametrized standard runner tests use real StratagemMainAgent, Runtime, ForceTracker and PlanTracker with native ResponseObservation transformed by the R3 fork Features; both fast_setup settings consume one paired response per reset/step",
+    "Known tags 10 and 11: absence, Snapshot and hallucination leave watch active; death 10 advances to one; repeated death 10 does not advance; death 11 reaches win with outcome 1 and confirmed closed roster",
+    "Same agent reset: old deaths 10/11 do not establish a roster or fire transitions; newly seen 20/21 require their own deaths to reach win",
+    "Two negative cases: never-visible Snapshot-only or hallucination-only tags remain outside known_tags even after native death evidence; watch remains active",
+    "Actual PlanSim death processing feeds cumulative observed_deaths; R3 fake multiple step calls before observe deliver both deaths once; repeated observe is empty; restart clears cursor and Runtime state, then each fresh death drives the corresponding event branch",
+    "Existing test_bundle_and_config, Zerg force commander routing/fake interface, and Terran fake plan result regressions passed"
+  ],
+  "provenance": "run02/imports.json asserts pysc2 from R3 fork, stratagemdsl/observe/plansim from current R1/src and Runtime from R3; run02/protocol.json records exact source hashes plus archived executed source",
+  "retained_inputs": "run02/pytest holds deterministic native ResponseObservation protobufs and consumer traces for standard-runner/reset/fake sequences, strategy source, generated existing-test bundles and logs; run02/summary.json hashes protobuf/strategy/map inputs. Negative-filter fixtures are specified by the archived exact test source.",
+  "environment_change": "Main-authorized missing test dependencies only: pytest==9.1.1, iniconfig==2.3.1, pluggy==1.7.0, Pygments==2.21.0, tomli==2.5.0. Pinned --no-deps install inside .conda/llm; before/after package lists, resolution/install reports, commands, logs and exit codes retained in results/stage5/bridge/pytest-install. No R1/R3 wheel reinstall or base changes.",
+  "source_files": [
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/runtime.py",
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/agent.py",
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/runner.py",
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/fake_sc2/engine.py",
+    "work/repos/LLM-PySC2/tests/test_stratagem_evidence.py",
+    "work/repos/LLM-PySC2/docs/STRATAGEM_BRIDGE.md",
+    "tools/research_bridge_evidence.py"
+  ],
+  "boundaries": [
+    "No new SC2 or real feature-layer game was run; deterministic replay provider mimics SC2Env reset/step pairing while legacy fake tests run the real SC2Env with fake process",
+    "No existing real ResponseObservation archive was replayed here; this uses the permitted deterministic provider regression alternative",
+    "No R2 six-game results are attributed to R3",
+    "No model/API calls or training; offline client is deterministic interface behavior, not LLM inference",
+    "Fake lifecycle probe sets lethal fixture HP, then lets actual PlanSim.advance process death; it is not an empirical combat-accuracy claim",
+    "R3 fake external tag namespace is the existing identity mapping; restart may reuse numeric tags, but controller ledger cursor and runtime identity/death/plan state reset together",
+    "No proof of arbitrary observation timing, general force identity, optimistic guards or true feature-layer battle behavior"
+  ],
+  "handoff": "Main owns final source commit/version locks/patch/reconstruction and any final integrated verification; no commit or push performed."
+}

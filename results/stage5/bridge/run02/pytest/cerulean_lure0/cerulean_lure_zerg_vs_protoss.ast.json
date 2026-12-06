@@ -1,0 +1,1047 @@
+{
+  "name": "CeruleanLureZergVsProtoss",
+  "world": [
+    {
+      "kind": "force",
+      "name": "zergling_bait",
+      "properties": {
+        "side": "ally",
+        "role": "bait"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "roach_strike",
+      "properties": {
+        "side": "ally",
+        "role": "strike"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "zerg_hatchery",
+      "properties": {
+        "side": "ally",
+        "role": "protected"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "protoss_guard",
+      "properties": {
+        "side": "enemy",
+        "role": "base_guard"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "protoss_nexus",
+      "properties": {
+        "side": "enemy",
+        "role": "critical"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "east_lure_zone",
+      "properties": {
+        "role": "lure"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "decoy_ground",
+      "properties": {
+        "role": "redirect"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "west_staging",
+      "properties": {
+        "role": "staging"
+      }
+    }
+  ],
+  "initial": [
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "zergling_bait"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "roach_strike"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "zerg_hatchery"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "protoss_guard"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "protoss_nexus"
+        }
+      ]
+    }
+  ],
+  "intent": {
+    "pattern": "Lure",
+    "primary": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "protoss_nexus"
+        }
+      ]
+    },
+    "secondary": {
+      "name": "alive",
+      "args": [
+        {
+          "name": "zerg_hatchery"
+        }
+      ]
+    },
+    "success": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "protoss_nexus"
+        }
+      ]
+    },
+    "failure": {
+      "op": "or",
+      "left": {
+        "name": "destroyed",
+        "args": [
+          {
+            "name": "zerg_hatchery"
+          }
+        ]
+      },
+      "right": {
+        "name": "defeated",
+        "args": [
+          {
+            "name": "roach_strike"
+          }
+        ]
+      }
+    },
+    "pattern_bindings": {
+      "bait": "zergling_bait",
+      "enemy": "protoss_guard",
+      "stronghold": "protoss_nexus",
+      "lure_zone": "east_lure_zone",
+      "relocation_target": "decoy_ground",
+      "strike_force": "roach_strike"
+    }
+  },
+  "derived": [],
+  "plan": {
+    "start": [
+      "deploy",
+      "failure_watch"
+    ],
+    "nodes": [
+      {
+        "id": "deploy",
+        "purpose": "Roaches hide below the west ramp while the Zerglings run to the top of the east ramp.",
+        "actors": [
+          "zergling_bait",
+          "roach_strike"
+        ],
+        "focus": [
+          "protoss_guard",
+          "protoss_nexus"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "parallel",
+          "actions": [
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "roach_strike"
+                },
+                {
+                  "name": "west_staging"
+                }
+              ]
+            },
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "zergling_bait"
+                },
+                {
+                  "name": "east_lure_zone"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "guard_pulled",
+        "purpose": "The Protoss guard chases the bait down the east ramp; the bait keeps running east.",
+        "actors": [
+          "zergling_bait",
+          "protoss_guard"
+        ],
+        "focus": [
+          "decoy_ground"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "zergling_bait"
+                },
+                {
+                  "name": "decoy_ground"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "strike",
+        "purpose": "With the guard far away, the Roaches climb the west ramp and attack the Nexus.",
+        "actors": [
+          "roach_strike"
+        ],
+        "focus": [
+          "protoss_nexus"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "attack",
+              "args": [
+                {
+                  "name": "roach_strike"
+                },
+                {
+                  "name": "protoss_nexus"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "nexus_siege",
+        "purpose": "The guard is recalled once the Nexus is hit; the Roaches keep pressure on the Nexus.",
+        "actors": [
+          "roach_strike",
+          "protoss_guard"
+        ],
+        "focus": [
+          "protoss_nexus"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "attack",
+              "args": [
+                {
+                  "name": "roach_strike"
+                },
+                {
+                  "name": "protoss_nexus"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "nexus_destroyed",
+        "purpose": "Nexus destroyed while the Hatchery and the strike force survive.",
+        "actors": [
+          "roach_strike"
+        ],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "success",
+        "repeatable": false
+      },
+      {
+        "id": "failure_watch",
+        "purpose": "Independently watch for the loss of the Hatchery or the strike force.",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "lure_failed",
+        "purpose": "Hatchery lost or Roaches wiped out; the plan has failed.",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "failure",
+        "repeatable": false
+      }
+    ],
+    "transitions": [
+      {
+        "id": "bait_spotted",
+        "source": "deploy",
+        "target": "guard_pulled",
+        "event": {
+          "name": "enter",
+          "args": [
+            {
+              "name": "zergling_bait"
+            },
+            {
+              "name": "east_lure_zone"
+            }
+          ]
+        },
+        "guard": {
+          "op": "and",
+          "left": {
+            "op": "and",
+            "left": {
+              "op": "and",
+              "left": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "protoss_guard"
+                  }
+                ]
+              },
+              "right": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "protoss_nexus"
+                  }
+                ]
+              }
+            },
+            "right": {
+              "op": "<",
+              "left": {
+                "name": "distance",
+                "args": [
+                  {
+                    "name": "protoss_guard"
+                  },
+                  {
+                    "name": "protoss_nexus"
+                  }
+                ]
+              },
+              "right": {
+                "value": 12.0
+              }
+            }
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "or",
+              "left": {
+                "name": "destroyed",
+                "args": [
+                  {
+                    "name": "zerg_hatchery"
+                  }
+                ]
+              },
+              "right": {
+                "name": "defeated",
+                "args": [
+                  {
+                    "name": "roach_strike"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "protoss_guard"
+                },
+                {
+                  "name": "decoy_ground"
+                }
+              ]
+            }
+          ]
+        },
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "deploy",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "guard_pulled",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "guard_drawn_off",
+        "source": "guard_pulled",
+        "target": "strike",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "op": "and",
+            "left": {
+              "name": "in_region",
+              "args": [
+                {
+                  "name": "protoss_guard"
+                },
+                {
+                  "name": "decoy_ground"
+                }
+              ]
+            },
+            "right": {
+              "name": "in_region",
+              "args": [
+                {
+                  "name": "roach_strike"
+                },
+                {
+                  "name": "west_staging"
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "or",
+              "left": {
+                "name": "destroyed",
+                "args": [
+                  {
+                    "name": "zerg_hatchery"
+                  }
+                ]
+              },
+              "right": {
+                "name": "defeated",
+                "args": [
+                  {
+                    "name": "roach_strike"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "guard_pulled",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "nexus_alarm",
+        "source": "strike",
+        "target": "nexus_siege",
+        "event": {
+          "name": "unit_attacked",
+          "args": [
+            {
+              "name": "protoss_nexus"
+            },
+            {
+              "name": "roach_strike"
+            }
+          ]
+        },
+        "guard": {
+          "op": "not",
+          "operand": {
+            "op": "or",
+            "left": {
+              "name": "destroyed",
+              "args": [
+                {
+                  "name": "zerg_hatchery"
+                }
+              ]
+            },
+            "right": {
+              "name": "defeated",
+              "args": [
+                {
+                  "name": "roach_strike"
+                }
+              ]
+            }
+          }
+        },
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "attack",
+              "args": [
+                {
+                  "name": "protoss_guard"
+                },
+                {
+                  "name": "roach_strike"
+                }
+              ]
+            }
+          ]
+        },
+        "priority": 20,
+        "inputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "nexus_siege",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "nexus_falls_fast",
+        "source": "strike",
+        "target": "nexus_destroyed",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "destroyed",
+            "args": [
+              {
+                "name": "protoss_nexus"
+              }
+            ]
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "or",
+              "left": {
+                "name": "destroyed",
+                "args": [
+                  {
+                    "name": "zerg_hatchery"
+                  }
+                ]
+              },
+              "right": {
+                "name": "defeated",
+                "args": [
+                  {
+                    "name": "roach_strike"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "nexus_destroyed",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "nexus_falls",
+        "source": "nexus_siege",
+        "target": "nexus_destroyed",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "destroyed",
+            "args": [
+              {
+                "name": "protoss_nexus"
+              }
+            ]
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "or",
+              "left": {
+                "name": "destroyed",
+                "args": [
+                  {
+                    "name": "zerg_hatchery"
+                  }
+                ]
+              },
+              "right": {
+                "name": "defeated",
+                "args": [
+                  {
+                    "name": "roach_strike"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "nexus_siege",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "nexus_destroyed",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "plan_lost",
+        "source": "failure_watch",
+        "target": "lure_failed",
+        "event": null,
+        "guard": {
+          "op": "or",
+          "left": {
+            "name": "destroyed",
+            "args": [
+              {
+                "name": "zerg_hatchery"
+              }
+            ]
+          },
+          "right": {
+            "name": "defeated",
+            "args": [
+              {
+                "name": "roach_strike"
+              }
+            ]
+          }
+        },
+        "actions": null,
+        "priority": 0,
+        "inputs": [
+          {
+            "place": "failure_watch",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "lure_failed",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  "backend": "sc2",
+  "bindings": [
+    {
+      "name": "zergling_bait",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Zergling"
+          },
+          {
+            "name": "count",
+            "value": 12.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 22.0
+                },
+                {
+                  "name": null,
+                  "value": 22.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "roach_strike",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Roach"
+          },
+          {
+            "name": "count",
+            "value": 8.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 14.0
+                },
+                {
+                  "name": null,
+                  "value": 25.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "zerg_hatchery",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Hatchery"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 16.5
+                },
+                {
+                  "name": null,
+                  "value": 18.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "protoss_guard",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "composition",
+            "value": [
+              {
+                "name": "unit",
+                "args": [
+                  {
+                    "name": "unit_type",
+                    "value": "Stalker"
+                  },
+                  {
+                    "name": "count",
+                    "value": 4.0
+                  }
+                ]
+              },
+              {
+                "name": "unit",
+                "args": [
+                  {
+                    "name": "unit_type",
+                    "value": "Zealot"
+                  },
+                  {
+                    "name": "count",
+                    "value": 4.0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 48.0
+                },
+                {
+                  "name": null,
+                  "value": 56.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "protoss_nexus",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Nexus"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 44.5
+                },
+                {
+                  "name": null,
+                  "value": 61.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "east_lure_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 52.0
+                },
+                {
+                  "name": null,
+                  "value": 51.0
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "decoy_ground",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 66.0
+                },
+                {
+                  "name": null,
+                  "value": 40.0
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "west_staging",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 24.0
+                },
+                {
+                  "name": null,
+                  "value": 47.0
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "__setup__",
+      "value": {
+        "name": "setup",
+        "args": [
+          {
+            "name": "terminal_policy",
+            "value": "first_wins"
+          }
+        ]
+      }
+    }
+  ]
+}

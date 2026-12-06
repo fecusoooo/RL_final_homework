@@ -1,0 +1,36 @@
+{
+  "episodes": 1,
+  "results": {
+    "defeat": 1
+  },
+  "win_rate": 0.0,
+  "win_rate_ci95": [
+    0.0,
+    0.7935
+  ],
+  "mean_game_seconds": 60.1,
+  "mean_decisions": 31.0,
+  "mean_llm_calls": 38.0,
+  "mean_input_tokens": 46534.0,
+  "mean_output_tokens": 1482.0,
+  "invalid_answers": 0,
+  "calibration_warnings": [],
+  "agent": "llm-pysc2/intents",
+  "settings": {
+    "bundle": "/home/dyt/RL_hw/results/stage5/bridge/reconstruction/pytest/cerulean_lure0/cerulean_lure_zerg_vs_protoss.llm_pysc2.json",
+    "map": "/home/dyt/RL_hw/results/stage5/bridge/reconstruction/pytest/cerulean_lure0/cerulean_lure_zerg_vs_protoss.SC2Map",
+    "engine": "fake",
+    "condition": "intents",
+    "layout": "per-force",
+    "model": "offline",
+    "episodes": 1,
+    "max_minutes": 1.5,
+    "step_mul": 8,
+    "bot": "very_easy",
+    "races": {
+      "ally": "zerg",
+      "enemy": "protoss"
+    },
+    "fast_setup": true
+  }
+}

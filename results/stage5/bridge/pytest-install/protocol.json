@@ -1,0 +1,9 @@
+{
+  "authorization": "Main authorized only missing locked test dependencies inside .conda/llm; no R1/R3 reinstall, runtime upgrade or base changes",
+  "reference": "env/sc2-requirements.lock.txt",
+  "before_command": ".conda/llm/bin/python -m pip list --format=json",
+  "resolve_command": ".conda/llm/bin/python -m pip install --dry-run --report results/stage5/bridge/pytest-install/plan.json pytest==9.1.1",
+  "resolve_result": "Only additions: pytest 9.1.1, iniconfig 2.3.1, pluggy 1.7.0, Pygments 2.21.0, tomli 2.5.0; existing exceptiongroup 1.3.2, packaging 26.4 and typing-extensions 4.16.0 already satisfy requirements",
+  "install_command": ".conda/llm/bin/python -m pip install --no-deps --report results/stage5/bridge/pytest-install/install-report.json pytest==9.1.1 iniconfig==2.3.1 pluggy==1.7.0 Pygments==2.21.0 tomli==2.5.0",
+  "after_command": ".conda/llm/bin/python -m pip list --format=json"
+}

@@ -1,0 +1,40 @@
+{
+  "net": {
+    "places": 12,
+    "transitions": 7,
+    "arcs": 20,
+    "silent": 0,
+    "dispatch": {
+      "event": 3,
+      "polled": 4
+    },
+    "halting": true
+  },
+  "components": 2,
+  "states": 102,
+  "complete": true,
+  "dead_transitions": [],
+  "never_marked": [],
+  "bounds": {
+    "feint_budget": 2,
+    "pulled": 3,
+    "kill_slots": 3,
+    "losses": 3,
+    "feint": 1,
+    "regroup": 1,
+    "kill_watch": 1,
+    "strike_wait": 1,
+    "strike": 1,
+    "won": 1,
+    "failure_watch": 1,
+    "lost": 1
+  },
+  "terminals_reachable": [
+    "lost",
+    "won"
+  ],
+  "global_stuck": null,
+  "immediate_cycles": [],
+  "unbounded": [],
+  "capacity_blocked": []
+}

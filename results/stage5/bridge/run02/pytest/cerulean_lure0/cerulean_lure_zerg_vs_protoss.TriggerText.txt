@@ -1,0 +1,400 @@
+gv_plan_outcome = 0 <int>
+
+gv_plan_game_ended = false <bool>
+
+gv_net_m_deploy = 0 <int>
+
+gv_net_seen_deploy = false <bool>
+
+gv_net_m_guard_pulled = 0 <int>
+
+gv_net_seen_guard_pulled = false <bool>
+
+gv_net_m_strike = 0 <int>
+
+gv_net_seen_strike = false <bool>
+
+gv_net_m_nexus_siege = 0 <int>
+
+gv_net_seen_nexus_siege = false <bool>
+
+gv_net_m_nexus_destroyed = 0 <int>
+
+gv_net_seen_nexus_destroyed = false <bool>
+
+gv_net_m_failure_watch = 0 <int>
+
+gv_net_seen_failure_watch = false <bool>
+
+gv_net_m_lure_failed = 0 <int>
+
+gv_net_seen_lure_failed = false <bool>
+
+gv_zergling_bait = (Empty unit group) <unitgroup>
+
+gv_roach_strike = (Empty unit group) <unitgroup>
+
+gv_zerg_hatchery = (Empty unit group) <unitgroup>
+
+gv_protoss_guard = (Empty unit group) <unitgroup>
+
+gv_protoss_nexus = (Empty unit group) <unitgroup>
+
+gv_east_lure_zone = (Region(1000000058, 3.0)) <region>
+
+gv_decoy_ground = (Region(1000000063, 4.0)) <region>
+
+gv_west_staging = (Region(1000000068, 3.0)) <region>
+
+Trigger: MapInit
+    Events:
+        [Game] Map initialization
+    Local Variables:
+    Conditions:
+    Actions:
+        [Visibility] Disable Fog Of War visibility
+        [Visibility] Disable Black Mask visibility
+        [Tech Tree] Disable tech tree requirements for player 1
+        [Tech Tree] Disable tech tree requirements for player 2
+        [Custom] Call self-defined function gf_Spawn()
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: Reset
+    Events:
+        [Unit] Any Unit dies
+    Local Variables:
+    Conditions:
+        [Logic] And
+            Conditions:
+                [Logic] (Number of Living units in (Any units in (Entire map) owned by player 1 matching (Excluded:Missile,Dead,Hidden), with at most Any Amount)) == 0
+                [Logic] (Number of Living units in (Any units in (Entire map) owned by player 2 matching (Excluded:Missile,Dead,Hidden), with at most Any Amount)) == 0
+    Actions:
+        [Custom] Call self-defined function gf_Spawn()
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: bait_spotted
+    Events:
+        [Unit] Any Unit Enters gv_east_lure_zone
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_zergling_bait) == true
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_bait_spotted() And (((((Number of Living units in gv_protoss_guard) > 0) And ((Number of Living units in gv_protoss_nexus) > 0)) And ((Distance between (Center of gv_protoss_guard) and (Center of gv_protoss_nexus)) < 12)) And (Not ((((Number of Living units in gv_zerg_hatchery) == 0) Or ((Number of Living units in gv_roach_strike) == 0))))))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_bait_spotted() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_bait_spotted()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: nexus_alarm
+    Events:
+        [Unit] Any Unit is attacked with Any Weapon
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_protoss_nexus) == true
+        [Logic] (Attacking Unit) != null
+        [Logic] ((Attacking Unit) is in gv_roach_strike) == true
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_nexus_alarm() And (Not ((((Number of Living units in gv_zerg_hatchery) == 0) Or ((Number of Living units in gv_roach_strike) == 0)))))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_nexus_alarm() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_nexus_alarm()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: net_tick
+    Events:
+        [Timer] Every 1.0 seconds of Game Time
+    Local Variables:
+        lv_c0 <bool>
+        lv_c1 <bool>
+        lv_c2 <bool>
+        lv_c3 <bool>
+    Conditions:
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_plan_lost() And (((Number of Living units in gv_zerg_hatchery) == 0) Or ((Number of Living units in gv_roach_strike) == 0)))
+        [Variable] Set lv_c1 = (Call self-defined function gf_net_en_guard_drawn_off() And ((((Number of Living units in (Units in gv_protoss_guard within gv_decoy_ground, with at most Any Amount)) > 0) And ((Number of Living units in (Units in gv_roach_strike within gv_west_staging, with at most Any Amount)) > 0)) And (Not ((((Number of Living units in gv_zerg_hatchery) == 0) Or ((Number of Living units in gv_roach_strike) == 0))))))
+        [Variable] Set lv_c2 = (Call self-defined function gf_net_en_nexus_falls_fast() And (((Number of Living units in gv_protoss_nexus) == 0) And (Not ((((Number of Living units in gv_zerg_hatchery) == 0) Or ((Number of Living units in gv_roach_strike) == 0))))))
+        [Variable] Set lv_c3 = (Call self-defined function gf_net_en_nexus_falls() And (((Number of Living units in gv_protoss_nexus) == 0) And (Not ((((Number of Living units in gv_zerg_hatchery) == 0) Or ((Number of Living units in gv_roach_strike) == 0))))))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_plan_lost() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_plan_lost()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c1 == true
+                        [Logic] Call self-defined function gf_net_en_guard_drawn_off() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_guard_drawn_off()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c2 == true
+                        [Logic] Call self-defined function gf_net_en_nexus_falls_fast() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_nexus_falls_fast()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c3 == true
+                        [Logic] Call self-defined function gf_net_en_nexus_falls() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_nexus_falls()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+FuncDef: Spawn
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_zergling_bait = (Empty unit group)
+        [Unit] Create 12 Zergling for player 1 at 1000000552 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_zergling_bait
+        [Variable] Set gv_roach_strike = (Empty unit group)
+        [Unit] Create 8 Roach for player 1 at 1000000567 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_roach_strike
+        [Variable] Set gv_zerg_hatchery = (Empty unit group)
+        [Unit] Create 1 Hatchery for player 1 at 1000000582 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_zerg_hatchery
+        [Variable] Set gv_protoss_guard = (Empty unit group)
+        [Unit] Create 4 Stalker for player 2 at 1000000597 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_protoss_guard
+        [Unit] Create 4 Zealot for player 2 at 1000000597 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_protoss_guard
+        [Variable] Set gv_protoss_nexus = (Empty unit group)
+        [Unit] Create 1 Nexus for player 2 at 1000000622 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_protoss_nexus
+        [Custom] Call self-defined function gf_net_reset()
+
+FuncDef: net_en_bait_spotted
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_deploy >= 1))
+
+FuncDef: net_en_guard_drawn_off
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_guard_pulled >= 1))
+
+FuncDef: net_en_nexus_alarm
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_strike >= 1))
+
+FuncDef: net_en_nexus_falls_fast
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_strike >= 1))
+
+FuncDef: net_en_nexus_falls
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_nexus_siege >= 1))
+
+FuncDef: net_en_plan_lost
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_failure_watch >= 1))
+
+FuncDef: net_fire_bait_spotted
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_deploy = (gv_net_m_deploy - 1)
+        [Unit] Order all units in gv_protoss_guard to (((move, 0)) targeting 1000000063) (Replace Existing Orders)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_guard_pulled == false
+            Then:
+                [Variable] Set gv_net_seen_guard_pulled = true
+                [Variable] Set gv_net_m_guard_pulled = (gv_net_m_guard_pulled + 1)
+                [UI] Display (ActorMessage(bait_spotted: deploy -> guard_pulled)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_guard_drawn_off
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_guard_pulled = (gv_net_m_guard_pulled - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_strike == false
+            Then:
+                [Variable] Set gv_net_seen_strike = true
+                [Variable] Set gv_net_m_strike = (gv_net_m_strike + 1)
+                [UI] Display (ActorMessage(guard_drawn_off: guard_pulled -> strike)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_nexus_alarm
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_strike = (gv_net_m_strike - 1)
+        [Unit] Order all units in gv_protoss_guard to (((attack, 0)) targeting units in gv_roach_strike) (Replace Existing Orders)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_nexus_siege == false
+            Then:
+                [Variable] Set gv_net_seen_nexus_siege = true
+                [Variable] Set gv_net_m_nexus_siege = (gv_net_m_nexus_siege + 1)
+                [UI] Display (ActorMessage(nexus_alarm: strike -> nexus_siege)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_nexus_falls_fast
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_strike = (gv_net_m_strike - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_nexus_destroyed == false
+            Then:
+                [Variable] Set gv_net_seen_nexus_destroyed = true
+                [Variable] Set gv_net_m_nexus_destroyed = (gv_net_m_nexus_destroyed + 1)
+                [Variable] Set gv_plan_outcome = 1
+                [Variable] Set gv_net_m_deploy = 0
+                [Variable] Set gv_net_m_guard_pulled = 0
+                [Variable] Set gv_net_m_strike = 0
+                [Variable] Set gv_net_m_nexus_siege = 0
+                [Variable] Set gv_net_m_failure_watch = 0
+                [Variable] Set gv_net_m_lure_failed = 0
+                [UI] Display (ActorMessage(nexus_falls_fast: strike -> nexus_destroyed)) for (All players) to Debug area
+                [General] If (Conditions) then do (Actions) else do (Actions)
+                    If:
+                        [Logic] gv_plan_game_ended == false
+                    Then:
+                        [Variable] Set gv_plan_game_ended = true
+                        [Game] End game in Victory for player 1 (Show dialogs, Show score screen)
+                        [Game] End game in Defeat for player 2 (Show dialogs, Show score screen)
+                    Else:
+            Else:
+
+FuncDef: net_fire_nexus_falls
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_nexus_siege = (gv_net_m_nexus_siege - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_nexus_destroyed == false
+            Then:
+                [Variable] Set gv_net_seen_nexus_destroyed = true
+                [Variable] Set gv_net_m_nexus_destroyed = (gv_net_m_nexus_destroyed + 1)
+                [Variable] Set gv_plan_outcome = 1
+                [Variable] Set gv_net_m_deploy = 0
+                [Variable] Set gv_net_m_guard_pulled = 0
+                [Variable] Set gv_net_m_strike = 0
+                [Variable] Set gv_net_m_nexus_siege = 0
+                [Variable] Set gv_net_m_failure_watch = 0
+                [Variable] Set gv_net_m_lure_failed = 0
+                [UI] Display (ActorMessage(nexus_falls: nexus_siege -> nexus_destroyed)) for (All players) to Debug area
+                [General] If (Conditions) then do (Actions) else do (Actions)
+                    If:
+                        [Logic] gv_plan_game_ended == false
+                    Then:
+                        [Variable] Set gv_plan_game_ended = true
+                        [Game] End game in Victory for player 1 (Show dialogs, Show score screen)
+                        [Game] End game in Defeat for player 2 (Show dialogs, Show score screen)
+                    Else:
+            Else:
+
+FuncDef: net_fire_plan_lost
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_failure_watch = (gv_net_m_failure_watch - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_lure_failed == false
+            Then:
+                [Variable] Set gv_net_seen_lure_failed = true
+                [Variable] Set gv_net_m_lure_failed = (gv_net_m_lure_failed + 1)
+                [Variable] Set gv_plan_outcome = 2
+                [Variable] Set gv_net_m_deploy = 0
+                [Variable] Set gv_net_m_guard_pulled = 0
+                [Variable] Set gv_net_m_strike = 0
+                [Variable] Set gv_net_m_nexus_siege = 0
+                [Variable] Set gv_net_m_nexus_destroyed = 0
+                [Variable] Set gv_net_m_failure_watch = 0
+                [UI] Display (ActorMessage(plan_lost: failure_watch -> lure_failed)) for (All players) to Debug area
+                [General] If (Conditions) then do (Actions) else do (Actions)
+                    If:
+                        [Logic] gv_plan_game_ended == false
+                    Then:
+                        [Variable] Set gv_plan_game_ended = true
+                        [Game] End game in Victory for player 2 (Show dialogs, Show score screen)
+                        [Game] End game in Defeat for player 1 (Show dialogs, Show score screen)
+                    Else:
+            Else:
+
+FuncDef: net_settle
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+
+FuncDef: net_reset
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_plan_outcome = 0
+        [Variable] Set gv_plan_game_ended = false
+        [Variable] Set gv_net_m_deploy = 1
+        [Variable] Set gv_net_seen_deploy = true
+        [UI] Display (ActorMessage(start: deploy)) for (All players) to Debug area
+        [Variable] Set gv_net_m_guard_pulled = 0
+        [Variable] Set gv_net_seen_guard_pulled = false
+        [Variable] Set gv_net_m_strike = 0
+        [Variable] Set gv_net_seen_strike = false
+        [Variable] Set gv_net_m_nexus_siege = 0
+        [Variable] Set gv_net_seen_nexus_siege = false
+        [Variable] Set gv_net_m_nexus_destroyed = 0
+        [Variable] Set gv_net_seen_nexus_destroyed = false
+        [Variable] Set gv_net_m_failure_watch = 1
+        [Variable] Set gv_net_seen_failure_watch = true
+        [UI] Display (ActorMessage(start: failure_watch)) for (All players) to Debug area
+        [Variable] Set gv_net_m_lure_failed = 0
+        [Variable] Set gv_net_seen_lure_failed = false

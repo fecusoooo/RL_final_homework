@@ -1,0 +1,411 @@
+{
+  "format": "stratagemdsl.agent-intents.v1",
+  "strategy": "cerulean_feint_cycle",
+  "execution": "advisory; Galaxy does not issue allied orders",
+  "intent_success": {
+    "kind": "call",
+    "name": "destroyed",
+    "args": [
+      {
+        "kind": "name",
+        "name": "enemy_expansion"
+      }
+    ]
+  },
+  "intent_failure": {
+    "kind": "unary",
+    "op": "not",
+    "operand": {
+      "kind": "call",
+      "name": "alive",
+      "args": [
+        {
+          "kind": "name",
+          "name": "main_force"
+        }
+      ]
+    }
+  },
+  "phase_intents": [
+    {
+      "phase": "feint",
+      "purpose": "Hellions run up the north ramp and threaten the Protoss main Nexus.",
+      "actors": [
+        "feint_force"
+      ],
+      "focus": [
+        "enemy_main"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "feint_force",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "feint_force"
+                },
+                {
+                  "kind": "name",
+                  "name": "main_threat_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "threat",
+          "target": "regroup",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "feint_force"
+              },
+              {
+                "kind": "name",
+                "name": "main_threat_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "unary",
+            "op": "not",
+            "operand": {
+              "kind": "unary",
+              "op": "not",
+              "operand": {
+                "kind": "call",
+                "name": "alive",
+                "args": [
+                  {
+                    "kind": "name",
+                    "name": "main_force"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "regroup",
+      "purpose": "Hellions fall back to the lowland below the ramp to threaten again.",
+      "actors": [
+        "feint_force"
+      ],
+      "focus": [
+        "defenders"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "feint_force",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "feint_force"
+                },
+                {
+                  "kind": "name",
+                  "name": "staging_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "feint_again",
+          "target": "feint",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "feint_force"
+              },
+              {
+                "kind": "name",
+                "name": "staging_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "call",
+            "name": "alive",
+            "args": [
+              {
+                "kind": "name",
+                "name": "feint_force"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "kill_watch",
+      "purpose": "Count defender deaths; each one moves a token from kill_slots to losses.",
+      "actors": [
+        "main_force"
+      ],
+      "focus": [
+        "defenders"
+      ],
+      "actions": {
+        "mode": "none",
+        "items": []
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "count_kill",
+          "target": "kill_watch",
+          "event": {
+            "kind": "call",
+            "name": "unit_died",
+            "args": [
+              {
+                "kind": "name",
+                "name": "defenders"
+              }
+            ]
+          },
+          "guard": null
+        }
+      ]
+    },
+    {
+      "phase": "strike_wait",
+      "purpose": "Hold the Marines and Marauders on the home plateau until the feint works.",
+      "actors": [
+        "main_force"
+      ],
+      "focus": [
+        "enemy_expansion"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "main_force",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main_force"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "go",
+          "target": "strike",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "binary",
+              "op": "and",
+              "left": {
+                "kind": "name",
+                "name": "expansion_exposed"
+              },
+              "right": {
+                "kind": "call",
+                "name": "alive",
+                "args": [
+                  {
+                    "kind": "name",
+                    "name": "main_force"
+                  }
+                ]
+              }
+            },
+            "right": {
+              "kind": "unary",
+              "op": "not",
+              "operand": {
+                "kind": "unary",
+                "op": "not",
+                "operand": {
+                  "kind": "call",
+                  "name": "alive",
+                  "args": [
+                    {
+                      "kind": "name",
+                      "name": "main_force"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "transition": "go_attrition",
+          "target": "strike",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "call",
+              "name": "alive",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main_force"
+                }
+              ]
+            },
+            "right": {
+              "kind": "unary",
+              "op": "not",
+              "operand": {
+                "kind": "unary",
+                "op": "not",
+                "operand": {
+                  "kind": "call",
+                  "name": "alive",
+                  "args": [
+                    {
+                      "kind": "name",
+                      "name": "main_force"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "strike",
+      "purpose": "Attack the east expansion while the defenders are away at the main.",
+      "actors": [
+        "main_force"
+      ],
+      "focus": [
+        "enemy_expansion"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "main_force",
+            "call": {
+              "kind": "call",
+              "name": "attack",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main_force"
+                },
+                {
+                  "kind": "name",
+                  "name": "enemy_expansion"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "confirm",
+          "target": "won",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "call",
+              "name": "destroyed",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "enemy_expansion"
+                }
+              ]
+            },
+            "right": {
+              "kind": "unary",
+              "op": "not",
+              "operand": {
+                "kind": "unary",
+                "op": "not",
+                "operand": {
+                  "kind": "call",
+                  "name": "alive",
+                  "args": [
+                    {
+                      "kind": "name",
+                      "name": "main_force"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "won",
+      "purpose": "The expansion is destroyed while the main force survives.",
+      "actors": [
+        "main_force"
+      ],
+      "focus": [],
+      "actions": {
+        "mode": "none",
+        "items": []
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": []
+    }
+  ],
+  "transition_intents": []
+}

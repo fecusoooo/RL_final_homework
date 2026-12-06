@@ -1,0 +1,7 @@
+{
+  "label": "RUN-OFFLINE",
+  "exit_code": 1,
+  "seconds": 0.1832334864884615,
+  "input_hashes": {},
+  "boundary": "Deterministic provider and fake engine only; no new SC2, no LLM inference."
+}

@@ -1,0 +1,21 @@
+strategy BridgeDeaths {
+ world { force main { side = ally; } force target { side = enemy; }
+         region zone { role = "objective"; } }
+ intent { primary defeated(target); success defeated(target); failure not alive(main); }
+ plan {
+  start [watch];
+  phase watch { purpose "Observe first death"; actors [main]; }
+  phase one { purpose "Observe distinct second death"; }
+  phase both { purpose "Require closed roster destruction"; }
+  phase win { purpose "Both observed deaths confirmed"; terminal success; }
+  transition first: watch -> one { on unit_died(target); when alive(main); priority 10; }
+  transition second: one -> both { on unit_died(target); when alive(main); priority 10; }
+  transition finish: both -> win { when defeated(target); priority 10; }
+ }
+ binding sc2 {
+  main = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(25.96, 38.5798));
+  target = unit_group(owner=2, unit_type="Marine", count=2, spawn=point_xy(28, 39));
+  zone = circle(center=point_xy(28, 39), radius=8);
+  __setup__ = setup(terminal_policy="first_wins");
+ }
+}

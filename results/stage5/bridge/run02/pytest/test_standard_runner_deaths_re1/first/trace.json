@@ -1,0 +1,240 @@
+{
+  "label": "RUN-OFFLINE",
+  "rows": [
+    {
+      "loop": 0,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    },
+    {
+      "loop": 1,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    },
+    {
+      "loop": 2,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    },
+    {
+      "loop": 3,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    },
+    {
+      "loop": 4,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    },
+    {
+      "loop": 5,
+      "active": [
+        "one"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        },
+        {
+          "loop": 5,
+          "event": "unit_died",
+          "force": "target"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    },
+    {
+      "loop": 6,
+      "active": [
+        "one"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        },
+        {
+          "loop": 5,
+          "event": "unit_died",
+          "force": "target"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    },
+    {
+      "loop": 7,
+      "active": [
+        "win"
+      ],
+      "outcome": 1,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        },
+        {
+          "loop": 5,
+          "event": "unit_died",
+          "force": "target"
+        },
+        {
+          "loop": 7,
+          "event": "unit_died",
+          "force": "target"
+        },
+        {
+          "loop": 7,
+          "event": "destroyed",
+          "force": "target"
+        }
+      ],
+      "known": [
+        10,
+        11
+      ]
+    }
+  ],
+  "step_muls": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "observations": 8
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/tools/research_bridge_evidence.py", line 91, in <module>
+    raise SystemExit(main())
+  File "/home/dyt/RL_hw/tools/research_bridge_evidence.py", line 48, in main
+    return child(out)
+  File "/home/dyt/RL_hw/tools/research_bridge_evidence.py", line 24, in child
+    import pytest
+ModuleNotFoundError: No module named 'pytest'

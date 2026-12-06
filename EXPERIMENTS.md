@@ -1,6 +1,6 @@
 # 实验与执行记录
 
-最后维护：2026-12-07。原五图/30局及全部历史失败冻结保留；④已验收，⑤正闭合独立review的provider回归，⑥真实训练尚未启动。以下新增批次分别编号，历史未执行声明仅属于当时范围。
+最后维护：2026-12-07。原五图/30局及所有历史失败冻结保留；G4/G5已验收，下一步⑥真实SC2训练smoke与受控实验。脚本、模拟、输入重放和真实RL分开计数，不预填学习结果。
 
 计划中的实验方案见 TASKS.md；本文件只把实际执行的操作写入“已执行”，预注册模板不代表运行成功。
 
@@ -459,3 +459,17 @@ SimulatorEvidence按observer-followup协议实现PlanSim真实模拟死亡账本
 R1选择性commit d57e06a38d1bf96d8053f056f4b5653501d9e07c，R2 commit13fe6400b6648f27679065869abe38d79ddbe201；根0004/0002补丁分别SHA2977b9f423c0650a21796946abe9e7e87afc91f5954285e95fbc187ddb8873a3、802d3b59cdbde93106ccce475919cdbe4b3c78c31e9ce1507a4dcb409ac9b482。Main在clean两检出apply后运行两份相同consumer测试，10 passed/100 warnings、0.57秒；完整warning内容保存reconstruction/stdout.log，未压掉异常、无skip。当前独立followup review未收齐。
 
 BridgeEvidence报告.conda/llm无pytest，run01在import阶段失败且未运行consumer。Main准许只补装固定pytest及缺失测试依赖，要求不升级已存运行依赖、不重装源码wheel/不改base，先记录包清单/解析计划与安装日志；结果仍待该任务实际回传。该限制不影响其他已完成证据。
+
+### S5-R3：标准桥接与fake provider迁移（已执行）
+
+BridgeEvidence迁移standard runner→agent→Runtime的同响应dead_tags必需keyword，过滤Snapshot/幻象并在agent reset清身份/计划；fake独立游标读取PlanSim账本。run02在显式当前R1/src、R3 fork及.conda/llm下实际8 passed、1条skvideo弃用warning、16.89秒（总墙钟17.60秒），无SC2/模型/RL。确定性原生protobuf走真实Features/agent/PlanTracker，覆盖两不同death、重复/失踪/过滤、fast_setup两模式、同agent reset与fake多step/observe/restart；另三项既有bridge回归通过。run01缺pytest的导入失败保留。
+
+安装前后清单经Main标准库差分，只有pytest9.1.1/iniconfig2.3.1/pluggy1.7.0/Pygments2.21.0/tomli2.5.0五项新增，changed={}、removed=[]。原llm运行锁不覆盖，测试增量另锁env/llm-test-requirements.lock.txt及llm-stage5-test-delta.json；没有重装源码wheel或改base。
+
+R3六文件选择性提交ec7a707b70b3c9005aaa04decfabe6514488aa22，根补丁SHA2ae5797651cafe9a2923acd820738f58f97491c86b80fd0604d2e2cb85e732d8。新20a8f4de固定基线检出apply后，clean R1/R3 PYTHONPATH和llm解释器实际模块断言通过，同8项再次通过（15.65秒，总15.80秒），完整记录bridge/reconstruction/；没有新游戏。Main为非作者完成源码/consumer复核，结论见review-bridge.md，不冒称R3真实feature-layer试验。
+
+RegionReview和SimulatorReview独立followup分别判correct并关闭F1/F2，无新增阻断；原incorrect审查和失败不改写，报告原文代存。最终组合的R1/R2旧真实503输入重放单独登记final-replay/protocol.json，完成后才批准G5总门禁。
+
+### G5最终集成与门禁
+
+F1/F2独立followup报告均correct，Main非作者R3review完成。按final-replay/protocol.json，在最终clean R1/R2源码重放M01/M03/M04既有完整真实输入，三个命令exit0，503行consumer/state全部等于先前修改版，模块导入来自clean；没有新增SC2或训练。G5总门禁results/stage5/acceptance.json已通过，保留所有原failed/incorrect记录。保存后自动进入⑥，先测真实优化与checkpoint吞吐，再冻结完整实验配置和预算。

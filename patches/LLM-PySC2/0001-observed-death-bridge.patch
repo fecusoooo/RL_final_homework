@@ -1,0 +1,427 @@
+From ec7a707b70b3c9005aaa04decfabe6514488aa22 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Mon, 7 Dec 2026 01:07:46 +0800
+Subject: [PATCH] fix: carry same-response death evidence through the stratagem
+ bridge
+
+- Require explicit death tags through standard runner, main agent and runtime instead of a silent missing channel.
+- Filter snapshots and hallucinations, reset observer knowledge, and drain fake-provider ledger intervals.
+- Verify eight real bridge/plan consumers with deterministic protobuf and simulated providers.
+- Keep the missing-pytest attempt and test-only dependency installation; no SC2, model or training claim.
+---
+ docs/STRATAGEM_BRIDGE.md               |  28 +++
+ llm_pysc2/stratagem/agent.py           |  10 +-
+ llm_pysc2/stratagem/fake_sc2/engine.py |   4 +
+ llm_pysc2/stratagem/runner.py          |   5 +-
+ llm_pysc2/stratagem/runtime.py         |  13 +-
+ tests/test_stratagem_evidence.py       | 245 +++++++++++++++++++++++++
+ 6 files changed, 297 insertions(+), 8 deletions(-)
+ create mode 100644 tests/test_stratagem_evidence.py
+
+diff --git a/docs/STRATAGEM_BRIDGE.md b/docs/STRATAGEM_BRIDGE.md
+index 42b0657..08b0eb6 100644
+--- a/docs/STRATAGEM_BRIDGE.md
++++ b/docs/STRATAGEM_BRIDGE.md
+@@ -82,3 +82,31 @@ python -m llm_pysc2.bin.stratagem_run --bundle ... --model deepseek-v4-pro \
+ 
+ 替身引擎只用于验证接口和流程：数值、寻路、技能效果都是近似，结果不代表真机表现。计划进度是从己方视角估计的。
+ 内置 AI（玩家 2）在真机上可能和地图脚本争夺敌方单位，先跑一局看回放。
++
++## 7. 观察死亡证据（provider 合同）
++
++标准 `run_episode` 在每次 `reset/step` 返回后，从产生该 timestep 的
++`env._obs[0].observation.raw_data.event.dead_units` 提取 tag，通过
++`StratagemMainAgent.step(obs, dead_tags=...)` → `StratagemRuntime.update(obs, dead_tags=...)`
++传入 `Frame.dead_tags`，供真实 `ForceTracker` / `PlanTracker` 消费。包括 fast setup 的
++单 loop 步进和终帧，不额外调用 `observe`，不读取地图内部 token。
++这些 bridge 方法的 `dead_tags` 是必需 keyword；自定义 runner 必须明确提供同响应证据
++（无事件时传空 tuple），不能用缺失字段的静默 fallback 冒称已迁移。
++
++`frame_of` 只接受可见、非幻象的 self/ally/enemy raw units，保留原来的名字归一化及
++`TaskBundle.raw_to_world` 坐标变换。敌军失踪、Snapshot 或幻象不会产生死亡事件；
++闭合 roster 的所有已识别 tag 收到明确死亡证据后，才可让敌军判零 guard 成立。
++agent reset 重建 Runtime 的两个 tracker，清除跨回合身份、死亡和 plan 历史。
++
++fake provider 消费当前 StratagemDSL `PlanSim.observed_deaths` append-only 账本，
++用独立 observe 游标传递两次观察之间的所有实际可观察死亡。R3 的外部 tag 与模拟器
++tag 相同（无额外编码）；restart 清游标，后续观察不会重放上局死亡。重复 observe
++没有新事件时返回空列表，多次 step 不覆盖尚未交付的死亡。
++
++窄回归：`python -m pytest tests/test_stratagem_evidence.py`。确定性 protobuf 输入通过
++本仓库 PySC2 Features、标准 runner、真实 agent/Runtime/PlanTracker，检查两个不同
++死亡 tag 驱动两次合法事件分支和最终 guard、失踪及过滤、fast setup、reset；另覆盖
++真实 PlanSim → fake protobuf → Runtime 消费、多 step/observe 和 restart。
++这些均为 **RUN-OFFLINE** 接口证据，不是新 SC2 对局或 LLM 推理，也不能借用 R2 真机
++六局声称已测试 R3 真机 feature-layer 游戏。运行时应显式选择匹配的当前 R1/R3 源码，
++不能依赖仍安装旧版本的 wheel。
+diff --git a/llm_pysc2/stratagem/agent.py b/llm_pysc2/stratagem/agent.py
+index cd8cd3a..3ebe27a 100644
+--- a/llm_pysc2/stratagem/agent.py
++++ b/llm_pysc2/stratagem/agent.py
+@@ -67,6 +67,12 @@ class StratagemMainAgent(MainAgent):
+     logger.success(f"[ID {self.log_id}] StratagemMainAgent for {self.bundle.name}: race {config.race}, "
+                    f"condition {condition}, layout {layout}, agents {list(config.AGENTS)}")
+ 
++  def reset(self):
++    super(StratagemMainAgent, self).reset()
++    self.runtime.reset()
++    self.episode_result = None
++    self.last_reward = 0
++
+   # main_agent_funcs.get_new_unit_agent hook
+   def unit_agent_resolver(self, obs, unit):
+     force = self.runtime.force_of(unit.tag)
+@@ -75,8 +81,8 @@ class StratagemMainAgent(MainAgent):
+       return f"unit {hex(unit.tag)} belongs to {force or 'no force'}, which no agent commands"
+     return agent
+ 
+-  def step(self, obs):
+-    self.runtime.update(obs)
++  def step(self, obs, *, dead_tags):
++    self.runtime.update(obs, dead_tags=dead_tags)
+     if self.first_select_unit_tag is None:
+       # main_agent_func0 picks this unit while estimating world_range; we skip the estimate (it is known),
+       # so pick the calibration unit the same way: a base if there is one, else any unit of ours.
+diff --git a/llm_pysc2/stratagem/fake_sc2/engine.py b/llm_pysc2/stratagem/fake_sc2/engine.py
+index 98e80a5..14a3752 100644
+--- a/llm_pysc2/stratagem/fake_sc2/engine.py
++++ b/llm_pysc2/stratagem/fake_sc2/engine.py
+@@ -130,6 +130,7 @@ class FakeController:
+                                         raw_resolution=point.Point(self.minimap[0], self.minimap[1]))
+     self.tf = features.Features(agent_interface_format=aif, map_size=point.Point(W, H))
+     self.sim.reset()
++    self._death_cursor = 0
+     own = [u for u in self.sim.units if u.owner == self.player_id]
+     anchor = next((u for u in own if u.structure), own[0] if own else None)
+     self.camera = (anchor.x, anchor.y) if anchor else (W / 2, H / 2)
+@@ -429,6 +430,9 @@ class FakeController:
+     obs = sc.ResponseObservation()
+     o = obs.observation
+     o.game_loop = sim.loop
++    # PlanSim tags are already the external namespace used by _unit_proto.
++    o.raw_data.event.dead_units.extend(sim.observed_deaths[self._death_cursor:])
++    self._death_cursor = len(sim.observed_deaths)
+     alive = [u for u in sim.units if u.alive]
+     own = [u for u in alive if u.owner == self.player_id]
+     vis = sim.visible_tags(self.player_id)
+diff --git a/llm_pysc2/stratagem/runner.py b/llm_pysc2/stratagem/runner.py
+index e94e102..fc91153 100644
+--- a/llm_pysc2/stratagem/runner.py
++++ b/llm_pysc2/stratagem/runner.py
+@@ -124,7 +124,10 @@ def run_episode(env, agent, *, max_agent_steps=10 ** 7, fast_setup=True):
+   ts = timesteps[0]
+   setup_loops = None
+   for _ in range(max_agent_steps):
+-    func_call = agent.step(ts)
++    # SC2Env stores the ResponseObservation which produced this transformed timestep.
++    # Read it before stepping; an extra observe could consume a different event batch.
++    dead_tags = tuple(env._obs[0].observation.raw_data.event.dead_units)
++    func_call = agent.step(ts, dead_tags=dead_tags)
+     if ts.last():
+       break
+     fast = fast_setup and setup_loops is None and not agent.setup_complete()
+diff --git a/llm_pysc2/stratagem/runtime.py b/llm_pysc2/stratagem/runtime.py
+index 698613d..9b3dcbd 100644
+--- a/llm_pysc2/stratagem/runtime.py
++++ b/llm_pysc2/stratagem/runtime.py
+@@ -20,7 +20,7 @@ StratagemDSL already has the pieces (it is a dependency of this package):
+                                            capacity), region enter/leave events, the calibration check
+   stratagemdsl.play.plantracker            the plan's Petri net replayed on what we observe
+ 
+-`StratagemRuntime.update(obs)` feeds them the pysc2 raw units of every step. The main agent asks it which
++`StratagemRuntime.update(obs, dead_tags=...)` feeds the same response's visible units and deaths to them. The main agent asks it which
+ force (hence which LLM agent) a new unit belongs to; the stratagem observation translator asks it for the
+ situation and plan text.
+ """
+@@ -31,6 +31,7 @@ import time
+ import numpy as np
+ from loguru import logger
+ from pysc2.lib import features, units
++from s2clientprotocol import raw_pb2
+ 
+ from llm_pysc2.stratagem.bundle import TaskBundle
+ 
+@@ -81,12 +82,14 @@ class StratagemRuntime:
+     self.started = time.monotonic()
+ 
+   # --------------------------------------------------------------- update
+-  def frame_of(self, obs):
++  def frame_of(self, obs, *, dead_tags):
+     from stratagemdsl.play.game import Frame, Unit
+     out = []
+     for u in obs.observation.raw_units:
+       if u.alliance not in (features.PlayerRelative.SELF, features.PlayerRelative.ALLY, features.PlayerRelative.ENEMY):
+         continue
++      if u.display_type != raw_pb2.Visible or u.hallucination:
++        continue
+       name = _base_type(_unit_name(u.unit_type))
+       x, y = self.bundle.raw_to_world(u.x, u.y)
+       health_ratio = float(u.health_ratio) / 255.0
+@@ -94,10 +97,10 @@ class StratagemRuntime:
+                       structure=False))
+     player_id = int(obs.observation.player.player_id)
+     return Frame(int(obs.observation.game_loop[0]) if np.ndim(obs.observation.game_loop) else
+-                 int(obs.observation.game_loop), out, player_id)
++                 int(obs.observation.game_loop), out, player_id, dead_tags=tuple(int(t) for t in dead_tags))
+ 
+-  def update(self, obs):
+-    frame = self.frame_of(obs)
++  def update(self, obs, *, dead_tags):
++    frame = self.frame_of(obs, dead_tags=dead_tags)
+     self.game_loop = frame.game_loop
+     self.tracker.update(frame)
+     if self.plan is not None:
+diff --git a/tests/test_stratagem_evidence.py b/tests/test_stratagem_evidence.py
+new file mode 100644
+index 0000000..d2c3b8e
+--- /dev/null
++++ b/tests/test_stratagem_evidence.py
+@@ -0,0 +1,245 @@
++"""RUN-OFFLINE: deterministic protobuf providers, real bridge and plan consumers."""
++import json
++from pathlib import Path
++
++import pytest
++from absl import flags
++from pysc2.env import environment
++from pysc2.lib import features, point, units
++from s2clientprotocol import common_pb2 as common, raw_pb2 as raw, sc2api_pb2 as sc
++
++from stratagemdsl import paths
++from stratagemdsl.frontend import parse_file
++from stratagemdsl.packaging.terrain import load_profile
++from stratagemdsl.play.llm_pysc2 import build_bundle
++from stratagemdsl.play.plansim import PlanSim
++from llm_pysc2.stratagem.agent import StratagemMainAgent
++from llm_pysc2.stratagem.bundle import TaskBundle
++from llm_pysc2.stratagem.fake_sc2.engine import FakeController
++from llm_pysc2.stratagem.runner import run_episode
++from llm_pysc2.stratagem.runtime import StratagemRuntime
++
++flags.FLAGS(["pytest"], known_only=True)
++
++SOURCE = '''strategy BridgeDeaths {
++ world { force main { side = ally; } force target { side = enemy; }
++         region zone { role = "objective"; } }
++ intent { primary defeated(target); success defeated(target); failure not alive(main); }
++ plan {
++  start [watch];
++  phase watch { purpose "Observe first death"; actors [main]; }
++  phase one { purpose "Observe distinct second death"; }
++  phase both { purpose "Require closed roster destruction"; }
++  phase win { purpose "Both observed deaths confirmed"; terminal success; }
++  transition first: watch -> one { on unit_died(target); when alive(main); priority 10; }
++  transition second: one -> both { on unit_died(target); when alive(main); priority 10; }
++  transition finish: both -> win { when defeated(target); priority 10; }
++ }
++ binding sc2 {
++  main = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(25.96, 38.5798));
++  target = unit_group(owner=2, unit_type="Marine", count=2, spawn=point_xy(28, 39));
++  zone = circle(center=point_xy(28, 39), radius=8);
++  __setup__ = setup(terminal_policy="first_wins");
++ }
++}'''
++
++
++@pytest.fixture
++def bundle(tmp_path):
++  source = tmp_path / "bridge_deaths.strat"
++  source.write_text(SOURCE)
++  profile = load_profile(paths.base_maps_dir() / "sdjx_te.SC2Map")
++  data = build_bundle(parse_file(source), profile, profile.path, source=source, screen=32, minimap=32)
++  return TaskBundle(data)
++
++
++def controller_for(bundle):
++  def factory():
++    return PlanSim(parse_file(bundle.source_path), load_profile(bundle.map_path),
++                   fog=False, max_loops=1000, seed=1), bundle
++  controller = FakeController(factory)
++  options = sc.InterfaceOptions(raw=True, score=True)
++  options.feature_layer.width = bundle.camera_width
++  options.feature_layer.resolution.x = options.feature_layer.resolution.y = bundle.screen
++  options.feature_layer.minimap_resolution.x = options.feature_layer.minimap_resolution.y = bundle.minimap
++  controller.join_game(sc.RequestJoinGame(race=common.Terran, options=options))
++  return controller
++
++
++def transformer(bundle):
++  aif = features.AgentInterfaceFormat(
++      feature_dimensions=features.Dimensions(bundle.screen, bundle.minimap),
++      use_feature_units=True, use_raw_units=True, raw_resolution=bundle.raw_resolution,
++      camera_width_world_units=bundle.camera_width)
++  return features.Features(agent_interface_format=aif, map_size=point.Point(bundle.width, bundle.height))
++
++
++def response(base, loop, tags=(), deaths=(), display=raw.Visible, hallucination=False):
++  result = sc.ResponseObservation()
++  result.CopyFrom(base)
++  result.observation.game_loop = loop
++  data = result.observation.raw_data
++  del data.units[:]
++  del data.event.dead_units[:]
++  own = data.units.add(tag=1, owner=1, alliance=raw.Self, unit_type=int(units.Terran.Marine),
++                       display_type=raw.Visible, health=45, health_max=45, build_progress=1)
++  own.pos.x, own.pos.y = 25.96, 38.5798
++  for i, tag in enumerate(tags):
++    enemy = data.units.add(tag=tag, owner=2, alliance=raw.Enemy, unit_type=int(units.Terran.Marine),
++                          display_type=display, health=45, health_max=45, build_progress=1,
++                          is_hallucination=hallucination)
++    enemy.pos.x, enemy.pos.y = 28 + i, 39
++  data.event.dead_units.extend(deaths)
++  return result
++
++
++class ResponseReplay:
++  """Finite deterministic provider; same _obs/transform pair as SC2Env, no game process."""
++  def __init__(self, bundle, responses, runtime):
++    self.transform = transformer(bundle)
++    self.responses = responses
++    self.runtime = runtime
++    self._episode_length = 1000
++    self.step_muls = []
++    self.rows = []
++    self.observations = 0
++
++  def observation_spec(self):
++    return [self.transform.observation_spec()]
++
++  def action_spec(self):
++    return [self.transform.action_spec()]
++
++  def _publish(self):
++    self._obs = [self.responses[self.index]]
++    self.observations += 1
++    kind = (environment.StepType.LAST if self.index == len(self.responses) - 1 else
++            environment.StepType.FIRST if self.index == 0 else environment.StepType.MID)
++    return [environment.TimeStep(kind, 0, 1, self.transform.transform_obs(self._obs[0]))]
++
++  def reset(self):
++    self.index = 0
++    self.step_muls.clear()
++    self.rows.clear()
++    self.observations = 0
++    return self._publish()
++
++  def capture(self):
++    self.rows.append({"loop": self.runtime.game_loop, "active": self.runtime.plan.active_phases(),
++                      "outcome": self.runtime.plan.state.outcome,
++                      "events": list(self.runtime.tracker.events),
++                      "known": sorted(self.runtime.tracker.states["target"].known_tags)})
++
++  def step(self, actions, step_mul=None):
++    self.capture()
++    self.step_muls.append(step_mul)
++    self.index += 1
++    return self._publish()
++
++
++def save_trace(directory, responses, replay):
++  directory.mkdir()
++  for i, item in enumerate(responses):
++    (directory / f"input-{i:02d}.pb").write_bytes(item.SerializeToString())
++  (directory / "trace.json").write_text(json.dumps({"label": "RUN-OFFLINE", "rows": replay.rows,
++      "step_muls": replay.step_muls, "observations": replay.observations}, indent=2))
++
++
++@pytest.mark.parametrize("fast_setup", [False, True])
++def test_standard_runner_deaths_reach_real_plan(bundle, tmp_path, monkeypatch, fast_setup):
++  monkeypatch.chdir(tmp_path)  # keep the actual MainAgent logs in the evidence directory
++  base = controller_for(bundle).observe()
++  responses = [response(base, 0, [10, 11]), response(base, 1, [11]),
++               response(base, 2, [10, 11], display=raw.Snapshot),
++               response(base, 3, [10, 11], hallucination=True),
++               response(base, 4), response(base, 5, deaths=[10]),
++               response(base, 6, deaths=[10]), response(base, 7, deaths=[11])]
++  agent = StratagemMainAgent(bundle, model_name="offline")
++  replay = ResponseReplay(bundle, responses, agent.runtime)
++  run_episode(replay, agent, fast_setup=fast_setup)
++  replay.capture()
++  save_trace(tmp_path / "first", responses, replay)
++  assert replay.observations == len(responses)  # exactly one publication per reset/step
++  assert replay.step_muls[0] == (1 if fast_setup else None)
++  assert [r["active"] for r in replay.rows[:5]] == [["watch"]] * 5
++  assert replay.rows[5]["active"] == replay.rows[6]["active"] == ["one"]
++  assert replay.rows[-1]["active"] == ["win"]
++  assert replay.rows[-1]["outcome"] == 1
++  assert sum(e["event"] == "unit_died" for e in agent.runtime.tracker.events) == 2
++  assert agent.runtime.tracker.confirmed_destroyed("target")
++
++  # Same agent/Runtime, new episode: late old evidence cannot identify new units.
++  replay.responses = [response(base, 0, deaths=[10, 11]), response(base, 1, [20, 21]),
++                      response(base, 2, deaths=[10, 11]), response(base, 3, deaths=[20]),
++                      response(base, 4, deaths=[21])]
++  run_episode(replay, agent, fast_setup=fast_setup)
++  replay.capture()
++  save_trace(tmp_path / "reset", replay.responses, replay)
++  assert replay.rows[0]["known"] == []
++  assert [r["active"] for r in replay.rows[:3]] == [["watch"]] * 3
++  assert replay.rows[3]["active"] == ["one"] and replay.rows[4]["active"] == ["win"]
++  assert replay.rows[-1]["known"] == [20, 21]
++
++
++@pytest.mark.parametrize("display,hallucination", [(raw.Snapshot, False), (raw.Visible, True)])
++def test_filtered_units_never_establish_roster(bundle, display, hallucination):
++  base = controller_for(bundle).observe()
++  runtime = StratagemRuntime(bundle)
++  transform = transformer(bundle)
++  for item in [response(base, 0, [10, 11], display=display, hallucination=hallucination),
++               response(base, 8, deaths=[10, 11])]:
++    ts = environment.TimeStep(environment.StepType.MID, 0, 1, transform.transform_obs(item))
++    runtime.update(ts, dead_tags=tuple(item.observation.raw_data.event.dead_units))
++  assert runtime.tracker.states["target"].known_tags == set()
++  assert runtime.plan.active_phases() == ["watch"]
++  assert not runtime.tracker.confirmed_destroyed("target")
++
++
++def test_fake_multiple_steps_observes_and_restart(bundle, tmp_path):
++  controller = controller_for(bundle)
++  runtime = StratagemRuntime(bundle)
++  transform = transformer(bundle)
++  records = []
++
++  def consume():
++    item = controller.observe()
++    ts = environment.TimeStep(environment.StepType.MID, 0, 1, transform.transform_obs(item))
++    runtime.update(ts, dead_tags=tuple(item.observation.raw_data.event.dead_units))
++    records.append({"loop": runtime.game_loop, "deaths": list(item.observation.raw_data.event.dead_units),
++                    "active": runtime.plan.active_phases(), "outcome": runtime.plan.state.outcome})
++    (tmp_path / f"fake-input-{len(records):02d}.pb").write_bytes(item.SerializeToString())
++    return records[-1]["deaths"]
++
++  assert consume() == []
++  enemies = [u for u in controller.sim.units if u.owner == 2]
++  tags = [u.tag for u in enemies]
++  assert runtime.tracker.states["target"].known_tags == set(tags)
++  # Set lethal fixture HP; only PlanSim.advance performs death processing/ledger append.
++  enemies[0].hp = 0
++  controller.step(1)
++  controller.step(1)
++  enemies[1].hp = 0
++  controller.step(1)
++  controller.step(1)
++  assert consume() == tags
++  assert runtime.plan.active_phases() == ["win"] and runtime.plan.state.outcome == 1
++  assert consume() == []
++  assert sum(e["event"] == "unit_died" for e in runtime.tracker.events) == 2
++
++  # Restart the same controller and consumer; reused simulator tags carry no old knowledge.
++  controller.restart()
++  runtime.reset()
++  assert consume() == []
++  assert runtime.plan.active_phases() == ["watch"]
++  new_enemies = [u for u in controller.sim.units if u.owner == 2]
++  assert [u.tag for u in new_enemies] == tags
++  new_enemies[0].hp = 0
++  controller.step(1)
++  assert consume() == [tags[0]]
++  assert runtime.plan.active_phases() == ["one"]
++  assert consume() == []
++  new_enemies[1].hp = 0
++  controller.step(1)
++  assert consume() == [tags[1]]
++  assert runtime.plan.active_phases() == ["win"]
++  (tmp_path / "fake-trace.json").write_text(json.dumps({"label": "RUN-OFFLINE", "rows": records}, indent=2))
+-- 
+2.34.1
+

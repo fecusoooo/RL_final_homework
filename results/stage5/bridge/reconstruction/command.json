@@ -1,0 +1,15 @@
+{
+  "python": "/home/dyt/RL_hw/.conda/llm/bin/python",
+  "pytest_args": [
+    "-q",
+    "-ra",
+    "/home/dyt/RL_hw/work/repos/stage5-clean/LLM-PySC2/tests/test_stratagem_evidence.py",
+    "/home/dyt/RL_hw/work/repos/stage5-clean/LLM-PySC2/tests/test_stratagem_bridge.py::test_bundle_and_config",
+    "/home/dyt/RL_hw/work/repos/stage5-clean/LLM-PySC2/tests/test_stratagem_bridge.py::test_zerg_forces_get_their_own_commanders_on_the_fake_engine",
+    "/home/dyt/RL_hw/work/repos/stage5-clean/LLM-PySC2/tests/test_stratagem_bridge.py::test_terran_plan_runs_to_a_result",
+    "--basetemp=/home/dyt/RL_hw/results/stage5/bridge/reconstruction/pytest",
+    "--junitxml=/home/dyt/RL_hw/results/stage5/bridge/reconstruction/junit.xml"
+  ],
+  "cwd": "/home/dyt/RL_hw/results/stage5/bridge/reconstruction",
+  "PYTHONPATH": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-RL/src:/home/dyt/RL_hw/work/repos/stage5-clean/LLM-PySC2"
+}

@@ -1,6 +1,6 @@
 # 研究发现、来源与证据索引
 
-最后维护：2026-12-07。G1–G4已验收，原五图/数据/查看器冻结；G5正处理独立审查中的provider回归。新发现按SRC/REF/OBS/RUN分级，失败与未验证范围保留，正式RL尚未开始。
+最后维护：2026-12-07。G1–G5已验收，原五图/数据/查看器冻结；进入⑥真实RL与场景实验。新发现按SRC/REF/OBS/RUN分级，既有脚本/模拟结果不升级为学习事实；正式训练结果待实际执行。
 
 ## 1. 固定来源
 
@@ -342,3 +342,9 @@ R1/R2新证据通道让同响应death tags进入观察器，封闭且完整已�
 ### F30：模拟提供者必须显式传递已知死亡，不能让观察器猜消失（RUN-OFFLINE）
 
 PlanSim新增按实际死亡/当前玩家可观察性追加的observed_deaths账本，reset原地清空；Frame给当前advance区间，各fake controller独立游标。R2沿原serial/tag命名空间输出protobuf。原19c fake transport配相同当前producer/consumer的隔离基线实际不发death、lesson04 kills=0（预期2）；修后真实consumer=2，10项覆盖战斗、debug、多advance/observe、fog、同时死亡观察者、restart/respawn与旧tag隔离。不是完整旧checkout对照，不是真实SC2；源码/失败/输入快照见results/stage5/simulator/。clean补丁重建同10项通过；未宣称全Env.step/reward/terminal路径或原event_in乐观语义已解决。
+
+### F31：观察证据协议必须迁移整个生产链，而非只改估计器（RUN-OFFLINE）
+
+R3标准runner从当前timestep对应原响应取death tags，显式经过agent/Runtime入Frame；可见性过滤及reset同迁移，fake读取PlanSim账本。8项确定性protobuf/fake及既有bridgeconsumer实际通过，clean R1/R3源隔离重建同样8项通过；没有新SC2/LLM/RL。import路径明确是R3 fork及当前源码，不借旧wheel。F1/F2各自独立followup已关闭，R3由Main非作者复核。该工作说明接口新增而provider不传递会形成真实回归，但不将任意观察顺序/全部语义一致性列为已证明。
+
+G5总门禁：全部已选consumer问题、review回归及真实provider迁移有对应验证，最终clean链503旧真机输入逐行一致，results/stage5/acceptance.json记录来源/失败/限制。Stage5证明工程消费者正确性及有界观察知识，不证明RL提升；H05等待⑥真实反事实，M05继续留出。

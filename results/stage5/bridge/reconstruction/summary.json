@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 15.804343935102224,
+  "engine": "RUN-OFFLINE",
+  "new_sc2_runs": 0,
+  "new_model_calls": 0,
+  "patch_sha256": "2ae5797651cafe9a2923acd820738f58f97491c86b80fd0604d2e2cb85e732d8"
+}

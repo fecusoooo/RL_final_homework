@@ -1,0 +1,576 @@
+{
+  "format": "stratagemdsl.llm-pysc2-task.v1",
+  "strategy": "cerulean_feint_cycle",
+  "source": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-RL/examples/petri/cerulean_feint_cycle.strat",
+  "map": {
+    "path": "/home/dyt/RL_hw/results/stage5/bridge/reconstruction/pytest/cerulean_feint0/cerulean_feint_cycle.SC2Map",
+    "name": "cerulean_feint_cycle",
+    "base_map": "cerulean_fall_le.SC2Map",
+    "width": 72,
+    "height": 72,
+    "bounds": [
+      0,
+      0,
+      72,
+      72
+    ],
+    "gameover": true,
+    "oracle": false
+  },
+  "interface": {
+    "screen": 128,
+    "minimap": 64,
+    "camera_width": 24,
+    "raw_resolution": 72,
+    "minimap_scale": 0.888889,
+    "coordinates": "world: cells, x right, y up (DSL point_xy); minimap: PySC2 feature-minimap pixels, x right, y down, world * minimap/max(width, height)"
+  },
+  "players": {
+    "ally": 1,
+    "enemy": 2
+  },
+  "races": {
+    "ally": "terran",
+    "enemy": "protoss"
+  },
+  "objective": {
+    "success": "destroyed(enemy_expansion)",
+    "failure": "not (alive(main_force))"
+  },
+  "forces": [
+    {
+      "name": "feint_force",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "decoy",
+      "unit_types": [
+        "Hellion"
+      ],
+      "composition": [
+        [
+          "Hellion",
+          4
+        ]
+      ],
+      "count": 4,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          14.0,
+          25.0
+        ],
+        "minimap": [
+          12,
+          41
+        ]
+      }
+    },
+    {
+      "name": "main_force",
+      "kind": "force",
+      "side": "ally",
+      "owner": 1,
+      "role": "main_attack",
+      "unit_types": [
+        "Marine",
+        "Marauder"
+      ],
+      "composition": [
+        [
+          "Marine",
+          12
+        ],
+        [
+          "Marauder",
+          4
+        ]
+      ],
+      "count": 16,
+      "air": false,
+      "controlled": true,
+      "spawn": {
+        "world": [
+          22.0,
+          22.0
+        ],
+        "minimap": [
+          19,
+          44
+        ]
+      }
+    },
+    {
+      "name": "command_center",
+      "kind": "asset",
+      "side": "ally",
+      "owner": 1,
+      "role": "home_base",
+      "unit_types": [
+        "CommandCenter"
+      ],
+      "composition": [
+        [
+          "CommandCenter",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          16.5,
+          18.5
+        ],
+        "minimap": [
+          14,
+          47
+        ]
+      }
+    },
+    {
+      "name": "defenders",
+      "kind": "force",
+      "side": "enemy",
+      "owner": 2,
+      "role": "mobile_defense",
+      "unit_types": [
+        "Stalker",
+        "Zealot",
+        "Immortal"
+      ],
+      "composition": [
+        [
+          "Stalker",
+          4
+        ],
+        [
+          "Zealot",
+          4
+        ],
+        [
+          "Immortal",
+          1
+        ]
+      ],
+      "count": 9,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          64.0,
+          14.0
+        ],
+        "minimap": [
+          56,
+          51
+        ]
+      }
+    },
+    {
+      "name": "enemy_main",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "fake_target",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          44.5,
+          61.5
+        ],
+        "minimap": [
+          39,
+          9
+        ]
+      }
+    },
+    {
+      "name": "enemy_expansion",
+      "kind": "asset",
+      "side": "enemy",
+      "owner": 2,
+      "role": "real_target",
+      "unit_types": [
+        "Nexus"
+      ],
+      "composition": [
+        [
+          "Nexus",
+          1
+        ]
+      ],
+      "count": 1,
+      "air": false,
+      "controlled": false,
+      "spawn": {
+        "world": [
+          66.5,
+          6.5
+        ],
+        "minimap": [
+          59,
+          58
+        ]
+      }
+    }
+  ],
+  "regions": [
+    {
+      "name": "expansion_zone",
+      "role": "real_target_area",
+      "world": [
+        66.5,
+        6.5
+      ],
+      "radius": 9.0,
+      "minimap": [
+        59,
+        58
+      ],
+      "minimap_radius": 8.0
+    },
+    {
+      "name": "main_threat_zone",
+      "role": "feint_trigger",
+      "world": [
+        44.5,
+        61.5
+      ],
+      "radius": 7.0,
+      "minimap": [
+        39,
+        9
+      ],
+      "minimap_radius": 6.2
+    },
+    {
+      "name": "staging_zone",
+      "role": "regroup_zone",
+      "world": [
+        24.0,
+        47.0
+      ],
+      "radius": 4.0,
+      "minimap": [
+        21,
+        22
+      ],
+      "minimap_radius": 3.6
+    }
+  ],
+  "plan": {
+    "start": [
+      "feint",
+      "kill_watch",
+      "strike_wait",
+      "failure_watch"
+    ],
+    "phases": [
+      {
+        "id": "feint",
+        "purpose": "Hellions run up the north ramp and threaten the Protoss main Nexus.",
+        "actors": [
+          "feint_force"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(feint_force, main_threat_zone)"
+        ],
+        "ally_actors": [
+          "feint_force"
+        ]
+      },
+      {
+        "id": "regroup",
+        "purpose": "Hellions fall back to the lowland below the ramp to threaten again.",
+        "actors": [
+          "feint_force"
+        ],
+        "terminal": null,
+        "orders": [
+          "move(feint_force, staging_zone)"
+        ],
+        "ally_actors": [
+          "feint_force"
+        ]
+      },
+      {
+        "id": "kill_watch",
+        "purpose": "Count defender deaths; each one moves a token from kill_slots to losses.",
+        "actors": [
+          "main_force"
+        ],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": [
+          "main_force"
+        ]
+      },
+      {
+        "id": "strike_wait",
+        "purpose": "Hold the Marines and Marauders on the home plateau until the feint works.",
+        "actors": [
+          "main_force"
+        ],
+        "terminal": null,
+        "orders": [
+          "hold(main_force)"
+        ],
+        "ally_actors": [
+          "main_force"
+        ]
+      },
+      {
+        "id": "strike",
+        "purpose": "Attack the east expansion while the defenders are away at the main.",
+        "actors": [
+          "main_force"
+        ],
+        "terminal": null,
+        "orders": [
+          "attack(main_force, enemy_expansion)"
+        ],
+        "ally_actors": [
+          "main_force"
+        ]
+      },
+      {
+        "id": "won",
+        "purpose": "The expansion is destroyed while the main force survives.",
+        "actors": [
+          "main_force"
+        ],
+        "terminal": "success",
+        "orders": [],
+        "ally_actors": [
+          "main_force"
+        ]
+      },
+      {
+        "id": "failure_watch",
+        "purpose": "Independently watch intent.failure.",
+        "actors": [],
+        "terminal": null,
+        "orders": [],
+        "ally_actors": []
+      },
+      {
+        "id": "lost",
+        "purpose": "Explicit failure terminal.",
+        "actors": [],
+        "terminal": "failure",
+        "orders": [],
+        "ally_actors": []
+      }
+    ],
+    "transitions": [
+      {
+        "id": "threat",
+        "inputs": [
+          [
+            "feint",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "regroup",
+          "pulled"
+        ],
+        "event": "enter(feint_force, main_threat_zone)",
+        "guard": "not (not (alive(main_force)))",
+        "actions": [
+          "retarget(defenders, enemy_main)"
+        ]
+      },
+      {
+        "id": "feint_again",
+        "inputs": [
+          [
+            "regroup",
+            "normal"
+          ],
+          [
+            "feint_budget",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "feint"
+        ],
+        "event": "enter(feint_force, staging_zone)",
+        "guard": "alive(feint_force)",
+        "actions": []
+      },
+      {
+        "id": "count_kill",
+        "inputs": [
+          [
+            "kill_watch",
+            "normal"
+          ],
+          [
+            "kill_slots",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "kill_watch",
+          "losses"
+        ],
+        "event": "unit_died(defenders)",
+        "guard": null,
+        "actions": []
+      },
+      {
+        "id": "go",
+        "inputs": [
+          [
+            "strike_wait",
+            "normal"
+          ],
+          [
+            "pulled",
+            "read"
+          ]
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": null,
+        "guard": "((expansion_exposed and alive(main_force)) and not (not (alive(main_force))))",
+        "actions": []
+      },
+      {
+        "id": "go_attrition",
+        "inputs": [
+          [
+            "strike_wait",
+            "normal"
+          ],
+          [
+            "losses",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "strike"
+        ],
+        "event": null,
+        "guard": "(alive(main_force) and not (not (alive(main_force))))",
+        "actions": []
+      },
+      {
+        "id": "confirm",
+        "inputs": [
+          [
+            "strike",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "won"
+        ],
+        "event": null,
+        "guard": "(destroyed(enemy_expansion) and not (not (alive(main_force))))",
+        "actions": []
+      },
+      {
+        "id": "lose",
+        "inputs": [
+          [
+            "failure_watch",
+            "normal"
+          ]
+        ],
+        "outputs": [
+          "lost"
+        ],
+        "event": null,
+        "guard": "not (alive(main_force))",
+        "actions": []
+      }
+    ],
+    "brief": "Start: feint, kill_watch, strike_wait, failure_watch\n- phase feint [feint_force (ally)]: Hellions run up the north ramp and threaten the Protoss main Nexus. Orders: move(feint_force, main_threat_zone).\n    then regroup, marks pulled on enter(feint_force, main_threat_zone) if not (not (alive(main_force))) -- this makes: retarget(defenders, enemy_main)\n- phase regroup [feint_force (ally)]: Hellions fall back to the lowland below the ramp to threaten again. Orders: move(feint_force, staging_zone).\n    then feint on enter(feint_force, staging_zone) if alive(feint_force)\n- phase kill_watch [main_force (ally)]: Count defender deaths; each one moves a token from kill_slots to losses.\n    then kill_watch, marks losses on unit_died(defenders)\n- phase strike_wait [main_force (ally)]: Hold the Marines and Marauders on the home plateau until the feint works. Orders: hold(main_force).\n    then strike if ((expansion_exposed and alive(main_force)) and not (not (alive(main_force)))) once pulled is marked\n    then strike if (alive(main_force) and not (not (alive(main_force))))\n- phase strike [main_force (ally)]: Attack the east expansion while the defenders are away at the main. Orders: attack(main_force, enemy_expansion).\n    then won if (destroyed(enemy_expansion) and not (not (alive(main_force))))",
+    "force_plans": {
+      "feint_force": [
+        {
+          "phase": "feint",
+          "purpose": "Hellions run up the north ramp and threaten the Protoss main Nexus.",
+          "order": "move(feint_force, main_threat_zone)",
+          "action": "move",
+          "target": "main_threat_zone",
+          "starts": "at the start",
+          "target_minimap": [
+            39,
+            9
+          ],
+          "target_world": [
+            44.5,
+            61.5
+          ]
+        },
+        {
+          "phase": "regroup",
+          "purpose": "Hellions fall back to the lowland below the ramp to threaten again.",
+          "order": "move(feint_force, staging_zone)",
+          "action": "move",
+          "target": "staging_zone",
+          "starts": "after feint on enter(feint_force, main_threat_zone) when not (not (alive(main_force)))",
+          "target_minimap": [
+            21,
+            22
+          ],
+          "target_world": [
+            24.0,
+            47.0
+          ]
+        }
+      ],
+      "main_force": [
+        {
+          "phase": "strike_wait",
+          "purpose": "Hold the Marines and Marauders on the home plateau until the feint works.",
+          "order": "hold(main_force)",
+          "action": "hold",
+          "target": null,
+          "starts": "at the start"
+        },
+        {
+          "phase": "strike",
+          "purpose": "Attack the east expansion while the defenders are away at the main.",
+          "order": "attack(main_force, enemy_expansion)",
+          "action": "attack",
+          "target": "enemy_expansion",
+          "starts": "after strike_wait when ((expansion_exposed and alive(main_force)) and not (not (alive(main_force)))) once pulled is marked; or after strike_wait, losses when (alive(main_force) and not (not (alive(main_force))))",
+          "target_minimap": [
+            59,
+            58
+          ],
+          "target_world": [
+            66.5,
+            6.5
+          ],
+          "target_is": "structure"
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "world": "Terrain of cerulean_fall_le.SC2Map (72 x 72 cells). Ground units change level only through ramps; higher level = higher ground (units below cannot see up without vision).\nPlateaus:\n  P1: level 3, x 1..32, y 0..32, ramps R1\n  P2: level 2, x 27..60, y 45..71, ramps R4, R5, R7\n  P3: level 2, x 24..54, y 0..22, ramps R1, R2\n  P4: level 2, x 61..71, y 0..26, ramps R3\n  P5: level 2, x 15..28, y 65..71, ramps R6\n  P6: level 2, x 0..4, y 5..30, ramps none (unreachable on foot)\n  P7: level 1, x 0..71, y 11..71, ramps R2, R3, R4, R5, R6, R7\n  P8: level 1, x 55..65, y 0..6, ramps none (unreachable on foot)\nRamps:\n  R1: at (31.3, 14.7), joins P1 and P3\n  R2: at (48.3, 20.3), joins P3 and P7\n  R3: at (61.7, 20.3), joins P4 and P7\n  R4: at (58.3, 47.7), joins P2 and P7\n  R5: at (30.7, 54.7), joins P2 and P7\n  R6: at (16.7, 66.7), joins P5 and P7\n  R7: at (49.5, 68.9), joins P2 and P7",
+    "minimap": "Terrain in minimap pixels (0..63, x right, y DOWN; 1 pixel = 1.12 cells). Ground units change level only through ramps.\nPlateaus:\n  P1: level 3, minimap x 0..29, y 34..63, ramps R1\n  P2: level 2, minimap x 24..54, y 0..24, ramps R4, R5, R7\n  P3: level 2, minimap x 21..48, y 43..63, ramps R1, R2\n  P4: level 2, minimap x 54..63, y 40..63, ramps R3\n  P5: level 2, minimap x 13..25, y 0..6, ramps R6\n  P6: level 2, minimap x 0..4, y 36..59, ramps none\n  P7: level 1, minimap x 0..63, y 0..54, ramps R2, R3, R4, R5, R6, R7\n  P8: level 1, minimap x 48..58, y 57..63, ramps none\nRamps:\n  R1: minimap [27, 50], joins P1 and P3\n  R2: minimap [42, 45], joins P3 and P7\n  R3: minimap [54, 45], joins P4 and P7\n  R4: minimap [51, 21], joins P2 and P7\n  R5: minimap [27, 15], joins P2 and P7\n  R6: minimap [14, 4], joins P5 and P7\n  R7: minimap [44, 2], joins P2 and P7"
+  }
+}

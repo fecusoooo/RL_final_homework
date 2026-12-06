@@ -1,0 +1,21 @@
+digraph PlanGraph {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  "__start__" [shape=point];
+  "__start__" -> "deploy";
+  "__start__" -> "failure_watch";
+  "deploy" [shape=box, label="deploy\nRoaches hide below the west ramp while the Zergl…"];
+  "guard_pulled" [shape=box, label="guard_pulled\nThe Protoss guard chases the bait down the east …"];
+  "strike" [shape=box, label="strike\nWith the guard far away, the Roaches climb the w…"];
+  "nexus_siege" [shape=box, label="nexus_siege\nThe guard is recalled once the Nexus is hit; the…"];
+  "nexus_destroyed" [shape=box, peripheries=2, color="#2e7d32", label="nexus_destroyed\nNexus destroyed while the Hatchery and the strik…"];
+  "failure_watch" [shape=box, label="failure_watch\nIndependently watch for the loss of the Hatchery…"];
+  "lure_failed" [shape=box, peripheries=2, color="#c62828", label="lure_failed\nHatchery lost or Roaches wiped out; the plan has…"];
+  "deploy" -> "guard_pulled" [label="bait_spotted\non enter(zergling_bait, east_lure_zone)\nwhen (((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) < 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "guard_pulled" -> "strike" [label="guard_drawn_off\nwhen ((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "strike" -> "nexus_siege" [label="nexus_alarm\non unit_attacked(protoss_nexus, roach_strike)\nwhen not ((destroyed(zerg_hatchery) or defeated(roach_strike)))\np=20\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "strike" -> "nexus_destroyed" [label="nexus_falls_fast\nwhen (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "nexus_siege" -> "nexus_destroyed" [label="nexus_falls\nwhen (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "failure_watch" -> "lure_failed" [label="plan_lost\nwhen (destroyed(zerg_hatchery) or defeated(roach_strike))\np=0\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+}

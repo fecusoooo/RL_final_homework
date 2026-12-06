@@ -1,0 +1,25 @@
+flowchart LR
+  start((" ")):::startKind
+  start --> n_deploy
+  start --> n_failure_watch
+  n_deploy["deploy: Roaches hide below the west ramp while the Zerglings run to "]
+  n_guard_pulled["guard_pulled: The Protoss guard chases the bait down the east ramp; the ba"]
+  n_strike["strike: With the guard far away, the Roaches climb the west ramp and"]
+  n_nexus_siege["nexus_siege: The guard is recalled once the Nexus is hit; the Roaches kee"]
+  n_nexus_destroyed(["nexus_destroyed: Nexus destroyed while the Hatchery and the strike force surv"])
+  n_failure_watch["failure_watch: Independently watch for the loss of the Hatchery or the stri"]
+  n_lure_failed[/"lure_failed: Hatchery lost or Roaches wiped out; the plan has failed."/]
+  n_deploy -->|"bait_spotted<br/>on enter(zergling_bait, east_lure_zone)<br/>when (((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) &lt; 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))<br/>p=10<br/>[event trigger]"| n_guard_pulled
+  n_guard_pulled -->|"guard_drawn_off<br/>when ((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))<br/>p=10<br/>[periodic poll]"| n_strike
+  n_strike -->|"nexus_alarm<br/>on unit_attacked(protoss_nexus, roach_strike)<br/>when not ((destroyed(zerg_hatchery) or defeated(roach_strike)))<br/>p=20<br/>[event trigger]"| n_nexus_siege
+  n_strike -->|"nexus_falls_fast<br/>when (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))<br/>p=10<br/>[periodic poll]"| n_nexus_destroyed
+  n_nexus_siege -->|"nexus_falls<br/>when (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))<br/>p=10<br/>[periodic poll]"| n_nexus_destroyed
+  n_failure_watch -->|"plan_lost<br/>when (destroyed(zerg_hatchery) or defeated(roach_strike))<br/>p=0<br/>[periodic poll]"| n_lure_failed
+  linkStyle 2 stroke:#000000,stroke-width:2px;
+  linkStyle 3 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 4 stroke:#000000,stroke-width:2px;
+  linkStyle 5 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 6 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 7 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  classDef startKind fill:#333,stroke:#333;
+  classDef warnNode stroke:#e65100,stroke-width:3px;

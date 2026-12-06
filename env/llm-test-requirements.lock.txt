@@ -1,0 +1,8 @@
+# Test-only additions to the previously locked .conda/llm environment.
+# Install with its own Python and --no-deps; do not upgrade runtime packages.
+# Observed install report: results/stage5/bridge/pytest-install/install-report.json
+pytest==9.1.1
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+tomli==2.5.0

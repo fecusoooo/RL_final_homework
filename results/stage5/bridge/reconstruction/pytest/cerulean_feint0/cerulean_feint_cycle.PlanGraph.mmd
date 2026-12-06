@@ -1,0 +1,45 @@
+flowchart LR
+  start((" ")):::startKind
+  start --> n_feint
+  start --> n_kill_watch
+  start --> n_strike_wait
+  start --> n_failure_watch
+  n_feint_budget[("feint_budget: extra feints the Hellions may still run [2/2]")]
+  n_pulled[("pulled: one token per feint that pulled the defenders [0/3]")]
+  n_kill_slots[("kill_slots: defender deaths still to be counted [3/3]")]
+  n_losses[("losses: counted defender deaths [0/3]")]
+  n_feint["feint: Hellions run up the north ramp and threaten the Protoss main"]
+  n_regroup["regroup: Hellions fall back to the lowland below the ramp to threaten"]
+  n_kill_watch["kill_watch: Count defender deaths; each one moves a token from kill_slot"]
+  n_strike_wait["strike_wait: Hold the Marines and Marauders on the home plateau until the"]
+  n_strike["strike: Attack the east expansion while the defenders are away at th"]
+  n_won(["won: The expansion is destroyed while the main force survives."])
+  n_failure_watch["failure_watch: Independently watch intent.failure."]
+  n_lost[/"lost: Explicit failure terminal."/]
+  n_t_threat[["threat<br/>on enter(feint_force, main_threat_zone)<br/>when not (not (alive(main_force)))<br/>p=10<br/>[event trigger]"]]
+  n_feint --> n_t_threat
+  n_t_threat --> n_regroup
+  n_t_threat --> n_pulled
+  n_t_feint_again[["feint_again<br/>on enter(feint_force, staging_zone)<br/>when alive(feint_force)<br/>p=10<br/>[event trigger]"]]
+  n_regroup --> n_t_feint_again
+  n_feint_budget --> n_t_feint_again
+  n_t_feint_again --> n_feint
+  n_t_count_kill[["count_kill<br/>on unit_died(defenders)<br/>p=10<br/>[event trigger]"]]
+  n_kill_watch --> n_t_count_kill
+  n_kill_slots --> n_t_count_kill
+  n_t_count_kill --> n_kill_watch
+  n_t_count_kill --> n_losses
+  n_t_go[["go<br/>when ((expansion_exposed and alive(main_force)) and not (not (alive(main_force))))<br/>p=10<br/>[periodic poll]"]]
+  n_strike_wait --> n_t_go
+  n_pulled -.-> n_t_go
+  n_t_go --> n_strike
+  n_t_go_attrition[["go_attrition<br/>when (alive(main_force) and not (not (alive(main_force))))<br/>p=11<br/>[periodic poll]"]]
+  n_strike_wait --> n_t_go_attrition
+  n_losses --> n_t_go_attrition
+  n_t_go_attrition --> n_strike
+  n_strike -->|"confirm<br/>when (destroyed(enemy_expansion) and not (not (alive(main_force))))<br/>p=10<br/>[periodic poll]"| n_won
+  n_failure_watch -->|"lose<br/>when not (alive(main_force))<br/>p=0<br/>[periodic poll]"| n_lost
+  linkStyle 20 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 21 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  classDef startKind fill:#333,stroke:#333;
+  classDef warnNode stroke:#e65100,stroke-width:3px;

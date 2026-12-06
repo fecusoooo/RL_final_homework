@@ -1,0 +1,30 @@
+digraph "CeruleanLureZergVsProtoss" {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  "p:deploy" [shape=circle, label="deploy\n●"];
+  "p:guard_pulled" [shape=circle, label="guard_pulled"];
+  "p:strike" [shape=circle, label="strike"];
+  "p:nexus_siege" [shape=circle, label="nexus_siege"];
+  "p:nexus_destroyed" [shape=circle, label="nexus_destroyed", peripheries=2, color="#2e7d32"];
+  "p:failure_watch" [shape=circle, label="failure_watch\n●"];
+  "p:lure_failed" [shape=circle, label="lure_failed", peripheries=2, color="#c62828"];
+  "t:bait_spotted" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#212121", color="black", label="", xlabel="bait_spotted\non enter(zergling_bait, east_lure_zone)\nwhen (((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) < 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10", tooltip="bait_spotted: event trigger"];
+  "t:guard_drawn_off" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="guard_drawn_off\nwhen ((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10", tooltip="guard_drawn_off: periodic poll"];
+  "t:nexus_alarm" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#212121", color="black", label="", xlabel="nexus_alarm\non unit_attacked(protoss_nexus, roach_strike)\nwhen not ((destroyed(zerg_hatchery) or defeated(roach_strike)))\np=20", tooltip="nexus_alarm: event trigger"];
+  "t:nexus_falls_fast" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="nexus_falls_fast\nwhen (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10", tooltip="nexus_falls_fast: periodic poll"];
+  "t:nexus_falls" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="nexus_falls\nwhen (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10", tooltip="nexus_falls: periodic poll"];
+  "t:plan_lost" [shape=box, style="filled", height=0.45, width=0.08, fillcolor="#e65100", color="#e65100", label="", xlabel="plan_lost\nwhen (destroyed(zerg_hatchery) or defeated(roach_strike))\np=0", tooltip="plan_lost: periodic poll"];
+  "p:deploy" -> "t:bait_spotted" [];
+  "t:bait_spotted" -> "p:guard_pulled" [];
+  "p:guard_pulled" -> "t:guard_drawn_off" [];
+  "t:guard_drawn_off" -> "p:strike" [];
+  "p:strike" -> "t:nexus_alarm" [];
+  "t:nexus_alarm" -> "p:nexus_siege" [];
+  "p:strike" -> "t:nexus_falls_fast" [];
+  "t:nexus_falls_fast" -> "p:nexus_destroyed" [];
+  "p:nexus_siege" -> "t:nexus_falls" [];
+  "t:nexus_falls" -> "p:nexus_destroyed" [];
+  "p:failure_watch" -> "t:plan_lost" [];
+  "t:plan_lost" -> "p:lure_failed" [];
+}

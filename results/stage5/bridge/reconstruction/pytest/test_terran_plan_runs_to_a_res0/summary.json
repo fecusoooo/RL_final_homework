@@ -1,0 +1,36 @@
+{
+  "episodes": 1,
+  "results": {
+    "victory": 1
+  },
+  "win_rate": 1.0,
+  "win_rate_ci95": [
+    0.2065,
+    1.0
+  ],
+  "mean_game_seconds": 68.4,
+  "mean_decisions": 12.0,
+  "mean_llm_calls": 18.0,
+  "mean_input_tokens": 29774.0,
+  "mean_output_tokens": 992.0,
+  "invalid_answers": 0,
+  "calibration_warnings": [],
+  "agent": "llm-pysc2/intents",
+  "settings": {
+    "bundle": "/home/dyt/RL_hw/results/stage5/bridge/reconstruction/pytest/cerulean_feint0/cerulean_feint_cycle.llm_pysc2.json",
+    "map": "/home/dyt/RL_hw/results/stage5/bridge/reconstruction/pytest/cerulean_feint0/cerulean_feint_cycle.SC2Map",
+    "engine": "fake",
+    "condition": "intents",
+    "layout": "per-force",
+    "model": "offline",
+    "episodes": 1,
+    "max_minutes": 3,
+    "step_mul": 8,
+    "bot": "very_easy",
+    "races": {
+      "ally": "terran",
+      "enemy": "protoss"
+    },
+    "fast_setup": true
+  }
+}

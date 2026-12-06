@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlacedObjects Version="27">
+    <ObjectPoint Id="1000000058" Position="52.0,51.0,0" Scale="1,1,1" Type="Normal" Name="Point-58: gv_east_lure_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000063" Position="66.0,40.0,0" Scale="1,1,1" Type="Normal" Name="Point-63: gv_decoy_ground" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000068" Position="24.0,47.0,0" Scale="1,1,1" Type="Normal" Name="Point-68: gv_west_staging" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000552" Position="22.0,22.0,0" Scale="1,1,1" Type="Normal" Name="Point-552: 12Zergling" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000567" Position="14.0,25.0,0" Scale="1,1,1" Type="Normal" Name="Point-567: 8Roach" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000582" Position="16.5,18.5,0" Scale="1,1,1" Type="Normal" Name="Point-582: 1Hatchery" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000597" Position="48.0,56.0,0" Scale="1,1,1" Type="Normal" Name="Point-597: 4Stalker" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000622" Position="44.5,61.5,0" Scale="1,1,1" Type="Normal" Name="Point-622: 1Nexus" Color="0,0,0,0"/>
+</PlacedObjects>

@@ -1,0 +1,35 @@
+{
+  "net": {
+    "places": 7,
+    "transitions": 6,
+    "arcs": 12,
+    "silent": 0,
+    "dispatch": {
+      "event": 2,
+      "polled": 4
+    },
+    "halting": true
+  },
+  "components": 2,
+  "states": 12,
+  "complete": true,
+  "dead_transitions": [],
+  "never_marked": [],
+  "bounds": {
+    "deploy": 1,
+    "guard_pulled": 1,
+    "strike": 1,
+    "nexus_siege": 1,
+    "nexus_destroyed": 1,
+    "failure_watch": 1,
+    "lure_failed": 1
+  },
+  "terminals_reachable": [
+    "lure_failed",
+    "nexus_destroyed"
+  ],
+  "global_stuck": null,
+  "immediate_cycles": [],
+  "unbounded": [],
+  "capacity_blocked": []
+}

@@ -1,0 +1,432 @@
+{
+  "name": "cerulean_feint_cycle",
+  "places": [
+    {
+      "id": "feint_budget",
+      "kind": "resource",
+      "origin": "feint_budget",
+      "label": "extra feints the Hellions may still run",
+      "tokens": 2,
+      "capacity": 2,
+      "once": false,
+      "terminal": null,
+      "bound": 2,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "pulled",
+      "kind": "resource",
+      "origin": "pulled",
+      "label": "one token per feint that pulled the defenders",
+      "tokens": 0,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "bound": 3,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "kill_slots",
+      "kind": "resource",
+      "origin": "kill_slots",
+      "label": "defender deaths still to be counted",
+      "tokens": 3,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "bound": 3,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "losses",
+      "kind": "resource",
+      "origin": "losses",
+      "label": "counted defender deaths",
+      "tokens": 0,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "bound": 3,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "feint",
+      "kind": "phase",
+      "origin": "feint",
+      "label": "Hellions run up the north ramp and threaten the Protoss main Nexus.",
+      "tokens": 1,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "regroup",
+      "kind": "phase",
+      "origin": "regroup",
+      "label": "Hellions fall back to the lowland below the ramp to threaten again.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "kill_watch",
+      "kind": "phase",
+      "origin": "kill_watch",
+      "label": "Count defender deaths; each one moves a token from kill_slots to losses.",
+      "tokens": 1,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "strike_wait",
+      "kind": "phase",
+      "origin": "strike_wait",
+      "label": "Hold the Marines and Marauders on the home plateau until the feint works.",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "strike",
+      "kind": "phase",
+      "origin": "strike",
+      "label": "Attack the east expansion while the defenders are away at the main.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "won",
+      "kind": "phase",
+      "origin": "won",
+      "label": "The expansion is destroyed while the main force survives.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "failure_watch",
+      "kind": "phase",
+      "origin": "failure_watch",
+      "label": "Independently watch intent.failure.",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "lost",
+      "kind": "phase",
+      "origin": "lost",
+      "label": "Explicit failure terminal.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "failure",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "threat",
+      "origin": "threat",
+      "dispatch": "event",
+      "label": "on enter(feint_force, main_threat_zone)\nwhen not (not (alive(main_force)))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "feint_again",
+      "origin": "feint_again",
+      "dispatch": "event",
+      "label": "on enter(feint_force, staging_zone)\nwhen alive(feint_force)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "count_kill",
+      "origin": "count_kill",
+      "dispatch": "event",
+      "label": "on unit_died(defenders)\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "go",
+      "origin": "go",
+      "dispatch": "polled",
+      "label": "when ((expansion_exposed and alive(main_force)) and not (not (alive(main_force))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "go_attrition",
+      "origin": "go_attrition",
+      "dispatch": "polled",
+      "label": "when (alive(main_force) and not (not (alive(main_force))))\np=11",
+      "priority": 11,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "confirm",
+      "origin": "confirm",
+      "dispatch": "polled",
+      "label": "when (destroyed(enemy_expansion) and not (not (alive(main_force))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "lose",
+      "origin": "lose",
+      "dispatch": "polled",
+      "label": "when not (alive(main_force))\np=0",
+      "priority": 0,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    }
+  ],
+  "arcs": [
+    {
+      "place": "feint",
+      "transition": "threat",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "regroup",
+      "transition": "threat",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "pulled",
+      "transition": "threat",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "regroup",
+      "transition": "feint_again",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint_budget",
+      "transition": "feint_again",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "feint",
+      "transition": "feint_again",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "kill_watch",
+      "transition": "count_kill",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "kill_slots",
+      "transition": "count_kill",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "kill_watch",
+      "transition": "count_kill",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "losses",
+      "transition": "count_kill",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike_wait",
+      "transition": "go",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "pulled",
+      "transition": "go",
+      "direction": "in",
+      "weight": 1,
+      "kind": "read"
+    },
+    {
+      "place": "strike",
+      "transition": "go",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike_wait",
+      "transition": "go_attrition",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "losses",
+      "transition": "go_attrition",
+      "direction": "in",
+      "weight": 3,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "go_attrition",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "confirm",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "won",
+      "transition": "confirm",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "failure_watch",
+      "transition": "lose",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "lost",
+      "transition": "lose",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    }
+  ],
+  "lowering_ok": true,
+  "lowering_error": "",
+  "analysis": {
+    "net": {
+      "places": 12,
+      "transitions": 7,
+      "arcs": 20,
+      "silent": 0,
+      "dispatch": {
+        "event": 3,
+        "polled": 4
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 102,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "feint_budget": 2,
+      "pulled": 3,
+      "kill_slots": 3,
+      "losses": 3,
+      "feint": 1,
+      "regroup": 1,
+      "kill_watch": 1,
+      "strike_wait": 1,
+      "strike": 1,
+      "won": 1,
+      "failure_watch": 1,
+      "lost": 1
+    },
+    "terminals_reachable": [
+      "lost",
+      "won"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "diagnostics": []
+}

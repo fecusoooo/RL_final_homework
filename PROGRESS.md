@@ -4,10 +4,10 @@
 
 ## 1. 当前状态
 
-- **当前状态：G5进行中；G4完整验收已提交并推送34ce87b702。** 十一问入口research/stage4/README.md；原图/30局/查看器不变。
+- **当前状态：G5已验收，保存后自动进入⑥真实训练与场景实验。** G4入口research/stage4/README.md，G5入口research/stage5/README.md；原图/30局/查看器不变。
 - **授权边界：每阶段独立审查、修复、验收保存后自动继续，完成G6综合审查后停止。** 允许受控真实训练，不允许付费、凭证变更、无关破坏性操作或阶段⑦正式整理。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：F1/F2修复及clean重建已通过，独立跟进review与R3桥接仍进行中，G5不提前验收/训练。** R1最新commit d57e06a38d，R2 13fe6400b6；BridgeEvidence遇独立llm环境缺pytest，已授权最小固定测试依赖补装，不更改运行依赖或原资料。
+- **当前步骤：保存G5总门禁，然后做真实SC2训练smoke并实测吞吐。** 三仓源码/补丁重建、全部review修正和最终503输入一致性已闭合；正式训练尚未启动，预算需在smoke后冻结，M05不得参与选择。
 
 ## 2. 首次规划已完成
 
@@ -35,8 +35,8 @@
 | ② 单案例全链路 | 已验收 | 双解析/strict/网/PNML/SNAKES、Galaxy/XML/MPQ、真实MARL三局与feature支路一局、回放回读 | 教程策略未获胜，负结果保留；不是RL训练 |
 | ③ 五张原创地图 | 已验收 | 五原创源/设计卡、两类导出、真实最终30局/30回放、局部模型生成与失败、统一manifest与哈希 | 保留M04预期P016警告；未做正式RL或五图LLM-PySC2逐图对局 |
 | ④ 十一问探索 | 已验收 | 完整注释、差分/调试/135码目录、M01链路、M03/M04、6局真实遥测和独立审查 | 有限范围/未决问题明确保留；不是无缺陷证明 |
-| ⑤ 原创研究/修复 | 进行中、已授权 | 协议S5-RESEARCH与独立修改分支；两条真实消费者问题已选定 | 同输入修复/回归/真机证明、独立审查、干净基线补丁重建 |
-| ⑥ RL/场景实验 | 已授权、待G5 | 固定真实SC2及CPU训练栈 | 随机/反事实、吞吐smoke、预算冻结、真实训练/消融/留出评测、独立审查 |
+| ⑤ 原创研究/修复 | 已验收 | PNML两命名缺陷、显式死亡/provider/区域历史修复，真实对照、独立review、三仓patch clean重建 | 原有时序/身份/optimistic与未选语法/H01/H02边界保留 |
+| ⑥ RL/场景实验 | 进行中、已授权 | 固定真SC2、修后源码、既有PyMARL2与已审计信息/干预合同 | 真实训练smoke/吞吐、预算冻结、随机/反事实、基线/消融/留出和独立审查 |
 | ⑦ 报告/HTML/答辩 | 仅地图展示补充完成；完整G7未验收 | 离线五图HTML及真实浏览器验收 | 最终报告、十一问整合、训练结果、答辩与完整G7 |
 
 ## 5. 风险与条件缺口
@@ -124,3 +124,7 @@ G5干预设计已持久化：random、plan、取消诱敌direct、early_main，M
 F1当前已实际复现并修正：同输入下重见不再导致虚假第二次进入/提前win，真实移动仍可推进；6项新旧消费者检查通过，core commit c647cdb3ca及根0003补丁已保存。SimulatorEvidence与BridgeEvidence在会话恢复后从parked状态恢复原任务，继续补齐模拟与桥接provider；仍不验收G5或启动⑥。
 
 F2已完成：PlanSim实际可观察死亡账本→Frame/R2 fake protobuf→原lesson04 kills库所，隔离旧transport基线真实0而预期2，修后2；10项窄consumer测试通过，clean两检出应用补丁后同10项再通过。100条旧s2clientprotocol描述符弃用warning完整留存。R1/R2追加0004/0002补丁；RegionReview/SimulatorReview独立跟进进行中。R3的pytest导入失败未运行consumer，失败保留后补齐缺失测试依赖。
+
+R3已完成并commit ec7a707b70，8项确定性/既有bridge回归及clean重建均通过；仅补装独立llm环境缺失的五个测试包，运行依赖不改、旧wheel不重装。F1/F2独立followup已闭合，Main非作者R3复核通过。当前只待最终组合503输入重放结果和G5门禁保存；随后按授权进入⑥。
+
+G5总验收已建立results/stage5/acceptance.json；F1/F2独立followup正确，R3非作者集成review与clean8项通过，最终clean R1/R2三图503 consumer/state逐行等于既有修改版。此处没有新RL结果。按连续授权保存后进入⑥，不向用户再次索取阶段确认。

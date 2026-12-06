@@ -1,0 +1,470 @@
+gv_plan_outcome = 0 <int>
+
+gv_plan_game_ended = false <bool>
+
+gv_net_m_feint_budget = 0 <int>
+
+gv_net_m_pulled = 0 <int>
+
+gv_net_m_kill_slots = 0 <int>
+
+gv_net_m_losses = 0 <int>
+
+gv_net_m_feint = 0 <int>
+
+gv_net_m_regroup = 0 <int>
+
+gv_net_m_kill_watch = 0 <int>
+
+gv_net_m_strike_wait = 0 <int>
+
+gv_net_seen_strike_wait = false <bool>
+
+gv_net_m_strike = 0 <int>
+
+gv_net_seen_strike = false <bool>
+
+gv_net_m_won = 0 <int>
+
+gv_net_seen_won = false <bool>
+
+gv_net_m_failure_watch = 0 <int>
+
+gv_net_seen_failure_watch = false <bool>
+
+gv_net_m_lost = 0 <int>
+
+gv_net_seen_lost = false <bool>
+
+gv_feint_force = (Empty unit group) <unitgroup>
+
+gv_main_force = (Empty unit group) <unitgroup>
+
+gv_defenders = (Empty unit group) <unitgroup>
+
+gv_command_center = (Empty unit group) <unitgroup>
+
+gv_enemy_main = (Empty unit group) <unitgroup>
+
+gv_enemy_expansion = (Empty unit group) <unitgroup>
+
+gv_main_threat_zone = (Region(1000000068, 7.0)) <region>
+
+gv_expansion_zone = (Region(1000000073, 9.0)) <region>
+
+gv_staging_zone = (Region(1000000078, 4.0)) <region>
+
+Trigger: MapInit
+    Events:
+        [Game] Map initialization
+    Local Variables:
+    Conditions:
+    Actions:
+        [Visibility] Disable Fog Of War visibility
+        [Visibility] Disable Black Mask visibility
+        [Tech Tree] Disable tech tree requirements for player 1
+        [Tech Tree] Disable tech tree requirements for player 2
+        [Custom] Call self-defined function gf_Spawn()
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: Reset
+    Events:
+        [Unit] Any Unit dies
+    Local Variables:
+    Conditions:
+        [Logic] And
+            Conditions:
+                [Logic] (Number of Living units in (Any units in (Entire map) owned by player 1 matching (Excluded:Missile,Dead,Hidden), with at most Any Amount)) == 0
+                [Logic] (Number of Living units in (Any units in (Entire map) owned by player 2 matching (Excluded:Missile,Dead,Hidden), with at most Any Amount)) == 0
+    Actions:
+        [Custom] Call self-defined function gf_Spawn()
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: threat
+    Events:
+        [Unit] Any Unit Enters gv_main_threat_zone
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_feint_force) == true
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_threat() And (Not ((Not (((Number of Living units in gv_main_force) > 0))))))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_threat() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_threat()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: feint_again
+    Events:
+        [Unit] Any Unit Enters gv_staging_zone
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_feint_force) == true
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_feint_again() And ((Number of Living units in gv_feint_force) > 0))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_feint_again() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_feint_again()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: count_kill
+    Events:
+        [Unit] Any Unit dies
+    Local Variables:
+        lv_c0 <bool>
+    Conditions:
+        [Logic] ((Triggering unit) is in gv_defenders) == true
+    Actions:
+        [Variable] Set lv_c0 = Call self-defined function gf_net_en_count_kill()
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_count_kill() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_count_kill()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+Trigger: net_tick
+    Events:
+        [Timer] Every 1.0 seconds of Game Time
+    Local Variables:
+        lv_c0 <bool>
+        lv_c1 <bool>
+        lv_c2 <bool>
+        lv_c3 <bool>
+    Conditions:
+    Actions:
+        [Variable] Set lv_c0 = (Call self-defined function gf_net_en_lose() And (Not (((Number of Living units in gv_main_force) > 0))))
+        [Variable] Set lv_c1 = (Call self-defined function gf_net_en_go() And ((((Number of Living units in (Units in gv_defenders within gv_expansion_zone, with at most Any Amount)) < 2) And ((Number of Living units in gv_main_force) > 0)) And (Not ((Not (((Number of Living units in gv_main_force) > 0)))))))
+        [Variable] Set lv_c2 = (Call self-defined function gf_net_en_confirm() And (((Number of Living units in gv_enemy_expansion) == 0) And (Not ((Not (((Number of Living units in gv_main_force) > 0)))))))
+        [Variable] Set lv_c3 = (Call self-defined function gf_net_en_go_attrition() And (((Number of Living units in gv_main_force) > 0) And (Not ((Not (((Number of Living units in gv_main_force) > 0)))))))
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c0 == true
+                        [Logic] Call self-defined function gf_net_en_lose() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_lose()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c1 == true
+                        [Logic] Call self-defined function gf_net_en_go() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_go()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c2 == true
+                        [Logic] Call self-defined function gf_net_en_confirm() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_confirm()
+            Else:
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] And
+                    Conditions:
+                        [Logic] lv_c3 == true
+                        [Logic] Call self-defined function gf_net_en_go_attrition() == true
+            Then:
+                [Custom] Call self-defined function gf_net_fire_go_attrition()
+            Else:
+        [Custom] Call self-defined function gf_net_settle()
+
+FuncDef: Spawn
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_feint_force = (Empty unit group)
+        [Unit] Create 4 Hellion for player 1 at 1000000771 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_feint_force
+        [Variable] Set gv_main_force = (Empty unit group)
+        [Unit] Create 12 Marine for player 1 at 1000000786 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_main_force
+        [Unit] Create 4 Marauder for player 1 at 1000000786 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_main_force
+        [Variable] Set gv_defenders = (Empty unit group)
+        [Unit] Create 4 Stalker for player 2 at 1000000811 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_defenders
+        [Unit] Create 4 Zealot for player 2 at 1000000811 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_defenders
+        [Unit] Create 1 Immortal for player 2 at 1000000811 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_defenders
+        [Variable] Set gv_command_center = (Empty unit group)
+        [Unit] Create 1 CommandCenter for player 1 at 1000000846 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_command_center
+        [Variable] Set gv_enemy_main = (Empty unit group)
+        [Unit] Create 1 Nexus for player 2 at 1000000068 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_enemy_main
+        [Variable] Set gv_enemy_expansion = (Empty unit group)
+        [Unit] Create 1 Nexus for player 2 at 1000000073 using default facing (0)
+        [Unit Group] Add all units in (Last created units) to gv_enemy_expansion
+        [Custom] Call self-defined function gf_net_reset()
+
+FuncDef: net_en_threat
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((((gv_plan_outcome == 0) And (gv_net_m_feint >= 1)) And ((gv_net_m_regroup + 1) <= 1)) And ((gv_net_m_pulled + 1) <= 3))
+
+FuncDef: net_en_feint_again
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((((gv_plan_outcome == 0) And (gv_net_m_regroup >= 1)) And (gv_net_m_feint_budget >= 1)) And ((gv_net_m_feint + 1) <= 1))
+
+FuncDef: net_en_count_kill
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return (((((gv_plan_outcome == 0) And (gv_net_m_kill_watch >= 1)) And (gv_net_m_kill_slots >= 1)) And (((gv_net_m_kill_watch - 1) + 1) <= 1)) And ((gv_net_m_losses + 1) <= 3))
+
+FuncDef: net_en_go
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return (((gv_plan_outcome == 0) And (gv_net_m_strike_wait >= 1)) And (gv_net_m_pulled >= 1))
+
+FuncDef: net_en_go_attrition
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return (((gv_plan_outcome == 0) And (gv_net_m_strike_wait >= 1)) And (gv_net_m_losses >= 3))
+
+FuncDef: net_en_confirm
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_strike >= 1))
+
+FuncDef: net_en_lose
+    Return Type: bool
+    Parameters:
+    Local Variables:
+    Actions:
+        [General] Return ((gv_plan_outcome == 0) And (gv_net_m_failure_watch >= 1))
+
+FuncDef: net_fire_threat
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_feint = (gv_net_m_feint - 1)
+        [Unit] Order all units in gv_defenders to (((move, 0)) targeting 1000000068) (Replace Existing Orders)
+        [Variable] Set gv_net_m_regroup = (gv_net_m_regroup + 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_m_regroup == 1
+            Then:
+                [UI] Display (ActorMessage(threat: feint -> regroup)) for (All players) to Debug area
+            Else:
+        [Variable] Set gv_net_m_pulled = (gv_net_m_pulled + 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_m_pulled == 1
+            Then:
+                [UI] Display (ActorMessage(threat: feint -> pulled)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_feint_again
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_regroup = (gv_net_m_regroup - 1)
+        [Variable] Set gv_net_m_feint_budget = (gv_net_m_feint_budget - 1)
+        [Variable] Set gv_net_m_feint = (gv_net_m_feint + 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_m_feint == 1
+            Then:
+                [UI] Display (ActorMessage(feint_again: regroup, feint_budget -> feint)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_count_kill
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_kill_watch = (gv_net_m_kill_watch - 1)
+        [Variable] Set gv_net_m_kill_slots = (gv_net_m_kill_slots - 1)
+        [Variable] Set gv_net_m_kill_watch = (gv_net_m_kill_watch + 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_m_kill_watch == 1
+            Then:
+                [UI] Display (ActorMessage(count_kill: kill_watch, kill_slots -> kill_watch)) for (All players) to Debug area
+            Else:
+        [Variable] Set gv_net_m_losses = (gv_net_m_losses + 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_m_losses == 1
+            Then:
+                [UI] Display (ActorMessage(count_kill: kill_watch, kill_slots -> losses)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_go
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_strike_wait = (gv_net_m_strike_wait - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_strike == false
+            Then:
+                [Variable] Set gv_net_seen_strike = true
+                [Variable] Set gv_net_m_strike = (gv_net_m_strike + 1)
+                [UI] Display (ActorMessage(go: strike_wait -> strike)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_go_attrition
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_strike_wait = (gv_net_m_strike_wait - 1)
+        [Variable] Set gv_net_m_losses = (gv_net_m_losses - 3)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_strike == false
+            Then:
+                [Variable] Set gv_net_seen_strike = true
+                [Variable] Set gv_net_m_strike = (gv_net_m_strike + 1)
+                [UI] Display (ActorMessage(go_attrition: strike_wait, losses -> strike)) for (All players) to Debug area
+            Else:
+
+FuncDef: net_fire_confirm
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_strike = (gv_net_m_strike - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_won == false
+            Then:
+                [Variable] Set gv_net_seen_won = true
+                [Variable] Set gv_net_m_won = (gv_net_m_won + 1)
+                [Variable] Set gv_plan_outcome = 1
+                [Variable] Set gv_net_m_feint_budget = 0
+                [Variable] Set gv_net_m_pulled = 0
+                [Variable] Set gv_net_m_kill_slots = 0
+                [Variable] Set gv_net_m_losses = 0
+                [Variable] Set gv_net_m_feint = 0
+                [Variable] Set gv_net_m_regroup = 0
+                [Variable] Set gv_net_m_kill_watch = 0
+                [Variable] Set gv_net_m_strike_wait = 0
+                [Variable] Set gv_net_m_strike = 0
+                [Variable] Set gv_net_m_failure_watch = 0
+                [Variable] Set gv_net_m_lost = 0
+                [UI] Display (ActorMessage(confirm: strike -> won)) for (All players) to Debug area
+                [General] If (Conditions) then do (Actions) else do (Actions)
+                    If:
+                        [Logic] gv_plan_game_ended == false
+                    Then:
+                        [Variable] Set gv_plan_game_ended = true
+                        [Game] End game in Victory for player 1 (Show dialogs, Show score screen)
+                        [Game] End game in Defeat for player 2 (Show dialogs, Show score screen)
+                    Else:
+            Else:
+
+FuncDef: net_fire_lose
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_net_m_failure_watch = (gv_net_m_failure_watch - 1)
+        [General] If (Conditions) then do (Actions) else do (Actions)
+            If:
+                [Logic] gv_net_seen_lost == false
+            Then:
+                [Variable] Set gv_net_seen_lost = true
+                [Variable] Set gv_net_m_lost = (gv_net_m_lost + 1)
+                [Variable] Set gv_plan_outcome = 2
+                [Variable] Set gv_net_m_feint_budget = 0
+                [Variable] Set gv_net_m_pulled = 0
+                [Variable] Set gv_net_m_kill_slots = 0
+                [Variable] Set gv_net_m_losses = 0
+                [Variable] Set gv_net_m_feint = 0
+                [Variable] Set gv_net_m_regroup = 0
+                [Variable] Set gv_net_m_kill_watch = 0
+                [Variable] Set gv_net_m_strike_wait = 0
+                [Variable] Set gv_net_m_strike = 0
+                [Variable] Set gv_net_m_won = 0
+                [Variable] Set gv_net_m_failure_watch = 0
+                [UI] Display (ActorMessage(lose: failure_watch -> lost)) for (All players) to Debug area
+                [General] If (Conditions) then do (Actions) else do (Actions)
+                    If:
+                        [Logic] gv_plan_game_ended == false
+                    Then:
+                        [Variable] Set gv_plan_game_ended = true
+                        [Game] End game in Victory for player 2 (Show dialogs, Show score screen)
+                        [Game] End game in Defeat for player 1 (Show dialogs, Show score screen)
+                    Else:
+            Else:
+
+FuncDef: net_settle
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+
+FuncDef: net_reset
+    Return Type: void
+    Parameters:
+    Local Variables:
+    Actions:
+        [Variable] Set gv_plan_outcome = 0
+        [Variable] Set gv_plan_game_ended = false
+        [Variable] Set gv_net_m_feint_budget = 2
+        [UI] Display (ActorMessage(start: feint_budget)) for (All players) to Debug area
+        [Variable] Set gv_net_m_pulled = 0
+        [Variable] Set gv_net_m_kill_slots = 3
+        [UI] Display (ActorMessage(start: kill_slots)) for (All players) to Debug area
+        [Variable] Set gv_net_m_losses = 0
+        [Variable] Set gv_net_m_feint = 1
+        [UI] Display (ActorMessage(start: feint)) for (All players) to Debug area
+        [Variable] Set gv_net_m_regroup = 0
+        [Variable] Set gv_net_m_kill_watch = 1
+        [UI] Display (ActorMessage(start: kill_watch)) for (All players) to Debug area
+        [Variable] Set gv_net_m_strike_wait = 1
+        [Variable] Set gv_net_seen_strike_wait = true
+        [UI] Display (ActorMessage(start: strike_wait)) for (All players) to Debug area
+        [Variable] Set gv_net_m_strike = 0
+        [Variable] Set gv_net_seen_strike = false
+        [Variable] Set gv_net_m_won = 0
+        [Variable] Set gv_net_seen_won = false
+        [Variable] Set gv_net_m_failure_watch = 1
+        [Variable] Set gv_net_seen_failure_watch = true
+        [UI] Display (ActorMessage(start: failure_watch)) for (All players) to Debug area
+        [Variable] Set gv_net_m_lost = 0
+        [Variable] Set gv_net_seen_lost = false

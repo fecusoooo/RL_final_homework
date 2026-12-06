@@ -1,0 +1,68 @@
+{
+  "label": "RUN-OFFLINE",
+  "rows": [
+    {
+      "loop": 0,
+      "deaths": [],
+      "active": [
+        "watch"
+      ],
+      "outcome": 0
+    },
+    {
+      "loop": 3,
+      "deaths": [
+        4295229441,
+        4295491585
+      ],
+      "active": [
+        "win"
+      ],
+      "outcome": 1
+    },
+    {
+      "loop": 3,
+      "deaths": [],
+      "active": [
+        "win"
+      ],
+      "outcome": 1
+    },
+    {
+      "loop": 0,
+      "deaths": [],
+      "active": [
+        "watch"
+      ],
+      "outcome": 0
+    },
+    {
+      "loop": 1,
+      "deaths": [
+        4295229441
+      ],
+      "active": [
+        "one"
+      ],
+      "outcome": 0
+    },
+    {
+      "loop": 1,
+      "deaths": [],
+      "active": [
+        "one"
+      ],
+      "outcome": 0
+    },
+    {
+      "loop": 2,
+      "deaths": [
+        4295491585
+      ],
+      "active": [
+        "win"
+      ],
+      "outcome": 1
+    }
+  ]
+}

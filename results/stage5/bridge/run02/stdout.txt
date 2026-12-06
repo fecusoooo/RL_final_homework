@@ -1,0 +1,8 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+../../../../.conda/llm/lib/python3.10/site-packages/skvideo/utils/stpyr.py:2
+  /home/dyt/RL_hw/.conda/llm/lib/python3.10/site-packages/skvideo/utils/stpyr.py:2: DeprecationWarning: scipy.misc is deprecated and will be removed in 2.0.0
+    import scipy.misc as sc
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 16.89s

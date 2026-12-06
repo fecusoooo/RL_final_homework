@@ -1,0 +1,10 @@
+{
+  "label": "STATIC-REVIEW",
+  "finding": "R3 runtime omitted Frame.dead_tags and did not filter Snapshot/hallucination; fake controller emitted only living units and no raw_data.event.dead_units. After R1 removed enemy count-drop inference, these providers cannot supply explicit unit_died evidence.",
+  "basis": "research/stage5/review-observer-code.md provider table and inspected R3 standard runner -> agent -> runtime; not a newly reproduced SC2 failure",
+  "original_r3_commit": "20a8f4debb2cf7b977f0f9340db97da9abce56f1",
+  "migration": "Required dead_tags keyword, same SC2Env._obs response as timestep, raw Visible/non-hallucination filtering, Runtime reset, fake PlanSim ledger cursor",
+  "evidence_protocol": "results/stage5/bridge/protocol.json",
+  "first_attempt": "results/stage5/bridge/run01: exit 1 at import pytest (missing in .conda/llm); no consumer tests executed and no production failure inferred",
+  "limits": "No new SC2, no archived R2 results reattributed to R3, no training or model invocation; independently test R3 consumers with deterministic native protobuf input."
+}

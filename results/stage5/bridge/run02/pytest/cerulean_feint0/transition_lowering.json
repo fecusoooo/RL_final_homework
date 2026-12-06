@@ -1,0 +1,30 @@
+{
+  "threat": {
+    "kind": "event",
+    "trigger": "gt_threat"
+  },
+  "feint_again": {
+    "kind": "event",
+    "trigger": "gt_feint_again"
+  },
+  "count_kill": {
+    "kind": "event",
+    "trigger": "gt_count_kill"
+  },
+  "lose": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "go": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "confirm": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "go_attrition": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  }
+}

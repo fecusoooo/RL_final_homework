@@ -1,0 +1,1097 @@
+{
+  "name": "cerulean_feint_cycle",
+  "world": [
+    {
+      "kind": "force",
+      "name": "feint_force",
+      "properties": {
+        "side": "ally",
+        "role": "decoy"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "main_force",
+      "properties": {
+        "side": "ally",
+        "role": "main_attack"
+      }
+    },
+    {
+      "kind": "force",
+      "name": "defenders",
+      "properties": {
+        "side": "enemy",
+        "role": "mobile_defense"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "command_center",
+      "properties": {
+        "side": "ally",
+        "role": "home_base"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "enemy_main",
+      "properties": {
+        "side": "enemy",
+        "role": "fake_target"
+      }
+    },
+    {
+      "kind": "asset",
+      "name": "enemy_expansion",
+      "properties": {
+        "side": "enemy",
+        "role": "real_target"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "main_threat_zone",
+      "properties": {
+        "role": "feint_trigger"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "expansion_zone",
+      "properties": {
+        "role": "real_target_area"
+      }
+    },
+    {
+      "kind": "region",
+      "name": "staging_zone",
+      "properties": {
+        "role": "regroup_zone"
+      }
+    }
+  ],
+  "initial": [
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "feint_force"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "main_force"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "defenders"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "enemy_main"
+        }
+      ]
+    },
+    {
+      "name": "alive",
+      "args": [
+        {
+          "name": "enemy_expansion"
+        }
+      ]
+    }
+  ],
+  "intent": {
+    "pattern": "Feint",
+    "primary": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "enemy_expansion"
+        }
+      ]
+    },
+    "secondary": {
+      "name": "alive",
+      "args": [
+        {
+          "name": "main_force"
+        }
+      ]
+    },
+    "success": {
+      "name": "destroyed",
+      "args": [
+        {
+          "name": "enemy_expansion"
+        }
+      ]
+    },
+    "failure": {
+      "op": "not",
+      "operand": {
+        "name": "alive",
+        "args": [
+          {
+            "name": "main_force"
+          }
+        ]
+      }
+    },
+    "pattern_bindings": {
+      "decoy": "feint_force",
+      "fake_target": "enemy_main",
+      "defenders": "defenders",
+      "main_force": "main_force",
+      "real_target": "enemy_expansion"
+    }
+  },
+  "derived": [
+    {
+      "name": "expansion_exposed",
+      "expr": {
+        "op": "<",
+        "left": {
+          "name": "count_in",
+          "args": [
+            {
+              "name": "defenders"
+            },
+            {
+              "name": "expansion_zone"
+            }
+          ]
+        },
+        "right": {
+          "value": 2.0
+        }
+      }
+    }
+  ],
+  "plan": {
+    "start": [
+      "feint",
+      "kill_watch",
+      "strike_wait",
+      "failure_watch"
+    ],
+    "nodes": [
+      {
+        "id": "feint_budget",
+        "purpose": "extra feints the Hellions may still run",
+        "tokens": 2,
+        "capacity": 2
+      },
+      {
+        "id": "pulled",
+        "purpose": "one token per feint that pulled the defenders",
+        "tokens": 0,
+        "capacity": 3
+      },
+      {
+        "id": "kill_slots",
+        "purpose": "defender deaths still to be counted",
+        "tokens": 3,
+        "capacity": 3
+      },
+      {
+        "id": "losses",
+        "purpose": "counted defender deaths",
+        "tokens": 0,
+        "capacity": 3
+      },
+      {
+        "id": "feint",
+        "purpose": "Hellions run up the north ramp and threaten the Protoss main Nexus.",
+        "actors": [
+          "feint_force"
+        ],
+        "focus": [
+          "enemy_main"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "feint_force"
+                },
+                {
+                  "name": "main_threat_zone"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": true
+      },
+      {
+        "id": "regroup",
+        "purpose": "Hellions fall back to the lowland below the ramp to threaten again.",
+        "actors": [
+          "feint_force"
+        ],
+        "focus": [
+          "defenders"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "move",
+              "args": [
+                {
+                  "name": "feint_force"
+                },
+                {
+                  "name": "staging_zone"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": true
+      },
+      {
+        "id": "kill_watch",
+        "purpose": "Count defender deaths; each one moves a token from kill_slots to losses.",
+        "actors": [
+          "main_force"
+        ],
+        "focus": [
+          "defenders"
+        ],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": true
+      },
+      {
+        "id": "strike_wait",
+        "purpose": "Hold the Marines and Marauders on the home plateau until the feint works.",
+        "actors": [
+          "main_force"
+        ],
+        "focus": [
+          "enemy_expansion"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "hold",
+              "args": [
+                {
+                  "name": "main_force"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "strike",
+        "purpose": "Attack the east expansion while the defenders are away at the main.",
+        "actors": [
+          "main_force"
+        ],
+        "focus": [
+          "enemy_expansion"
+        ],
+        "entry": null,
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "attack",
+              "args": [
+                {
+                  "name": "main_force"
+                },
+                {
+                  "name": "enemy_expansion"
+                }
+              ]
+            }
+          ]
+        },
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "won",
+        "purpose": "The expansion is destroyed while the main force survives.",
+        "actors": [
+          "main_force"
+        ],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "success",
+        "repeatable": false
+      },
+      {
+        "id": "failure_watch",
+        "purpose": "Independently watch intent.failure.",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": null,
+        "repeatable": false
+      },
+      {
+        "id": "lost",
+        "purpose": "Explicit failure terminal.",
+        "actors": [],
+        "focus": [],
+        "entry": null,
+        "actions": null,
+        "invariant": null,
+        "exit": null,
+        "terminal": "failure",
+        "repeatable": false
+      }
+    ],
+    "transitions": [
+      {
+        "id": "threat",
+        "source": "feint",
+        "target": "regroup",
+        "event": {
+          "name": "enter",
+          "args": [
+            {
+              "name": "feint_force"
+            },
+            {
+              "name": "main_threat_zone"
+            }
+          ]
+        },
+        "guard": {
+          "op": "not",
+          "operand": {
+            "op": "not",
+            "operand": {
+              "name": "alive",
+              "args": [
+                {
+                  "name": "main_force"
+                }
+              ]
+            }
+          }
+        },
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "retarget",
+              "args": [
+                {
+                  "name": "defenders"
+                },
+                {
+                  "name": "enemy_main"
+                }
+              ]
+            }
+          ]
+        },
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "feint",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "regroup",
+            "weight": 1,
+            "kind": "normal"
+          },
+          {
+            "place": "pulled",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "feint_again",
+        "source": "regroup",
+        "target": "feint",
+        "event": {
+          "name": "enter",
+          "args": [
+            {
+              "name": "feint_force"
+            },
+            {
+              "name": "staging_zone"
+            }
+          ]
+        },
+        "guard": {
+          "name": "alive",
+          "args": [
+            {
+              "name": "feint_force"
+            }
+          ]
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "regroup",
+            "weight": 1,
+            "kind": "normal"
+          },
+          {
+            "place": "feint_budget",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "feint",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "count_kill",
+        "source": "kill_watch",
+        "target": "kill_watch",
+        "event": {
+          "name": "unit_died",
+          "args": [
+            {
+              "name": "defenders"
+            }
+          ]
+        },
+        "guard": null,
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "kill_watch",
+            "weight": 1,
+            "kind": "normal"
+          },
+          {
+            "place": "kill_slots",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "kill_watch",
+            "weight": 1,
+            "kind": "normal"
+          },
+          {
+            "place": "losses",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "source": "strike_wait",
+        "target": "strike",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "op": "and",
+            "left": {
+              "name": "expansion_exposed"
+            },
+            "right": {
+              "name": "alive",
+              "args": [
+                {
+                  "name": "main_force"
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "not",
+              "operand": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "main_force"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "strike_wait",
+            "weight": 1,
+            "kind": "normal"
+          },
+          {
+            "place": "pulled",
+            "weight": 1,
+            "kind": "read"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "go_attrition",
+        "source": "strike_wait",
+        "target": "strike",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main_force"
+              }
+            ]
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "not",
+              "operand": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "main_force"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 11,
+        "inputs": [
+          {
+            "place": "strike_wait",
+            "weight": 1,
+            "kind": "normal"
+          },
+          {
+            "place": "losses",
+            "weight": 3,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "confirm",
+        "source": "strike",
+        "target": "won",
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "destroyed",
+            "args": [
+              {
+                "name": "enemy_expansion"
+              }
+            ]
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "not",
+              "operand": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "main_force"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "priority": 10,
+        "inputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "won",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      },
+      {
+        "id": "lose",
+        "source": "failure_watch",
+        "target": "lost",
+        "event": null,
+        "guard": {
+          "op": "not",
+          "operand": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main_force"
+              }
+            ]
+          }
+        },
+        "actions": null,
+        "priority": 0,
+        "inputs": [
+          {
+            "place": "failure_watch",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "lost",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  "backend": "sc2",
+  "bindings": [
+    {
+      "name": "feint_force",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Hellion"
+          },
+          {
+            "name": "count",
+            "value": 4.0
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 14.0
+                },
+                {
+                  "name": null,
+                  "value": 25.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "main_force",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "composition",
+            "value": [
+              {
+                "name": "unit",
+                "args": [
+                  {
+                    "name": "unit_type",
+                    "value": "Marine"
+                  },
+                  {
+                    "name": "count",
+                    "value": 12.0
+                  }
+                ]
+              },
+              {
+                "name": "unit",
+                "args": [
+                  {
+                    "name": "unit_type",
+                    "value": "Marauder"
+                  },
+                  {
+                    "name": "count",
+                    "value": 4.0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 22.0
+                },
+                {
+                  "name": null,
+                  "value": 22.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "command_center",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "name": "unit_type",
+            "value": "CommandCenter"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 16.5
+                },
+                {
+                  "name": null,
+                  "value": 18.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "defenders",
+      "value": {
+        "name": "unit_group",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "composition",
+            "value": [
+              {
+                "name": "unit",
+                "args": [
+                  {
+                    "name": "unit_type",
+                    "value": "Stalker"
+                  },
+                  {
+                    "name": "count",
+                    "value": 4.0
+                  }
+                ]
+              },
+              {
+                "name": "unit",
+                "args": [
+                  {
+                    "name": "unit_type",
+                    "value": "Zealot"
+                  },
+                  {
+                    "name": "count",
+                    "value": 4.0
+                  }
+                ]
+              },
+              {
+                "name": "unit",
+                "args": [
+                  {
+                    "name": "unit_type",
+                    "value": "Immortal"
+                  },
+                  {
+                    "name": "count",
+                    "value": 1.0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "spawn",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 64.0
+                },
+                {
+                  "name": null,
+                  "value": 14.0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "enemy_main",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Nexus"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 44.5
+                },
+                {
+                  "name": null,
+                  "value": 61.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "enemy_expansion",
+      "value": {
+        "name": "unit",
+        "args": [
+          {
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "name": "unit_type",
+            "value": "Nexus"
+          },
+          {
+            "name": "at",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 66.5
+                },
+                {
+                  "name": null,
+                  "value": 6.5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "main_threat_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 44.5
+                },
+                {
+                  "name": null,
+                  "value": 61.5
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "expansion_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 66.5
+                },
+                {
+                  "name": null,
+                  "value": 6.5
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 9.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "staging_zone",
+      "value": {
+        "name": "circle",
+        "args": [
+          {
+            "name": "center",
+            "value": {
+              "name": "point_xy",
+              "args": [
+                {
+                  "name": null,
+                  "value": 24.0
+                },
+                {
+                  "name": null,
+                  "value": 47.0
+                }
+              ]
+            }
+          },
+          {
+            "name": "radius",
+            "value": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "__setup__",
+      "value": {
+        "name": "setup",
+        "args": [
+          {
+            "name": "terminal_policy",
+            "value": "first_wins"
+          }
+        ]
+      }
+    }
+  ]
+}

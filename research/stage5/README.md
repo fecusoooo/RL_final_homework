@@ -1,6 +1,6 @@
 # 阶段⑤：跨层消费者修复与实验契约
 
-状态：PNML及信息/度量切片已独立验收；观察器真机/同输入证据通过独立复核，但逻辑review发现F1/F2集成回归。F1已完成同输入修正、6项窄检查及clean重建，模拟器和桥接provider继续迁移。**整体G5未验收，尚未启动⑥训练。** 本目录是内部研究，不是阶段⑦正式交付。
+状态：**G5已完成验收**，门禁`results/stage5/acceptance.json`。PNML及信息/度量切片、观察器真实对照、F1/F2独立followup、R3非作者复核与三仓clean重建均闭合；最终503旧真机输入重放逐行一致。保存后进入⑥真实训练smoke，不进入⑦正式交付。
 
 ## 1. 选择了什么，没有声称什么
 
@@ -50,3 +50,7 @@ Main额外将count=0/1测试fixture的DSL绑定与metadata对齐，六个受影�
 ## 6. 独立审查后的阻断处理
 
 原文审查保留在review-observer-code.md（incorrect，两个P2）与review-observer-evidence.md（限定证据切片可接受）。两者并不矛盾：六局真机不能覆盖部分隐藏和其他provider。F1修正/原反例/clean证据见region-memory.md及results/stage5/observer-followup/regions-*；F2与同类R3 provider按observer-followup/protocol.json继续处理。G5须在这些实际修正和必要验证完整后才关闭，不以已有成功样本提前进入训练。
+
+## 7. 最终门禁
+
+F1闭合见review-region-followup.md，F2闭合见review-simulator-followup.md，R3见review-bridge.md及bridge/reconstruction；原incorrect报告仍保留。最终组合R1/R2再次在clean源重放503个既有真实输入，consumer/state逐行一致（results/stage5/final-replay/summary.json），没有新增游戏。当前生产源码与根补丁顺序全部锁入env/upstreams.json。整体G5已验收；后续真正学习与独立留出实验由⑥另行预登记和执行。

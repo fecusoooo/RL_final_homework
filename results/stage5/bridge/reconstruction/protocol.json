@@ -1,0 +1,16 @@
+{
+  "id": "S5-R3-CLEAN-RECONSTRUCTION",
+  "goal": "Apply the R3 provider patch to a separate exact 20a8f4de baseline; run the same eight bridge consumers using clean R1 and R3 source modules, with no new game or model invocation.",
+  "clean_root": "work/repos/stage5-clean",
+  "interpreter": ".conda/llm/bin/python",
+  "source_selection": "PYTHONPATH begins with clean StratagemDSL-RL/src and clean LLM-PySC2; assert actual pysc2 and runtime imports under clean R3 and stratagemdsl under clean R1.",
+  "tests": ["tests/test_stratagem_evidence.py", "tests/test_stratagem_bridge.py::test_bundle_and_config", "tests/test_stratagem_bridge.py::test_zerg_forces_get_their_own_commanders_on_the_fake_engine", "tests/test_stratagem_bridge.py::test_terran_plan_runs_to_a_result"],
+  "budget_seconds": 300,
+  "engine": "RUN-OFFLINE deterministic providers and fake process through real bridge code",
+  "expected": "8 passed, no skip; imports, command, junit, stdout/stderr and exit retained",
+  "no_runtime_dependency_reinstallation": true,
+  "original_environment_lock_preserved": "env/llm-requirements.lock remains the stage-one snapshot; test-only additions are separately pinned in env/llm-test-requirements.lock.txt",
+  "new_sc2_runs": 0,
+  "new_model_calls": 0,
+  "new_rl_runs": 0
+}

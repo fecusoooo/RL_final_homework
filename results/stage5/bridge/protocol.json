@@ -1,0 +1,13 @@
+{
+  "id": "S5-R3-BRIDGE-DEATH-EVIDENCE",
+  "parent": "results/stage5/observer-followup/protocol.json",
+  "label": "RUN-OFFLINE",
+  "baseline": "R3 20a8f4debb2cf7b977f0f9340db97da9abce56f1: runtime.frame_of omitted dead_tags and visibility filtering; standard runner supplied transformed timestep only; fake observe omitted death events. Static review finding, not a rerun of SC2.",
+  "method": "Deterministic native ResponseObservation inputs transformed by the R3 fork Features, standard run_episode and real StratagemMainAgent/Runtime/PlanTracker. Separately real PlanSim deaths through fake controller with multiple steps/observations and restart. Narrow existing offline bridge regressions.",
+  "acceptance": ["two distinct known tags drive two unit_died transitions and a destroyed guard", "absence, Snapshot and hallucination cannot generate a death or establish a roster", "fast_setup and ordinary steps consume the same response without another observe", "runtime reset clears previous known/dead tags", "fake cumulative ledger survives multiple steps and observe consumes each batch once; restart clears cursor"],
+  "environment": ".conda/llm/bin/python; explicit current R1/src and R3 worktree PYTHONPATH; assert module locations; no reinstall",
+  "retention": "Each attempt gets exclusive directory: command, input/source hashes, exact source snapshot, stdout, stderr, exit code, pytest inputs and consumer trace; retain failed attempts.",
+  "budget_seconds": 300,
+  "prohibited": ["new SC2", "training", "paid API", "remote/model call", "reading keys"],
+  "boundaries": ["Not a real feature-layer game", "No R2 six-game evidence attributed to R3", "Offline client is deterministic interface testing, not LLM inference", "No guarantee for arbitrary event timing, force identity or optimistic guards"]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "S5-FINAL-PATCHED-CONSUMER-REPLAY",
+  "goal": "After F1/F2 provider followups, replay the existing real M01/M03/M04 protobuf records with the final clean R1/R2 patch chain and check exact equality with the previously recorded modified consumers.",
+  "source_root": "work/repos/stage5-clean",
+  "inputs": "results/stage5/observer/M01-run, M03-run, M04-run/frames.jsonl",
+  "criterion": "All 503 consumer/state rows match; module paths stay in clean source roots; no new real episode or original-input overwrite.",
+  "budget_seconds": 120,
+  "engine": "RUN-OFFLINE replay of already retained RUN-SC2 inputs",
+  "new_sc2_runs": 0,
+  "new_rl_runs": 0
+}

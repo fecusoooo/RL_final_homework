@@ -1,0 +1,148 @@
+{
+  "label": "RUN-OFFLINE",
+  "rows": [
+    {
+      "loop": 0,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        }
+      ],
+      "known": []
+    },
+    {
+      "loop": 1,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 1,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "known": [
+        20,
+        21
+      ]
+    },
+    {
+      "loop": 2,
+      "active": [
+        "watch"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 1,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "known": [
+        20,
+        21
+      ]
+    },
+    {
+      "loop": 3,
+      "active": [
+        "one"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 1,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        },
+        {
+          "loop": 3,
+          "event": "unit_died",
+          "force": "target"
+        }
+      ],
+      "known": [
+        20,
+        21
+      ]
+    },
+    {
+      "loop": 4,
+      "active": [
+        "win"
+      ],
+      "outcome": 1,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "main",
+          "region": "zone"
+        },
+        {
+          "loop": 1,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        },
+        {
+          "loop": 3,
+          "event": "unit_died",
+          "force": "target"
+        },
+        {
+          "loop": 4,
+          "event": "unit_died",
+          "force": "target"
+        },
+        {
+          "loop": 4,
+          "event": "destroyed",
+          "force": "target"
+        }
+      ],
+      "known": [
+        20,
+        21
+      ]
+    }
+  ],
+  "step_muls": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "observations": 5
+}

@@ -1,0 +1,29 @@
+{
+  "label": "RUN-OFFLINE",
+  "parent": "results/stage5/bridge/protocol.json",
+  "created_at": "2026-12-06T15:53:04.846206+00:00",
+  "command": [
+    "/home/dyt/RL_hw/.conda/llm/bin/python",
+    "/home/dyt/RL_hw/tools/research_bridge_evidence.py",
+    "--child",
+    "--output",
+    "/home/dyt/RL_hw/results/stage5/bridge/run01"
+  ],
+  "cwd": "/home/dyt/RL_hw/results/stage5/bridge/run01",
+  "PYTHONPATH": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src:/home/dyt/RL_hw/work/repos/LLM-PySC2",
+  "timeout_seconds": 300,
+  "source_hashes": {
+    "tools/research_bridge_evidence.py": "b3d784e79a12cae87c9faf9fd8a38ebc4c9cea956907ae8dcad2ea778a2039fa",
+    "work/repos/LLM-PySC2/tests/test_stratagem_evidence.py": "0d5f61f44c7d053d92bc4369fc023c65649a22c99195224b7e5a0d9b15d8f755",
+    "work/repos/LLM-PySC2/tests/test_stratagem_bridge.py": "30ff21a55bda6a72d07a4579491206209d94be4e53b6b37cc6bf0568d398b954",
+    "work/repos/LLM-PySC2/docs/STRATAGEM_BRIDGE.md": "e0698b5ae97a8067e4d0ad26e5b06f31d684850c0627e2d27e40dcb1ef2cd431",
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/runtime.py": "3732d88f3ab7243c6789b89ddad7161bb250e9eb921bb85eaa8f5ef759cc70fc",
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/agent.py": "0e9a596b48ed8731db14bfdd66d22d963bfc566806eead11342ec536d37c2b1a",
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/runner.py": "4d8149e003c31b2d80ad492ba50c6335e679c48a1b8d99c2429a722fc2916592",
+    "work/repos/LLM-PySC2/llm_pysc2/stratagem/fake_sc2/engine.py": "1d744bdb5429d03047dc8b983d0ab80e1ecda271ed79d198a50429e66683a662",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/play/game.py": "740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py": "ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py": "0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/play/plansim.py": "182d970e8e545e1eec13ef2d2d034debc300fbb34559a05fc1eb64848b2c3fee"
+  }
+}

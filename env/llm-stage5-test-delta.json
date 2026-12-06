@@ -1,0 +1,14 @@
+{
+  "environment": ".conda/llm",
+  "original_lock_retained": "env/llm-requirements.lock",
+  "test_additions_lock": "env/llm-test-requirements.lock.txt",
+  "added": {"pytest": "9.1.1", "iniconfig": "2.3.1", "pluggy": "1.7.0", "Pygments": "2.21.0", "tomli": "2.5.0"},
+  "existing_packages_changed": {},
+  "existing_packages_removed": [],
+  "before_list": "results/stage5/bridge/pytest-install/before.json",
+  "after_list": "results/stage5/bridge/pytest-install/after.json",
+  "install_report": "results/stage5/bridge/pytest-install/install-report.json",
+  "install_command": ".conda/llm/bin/python -m pip install --no-deps --report results/stage5/bridge/pytest-install/install-report.json pytest==9.1.1 iniconfig==2.3.1 pluggy==1.7.0 Pygments==2.21.0 tomli==2.5.0",
+  "scope": "Missing test dependencies only, authorized by Main; no base or R1/R3 wheel modification",
+  "source_runtime_selection": "Use explicit PYTHONPATH for current R1/src and R3 root; default installed wheel remains the original snapshot"
+}

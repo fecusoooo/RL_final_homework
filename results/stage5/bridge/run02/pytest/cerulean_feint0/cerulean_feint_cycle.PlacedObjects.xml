@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlacedObjects Version="27">
+    <ObjectPoint Id="1000000068" Position="44.5,61.5,0" Scale="1,1,1" Type="Normal" Name="Point-68: gv_main_threat_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000073" Position="66.5,6.5,0" Scale="1,1,1" Type="Normal" Name="Point-73: gv_expansion_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000078" Position="24.0,47.0,0" Scale="1,1,1" Type="Normal" Name="Point-78: gv_staging_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000771" Position="14.0,25.0,0" Scale="1,1,1" Type="Normal" Name="Point-771: 4Hellion" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000786" Position="22.0,22.0,0" Scale="1,1,1" Type="Normal" Name="Point-786: 12Marine" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000811" Position="64.0,14.0,0" Scale="1,1,1" Type="Normal" Name="Point-811: 4Stalker" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000846" Position="16.5,18.5,0" Scale="1,1,1" Type="Normal" Name="Point-846: 1CommandCenter" Color="0,0,0,0"/>
+</PlacedObjects>

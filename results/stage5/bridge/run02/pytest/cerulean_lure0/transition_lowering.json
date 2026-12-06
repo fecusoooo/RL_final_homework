@@ -1,0 +1,26 @@
+{
+  "bait_spotted": {
+    "kind": "event",
+    "trigger": "gt_bait_spotted"
+  },
+  "nexus_alarm": {
+    "kind": "event",
+    "trigger": "gt_nexus_alarm"
+  },
+  "plan_lost": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "guard_drawn_off": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "nexus_falls_fast": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  },
+  "nexus_falls": {
+    "kind": "polled",
+    "trigger": "gt_net_tick"
+  }
+}

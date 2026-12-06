@@ -1,0 +1,294 @@
+{
+  "name": "CeruleanLureZergVsProtoss",
+  "places": [
+    {
+      "id": "deploy",
+      "kind": "phase",
+      "origin": "deploy",
+      "label": "Roaches hide below the west ramp while the Zerglings run to the top of the east ramp.",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "guard_pulled",
+      "kind": "phase",
+      "origin": "guard_pulled",
+      "label": "The Protoss guard chases the bait down the east ramp; the bait keeps running east.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "strike",
+      "kind": "phase",
+      "origin": "strike",
+      "label": "With the guard far away, the Roaches climb the west ramp and attack the Nexus.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "nexus_siege",
+      "kind": "phase",
+      "origin": "nexus_siege",
+      "label": "The guard is recalled once the Nexus is hit; the Roaches keep pressure on the Nexus.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "nexus_destroyed",
+      "kind": "phase",
+      "origin": "nexus_destroyed",
+      "label": "Nexus destroyed while the Hatchery and the strike force survive.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "failure_watch",
+      "kind": "phase",
+      "origin": "failure_watch",
+      "label": "Independently watch for the loss of the Hatchery or the strike force.",
+      "tokens": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    },
+    {
+      "id": "lure_failed",
+      "kind": "phase",
+      "origin": "lure_failed",
+      "label": "Hatchery lost or Roaches wiped out; the plan has failed.",
+      "tokens": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "failure",
+      "bound": 1,
+      "never_marked": false,
+      "warnings": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "bait_spotted",
+      "origin": "bait_spotted",
+      "dispatch": "event",
+      "label": "on enter(zergling_bait, east_lure_zone)\nwhen (((alive(protoss_guard) and alive(protoss_nexus)) and (distance(protoss_guard, protoss_nexus) < 12)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "guard_drawn_off",
+      "origin": "guard_drawn_off",
+      "dispatch": "polled",
+      "label": "when ((in_region(protoss_guard, decoy_ground) and in_region(roach_strike, west_staging)) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "nexus_alarm",
+      "origin": "nexus_alarm",
+      "dispatch": "event",
+      "label": "on unit_attacked(protoss_nexus, roach_strike)\nwhen not ((destroyed(zerg_hatchery) or defeated(roach_strike)))\np=20",
+      "priority": 20,
+      "silent": false,
+      "lowering_kind": "event",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "nexus_falls_fast",
+      "origin": "nexus_falls_fast",
+      "dispatch": "polled",
+      "label": "when (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "nexus_falls",
+      "origin": "nexus_falls",
+      "dispatch": "polled",
+      "label": "when (destroyed(protoss_nexus) and not ((destroyed(zerg_hatchery) or defeated(roach_strike))))\np=10",
+      "priority": 10,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    },
+    {
+      "id": "plan_lost",
+      "origin": "plan_lost",
+      "dispatch": "polled",
+      "label": "when (destroyed(zerg_hatchery) or defeated(roach_strike))\np=0",
+      "priority": 0,
+      "silent": false,
+      "lowering_kind": "polled",
+      "error_message": "",
+      "dead": false,
+      "warnings": []
+    }
+  ],
+  "arcs": [
+    {
+      "place": "deploy",
+      "transition": "bait_spotted",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "guard_pulled",
+      "transition": "bait_spotted",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "guard_pulled",
+      "transition": "guard_drawn_off",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "guard_drawn_off",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "nexus_alarm",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "nexus_siege",
+      "transition": "nexus_alarm",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "strike",
+      "transition": "nexus_falls_fast",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "nexus_destroyed",
+      "transition": "nexus_falls_fast",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "nexus_siege",
+      "transition": "nexus_falls",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "nexus_destroyed",
+      "transition": "nexus_falls",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "failure_watch",
+      "transition": "plan_lost",
+      "direction": "in",
+      "weight": 1,
+      "kind": "normal"
+    },
+    {
+      "place": "lure_failed",
+      "transition": "plan_lost",
+      "direction": "out",
+      "weight": 1,
+      "kind": "normal"
+    }
+  ],
+  "lowering_ok": true,
+  "lowering_error": "",
+  "analysis": {
+    "net": {
+      "places": 7,
+      "transitions": 6,
+      "arcs": 12,
+      "silent": 0,
+      "dispatch": {
+        "event": 2,
+        "polled": 4
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 12,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "deploy": 1,
+      "guard_pulled": 1,
+      "strike": 1,
+      "nexus_siege": 1,
+      "nexus_destroyed": 1,
+      "failure_watch": 1,
+      "lure_failed": 1
+    },
+    "terminals_reachable": [
+      "lure_failed",
+      "nexus_destroyed"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "diagnostics": []
+}

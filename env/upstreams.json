@@ -31,7 +31,9 @@
       "name": "LLM-PySC2",
       "url": "https://github.com/rlcourse-2026-sc2/LLM-PySC2.git",
       "revision": "20a8f4debb2cf7b977f0f9340db97da9abce56f1",
-      "path": "work/repos/LLM-PySC2"
+      "path": "work/repos/LLM-PySC2",
+      "working_revision": "ec7a707b70b3c9005aaa04decfabe6514488aa22",
+      "patches": ["patches/LLM-PySC2/0001-observed-death-bridge.patch"]
     },
     {
       "name": "smac",
