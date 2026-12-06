@@ -1,0 +1,625 @@
+{
+  "started_at": "2026-12-06T18:27:23.770033+00:00",
+  "cwd": "/home/dyt/RL_hw",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_interventions.py",
+    "--config",
+    "configs/stage6/scenes.json",
+    "--output",
+    "results/stage6/scenes/attempt01",
+    "--raw",
+    "runs/stage6/scenes/attempt01"
+  ],
+  "config": {
+    "id": "S6-SCENES-DEV-01",
+    "maps": [
+      "M01",
+      "M02",
+      "M03",
+      "M04"
+    ],
+    "engine_seeds": [
+      401,
+      409,
+      419
+    ],
+    "policies": {
+      "random": 4,
+      "plan": 1,
+      "direct": 1,
+      "early_main": 1,
+      "false_target": 1
+    },
+    "map_policies": {
+      "M03": {
+        "single_signal_assault": 1
+      },
+      "M04": {
+        "physical_clear_control": 1,
+        "single_feint": 1
+      }
+    },
+    "episode_limit": 600,
+    "wall_cap_seconds": 2400,
+    "cpu_threads": 4,
+    "max_sc2_processes": 1,
+    "allow_held_out": false,
+    "stimulation_wait_steps": 32,
+    "env": {
+      "engine": "sc2",
+      "game_version": "4.10",
+      "difficulty": "1",
+      "step_mul": 8,
+      "termination": "intent",
+      "plan_tracking": "on",
+      "reward_tuple": false,
+      "info_detail": false,
+      "obs_plan_phase": false,
+      "state_plan_phase": false,
+      "reward_phase": 0.0,
+      "reward_sparse": false,
+      "reward_only_positive": true,
+      "reward_death_value": 10,
+      "reward_win": 200,
+      "reward_defeat": 0,
+      "reward_scale": true,
+      "reward_scale_rate": 20,
+      "region_actions": true,
+      "force_actions": true
+    },
+    "order": "manifest map order, policy insertion order including map additions, engine seed order; random respawns share a stream",
+    "policy_rng_seed": "engine_seed*100000 + numeric_map_id*1000 + policy_index*100 + zero_based_episode",
+    "definitions": "research/stage5/interventions.md",
+    "limits": "Scripted bounded counterfactuals, not RL, not universal necessity. All 105 requested episodes count only when normally terminated. Technical restarts and budget truncations separate. No tuning on outcomes."
+  },
+  "selected_maps": [
+    "M01",
+    "M02",
+    "M03",
+    "M04"
+  ],
+  "config_sha256": "7b3c1365f0f25906eaee4d4a66fd782a162d326d135c18955b55d8a16b89f516",
+  "manifest_sha256": "a0c33622c90b6ae125090f27ddd92b711d59a77529f420093af5d31811ca9946",
+  "matrix": [
+    [
+      "M01",
+      "random",
+      4,
+      401,
+      0
+    ],
+    [
+      "M01",
+      "random",
+      4,
+      409,
+      0
+    ],
+    [
+      "M01",
+      "random",
+      4,
+      419,
+      0
+    ],
+    [
+      "M01",
+      "plan",
+      1,
+      401,
+      1
+    ],
+    [
+      "M01",
+      "plan",
+      1,
+      409,
+      1
+    ],
+    [
+      "M01",
+      "plan",
+      1,
+      419,
+      1
+    ],
+    [
+      "M01",
+      "direct",
+      1,
+      401,
+      2
+    ],
+    [
+      "M01",
+      "direct",
+      1,
+      409,
+      2
+    ],
+    [
+      "M01",
+      "direct",
+      1,
+      419,
+      2
+    ],
+    [
+      "M01",
+      "early_main",
+      1,
+      401,
+      3
+    ],
+    [
+      "M01",
+      "early_main",
+      1,
+      409,
+      3
+    ],
+    [
+      "M01",
+      "early_main",
+      1,
+      419,
+      3
+    ],
+    [
+      "M01",
+      "false_target",
+      1,
+      401,
+      4
+    ],
+    [
+      "M01",
+      "false_target",
+      1,
+      409,
+      4
+    ],
+    [
+      "M01",
+      "false_target",
+      1,
+      419,
+      4
+    ],
+    [
+      "M02",
+      "random",
+      4,
+      401,
+      0
+    ],
+    [
+      "M02",
+      "random",
+      4,
+      409,
+      0
+    ],
+    [
+      "M02",
+      "random",
+      4,
+      419,
+      0
+    ],
+    [
+      "M02",
+      "plan",
+      1,
+      401,
+      1
+    ],
+    [
+      "M02",
+      "plan",
+      1,
+      409,
+      1
+    ],
+    [
+      "M02",
+      "plan",
+      1,
+      419,
+      1
+    ],
+    [
+      "M02",
+      "direct",
+      1,
+      401,
+      2
+    ],
+    [
+      "M02",
+      "direct",
+      1,
+      409,
+      2
+    ],
+    [
+      "M02",
+      "direct",
+      1,
+      419,
+      2
+    ],
+    [
+      "M02",
+      "early_main",
+      1,
+      401,
+      3
+    ],
+    [
+      "M02",
+      "early_main",
+      1,
+      409,
+      3
+    ],
+    [
+      "M02",
+      "early_main",
+      1,
+      419,
+      3
+    ],
+    [
+      "M02",
+      "false_target",
+      1,
+      401,
+      4
+    ],
+    [
+      "M02",
+      "false_target",
+      1,
+      409,
+      4
+    ],
+    [
+      "M02",
+      "false_target",
+      1,
+      419,
+      4
+    ],
+    [
+      "M03",
+      "random",
+      4,
+      401,
+      0
+    ],
+    [
+      "M03",
+      "random",
+      4,
+      409,
+      0
+    ],
+    [
+      "M03",
+      "random",
+      4,
+      419,
+      0
+    ],
+    [
+      "M03",
+      "plan",
+      1,
+      401,
+      1
+    ],
+    [
+      "M03",
+      "plan",
+      1,
+      409,
+      1
+    ],
+    [
+      "M03",
+      "plan",
+      1,
+      419,
+      1
+    ],
+    [
+      "M03",
+      "direct",
+      1,
+      401,
+      2
+    ],
+    [
+      "M03",
+      "direct",
+      1,
+      409,
+      2
+    ],
+    [
+      "M03",
+      "direct",
+      1,
+      419,
+      2
+    ],
+    [
+      "M03",
+      "early_main",
+      1,
+      401,
+      3
+    ],
+    [
+      "M03",
+      "early_main",
+      1,
+      409,
+      3
+    ],
+    [
+      "M03",
+      "early_main",
+      1,
+      419,
+      3
+    ],
+    [
+      "M03",
+      "false_target",
+      1,
+      401,
+      4
+    ],
+    [
+      "M03",
+      "false_target",
+      1,
+      409,
+      4
+    ],
+    [
+      "M03",
+      "false_target",
+      1,
+      419,
+      4
+    ],
+    [
+      "M03",
+      "single_signal_assault",
+      1,
+      401,
+      5
+    ],
+    [
+      "M03",
+      "single_signal_assault",
+      1,
+      409,
+      5
+    ],
+    [
+      "M03",
+      "single_signal_assault",
+      1,
+      419,
+      5
+    ],
+    [
+      "M04",
+      "random",
+      4,
+      401,
+      0
+    ],
+    [
+      "M04",
+      "random",
+      4,
+      409,
+      0
+    ],
+    [
+      "M04",
+      "random",
+      4,
+      419,
+      0
+    ],
+    [
+      "M04",
+      "plan",
+      1,
+      401,
+      1
+    ],
+    [
+      "M04",
+      "plan",
+      1,
+      409,
+      1
+    ],
+    [
+      "M04",
+      "plan",
+      1,
+      419,
+      1
+    ],
+    [
+      "M04",
+      "direct",
+      1,
+      401,
+      2
+    ],
+    [
+      "M04",
+      "direct",
+      1,
+      409,
+      2
+    ],
+    [
+      "M04",
+      "direct",
+      1,
+      419,
+      2
+    ],
+    [
+      "M04",
+      "early_main",
+      1,
+      401,
+      3
+    ],
+    [
+      "M04",
+      "early_main",
+      1,
+      409,
+      3
+    ],
+    [
+      "M04",
+      "early_main",
+      1,
+      419,
+      3
+    ],
+    [
+      "M04",
+      "false_target",
+      1,
+      401,
+      4
+    ],
+    [
+      "M04",
+      "false_target",
+      1,
+      409,
+      4
+    ],
+    [
+      "M04",
+      "false_target",
+      1,
+      419,
+      4
+    ],
+    [
+      "M04",
+      "physical_clear_control",
+      1,
+      401,
+      5
+    ],
+    [
+      "M04",
+      "physical_clear_control",
+      1,
+      409,
+      5
+    ],
+    [
+      "M04",
+      "physical_clear_control",
+      1,
+      419,
+      5
+    ],
+    [
+      "M04",
+      "single_feint",
+      1,
+      401,
+      6
+    ],
+    [
+      "M04",
+      "single_feint",
+      1,
+      409,
+      6
+    ],
+    [
+      "M04",
+      "single_feint",
+      1,
+      419,
+      6
+    ]
+  ],
+  "planned_episodes": 105,
+  "policy_source": {
+    "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/examples/plan_follower.py",
+    "sha256": "3f4c686fb85ec86a60cd7468fceed577025296e5caa44b5f57c20b98753de9f0",
+    "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/3f4c686fb85ec86a60cd7468fceed577025296e5caa44b5f57c20b98753de9f0.py"
+  },
+  "sources": {
+    "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/numpy/__init__.py": {
+      "sha256": "8cbd5deacb12112e0313dba29bcdad4751616850bef439aabad3c08d1e58a57d",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/8cbd5deacb12112e0313dba29bcdad4751616850bef439aabad3c08d1e58a57d.py"
+    },
+    "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.py"
+    },
+    "/home/dyt/RL_hw/tools/analyze_scene.py": {
+      "sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9.py"
+    },
+    "/home/dyt/RL_hw/tools/run_interventions.py": {
+      "sha256": "999fe94f0449357a5483493e20fd08bb71e7f883561bb550d9cf157b000779b0",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/999fe94f0449357a5483493e20fd08bb71e7f883561bb550d9cf157b000779b0.py"
+    },
+    "/home/dyt/RL_hw/tools/run_scene.py": {
+      "sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/__init__.py": {
+      "sha256": "b50e65a17e331fc8c89a0db93585ecdbc624c050806357acb291c4ab345f865f",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/b50e65a17e331fc8c89a0db93585ecdbc624c050806357acb291c4ab345f865f.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/conditions.py": {
+      "sha256": "1d7d7fdb8ddb19cb492ec24d5a2786f970d1fadd6ac0ae51af788fc2fab6f960",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/1d7d7fdb8ddb19cb492ec24d5a2786f970d1fadd6ac0ae51af788fc2fab6f960.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/env.py": {
+      "sha256": "07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/maps.py": {
+      "sha256": "65bca86b4761e02acee7c19a892ccc505684e6d0fb758476ab47c474fbc0680a",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/65bca86b4761e02acee7c19a892ccc505684e6d0fb758476ab47c474fbc0680a.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/spec.py": {
+      "sha256": "979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/tracker.py": {
+      "sha256": "6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2.py"
+    }
+  },
+  "held_out_explicit_release": false,
+  "protobuf_format": "gzip stream of little-endian uint32 byte length then serialized ResponseObservation, same order as steps.jsonl",
+  "replay_scope": "One accumulated replay per SC2 stream, episode loop ranges in summaries. Technical restart closes previous stream; replay-save errors retained.",
+  "initial_frame": "step0 has no transition reward; excluded from all reward step denominators"
+}

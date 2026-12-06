@@ -1,0 +1,567 @@
+{
+  "status": "completed",
+  "wall_seconds": 379.55354524590075,
+  "planned_episodes": 105,
+  "completed_episodes": 105,
+  "streams": [
+    {
+      "id": "M01-random-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 2,
+        "timeout": 2
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-random-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 3,
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-random-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 3,
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-plan-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-plan-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-plan-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-direct-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-direct-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-direct-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-early_main-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-early_main-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-early_main-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-false_target-401",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-false_target-409",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M01-false_target-419",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-random-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-random-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-random-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-plan-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-plan-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-plan-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-direct-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-direct-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-direct-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-early_main-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-early_main-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-early_main-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-false_target-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-false_target-409",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M02-false_target-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-random-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-random-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-random-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 3,
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-plan-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-plan-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-plan-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-direct-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-direct-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-direct-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-early_main-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-early_main-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-early_main-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-false_target-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-false_target-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-false_target-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-single_signal_assault-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-single_signal_assault-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M03-single_signal_assault-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-random-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-random-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-random-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 4
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-plan-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-plan-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-plan-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-direct-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-direct-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-direct-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-early_main-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-early_main-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-early_main-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-false_target-401",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-false_target-409",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-false_target-419",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-physical_clear_control-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-physical_clear_control-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-physical_clear_control-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-single_feint-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-single_feint-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M04-single_feint-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    }
+  ],
+  "not_started": [],
+  "reward_recombination_checks": 17073,
+  "maximum_recombination_error": 0.0
+}

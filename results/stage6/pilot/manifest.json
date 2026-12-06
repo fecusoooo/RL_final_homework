@@ -1,0 +1,428 @@
+{
+  "id": "S6-PILOT",
+  "attempts": [
+    {
+      "attempt": "train-attempt01",
+      "status": "completed",
+      "exit_code": 0,
+      "pid": 1439835,
+      "mode": "train",
+      "seed": 11,
+      "actual_game_version": "4.10.0.75689",
+      "actual_base_build": 75689,
+      "environment_steps": 6000,
+      "optimizer_steps": 22,
+      "outcomes": {
+        "failure": 18,
+        "timeout": 6,
+        "budget_truncated": 1
+      },
+      "wall_seconds": 21.52512169070542,
+      "rollout_and_optimization_seconds": 20.787096291780472,
+      "environment_steps_per_second": 288.6406026017443,
+      "actor_sha256_before": "00a514f7ffb9d79baf47bf74b2938bc750dfedc25d03ff548ef772b83fcf8dbf",
+      "actor_sha256_after": "7ae193a35b26cd2c788e38b841fb7bb8068c4b2c85c39c4ad5ce131eaa7ca114",
+      "reward_component_checks": 6000,
+      "interface_checks": 6025,
+      "illegal_actions": 0,
+      "restart_failures": 0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 24,
+        "battles_draw": 6,
+        "win_rate": 0.0,
+        "timeouts": 6,
+        "restarts": 0
+      },
+      "error": null,
+      "restore": null,
+      "summary": "results/stage6/pilot/train-attempt01/summary.json",
+      "artifact_index": "results/stage6/pilot/train-attempt01/artifacts.json",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "tools/run_rl.py",
+        "train",
+        "--config",
+        "configs/stage6/pilot.json",
+        "--output",
+        "runs/stage6/pilot/train-attempt01",
+        "--results",
+        "results/stage6/pilot/train-attempt01"
+      ],
+      "cwd": "/home/dyt/RL_hw"
+    },
+    {
+      "attempt": "eval-attempt01",
+      "status": "failed",
+      "exit_code": 1,
+      "pid": 1442311,
+      "mode": "eval",
+      "seed": 11101,
+      "actual_game_version": null,
+      "actual_base_build": null,
+      "environment_steps": 0,
+      "optimizer_steps": 0,
+      "outcomes": {},
+      "wall_seconds": 0.07485384494066238,
+      "rollout_and_optimization_seconds": null,
+      "environment_steps_per_second": null,
+      "actor_sha256_before": null,
+      "actor_sha256_after": null,
+      "reward_component_checks": 0,
+      "interface_checks": 0,
+      "illegal_actions": 0,
+      "restart_failures": 0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 0,
+        "battles_draw": 0,
+        "win_rate": 0.0,
+        "timeouts": 0,
+        "restarts": 0
+      },
+      "error": "ValueError: Checkpoint action/state/observation interface mismatch",
+      "restore": null,
+      "summary": "results/stage6/pilot/eval-attempt01/summary.json",
+      "artifact_index": "results/stage6/pilot/eval-attempt01/artifacts.json",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "tools/run_rl.py",
+        "eval",
+        "--config",
+        "configs/stage6/pilot.json",
+        "--checkpoint",
+        "runs/stage6/pilot/train-attempt01/checkpoint",
+        "--output",
+        "runs/stage6/pilot/eval-attempt01",
+        "--results",
+        "results/stage6/pilot/eval-attempt01"
+      ],
+      "cwd": "/home/dyt/RL_hw"
+    },
+    {
+      "attempt": "eval-attempt02",
+      "status": "completed",
+      "exit_code": 0,
+      "pid": 1450290,
+      "mode": "eval",
+      "seed": 11101,
+      "actual_game_version": "4.10.0.75689",
+      "actual_base_build": 75689,
+      "environment_steps": 2400,
+      "optimizer_steps": 0,
+      "outcomes": {
+        "timeout": 4
+      },
+      "wall_seconds": 9.669458389282227,
+      "rollout_and_optimization_seconds": 9.410590587183833,
+      "environment_steps_per_second": 255.0318152474437,
+      "actor_sha256_before": "7ae193a35b26cd2c788e38b841fb7bb8068c4b2c85c39c4ad5ce131eaa7ca114",
+      "actor_sha256_after": "7ae193a35b26cd2c788e38b841fb7bb8068c4b2c85c39c4ad5ce131eaa7ca114",
+      "reward_component_checks": 2400,
+      "interface_checks": 2404,
+      "illegal_actions": 0,
+      "restart_failures": 0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 4,
+        "battles_draw": 4,
+        "win_rate": 0.0,
+        "timeouts": 4,
+        "restarts": 0
+      },
+      "error": null,
+      "restore": {
+        "checkpoint": "/home/dyt/RL_hw/runs/stage6/pilot/train-attempt01/checkpoint",
+        "training_pid": 1439835,
+        "evaluation_pid": 1450290,
+        "actor_sha256": "7ae193a35b26cd2c788e38b841fb7bb8068c4b2c85c39c4ad5ce131eaa7ca114",
+        "checkpoint_hashes_before": {
+          "agent.th": "d06f306fb7c6a23c357e0e6b18330f405ecfaf07a21785db1424e64cecce9634",
+          "mixer.th": "95abeb0773eb4a7f65bdd2815581253b6f210f33f45e87a7498ceea3b24f09df",
+          "opt.th": "6eaa484170e76bbd846b516dbbe1c5020fdbcb90ab5ab12b9cd8dfd495e54519",
+          "metadata.json": "a945183997e8822860892f580c14ad3df3acd693044ca3c974ef40c43021da07"
+        },
+        "interface_equal": true,
+        "model_eval": true,
+        "test_noise": 0.0,
+        "checkpoint_hashes_after": {
+          "agent.th": "d06f306fb7c6a23c357e0e6b18330f405ecfaf07a21785db1424e64cecce9634",
+          "mixer.th": "95abeb0773eb4a7f65bdd2815581253b6f210f33f45e87a7498ceea3b24f09df",
+          "opt.th": "6eaa484170e76bbd846b516dbbe1c5020fdbcb90ab5ab12b9cd8dfd495e54519",
+          "metadata.json": "a945183997e8822860892f580c14ad3df3acd693044ca3c974ef40c43021da07"
+        },
+        "files_unchanged": true,
+        "actor_unchanged": true,
+        "model_eval_at_end": true
+      },
+      "summary": "results/stage6/pilot/eval-attempt02/summary.json",
+      "artifact_index": "results/stage6/pilot/eval-attempt02/artifacts.json",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "tools/run_rl.py",
+        "eval",
+        "--config",
+        "configs/stage6/pilot.json",
+        "--checkpoint",
+        "runs/stage6/pilot/train-attempt01/checkpoint",
+        "--output",
+        "runs/stage6/pilot/eval-attempt02",
+        "--results",
+        "results/stage6/pilot/eval-attempt02"
+      ],
+      "cwd": "/home/dyt/RL_hw"
+    }
+  ],
+  "training_repeated": false,
+  "evaluation_failure_repair": "Canonical JSON shape comparison: tuples and lists preserve identical interface values. No checkpoint or training changes.",
+  "formal_expansion_launched": false,
+  "M05_launched": false,
+  "bounds": "Optimization and fresh-process restore proof only; no convergence/learning-of-strategy claim.",
+  "files": [
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/learning.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/runner-source.py",
+      "bytes": 27566,
+      "sha256": "8d5201a857d551a7190eaac61f91c4fcac33b7c1d9d6f35a23954aeffec5c816"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/summary.json",
+      "bytes": 9926,
+      "sha256": "7ae5178b15a6676ed927afb043e3d53089e0e4b9c16f8362352669e36899cd96"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01.log",
+      "bytes": 885,
+      "sha256": "01110100ec4131c812261b07444177b96a29c50d2a28b3910e627678dcc1ed9a"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/episodes.jsonl",
+      "bytes": 7400,
+      "sha256": "a9488c713afc047f7489d1aad3284943fe83c965e3e3cd945ed858f2f29fff67"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/learning.jsonl",
+      "bytes": 7476,
+      "sha256": "ae15d931e1b4d0a931f0ab163c286c08db194e71ab132de614f2b3a078ed5c64"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/replays/M01_eval_2026-12-06-18-37-03.SC2Replay",
+      "bytes": 34039,
+      "sha256": "1118dd7ffd341aab82f62646b4b1d932b7c768f859775559662778998e900246"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/runner-source.py",
+      "bytes": 27758,
+      "sha256": "cf0a1abc181cc367072e76ff152a290edea366f193fec30dc90bb2ce3120a3bc"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/steps.jsonl",
+      "bytes": 48273787,
+      "sha256": "ee5abfea1a9ed45091af2604fc339a753eb78f75ade7e32a0e04bd752913cd2d"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/summary.json",
+      "bytes": 42774,
+      "sha256": "4cc03ef0e7e75beb1eae1531f3fe183da302d8248304e36d379510357456ea2c"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02.log",
+      "bytes": 3449,
+      "sha256": "c3cced475cd6536f346cb04abafd807ad75c9a86fdb02bb885d87f8bb4c1763b"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/agent.th",
+      "bytes": 156584,
+      "sha256": "d06f306fb7c6a23c357e0e6b18330f405ecfaf07a21785db1424e64cecce9634"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/metadata.json",
+      "bytes": 5499,
+      "sha256": "a945183997e8822860892f580c14ad3df3acd693044ca3c974ef40c43021da07"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/mixer.th",
+      "bytes": 256840,
+      "sha256": "95abeb0773eb4a7f65bdd2815581253b6f210f33f45e87a7498ceea3b24f09df"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/opt.th",
+      "bytes": 828024,
+      "sha256": "6eaa484170e76bbd846b516dbbe1c5020fdbcb90ab5ab12b9cd8dfd495e54519"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/episodes.jsonl",
+      "bytes": 46588,
+      "sha256": "bdd742aa8ff6be04f480566a859f28bd7b1238ebd9e0c5a5d05c741112da84be"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/learning.jsonl",
+      "bytes": 69721,
+      "sha256": "2c616c547be5b955dea53a66749da337584796442084c0aab5b744f6dea8b7aa"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/replays/M01_train_2026-12-06-18-21-46.SC2Replay",
+      "bytes": 198209,
+      "sha256": "d98dd947388434b4bb573484ecebce72b667e085c6b53ddba0f21a0e08c2a429"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/runner-source.py",
+      "bytes": 27566,
+      "sha256": "8d5201a857d551a7190eaac61f91c4fcac33b7c1d9d6f35a23954aeffec5c816"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/steps.jsonl",
+      "bytes": 131382126,
+      "sha256": "450349a5e0211f5705c84da1c64dcca008760e9c7007a902969ee914b37e86ca"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/summary.json",
+      "bytes": 121137,
+      "sha256": "84dbf9130500ad1b90612d0ed2cebece33d666a98610caf2dcf1f1bdf14a28ed"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01.log",
+      "bytes": 4958,
+      "sha256": "6ef04d6d2ff7b7988cd39d647a5acd89f7b27ac4805f32d0d8b0b2dc004a9658"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt01/artifacts.json",
+      "bytes": 1135,
+      "sha256": "f957c61d11c531c62130e27d8259731cd46fd84bf1d78cc3a0cd988029d970c7"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt01/learning.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt01/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt01/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt01/summary.json",
+      "bytes": 9926,
+      "sha256": "7ae5178b15a6676ed927afb043e3d53089e0e4b9c16f8362352669e36899cd96"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt02/analysis.json",
+      "bytes": 9978,
+      "sha256": "af52b51a537ca00c9220dcbbd32a78d50343d0429aff6985a71cb3f36ec6f705"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt02/artifacts.json",
+      "bytes": 1719,
+      "sha256": "8b6eb6e8757505a74b08e7305f7de7bc9b916363079e302a63eb4fb7337341af"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt02/episodes.jsonl",
+      "bytes": 7400,
+      "sha256": "a9488c713afc047f7489d1aad3284943fe83c965e3e3cd945ed858f2f29fff67"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt02/learning.jsonl",
+      "bytes": 7476,
+      "sha256": "ae15d931e1b4d0a931f0ab163c286c08db194e71ab132de614f2b3a078ed5c64"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt02/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt02/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "results/stage6/pilot/eval-attempt02/summary.json",
+      "bytes": 42774,
+      "sha256": "4cc03ef0e7e75beb1eae1531f3fe183da302d8248304e36d379510357456ea2c"
+    },
+    {
+      "path": "results/stage6/pilot/train-attempt01/analysis.json",
+      "bytes": 48953,
+      "sha256": "edbdf4604509d0640fa00a191b085ba01bf2107751a33d8093338760f95b52d9"
+    },
+    {
+      "path": "results/stage6/pilot/train-attempt01/artifacts.json",
+      "bytes": 2495,
+      "sha256": "1a9bb8b6b4cc83aa7fd6fe01f94bb20762f19534cf0f5385021cfbe381c10ecf"
+    },
+    {
+      "path": "results/stage6/pilot/train-attempt01/episodes.jsonl",
+      "bytes": 46588,
+      "sha256": "bdd742aa8ff6be04f480566a859f28bd7b1238ebd9e0c5a5d05c741112da84be"
+    },
+    {
+      "path": "results/stage6/pilot/train-attempt01/learning.jsonl",
+      "bytes": 69721,
+      "sha256": "2c616c547be5b955dea53a66749da337584796442084c0aab5b744f6dea8b7aa"
+    },
+    {
+      "path": "results/stage6/pilot/train-attempt01/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "results/stage6/pilot/train-attempt01/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "results/stage6/pilot/train-attempt01/summary.json",
+      "bytes": 121137,
+      "sha256": "84dbf9130500ad1b90612d0ed2cebece33d666a98610caf2dcf1f1bdf14a28ed"
+    },
+    {
+      "path": "configs/stage6/pilot.json",
+      "bytes": 2411,
+      "sha256": "b4ce0fc1437f8c9d12410ea9bfbfb3cff4e8d65e27508233bac1c4816853c161"
+    },
+    {
+      "path": "tools/run_rl.py",
+      "bytes": 27758,
+      "sha256": "cf0a1abc181cc367072e76ff152a290edea366f193fec30dc90bb2ce3120a3bc"
+    }
+  ]
+}

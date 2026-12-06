@@ -1,0 +1,371 @@
+{
+  "format": "stratagemdsl.agent-intents.v1",
+  "strategy": "BoundedRetryPowerRaid",
+  "execution": "advisory; Galaxy does not issue allied orders",
+  "intent_success": {
+    "kind": "call",
+    "name": "destroyed",
+    "args": [
+      {
+        "kind": "name",
+        "name": "real"
+      }
+    ]
+  },
+  "intent_failure": {
+    "kind": "unary",
+    "op": "not",
+    "operand": {
+      "kind": "call",
+      "name": "alive",
+      "args": [
+        {
+          "kind": "name",
+          "name": "main"
+        }
+      ]
+    }
+  },
+  "phase_intents": [
+    {
+      "phase": "prepare",
+      "purpose": "Hold the original defense exactly once before the repeatable cycle",
+      "actors": [
+        "relay"
+      ],
+      "focus": [
+        "real"
+      ],
+      "actions": {
+        "mode": "parallel",
+        "items": [
+          {
+            "index": 1,
+            "actor": "relay",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "relay"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "begin",
+          "target": "feint",
+          "event": null,
+          "guard": {
+            "kind": "call",
+            "name": "alive",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "feint",
+      "purpose": "Fly into the stimulus region for one budgeted feint",
+      "actors": [
+        "decoy"
+      ],
+      "focus": [
+        "fake"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                },
+                {
+                  "kind": "name",
+                  "name": "feint_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "induce",
+          "target": "return_leg",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "decoy"
+              },
+              {
+                "kind": "name",
+                "name": "feint_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "call",
+              "name": "alive",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                }
+              ]
+            },
+            "right": {
+              "kind": "binary",
+              "op": "==",
+              "left": {
+                "kind": "call",
+                "name": "count",
+                "args": [
+                  {
+                    "kind": "name",
+                    "name": "defenders"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "number",
+                "value": 6.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "phase": "return_leg",
+      "purpose": "Leave the stimulus region and return north before another entry",
+      "actors": [
+        "decoy"
+      ],
+      "focus": [
+        "rally_zone"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "move",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                },
+                {
+                  "kind": "name",
+                  "name": "rally_zone"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "again",
+          "target": "feint",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "decoy"
+              },
+              {
+                "kind": "name",
+                "name": "rally_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "call",
+            "name": "alive",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              }
+            ]
+          }
+        },
+        {
+          "transition": "exhausted",
+          "target": "spent",
+          "event": {
+            "kind": "call",
+            "name": "enter",
+            "args": [
+              {
+                "kind": "name",
+                "name": "decoy"
+              },
+              {
+                "kind": "name",
+                "name": "rally_zone"
+              }
+            ]
+          },
+          "guard": {
+            "kind": "call",
+            "name": "alive",
+            "args": [
+              {
+                "kind": "name",
+                "name": "main"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "spent",
+      "purpose": "No credits remain; keep the decoy safely north",
+      "actors": [
+        "decoy"
+      ],
+      "focus": [
+        "rally_zone"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "decoy",
+            "call": {
+              "kind": "call",
+              "name": "hold",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "decoy"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": []
+    },
+    {
+      "phase": "strike",
+      "purpose": "Destroy the physical node after the weighted read gate opens",
+      "actors": [
+        "main"
+      ],
+      "focus": [
+        "real"
+      ],
+      "actions": {
+        "mode": "sequence",
+        "items": [
+          {
+            "index": 0,
+            "actor": "main",
+            "call": {
+              "kind": "call",
+              "name": "attack",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "main"
+                },
+                {
+                  "kind": "name",
+                  "name": "real"
+                }
+              ]
+            },
+            "status": "strategic_intent_only"
+          }
+        ]
+      },
+      "entry_annotation": null,
+      "exit_annotation": null,
+      "outgoing_observation": [
+        {
+          "transition": "finish",
+          "target": "win",
+          "event": null,
+          "guard": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "call",
+              "name": "destroyed",
+              "args": [
+                {
+                  "kind": "name",
+                  "name": "real"
+                }
+              ]
+            },
+            "right": {
+              "kind": "unary",
+              "op": "not",
+              "operand": {
+                "kind": "unary",
+                "op": "not",
+                "operand": {
+                  "kind": "call",
+                  "name": "alive",
+                  "args": [
+                    {
+                      "kind": "name",
+                      "name": "main"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "transition_intents": []
+}

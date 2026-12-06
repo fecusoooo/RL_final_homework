@@ -1,0 +1,26 @@
+{
+  "id": "S6-SCENES-DEV-01",
+  "status_at_registration": "not_executed",
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; python -u tools/run_interventions.py --config configs/stage6/scenes.json --output results/stage6/scenes/attempt01 --raw runs/stage6/scenes/attempt01 > runs/stage6/scenes/attempt01.log 2>&1'",
+  "cwd": "/home/dyt/RL_hw",
+  "engine": "real SC2 4.10 Base75689; verify ping on each stream",
+  "maps": ["M01", "M02", "M03", "M04"],
+  "M05": "forbidden until Main explicitly releases after model/config set freeze",
+  "engine_seeds": [401, 409, 419],
+  "episodes": {"random": "4 respawns per map/seed = 48", "plan": 12, "direct": 12, "early_main": 12, "false_target": 12, "M03_single_signal_assault": 3, "M04_physical_clear_control": 3, "M04_single_feint": 3, "total": 105},
+  "streams": "Separate SC2 process for each map/policy/seed; 69 streams, sequential. Random four episodes share a game and are correlated respawns.",
+  "limits": {"steps_per_episode": 600, "wall_seconds": 2400, "cpu_threads": 4, "concurrent_SC2_processes": 1},
+  "policy_definitions": "research/stage5/interventions.md unchanged; configs/stage6/scenes.json and executed runner snapshots freeze operational details before first reset",
+  "operational_details": {
+    "M03": "relay stops. decoy reaches rally then feint then escape. Actual sampled physical feint entry starts the 32-step wait. Main releases at first intact physical clearance or on the action after 32 observed transitions since feint entry. Release is latched. No waiting forever at estimated join.",
+    "M04": "Both matched policies latch main release at all initial guard tags alive and no guard in defense_zone. Control uses original PlanFollower for decoy/relay. single_feint decoy moves to first feint entry, then rally entry, then stop; relay original PlanFollower.",
+    "false_target": "main attacks fake while legal, then stop; all other agents stop. No switch to real.",
+    "legal_actions": "All requested actions checked against actual current masks; dead noop, unavailable target stop. Random independent uniform per agent EACH STEP and never uses phase or intervention facts.",
+    "restart": "Attempt is technical failure, not normal task outcome; retain restart/replay-save errors and stop that run, no replacement episodes.",
+    "reward": "Actual battle/phase/terminal/scale/total from producer compared to returned scalar every real step. step0 has null reward and is not a transition.",
+    "signals": "Counts are actual tracker enter events, not policy labels, not native Galaxy events. Preserve raw sampled unit facts and full ResponseObservation protobuf."
+  },
+  "analysis": "Existing analyze_run strict sampled chain, first clear, first real hit with guard state, real destruction/main losses; additional fake damage/destruction, actual decoy/relay signal and feint counts, reward component sparsity with exact numerators/denominators, conditional exploration rates, descriptive Wilson intervals explicitly not independent inference.",
+  "failure_policy": "Preserve all attempts/errors. Implementation defects may be repaired in separate retained attempts with explanation; never tune policies/definitions based on outcomes. Wall cutoff reports exact incomplete episodes and not-started streams.",
+  "artifacts": "Raw steps, pre-action obs/state/masks, full protobuf, one final cumulative replay per stream and source snapshots under runs/stage6/scenes/attempt01. Curated protocol/execution/summary/metrics and hash index under results/stage6/scenes/attempt01. Logs retained at runs/stage6/scenes/attempt01.log."
+}

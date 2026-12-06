@@ -1,0 +1,422 @@
+[
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M01",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M01-build",
+      "--seed",
+      "401",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M01-seed401"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:20.654922+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465243,
+    "exit_code": 0,
+    "wall_seconds": 5.422848926857114,
+    "stdout_sha256": "91014230a1ea97cdc8409a3e99d504aa765432c640e2a1c4d57a1cd6ad59dcae",
+    "stderr_sha256": "a0425467c3be1bddd08658ad9d2984b6eebfc235500e0e01b9cf65d17d8e6003",
+    "map_id": "M01",
+    "seed": 401,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M01-seed401",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 109,
+      "step": 108
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M01",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M01-build",
+      "--seed",
+      "409",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M01-seed409"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:26.078420+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465340,
+    "exit_code": 0,
+    "wall_seconds": 5.372650036588311,
+    "stdout_sha256": "d1f5ca43f4df9a7bfed1a935d0c5d5eec96bb790ffeda42bf2b6d1ce1d185cd0",
+    "stderr_sha256": "c382afd9959490c5ed74c3e3db09963b00e106782edf12d6f644a0c91aaa9642",
+    "map_id": "M01",
+    "seed": 409,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M01-seed409",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 109,
+      "step": 108
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M01",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M01-build",
+      "--seed",
+      "419",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M01-seed419"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:31.451660+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465423,
+    "exit_code": 0,
+    "wall_seconds": 5.372519100084901,
+    "stdout_sha256": "a8b2ce950f7695ea1f7b8de3d7112680d759ffe22c9a664cddb3b7bf371e6f20",
+    "stderr_sha256": "64cfa00a76344c26cc8fc6912dd6c9e11c47d3aea6e8c96eaa5e779c3b2f2e32",
+    "map_id": "M01",
+    "seed": 419,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M01-seed419",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 109,
+      "step": 108
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M02",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M02-build",
+      "--seed",
+      "401",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M02-seed401"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:36.824796+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465510,
+    "exit_code": 0,
+    "wall_seconds": 5.4251585602760315,
+    "stdout_sha256": "00c7b4ed9d0e5c35acc34743240c361a32d3207d4935454bd4225c311d745b1e",
+    "stderr_sha256": "37995761c8e27709450be28764bf9d5467f89214cd5e2d31388f4d9c279b2982",
+    "map_id": "M02",
+    "seed": 401,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M02-seed401",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 99,
+      "step": 98
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M02",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M02-build",
+      "--seed",
+      "409",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M02-seed409"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:42.251633+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465574,
+    "exit_code": 0,
+    "wall_seconds": 5.472310582175851,
+    "stdout_sha256": "5efc272e83f9bf7664e62903a2ccee1fc85d9cec6a1322681058500261f29f50",
+    "stderr_sha256": "c74f952dff8c3858f732a49f3b61533095914d0137e27493069baf9715c8a06b",
+    "map_id": "M02",
+    "seed": 409,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M02-seed409",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 99,
+      "step": 98
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M02",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M02-build",
+      "--seed",
+      "419",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M02-seed419"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:47.726135+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465651,
+    "exit_code": 0,
+    "wall_seconds": 5.473207665607333,
+    "stdout_sha256": "15adffa84f387544c05c116b8afd7b844dc39f59cee10689810c81d28583d138",
+    "stderr_sha256": "6f9667bb7916bf1e1a3e4a500a043f09e85663b2c40b57763c647ad0852c3129",
+    "map_id": "M02",
+    "seed": 419,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M02-seed419",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 100,
+      "step": 99
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M03",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M03-build",
+      "--seed",
+      "401",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M03-seed401"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:53.201756+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465733,
+    "exit_code": 0,
+    "wall_seconds": 5.572982819750905,
+    "stdout_sha256": "e2ee79cca99da08b8d4873c9c951ce25f8a7a592b5fd2f9a1868742cdc507138",
+    "stderr_sha256": "f7e8ad6951a22d1f92e2dcb7568115718062c333618b1878e2b1bf58e0890a51",
+    "map_id": "M03",
+    "seed": 401,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M03-seed401",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 76,
+      "step": 75
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M03",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M03-build",
+      "--seed",
+      "409",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M03-seed409"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:04:58.776149+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465809,
+    "exit_code": 0,
+    "wall_seconds": 5.573500549420714,
+    "stdout_sha256": "5cad7db99c00b91c6d1fa206a2a418ac3a56f0f5c2773ae59ea157259ba19776",
+    "stderr_sha256": "334d0718c54a391339867af96054254864a139b1f0138204e6ad6b017d74a43e",
+    "map_id": "M03",
+    "seed": 409,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M03-seed409",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 78,
+      "step": 77
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M03",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M03-build",
+      "--seed",
+      "419",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M03-seed419"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:05:04.350461+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465889,
+    "exit_code": 0,
+    "wall_seconds": 5.572387730702758,
+    "stdout_sha256": "0410aef910b6f973378b5d5caf68471e11f102ed4704a426cdc6463f3f706f48",
+    "stderr_sha256": "51959fb105b38dcd05fe90f31adb234053480cfd84a1def7c0082b2620113b3b",
+    "map_id": "M03",
+    "seed": 419,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M03-seed419",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 76,
+      "step": 75
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M04",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M04-build",
+      "--seed",
+      "401",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M04-seed401"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:05:09.923928+00:00",
+    "timeout_seconds": 180,
+    "pid": 1465975,
+    "exit_code": 0,
+    "wall_seconds": 5.725190471857786,
+    "stdout_sha256": "e121f3cea0d88f44eb1fa9ac343bbd06f5fad0f2d6295864a00479bfb6cbad82",
+    "stderr_sha256": "55dd4ea9ed963affbe56d1b2c7e5f5bc060a5be6949d8cc6969b4cb339126f6a",
+    "map_id": "M04",
+    "seed": 401,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M04-seed401",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 67,
+      "step": 66
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M04",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M04-build",
+      "--seed",
+      "409",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M04-seed409"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:05:15.649994+00:00",
+    "timeout_seconds": 180,
+    "pid": 1466032,
+    "exit_code": 0,
+    "wall_seconds": 5.722895922139287,
+    "stdout_sha256": "b38badbdc9e406fe38e58cdeba2722523484bb8cbe57db93a4a46bccf8dc8167",
+    "stderr_sha256": "e9c1e0629493b8284e2af64cabd80484201c5e885c00cc645fe3195a79eba61b",
+    "map_id": "M04",
+    "seed": 409,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M04-seed409",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 67,
+      "step": 66
+    }
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "run",
+      "--map",
+      "M04",
+      "--build",
+      "/home/dyt/RL_hw/results/stage6/oracle/M04-build",
+      "--seed",
+      "419",
+      "--output",
+      "/home/dyt/RL_hw/runs/stage6/oracle/M04-seed419"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T19:05:21.373914+00:00",
+    "timeout_seconds": 180,
+    "pid": 1466109,
+    "exit_code": 0,
+    "wall_seconds": 5.773410012945533,
+    "stdout_sha256": "4a2896c7b1f37b1bbc3eb8fe3610988a01ab3afff710ce7859240972366b24eb",
+    "stderr_sha256": "306ea74db49a65cea5c3614c8279dd10c4b2a35c6d0e5185c5b6b2aad576d66d",
+    "map_id": "M04",
+    "seed": 419,
+    "raw_directory": "/home/dyt/RL_hw/runs/stage6/oracle/M04-seed419",
+    "status": "completed",
+    "outcomes": {
+      "success": 1
+    },
+    "controller_calls": {
+      "observe": 67,
+      "step": 66
+    }
+  }
+]

@@ -1,0 +1,26 @@
+flowchart LR
+  start((" ")):::startKind
+  start --> n_stage
+  start --> n_fail_watch
+  n_stage["stage: Stage east across P1, remaining south of the guarded R3 chok"]
+  n_feint["feint: Signal at the northwest Nexus while the main force waits on "]
+  n_observe["observe: Let all six guards descend R4 westward before releasing the "]
+  n_bypass["bypass: Approach through R3 on the eastern lane, away from the R4 wi"]
+  n_strike["strike: Destroy the Pylon after entering its now vacant coverage fro"]
+  n_win(["win: Confirm physical objective destruction"])
+  n_fail_watch["fail_watch: Monitor loss of the strike force independently"]
+  n_loss[/"loss: Record strike-force defeat"/]
+  n_stage -->|"staged<br/>on enter(main, rally_zone)<br/>when alive(main)<br/>p=10<br/>[event trigger]"| n_feint
+  n_feint -->|"induce<br/>on enter(decoy, feint_zone)<br/>when (alive(main) and (count(defenders) == 6))<br/>p=10<br/>[event trigger]"| n_observe
+  n_observe -->|"cleared<br/>when (exposed and alive(main))<br/>p=10<br/>[periodic poll]"| n_bypass
+  n_bypass -->|"exploit<br/>on enter(main, defense_zone)<br/>when alive(main)<br/>p=10<br/>[event trigger]"| n_strike
+  n_strike -->|"finish<br/>when (destroyed(real) and not (not (alive(main))))<br/>p=10<br/>[periodic poll]"| n_win
+  n_fail_watch -->|"lose<br/>when not (alive(main))<br/>p=0<br/>[periodic poll]"| n_loss
+  linkStyle 2 stroke:#000000,stroke-width:2px;
+  linkStyle 3 stroke:#000000,stroke-width:2px;
+  linkStyle 4 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 5 stroke:#000000,stroke-width:2px;
+  linkStyle 6 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  linkStyle 7 stroke:#e65100,stroke-width:2px,stroke-dasharray:1 2;
+  classDef startKind fill:#333,stroke:#333;
+  classDef warnNode stroke:#e65100,stroke-width:3px;

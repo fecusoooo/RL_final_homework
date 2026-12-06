@@ -1,0 +1,9 @@
+/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/tools/run_rl.py", line 162, in main
+    release = authorize_held_out(cli.held_out_release, cli.checkpoint)
+  File "/home/dyt/RL_hw/tools/stage6_release.py", line 21, in authorize_held_out
+    raise ValueError("M05 is sealed until an explicit frozen-model-set release")
+ValueError: M05 is sealed until an explicit frozen-model-set release
+

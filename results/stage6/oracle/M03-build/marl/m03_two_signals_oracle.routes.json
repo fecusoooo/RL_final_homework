@@ -1,0 +1,444 @@
+{
+ "strategy": "TwoSignalPowerRaid",
+ "map": "wwjz_te.SC2Map",
+ "size": [
+  80,
+  80
+ ],
+ "locations": {
+  "decoy": {
+   "name": "decoy",
+   "x": 20.5,
+   "y": 54.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "ally"
+  },
+  "relay": {
+   "name": "relay",
+   "x": 32.5,
+   "y": 58.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "ally"
+  },
+  "main": {
+   "name": "main",
+   "x": 72.5,
+   "y": 63.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "ally"
+  },
+  "defenders": {
+   "name": "defenders",
+   "x": 53.5,
+   "y": 53.5,
+   "radius": 0.0,
+   "footprint": 0.0,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "fake": {
+   "name": "fake",
+   "x": 28.5,
+   "y": 22.5,
+   "radius": 0.0,
+   "footprint": 2.5,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "real": {
+   "name": "real",
+   "x": 55.5,
+   "y": 56.5,
+   "radius": 0.0,
+   "footprint": 1.0,
+   "kind": "entity",
+   "side": "enemy"
+  },
+  "feint_zone": {
+   "name": "feint_zone",
+   "x": 28.5,
+   "y": 22.5,
+   "radius": 12.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  },
+  "rally_zone": {
+   "name": "rally_zone",
+   "x": 20.5,
+   "y": 42.5,
+   "radius": 3.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  },
+  "escape_zone": {
+   "name": "escape_zone",
+   "x": 38.5,
+   "y": 58.5,
+   "radius": 3.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  },
+  "defense_zone": {
+   "name": "defense_zone",
+   "x": 55.5,
+   "y": 56.5,
+   "radius": 22.0,
+   "footprint": 0.0,
+   "kind": "region",
+   "side": ""
+  }
+ },
+ "legs": [
+  {
+   "force": "decoy",
+   "side": "ally",
+   "unit_types": [
+    "Medivac"
+   ],
+   "air": true,
+   "context": "phase signal_decoy",
+   "action": "move(decoy, rally_zone)",
+   "origin": "spawn:decoy",
+   "target": "rally_zone",
+   "status": "air",
+   "length": 9.0,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     20.5,
+     54.5
+    ],
+    [
+     20.5,
+     45.5
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "relay",
+   "side": "ally",
+   "unit_types": [
+    "Medivac"
+   ],
+   "air": true,
+   "context": "phase signal_relay",
+   "action": "move(relay, escape_zone)",
+   "origin": "spawn:relay",
+   "target": "escape_zone",
+   "status": "air",
+   "length": 3.0,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     32.5,
+     58.5
+    ],
+    [
+     35.5,
+     58.5
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "decoy",
+   "side": "ally",
+   "unit_types": [
+    "Medivac"
+   ],
+   "air": true,
+   "context": "phase feint",
+   "action": "move(decoy, feint_zone)",
+   "origin": "rally_zone",
+   "target": "feint_zone",
+   "status": "air",
+   "length": 9.5,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     20.5,
+     42.5
+    ],
+    [
+     24.04,
+     33.64
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "decoy",
+   "side": "ally",
+   "unit_types": [
+    "Medivac"
+   ],
+   "air": true,
+   "context": "phase observe",
+   "action": "move(decoy, rally_zone)",
+   "origin": "feint_zone",
+   "target": "rally_zone",
+   "status": "air",
+   "length": 18.5,
+   "ramps": [],
+   "plateaus": [],
+   "path": [
+    [
+     28.5,
+     22.5
+    ],
+    [
+     21.61,
+     39.71
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "main",
+   "side": "ally",
+   "unit_types": [
+    "Marine"
+   ],
+   "air": false,
+   "context": "phase strike",
+   "action": "attack(main, real)",
+   "origin": "spawn:main",
+   "target": "real",
+   "status": "ok",
+   "length": 17.5,
+   "ramps": [
+    "R5"
+   ],
+   "plateaus": [
+    "P6"
+   ],
+   "path": [
+    [
+     72.5,
+     63.5
+    ],
+    [
+     71.5,
+     63.5
+    ],
+    [
+     70.5,
+     63.5
+    ],
+    [
+     69.5,
+     62.5
+    ],
+    [
+     68.5,
+     62.5
+    ],
+    [
+     67.5,
+     61.5
+    ],
+    [
+     66.5,
+     60.5
+    ],
+    [
+     65.5,
+     60.5
+    ],
+    [
+     64.5,
+     60.5
+    ],
+    [
+     63.5,
+     60.5
+    ],
+    [
+     62.5,
+     59.5
+    ],
+    [
+     61.5,
+     59.5
+    ],
+    [
+     60.5,
+     58.5
+    ],
+    [
+     59.5,
+     58.5
+    ],
+    [
+     58.5,
+     57.5
+    ],
+    [
+     57.5,
+     57.5
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "force": "defenders",
+   "side": "enemy",
+   "unit_types": [
+    "Stalker"
+   ],
+   "air": false,
+   "context": "transition induce",
+   "action": "retarget(defenders, fake)",
+   "origin": "spawn:defenders",
+   "target": "fake",
+   "status": "ok",
+   "length": 38.1,
+   "ramps": [
+    "R2"
+   ],
+   "plateaus": [
+    "P6",
+    "P2"
+   ],
+   "path": [
+    [
+     53.5,
+     53.5
+    ],
+    [
+     52.5,
+     52.5
+    ],
+    [
+     51.5,
+     51.5
+    ],
+    [
+     50.5,
+     50.5
+    ],
+    [
+     49.5,
+     49.5
+    ],
+    [
+     48.5,
+     48.5
+    ],
+    [
+     47.5,
+     47.5
+    ],
+    [
+     46.5,
+     46.5
+    ],
+    [
+     45.5,
+     45.5
+    ],
+    [
+     44.5,
+     44.5
+    ],
+    [
+     43.5,
+     43.5
+    ],
+    [
+     42.5,
+     42.5
+    ],
+    [
+     41.5,
+     41.5
+    ],
+    [
+     41.5,
+     40.5
+    ],
+    [
+     40.5,
+     39.5
+    ],
+    [
+     39.5,
+     38.5
+    ],
+    [
+     39.5,
+     37.5
+    ],
+    [
+     39.5,
+     36.5
+    ],
+    [
+     39.5,
+     35.5
+    ],
+    [
+     39.5,
+     34.5
+    ],
+    [
+     39.5,
+     33.5
+    ],
+    [
+     38.5,
+     32.5
+    ],
+    [
+     37.5,
+     31.5
+    ],
+    [
+     36.5,
+     30.5
+    ],
+    [
+     35.5,
+     29.5
+    ],
+    [
+     34.5,
+     29.5
+    ],
+    [
+     33.5,
+     28.5
+    ],
+    [
+     32.5,
+     27.5
+    ],
+    [
+     31.5,
+     26.5
+    ],
+    [
+     30.5,
+     25.5
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "warnings": [],
+ "format": "stratagemdsl.routes.v1",
+ "scope": "ground paths approximated from cliff levels and doodads; not the engine's pathfinder"
+}

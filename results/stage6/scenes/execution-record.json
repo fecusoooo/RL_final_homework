@@ -1,0 +1,47 @@
+{
+  "id": "S6-SCENES-DEV-01",
+  "attempt": "attempt01",
+  "exit_code": 0,
+  "outer_wall_seconds": 383.48,
+  "runner_wall_seconds": 379.55354524590075,
+  "completed_episodes": 105,
+  "requested_episodes": 105,
+  "actual_transitions": 17073,
+  "outcomes": {
+    "success": 27,
+    "failure": 66,
+    "timeout": 12
+  },
+  "technical_restarts": 0,
+  "cumulative_replays": 69,
+  "replay_save_errors": 0,
+  "reward_recombination": {
+    "checks": 17073,
+    "maximum_absolute_error": 0.0
+  },
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; python -u tools/run_interventions.py --config configs/stage6/scenes.json --output results/stage6/scenes/attempt01 --raw runs/stage6/scenes/attempt01 > runs/stage6/scenes/attempt01.log 2>&1'",
+  "cwd": "/home/dyt/RL_hw",
+  "actual_interpreter": "/home/dyt/RL_hw/.conda/sc2/bin/python",
+  "actual_SC2_version": "4.10.0.75689",
+  "actual_base_build": 75689,
+  "raw_log": {
+    "path": "runs/stage6/scenes/attempt01.log",
+    "bytes": 106972,
+    "sha256": "57c5bcc36f8863d8c34c858e8f91793477bc76aa45fe3887ce39e422d260d0c8"
+  },
+  "indices": {
+    "protocol": "results/stage6/scenes/attempt01/protocol.json",
+    "execution": "results/stage6/scenes/attempt01/execution.json",
+    "raw_hashes": "results/stage6/scenes/attempt01/raw-hashes.json",
+    "aggregate": "results/stage6/scenes/attempt01/aggregate.json",
+    "research": "research/stage6/scenes.md"
+  },
+  "held_out_status": "No M05 launch; Main owns shared release-gate cutover before any later invocation.",
+  "verification": "Only the preregistered real-SC2 matrix and analysis of its retained results; no build, formatter, lint or broad tests.",
+  "limits": [
+    "Three distinct engine seeds per script/map; random four respawns per seed share a game and are correlated.",
+    "Sampled raw/tracker metrics are not native Galaxy counters.",
+    "Scripted counterfactuals are not RL or universal tactical necessity.",
+    "No failures were replaced; failed policies and task timeouts are retained."
+  ]
+}

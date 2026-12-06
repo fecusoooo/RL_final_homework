@@ -1,0 +1,45 @@
+from pathlib import Path
+import hashlib,importlib,importlib.util,inspect,json,math,sys,time,traceback
+root=Path.cwd(); clean=root/'work/repos/stage5-clean'; out=root/'results/stage6/reconstruction'
+sys.path.insert(0,str(clean/'StratagemDSL-RL/src')); sys.path.insert(0,str(clean/'StratagemDSL-MARL')); sys.path.insert(0,str(root/'tools'))
+from sc2_tactics.stratagem.env import StratagemTacticsEnv
+from run_scene import snapshot,save_json,json_value,sha256
+entry=next(row for row in json.loads((root/'maps/manifest.json').read_text())['map_entries'] if row['id']=='M01')
+assert sha256(root/entry['map'])==entry['map_sha256']
+report={'status':'running','engine':'sc2','formal_rl_training':False,'seed':501,'command':sys.argv,'cwd':str(root),'map_sha256':entry['map_sha256'],'spec_sha256':entry['marl_spec_sha256'],'protocol':json.loads((out/'protocol.json').read_text()),'checks':0,'phase_reward_sum_unscaled':0.0,'runner_sha256':sha256(out/'run-code.txt')}
+started=time.perf_counter(); env=None
+try:
+ env=StratagemTacticsEnv(str(root/entry['marl_spec']),engine='sc2',seed=501,game_version='4.10',difficulty='1',step_mul=8,episode_limit=600,reward_tuple=False,info_detail=True,plan_tracking='on',obs_plan_phase=True,state_plan_phase=False,reward_phase=10.0,termination='intent')
+ assert Path(inspect.getfile(StratagemTacticsEnv)).resolve().is_relative_to(clean/'StratagemDSL-MARL')
+ follower_path=root/'work/repos/StratagemDSL-MARL/examples/plan_follower.py'; loader=importlib.util.spec_from_file_location('clean_proof_policy',follower_path); policy=importlib.util.module_from_spec(loader); loader.loader.exec_module(policy); follower=policy.PlanFollower(env)
+ obs,state=env.reset(); ping=env._controller.ping(); report.update(actual_game_version=ping.game_version,actual_base_build=ping.base_build,env_info=env.get_env_info(),policy_sha256=sha256(follower_path))
+ assert env.get_env_info()['obs_shape']==168 and env.get_env_info()['state_shape']==252
+ assert env.force_restarts==0 and not env.spec.raw['map']['oracle']
+ sources={name:str(Path(module.__file__).resolve()) for name,module in list(sys.modules.items()) if getattr(module,'__file__',None) and (name.startswith('sc2_tactics.stratagem') or name.startswith('stratagemdsl.'))}
+ assert all(Path(path).is_relative_to(clean) for path in sources.values()),sources
+ report['actual_module_paths']=sources;report['module_sha256']={path:sha256(Path(path)) for path in sources.values()}
+ with (out/'steps.jsonl').open('w') as trace:
+  trace.write(json.dumps(snapshot(env,0,0),default=json_value)+'\n')
+  for step in range(1,601):
+   choices=env.get_avail_actions();actions=follower.act();assert all(choices[i][a] for i,a in enumerate(actions))
+   reward,done,info=env.step(actions);assert not info.get('restart')
+   components=info['reward_components'];entered=info['plan_entered'];expected_phase=10.0*sum(not env.plan.is_terminal(p) for p in entered)
+   assert components['phase_unscaled']==expected_phase
+   assert math.isclose(sum(components[k] for k in ('battle_unscaled','phase_unscaled','terminal_unscaled'))/components['scale_divisor'],reward,abs_tol=1e-10,rel_tol=1e-10)
+   assert components['total']==reward
+   frame=snapshot(env,0,step,actions,reward);frame.update(plan_entered=entered,reward_components=components)
+   trace.write(json.dumps(frame,default=json_value)+'\n');report['checks']+=1;report['phase_reward_sum_unscaled']+=components['phase_unscaled']
+   if done:break
+  else:raise RuntimeError('Environment did not terminate at its limit')
+ assert report['phase_reward_sum_unscaled']>0
+ assert env.force_restarts==0
+ replay=env._run_config.save_replay(env._controller.save_replay(),replay_dir=str(out/'replays'),prefix='M01_clean_diagnostics')
+ report.update(status='passed',outcome=env.last_detail['outcome'],steps=step,replay=str(replay),replay_sha256=sha256(Path(replay)),trace_sha256=sha256(out/'steps.jsonl'))
+except Exception:
+ report.update(status='failed',traceback=traceback.format_exc());raise
+finally:
+ try:
+  if env is not None:env.close()
+ finally:
+  report['wall_seconds']=time.perf_counter()-started;save_json(out/'summary.json',report)
+print(json.dumps({k:report[k] for k in ('status','outcome','steps','checks','phase_reward_sum_unscaled','actual_game_version','wall_seconds')}))

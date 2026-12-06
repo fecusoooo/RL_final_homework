@@ -1,0 +1,62 @@
+{
+  "source": "/home/dyt/RL_hw/results/stage6/oracle/M04-build/m04_bounded_retry_oracle.strat",
+  "until": "pack",
+  "ok": true,
+  "stages": {
+    "parse": "passed",
+    "check": "passed",
+    "lower": "passed",
+    "compile": "passed",
+    "pack": "passed"
+  },
+  "diagnostics": [
+    "[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'spent' has no outgoing transition"
+  ],
+  "notes": [
+    "event enter drives 2 transitions (again, exhausted); one dispatcher fires the enabled ones by rank",
+    "oracle: allied order actions are emitted as Galaxy orders"
+  ],
+  "net": {
+    "places": 11,
+    "transitions": 7,
+    "arcs": 19,
+    "silent": 0,
+    "dispatch": {
+      "polled": 4,
+      "event": 3
+    },
+    "halting": true,
+    "states": 28,
+    "complete": true,
+    "dead_transitions": []
+  },
+  "galaxy_checker": "galaxycc",
+  "map": {
+    "status": "passed",
+    "backend": "stormlib",
+    "point_references": 0,
+    "added_objects": 8,
+    "preserved_members": 31,
+    "objects_preserved_exactly": false,
+    "replaced_members": [
+      "MapScript.galaxy",
+      "Triggers",
+      "Objects"
+    ],
+    "map_sha256": "875291d8f17813fc724d3216594b104fa043a1b2db28baaab2965d2b33956cda",
+    "bytes": 81985
+  },
+  "routes": {
+    "legs": 5,
+    "status": {
+      "air": 3,
+      "ok": 2
+    },
+    "warnings": [],
+    "files": [
+      "m04_bounded_retry_oracle.routes.json",
+      "m04_bounded_retry_oracle.routes.svg",
+      "m04_bounded_retry_oracle.routes.png"
+    ]
+  }
+}

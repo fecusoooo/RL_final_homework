@@ -1,0 +1,26 @@
+{
+  "raw_directory": "/home/dyt/RL_hw/runs/stage6/release-probes/timing",
+  "files": [
+    {
+      "path": "runs/stage6/release-probes/timing/learning.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/stage6/release-probes/timing/resolved-config.json",
+      "bytes": 2636,
+      "sha256": "b012832aaf6d26d807889a0a9e3c1b3c252e5e993bb3028d5cae528af0379915"
+    },
+    {
+      "path": "runs/stage6/release-probes/timing/runner-source.py",
+      "bytes": 30208,
+      "sha256": "19014bbdaa0ff77306aa52f1357d120e9d6a6b8a4f72bbd1b233245c59b9cac0"
+    },
+    {
+      "path": "runs/stage6/release-probes/timing/summary.json",
+      "bytes": 5386,
+      "sha256": "8c3393978a73c7a60815003a2e423727dee7745c01633abdfdde663794019ff6"
+    }
+  ],
+  "external_stdout_stderr": "The invocation log is outside this directory; indexed in the pilot aggregate manifest."
+}

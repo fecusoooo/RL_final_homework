@@ -1,0 +1,66 @@
+[
+  {
+    "map": "M01",
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "build",
+      "--map",
+      "M01",
+      "--output",
+      "results/stage6/oracle/M01-build"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 1.7667086906731129
+  },
+  {
+    "map": "M02",
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "build",
+      "--map",
+      "M02",
+      "--output",
+      "results/stage6/oracle/M02-build"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 2.0515161510556936
+  },
+  {
+    "map": "M03",
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "build",
+      "--map",
+      "M03",
+      "--output",
+      "results/stage6/oracle/M03-build"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 2.187634816393256
+  },
+  {
+    "map": "M04",
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/run_oracle_control.py",
+      "build",
+      "--map",
+      "M04",
+      "--output",
+      "results/stage6/oracle/M04-build"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 2.0864605493843555
+  }
+]

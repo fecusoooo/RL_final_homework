@@ -1,0 +1,26 @@
+{
+  "raw_directory": "/home/dyt/RL_hw/runs/stage6/release-probes/train",
+  "files": [
+    {
+      "path": "runs/stage6/release-probes/train/learning.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/stage6/release-probes/train/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "3e58f71b40abd71561b73fe50fd932726f902a9bdf62f7d93429ed7d1ed9e970"
+    },
+    {
+      "path": "runs/stage6/release-probes/train/runner-source.py",
+      "bytes": 30208,
+      "sha256": "19014bbdaa0ff77306aa52f1357d120e9d6a6b8a4f72bbd1b233245c59b9cac0"
+    },
+    {
+      "path": "runs/stage6/release-probes/train/summary.json",
+      "bytes": 5023,
+      "sha256": "21f695f13bacf690dc8b546dfc635e308a2c3c8eafa6de9f46842c9878394d4e"
+    }
+  ],
+  "external_stdout_stderr": "The invocation log is outside this directory; indexed in the pilot aggregate manifest."
+}

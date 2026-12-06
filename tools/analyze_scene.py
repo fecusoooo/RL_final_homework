@@ -7,6 +7,7 @@ Petri counters remain explicitly labelled as plan-tracker estimates.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -26,8 +27,15 @@ def analyze_run(run: Path) -> dict:
     cx, cy = coverage["center"]
     radius_squared = coverage["radius"] ** 2
     episodes = {}
-    with (run / "steps.jsonl").open(encoding="utf-8") as stream:
+    trace_path = run / "steps.jsonl"
+    compressed = not trace_path.exists()
+    if compressed:
+        trace_path = run / "steps.jsonl.gz"
+    trace_hash = hashlib.sha256()
+    opener = gzip.open if compressed else open
+    with opener(trace_path, "rb") as stream:
         for line in stream:
+            trace_hash.update(line)
             frame = json.loads(line)
             index, step = frame["episode"], frame["step"]
             evidence = episodes.setdefault(index, {"episode": index, "first_enter_events": {},
@@ -96,8 +104,8 @@ def analyze_run(run: Path) -> dict:
             "map_sha256": summary["map_sha256"], "outcomes": summary["outcomes"],
             "episodes": [episodes[index] for index in sorted(episodes)],
             "analysis_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            "input_sha256": {name: hashlib.sha256((run / name).read_bytes()).hexdigest()
-                             for name in ("summary.json", "steps.jsonl")},
+            "input_sha256": {"summary.json": hashlib.sha256((run / "summary.json").read_bytes()).hexdigest(),
+                             "steps.jsonl": trace_hash.hexdigest()},
             "boundary": "Frozen fog=false scene records: sampled unit fields and tracker-derived events, not native events or internal tokens. Chain success is a defined behavioral metric, not strategic understanding or universal necessity."}
 
 

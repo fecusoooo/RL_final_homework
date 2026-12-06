@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlacedObjects Version="27">
+    <ObjectPoint Id="1000000055" Position="21.5,20.5,0" Scale="1,1,1" Type="Normal" Name="Point-55: gv_feint_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000060" Position="31.5,55.5,0" Scale="1,1,1" Type="Normal" Name="Point-60: gv_rally_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000065" Position="39.5,12.5,0" Scale="1,1,1" Type="Normal" Name="Point-65: gv_escape_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000070" Position="55.0,47.0,0" Scale="1,1,1" Type="Normal" Name="Point-70: gv_defense_zone" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000393" Position="17.5,50.5,0" Scale="1,1,1" Type="Normal" Name="Point-393: 1Medivac" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000408" Position="19.5,51.5,0" Scale="1,1,1" Type="Normal" Name="Point-408: 1Medivac" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000423" Position="29.5,54.5,0" Scale="1,1,1" Type="Normal" Name="Point-423: 4Marine" Color="0,0,0,0"/>
+    <ObjectPoint Id="1000000438" Position="54.5,50.5,0" Scale="1,1,1" Type="Normal" Name="Point-438: 6Stalker" Color="0,0,0,0"/>
+</PlacedObjects>

@@ -1,0 +1,19 @@
+{
+  "id": "S6-PILOT",
+  "prerequisite": "G5 accepted and pushed as a8d496bccd2f5772c7d5cb809196e085876838ed",
+  "purpose": "Prove real SC2 rollout, actual QMIX optimization, checkpoint save/load and independent greedy evaluation; measure wall-clock throughput before choosing main experiment scale.",
+  "engine": "sc2, SC2 4.10/Base75689; no fake/oracle learning",
+  "map": "M01 final frozen manifest entry only",
+  "train_seed": 11,
+  "evaluation_seed": 11101,
+  "pilot_training_budget": {"environment_steps": 6000, "wall_seconds_max": 900, "simultaneous_sc2_processes": 1},
+  "algorithm": "Existing pinned PyMARL2 NMAC/NRNNAgent/NQLearner QMIX, not a reimplementation or new algorithm",
+  "device": "CPU, four torch/BLAS threads; existing torch2.5.1+cpu, no CUDA installation or purchased resource",
+  "pilot_configuration": {"batch_size": 4, "replay_buffer_episodes": 32, "rnn_hidden_dim": 64, "optimizer": "adam", "learning_rate": 0.001, "gamma": 0.99, "td_lambda": 0.6, "target_update_interval_episodes": 20, "epsilon_start": 1.0, "epsilon_finish": 0.05, "epsilon_anneal_steps": 4800, "test_noise": 0.0},
+  "environment_configuration": {"step_mul": 8, "episode_limit": 600, "difficulty": "1", "termination": "intent", "failure_first": true, "reward_sparse": false, "reward_only_positive": true, "reward_phase": 0.0, "obs_plan_phase": false, "state_plan_phase": false, "plan_tracking": "on", "region_actions": true, "force_actions": true, "reward_tuple": false, "info_detail": false},
+  "proof": ["Real engine version/map/spec hash and action masks recorded", "At least one real optimizer step and parameter changes, finite loss", "Checkpoint restored into a fresh evaluation process with test_noise=0 and no parameter updates", "Save complete resolved config, seeds, actual step count, timing, learning and evaluation logs, replay/checkpoint hashes", "Distinguish training-budget truncation from true task termination and environment timeout"],
+  "evaluation_episodes": 4,
+  "non_goals": ["No convergence or strategy-learning claim from pilot", "Do not use M05 or tune against held-out data", "No full default 10M-step or 8-worker PyMARL run", "No paid model/API or cloud compute"],
+  "overall_concurrency_during_pilot": "At most two SC2 processes across the pilot and independently scoped scripted-scene work; one per task",
+  "main_scale": "Not yet frozen; choose once from actual throughput/resources without consulting M05 or selecting positive outcomes"
+}

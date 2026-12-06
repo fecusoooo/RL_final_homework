@@ -1,0 +1,121 @@
+{
+  "status": "completed",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_oracle_control.py",
+    "build",
+    "--map",
+    "M01",
+    "--output",
+    "results/stage6/oracle/M01-build"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "map_id": "M01",
+  "oracle": true,
+  "gameover": false,
+  "source_sha256": "5cdd02e55b407a1a90738ca9d907e1de79cfbf3f48ce3f0ce52ddce53d0346ec",
+  "base_map_sha256": "27efd7bfe47d1f2f64c5212d129b303cf1ae99b8777682096c764df15e61a2ff",
+  "source_manifest_entry": {
+    "id": "M01",
+    "title": "双线错位供能点突袭",
+    "source": "maps/m01_dual_lane.strat",
+    "source_sha256": "5cdd02e55b407a1a90738ca9d907e1de79cfbf3f48ce3f0ce52ddce53d0346ec",
+    "source_snapshot": "results/stage3/M01/build_v02/m01_dual_lane.strat",
+    "design_card": "maps/M01.design.json",
+    "acceptance": "results/stage3/M01/acceptance.json",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map",
+    "base_map_sha256": "27efd7bfe47d1f2f64c5212d129b303cf1ae99b8777682096c764df15e61a2ff",
+    "build": "results/stage3/M01/build_v02/build.json",
+    "map": "results/stage3/M01/build_v02/marl/m01_dual_lane.SC2Map",
+    "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+    "marl_spec": "results/stage3/M01/build_v02/marl/m01_dual_lane.sc2te.json",
+    "marl_spec_sha256": "9ff0c5c62d3e877a3db6a2766f19ce7bfa66d360418d5c48b11140a76b9f68b6",
+    "llm_map": "results/stage3/M01/build_v02/llm/m01_dual_lane.SC2Map",
+    "llm_map_sha256": "374fc2a01cdb8b66352d45d293975fe0a09c6910bd8351121e6c9f99d93ab635",
+    "llm_bundle": "results/stage3/M01/build_v02/llm/m01_dual_lane.llm_pysc2.json",
+    "llm_bundle_sha256": "619f6d46afce01302c23a63b8150be6ddaa0b1ac6234a563d4fc59893dc1a0cd",
+    "llm_runtime_tested_on_this_map": false,
+    "plan_summary": "results/stage3/M01/plan_v02/summary.json",
+    "direct_summary": "results/stage3/M01/direct_v02/summary.json",
+    "raw_mechanism_evidence": "results/stage3/M01/plan-evidence.json",
+    "plan_wins": 3,
+    "plan_episodes": 3,
+    "direct_wins": 0,
+    "direct_episodes": 3,
+    "net_states": 8,
+    "diagnostics": [],
+    "replays": [
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep0_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep1_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep2_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep0_2026-12-05-11-40-33.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep1_2026-12-05-11-40-33.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep2_2026-12-05-11-40-33.SC2Replay"
+    ]
+  },
+  "pipeline": {
+    "source": "/home/dyt/RL_hw/results/stage6/oracle/M01-build/m01_dual_lane_oracle.strat",
+    "until": "pack",
+    "ok": true,
+    "stages": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed",
+      "pack": "passed"
+    },
+    "diagnostics": [],
+    "notes": [
+      "oracle: allied order actions are emitted as Galaxy orders"
+    ],
+    "net": {
+      "places": 6,
+      "transitions": 4,
+      "arcs": 8,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "polled": 3
+      },
+      "halting": true,
+      "states": 8,
+      "complete": true,
+      "dead_transitions": []
+    },
+    "galaxy_checker": "galaxycc",
+    "map": {
+      "status": "passed",
+      "backend": "stormlib",
+      "point_references": 0,
+      "added_objects": 8,
+      "preserved_members": 30,
+      "objects_preserved_exactly": false,
+      "replaced_members": [
+        "MapScript.galaxy",
+        "Triggers",
+        "Objects"
+      ],
+      "map_sha256": "d76de092b01b3e3c2318378cba1a00c82e0c6da2d85c0f2dd53a2dcead4f15b4",
+      "bytes": 52160
+    },
+    "routes": {
+      "legs": 5,
+      "status": {
+        "air": 3,
+        "ok": 2
+      },
+      "warnings": [],
+      "files": [
+        "m01_dual_lane_oracle.routes.json",
+        "m01_dual_lane_oracle.routes.svg",
+        "m01_dual_lane_oracle.routes.png"
+      ]
+    }
+  },
+  "scenario": "/home/dyt/RL_hw/results/stage6/oracle/M01-build/marl/m01_dual_lane_oracle.sc2te.json",
+  "map_sha256": "d76de092b01b3e3c2318378cba1a00c82e0c6da2d85c0f2dd53a2dcead4f15b4",
+  "spec_sha256": "56a76097927f77821bc275530bbe35c303b5dc172bc67268fa0aca4f39d9c435",
+  "runner_sha256": "575886b8687847ceec189e5fb9a9cd28dc93f8aaa0109a0aeb674fc2b3be3b07",
+  "exporter_sha256": "bed2347293169fe0d9032d77b224aa1dd88a8a5080d985cd59dee6cd22e95272",
+  "wall_seconds": 1.602167034521699
+}

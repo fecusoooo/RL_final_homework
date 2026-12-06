@@ -1,0 +1,21 @@
+{
+  "id": "S6-ORACLE-CONTROL",
+  "purpose": "Separate Galaxy ally-control mechanism comparison, not RL or a fair-information policy baseline",
+  "development_maps": ["M01", "M02", "M03", "M04"],
+  "engine_seeds": [401, 409, 419],
+  "episodes_per_map_seed": 1,
+  "reset": "fresh SC2 game per episode; not respawn and explicitly different from RL streams",
+  "episode_limit": 600,
+  "step_mul": 8,
+  "difficulty": "1",
+  "game_version": "4.10/Base75689",
+  "oracle": true,
+  "gameover": false,
+  "source": "Exact frozen manifest source bytes, new *_oracle.strat filename and independently packed map; unique filename avoids overwriting installed non-oracle map",
+  "control": "Use real controller step/observe, update real UnitTracker/PlanProgress and intent outcome; issue no unit action/stop/noop/debug command. Profile actual controller calls and require positive step/observe coverage plus zero action/debug calls.",
+  "reward": "Diagnostic dense no-phase reconstruction from actual reward_battle plus intent terminal bonus, explicitly not Env.step return and not ranked against RL",
+  "criteria": "Record true physical success/failure/timeout and exact external command count, no required positive outcome; preserve failed build/run attempts and full raw snapshot/replay/source hashes",
+  "budget": {"build_seconds_max": 300, "single_game_seconds_max": 120, "game_concurrency": 1, "development_episodes": 12},
+  "scheduling": "Builds may run offline now; real episodes wait until a slot is free under total SC2 concurrency two. No M05 build/run until parent release after config/model-set freeze.",
+  "held_out": "Later three M05 mechanism episodes under the identical protocol, only with held-out release recording config SHA and checkpoint set"
+}

@@ -1,0 +1,59 @@
+{
+  "source": "/home/dyt/RL_hw/results/stage6/oracle/M01-build/m01_dual_lane_oracle.strat",
+  "until": "pack",
+  "ok": true,
+  "stages": {
+    "parse": "passed",
+    "check": "passed",
+    "lower": "passed",
+    "compile": "passed",
+    "pack": "passed"
+  },
+  "diagnostics": [],
+  "notes": [
+    "oracle: allied order actions are emitted as Galaxy orders"
+  ],
+  "net": {
+    "places": 6,
+    "transitions": 4,
+    "arcs": 8,
+    "silent": 0,
+    "dispatch": {
+      "event": 1,
+      "polled": 3
+    },
+    "halting": true,
+    "states": 8,
+    "complete": true,
+    "dead_transitions": []
+  },
+  "galaxy_checker": "galaxycc",
+  "map": {
+    "status": "passed",
+    "backend": "stormlib",
+    "point_references": 0,
+    "added_objects": 8,
+    "preserved_members": 30,
+    "objects_preserved_exactly": false,
+    "replaced_members": [
+      "MapScript.galaxy",
+      "Triggers",
+      "Objects"
+    ],
+    "map_sha256": "d76de092b01b3e3c2318378cba1a00c82e0c6da2d85c0f2dd53a2dcead4f15b4",
+    "bytes": 52160
+  },
+  "routes": {
+    "legs": 5,
+    "status": {
+      "air": 3,
+      "ok": 2
+    },
+    "warnings": [],
+    "files": [
+      "m01_dual_lane_oracle.routes.json",
+      "m01_dual_lane_oracle.routes.svg",
+      "m01_dual_lane_oracle.routes.png"
+    ]
+  }
+}

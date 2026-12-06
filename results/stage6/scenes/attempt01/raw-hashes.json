@@ -1,0 +1,1602 @@
+{
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-401/episodes.jsonl": {
+    "bytes": 2358,
+    "sha256": "aa2277a38caf50e332d540d00d97985769981a246d6f905901a9cf521c4f2dd5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-401/observations.pb.gz": {
+    "bytes": 6224,
+    "sha256": "9cea3db2924983b98060ea486a2065898c3f0b807a2b297f8da4ea8ae6462267"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-401/replays/M01-direct-401-stream0_2026-12-06-18-28-08.SC2Replay": {
+    "bytes": 7695,
+    "sha256": "25050a888ce6a2cf67772592d6b25d5c5637cdc13ac187463e1a3cd76d77388b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-401/steps.jsonl": {
+    "bytes": 513507,
+    "sha256": "035c7df46a15e127bc9b08ebcb32a66e8a94e96746819b0d611708b4f5ba455a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-401/summary.json": {
+    "bytes": 35372,
+    "sha256": "a74fd26506db75cab6aaa31a7b19bb6ca29783a7243ee546cf685a12b45edb77"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-409/episodes.jsonl": {
+    "bytes": 2358,
+    "sha256": "fff03fa6048cf8056d40958722070d988c4022d9e5e2d0acd78abb1c6f5e5ea6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-409/observations.pb.gz": {
+    "bytes": 6620,
+    "sha256": "f840e864e467d4d2c23bc1cbd3837043c5bfefa3d86723cc0d55115503771069"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-409/replays/M01-direct-409-stream0_2026-12-06-18-28-13.SC2Replay": {
+    "bytes": 7720,
+    "sha256": "42bb776a1f6344a4a0a0da9fd5a8aee39339c5c7d13a790bec55903e44c6e9bc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-409/steps.jsonl": {
+    "bytes": 539085,
+    "sha256": "a591fe0538fb1d3628104b8ae7dc51b62afd7527bf04e505e042f38e1bc7ef70"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-409/summary.json": {
+    "bytes": 35372,
+    "sha256": "68748888cefd05b9dcba71045ed4e4a3a17265ebee8a0eb23c60a5ae432a68bf"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-419/episodes.jsonl": {
+    "bytes": 2357,
+    "sha256": "106d714d766cbfba07e275ba884f4f5cf3348e270aeac064f60329047d924ab9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-419/observations.pb.gz": {
+    "bytes": 6336,
+    "sha256": "3ec8012360182ccb850dd3373e1bb8e5c67e4dd3ad3cd5faa6cd8566ef96c5d7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-419/replays/M01-direct-419-stream0_2026-12-06-18-28-18.SC2Replay": {
+    "bytes": 7690,
+    "sha256": "aa989126c77aa9970baec4317068927ad1e1c4aaa267979d6378342e557b11a7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-419/steps.jsonl": {
+    "bytes": 515285,
+    "sha256": "dd25e4314e894495ee6b2317f873932f0b6bdc901c8d6e7bbd084f2dfaa25341"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-direct-419/summary.json": {
+    "bytes": 35370,
+    "sha256": "c3cc57f7ffff0d515a19a11f5af72fce4593e6dd6ffd0a0f2aad2331727adf75"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-401/episodes.jsonl": {
+    "bytes": 2541,
+    "sha256": "eb8039d4ff743cfd0c1d8b7ae889cfd1e36ae37d1df261bcb1f1b873fe6237b9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-401/observations.pb.gz": {
+    "bytes": 15488,
+    "sha256": "a63cd4c13f385076951c6a23e0a15ce2fc09472633dee597b03bd48e7cf1087d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-401/replays/M01-early_main-401-stream0_2026-12-06-18-28-23.SC2Replay": {
+    "bytes": 8364,
+    "sha256": "caea1b51dbe1b0edd1da77878a85ae187755947f549815c3a63f14a5118b234b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-401/steps.jsonl": {
+    "bytes": 1149505,
+    "sha256": "c3d6aba1140717ef2e87a13f47ae586077142c059a91bb5dee4301f1158c2a46"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-401/summary.json": {
+    "bytes": 35681,
+    "sha256": "d1756bbe01778de4577d3e95a255da3fb28342a46b1ede940787f601ed280da7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-409/episodes.jsonl": {
+    "bytes": 2541,
+    "sha256": "fb56e25d6cb7e173459094ccb8e80d74dc9cdd59764d2e6357798759a40d3d22"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-409/observations.pb.gz": {
+    "bytes": 15313,
+    "sha256": "fd1e87194d905e24f2b60a29124b1367acb52925b464e89987bf52f13392284c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-409/replays/M01-early_main-409-stream0_2026-12-06-18-28-28.SC2Replay": {
+    "bytes": 8316,
+    "sha256": "5b9bb0d5cdf8d9401b0c7521e5eb2f02c52c00a3325a0ba7a73df28330900034"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-409/steps.jsonl": {
+    "bytes": 1134256,
+    "sha256": "3f5b1e573e2321b062a9e9539eff6968d046ed073da2b4f8c61b0d68c1dac027"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-409/summary.json": {
+    "bytes": 35681,
+    "sha256": "0508316eca2e5198cdb524de7bf9bfa220768813e3303085c9dcbfd45850e11c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-419/episodes.jsonl": {
+    "bytes": 2541,
+    "sha256": "a5f97a1fc545aad5fd626b0e73381561037555f134c51feb96fd6af5c3d797f3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-419/observations.pb.gz": {
+    "bytes": 15538,
+    "sha256": "51091d680d6317a650ed3b51b53ba776824172f87eec53b4d9ee64ba3e58ee70"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-419/replays/M01-early_main-419-stream0_2026-12-06-18-28-33.SC2Replay": {
+    "bytes": 8371,
+    "sha256": "0a24f6e9536633783c95f244a3186a5f146bddde7069177d6d05279c223274bb"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-419/steps.jsonl": {
+    "bytes": 1150723,
+    "sha256": "1c97bd04c960a3394e47b7f78504198f586397b4f8edb98181ec99d93f2e281c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-early_main-419/summary.json": {
+    "bytes": 35681,
+    "sha256": "e63df2786718873dab03a89c89fc9956dd7d9b777a0ab08fddfce0aba4bca54b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-401/episodes.jsonl": {
+    "bytes": 2339,
+    "sha256": "a2246c0440d394d94aca8995a3e07b665137570f22edb28450e077665c5e3871"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-401/observations.pb.gz": {
+    "bytes": 51863,
+    "sha256": "6bb41104ef3462c0f25b758156181235b7bdfe68b3742dbb4374d7483ca388b5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-401/replays/M01-false_target-401-stream0_2026-12-06-18-28-39.SC2Replay": {
+    "bytes": 11739,
+    "sha256": "3da25cefa16d9e2e479cb4730ef9cc0568f2851063838ff3e907b3afec0aef85"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-401/steps.jsonl": {
+    "bytes": 8405514,
+    "sha256": "30501482ae2d12fc2f69008650ecf506a4a853438845ea027daf29c9224f56e6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-401/summary.json": {
+    "bytes": 35396,
+    "sha256": "1ce9e29dbe8d926d40d2339d7425ce9e0977c1ef4c9a60fb27d8716bc22a8348"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-409/episodes.jsonl": {
+    "bytes": 2339,
+    "sha256": "bb6176490fcd56a246f971fac58ff7cd2733d1e2e5af91cc7807a6fbab860fd0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-409/observations.pb.gz": {
+    "bytes": 51710,
+    "sha256": "a73369ead7865151e712652e032ffde4c2fcaf0d29baca25f496e68bbd218368"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-409/replays/M01-false_target-409-stream0_2026-12-06-18-28-45.SC2Replay": {
+    "bytes": 11746,
+    "sha256": "c225839d1045b3c728d5b6ab2a0ef60e943a98e5d295433cdb0f189b57104f96"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-409/steps.jsonl": {
+    "bytes": 8422484,
+    "sha256": "b7e6c54358874cf571c2f404fb6821d47ba529d36f9cb627815a6e04e1ad6210"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-409/summary.json": {
+    "bytes": 35396,
+    "sha256": "11989cde56dd8b20cee99838e78e44e6540e634f3b2ed10a7ae9b5ef0b384bb6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-419/episodes.jsonl": {
+    "bytes": 2339,
+    "sha256": "6a61093a5e951d2be0813ce0b87467c79807074bdacdedc3e37f74e66f337bf8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-419/observations.pb.gz": {
+    "bytes": 51808,
+    "sha256": "ee31bcaf03e5e2ea7ae497a7d4c31ff0dac58e0359a9ee04bb0bf31294f8d84e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-419/replays/M01-false_target-419-stream0_2026-12-06-18-28-51.SC2Replay": {
+    "bytes": 11729,
+    "sha256": "cf4d77d911d2516d14a055c35cd152b6491eb1af1a771b4e794371a9e15435ce"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-419/steps.jsonl": {
+    "bytes": 8407139,
+    "sha256": "a1416cb5ae79f189b0824b71f4dd5c972421ff9dcbf51b357a21d175963f34f0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-419/summary.json": {
+    "bytes": 35395,
+    "sha256": "574c0f552907c3135aa90e094140795d8de4668d6bc2218f22021f2752bd523d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-401/episodes.jsonl": {
+    "bytes": 2483,
+    "sha256": "f4bb753e516ae9a1df4c57eca0f14dc5381239b564282dadacbb895aed45d52a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-401/observations.pb.gz": {
+    "bytes": 16908,
+    "sha256": "e2dabadfe15b399389b2a24fdebd266f1fb249e3eecc3a7122f1e8612fd251d0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-401/replays/M01-plan-401-stream0_2026-12-06-18-27-53.SC2Replay": {
+    "bytes": 8671,
+    "sha256": "02fb91bbe0545519429f2739026af5446c34d4cd9024bee20d1b4d6cda34c090"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-401/steps.jsonl": {
+    "bytes": 1553891,
+    "sha256": "c74d5882a24c034ad7db968eb22408717ae93a4b8d7eb268a71ddb2773c9c32c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-401/summary.json": {
+    "bytes": 35602,
+    "sha256": "ca607c716ed2f4c30d497459d4f46f70376b50b59fec3b1b36d001419fc0e9e2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-409/episodes.jsonl": {
+    "bytes": 2483,
+    "sha256": "47e1bac548617d67897d5f0a4db7e10b56bb8774b90690a3cba4f8c10a178f7f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-409/observations.pb.gz": {
+    "bytes": 16894,
+    "sha256": "db8ca1a6feaf7683af75e8e80385a70024886fae49550b5665c76c08d171994e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-409/replays/M01-plan-409-stream0_2026-12-06-18-27-58.SC2Replay": {
+    "bytes": 8686,
+    "sha256": "f133e6ff453ddcaa4ba5687b5e98d26846e6d368481868428e262216b65fc270"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-409/steps.jsonl": {
+    "bytes": 1553610,
+    "sha256": "de6bcc9cf9eeabc7e3b7c7a7dd676d3e50eb4ed6de7970011aef59f3558af7e3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-409/summary.json": {
+    "bytes": 35602,
+    "sha256": "f9d657dbc28dc0651943855a6316ca0797eedba7733f6ebfc69cdb700865d1e5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-419/episodes.jsonl": {
+    "bytes": 2482,
+    "sha256": "985b62b498e1997980ffaef4a5b557081dc32f8db1afa8cdf50a2d239de8fe71"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-419/observations.pb.gz": {
+    "bytes": 16832,
+    "sha256": "4e7ecac87bfe05f035a776fd7615196d8cc1040121e48927914de91d36fd1461"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-419/replays/M01-plan-419-stream0_2026-12-06-18-28-03.SC2Replay": {
+    "bytes": 8675,
+    "sha256": "787d8e3e202e4910bd369d795354ad859deee701906a985751e2be72fbd6fb55"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-419/steps.jsonl": {
+    "bytes": 1551727,
+    "sha256": "67aa46fbf55c8f3a5ea8da4925c0c60102ed1d29292f0b1b5b25dd5380a9f909"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-419/summary.json": {
+    "bytes": 35600,
+    "sha256": "9b65c2b8a65a475c996427e695dbbafbe740ff467bac64350699f7733c81b8b9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-401/episodes.jsonl": {
+    "bytes": 8716,
+    "sha256": "49c07bde9320bed1f716e3e8134d53ed70e30be01ec19056af0f65cf9afccde2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-401/observations.pb.gz": {
+    "bytes": 390557,
+    "sha256": "4973a1e6a5b414041cd1b40a18cfd9bd009e21d852647e893c8ae0c6237c6975"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-401/replays/M01-random-401-stream0_2026-12-06-18-27-32.SC2Replay": {
+    "bytes": 65948,
+    "sha256": "8b2ae96fa8cd958501e3626fdcce21f49fc55eb981d41a7b103ad66e14d43993"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-401/steps.jsonl": {
+    "bytes": 27239638,
+    "sha256": "b2fb47bf14d60cbfbf7a034924134a4551b739c62af60d1667814df575c32e96"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-401/summary.json": {
+    "bytes": 47560,
+    "sha256": "8d222d88845cbe114ed46dca3994006c2e5ce72e63c09e07c0981b8c3ebba263"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-409/episodes.jsonl": {
+    "bytes": 8607,
+    "sha256": "592c19b2442262124dd439c7c940d30c67eb514f92a8122253d74f1a5ecb25d0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-409/observations.pb.gz": {
+    "bytes": 362357,
+    "sha256": "d0e217fb4d724a2f50ae50103e47142e7a6fa39da4d13d0cfd954e9b7240a294"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-409/replays/M01-random-409-stream0_2026-12-06-18-27-40.SC2Replay": {
+    "bytes": 63944,
+    "sha256": "8dad00095dd73e77021aba5ae997c72b5523e5daf4c37298aee3ee2f866b3c66"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-409/steps.jsonl": {
+    "bytes": 25037085,
+    "sha256": "241da4f6373e8ebb8569091a56c927d5e53e3afd7f871ef5b6cd296eafb38188"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-409/summary.json": {
+    "bytes": 47360,
+    "sha256": "80f3999617ea2478a597604aca4c96b2488ae9fc9cbb60e6a5d287db1597722b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-419/episodes.jsonl": {
+    "bytes": 8755,
+    "sha256": "8d54b2d626aff503177c7510d406b3b3f07fcf554b39bea28985aecba8348382"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-419/observations.pb.gz": {
+    "bytes": 358701,
+    "sha256": "eb59e2c0bd1713f9bf4fdc8dc20b27a81397e5f54d5c29487cc912bdcdacccf2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-419/replays/M01-random-419-stream0_2026-12-06-18-27-48.SC2Replay": {
+    "bytes": 59920,
+    "sha256": "f308f1e9b8578f2c2787e062e31fafbbb84a0f16fdd0f5119b95230a45920466"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-419/steps.jsonl": {
+    "bytes": 25677149,
+    "sha256": "58f7b5f8efcb5b44d1729ffdab2b6415b07208bf9cd33ecb84db34632e6eb99e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-random-419/summary.json": {
+    "bytes": 47550,
+    "sha256": "618dcf6e5f6f8e2c6e5985f31a65ac3ec30c17530a2a137c6ca72341912c92ba"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-401/episodes.jsonl": {
+    "bytes": 2317,
+    "sha256": "19221f0ec03e7766c2ea3f16d874166bb42489928367405c631a31567d8381df"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-401/observations.pb.gz": {
+    "bytes": 5998,
+    "sha256": "76f476d4fd94e1fd70e276996e9005b4f7d00d374a3624f761a87250e91d1bf7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-401/replays/M02-direct-401-stream0_2026-12-06-18-29-28.SC2Replay": {
+    "bytes": 7755,
+    "sha256": "5ef07e8d90ae40239f0fa8b8e2d80aa268d1ccaf8d8bb4e319745027bc6f3c4a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-401/steps.jsonl": {
+    "bytes": 544131,
+    "sha256": "97194a51e9b4da1d564bdb4c7a309da640b410a9ddb63b4ac696ad5c3a8ef970"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-401/summary.json": {
+    "bytes": 35332,
+    "sha256": "41e2f849e053a36832874b6250ca6bda7f29fa487fd24744d2eb7bd453452733"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-409/episodes.jsonl": {
+    "bytes": 2316,
+    "sha256": "2264c19ba975e11922829154375e0d29c19183b5c5420fba5f2c5c9a7cb19493"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-409/observations.pb.gz": {
+    "bytes": 6273,
+    "sha256": "e11a9b4a30fd854006c0441a1a48712c556f4fbad53fe569665cc04045ec5db0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-409/replays/M02-direct-409-stream0_2026-12-06-18-29-33.SC2Replay": {
+    "bytes": 7757,
+    "sha256": "6e6816bb7421d2ef89a4fb2567c36bf177d5cd5a6e664009299dc60fe26b208b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-409/steps.jsonl": {
+    "bytes": 568566,
+    "sha256": "f29c4759b6d8bd5af598f281378e9539e14ae959a37494d4aa44666a510fd154"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-409/summary.json": {
+    "bytes": 35330,
+    "sha256": "8eda84ad645d9414189ebce66e06020ff4e07c9ebad5ffc856b3f50ac974e00d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-419/episodes.jsonl": {
+    "bytes": 2317,
+    "sha256": "375e1c020b399f5ef1c22562a25c294749e32db4f16d50a777a9f474cc4e0813"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-419/observations.pb.gz": {
+    "bytes": 6224,
+    "sha256": "1347c16ca747624d11263a091adf5571651c7164031a03ec458cc6ab00d2ad55"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-419/replays/M02-direct-419-stream0_2026-12-06-18-29-38.SC2Replay": {
+    "bytes": 7767,
+    "sha256": "4b9ceaf2d082af5d8e61280f219858372248724dda002adbea1cc98bb698300d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-419/steps.jsonl": {
+    "bytes": 568955,
+    "sha256": "dc59c16329f9171acb35700a03e5ca60acd3d90f8e8439b06975a76237cbb9f7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-direct-419/summary.json": {
+    "bytes": 35332,
+    "sha256": "3532a4e57e4581d08693578d8f38c4f36ce4d4e2dfa67e2903e66123dc854a05"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-401/episodes.jsonl": {
+    "bytes": 2313,
+    "sha256": "b442bd02a7c77881568b1e3ed1f025f344fef2c72ebfaf8f54431ed5f664d965"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-401/observations.pb.gz": {
+    "bytes": 5998,
+    "sha256": "e630bf4d1aa3fc8dd2536faea93d2e5ffed5dc652cb4f295af5d15519215b8b6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-401/replays/M02-early_main-401-stream0_2026-12-06-18-29-43.SC2Replay": {
+    "bytes": 7727,
+    "sha256": "0b91065bfae5dfd501abf0bcedfbb17e5e49107fce3daf441bc099718a293440"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-401/steps.jsonl": {
+    "bytes": 543983,
+    "sha256": "0028756f60d27cf8d7957d728b0318986b7294a967ed4df08fb3050f2759dac7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-401/summary.json": {
+    "bytes": 35344,
+    "sha256": "df2c4a6f41cb0d8ec764a80095e86e3d9f23a21c2de743162c901c5a2a914650"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-409/episodes.jsonl": {
+    "bytes": 2312,
+    "sha256": "65e17d89e24f17f55b525936abc511f6ca31fb15f91347d84804e0d052a9c372"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-409/observations.pb.gz": {
+    "bytes": 6273,
+    "sha256": "d04ad3ad65770c805c59ba73759f34f0616d6040e8b68c47b95632e79e0caa85"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-409/replays/M02-early_main-409-stream0_2026-12-06-18-29-48.SC2Replay": {
+    "bytes": 7760,
+    "sha256": "f530708f5fc157aba946fa935efebacd3f349273a3bac6c4dafe4067e1a6864a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-409/steps.jsonl": {
+    "bytes": 568410,
+    "sha256": "401f3815dc01f408d32255f60fc41d5f7e6d4b88bb26c930f7ee775544fe0410"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-409/summary.json": {
+    "bytes": 35342,
+    "sha256": "30f33b3f0f3fcb13b0bc201f006061e8546d47351375226a59b5462f97019164"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-419/episodes.jsonl": {
+    "bytes": 2313,
+    "sha256": "81eee7a225a7a0ef0c37ed357b0ef374d80d274cea542c3e810e5cc488cf6d1e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-419/observations.pb.gz": {
+    "bytes": 6224,
+    "sha256": "d02c176c9b0f17cfa2e44f7544b76ab723327ff7e8d3534a18e1de858019dd33"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-419/replays/M02-early_main-419-stream0_2026-12-06-18-29-52.SC2Replay": {
+    "bytes": 7754,
+    "sha256": "15630d7c0ad2f8edfd01654897b2ebb9f58cc5089d6c2a77d349d2544e75f16a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-419/steps.jsonl": {
+    "bytes": 568799,
+    "sha256": "98efab23cbb2cac4e4f61c79b99e40f0fac6618a4a37fed2b1e08d7148b0b436"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-early_main-419/summary.json": {
+    "bytes": 35344,
+    "sha256": "3515c299afcbc380859ad7943e497d062eee872a97ca3c42644c390f193f1e52"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-401/episodes.jsonl": {
+    "bytes": 2318,
+    "sha256": "3f69892cc2f705effb46161e16cf5b400adc11c5cf68bf1164c7f1a0a815a3cd"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-401/observations.pb.gz": {
+    "bytes": 6251,
+    "sha256": "ef17a8674677b345178802d3ec930b533d1e717fa77ea5a79797f181b59c62b9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-401/replays/M02-false_target-401-stream0_2026-12-06-18-29-57.SC2Replay": {
+    "bytes": 7758,
+    "sha256": "27a2bfa1917dcba18c28981532c3210207589c2f52fa38dfd46ad962375045f1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-401/steps.jsonl": {
+    "bytes": 568301,
+    "sha256": "f2ec47d43c1d06a0d7a167715dabdeb8fe5d295dca3ba2b5a3c76b53a938879d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-401/summary.json": {
+    "bytes": 35358,
+    "sha256": "0cd854e111538c14c14d2029a9440d55d769b7181fe632fae195e68ebac43732"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-409/episodes.jsonl": {
+    "bytes": 2366,
+    "sha256": "6d6b0c93bb9d36a68d2ae70a9afef03ee5ea7bc0c45fb8888f502285adcd42ba"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-409/observations.pb.gz": {
+    "bytes": 49202,
+    "sha256": "6aaf97f3de306b7af8a69fc4562803fb2d1c9f91254b70ea245e5736bc89f1a8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-409/replays/M02-false_target-409-stream0_2026-12-06-18-30-03.SC2Replay": {
+    "bytes": 10202,
+    "sha256": "b60a43284e479b62942d1d51bfdd73c7cd599c2f2084c5b503c9ca4f51af1010"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-409/steps.jsonl": {
+    "bytes": 7627177,
+    "sha256": "355f2f607e984fee38aa7fbbc7929f7e78e1933d76630eb8a080dcd7f307c74a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-409/summary.json": {
+    "bytes": 35475,
+    "sha256": "df78f0eecfad6bd9f3431b6e05d0b5e061d4d68ed744626aa617e290f89fcae4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-419/episodes.jsonl": {
+    "bytes": 2318,
+    "sha256": "436e6ee930ee8871aa61140c7e1b1bbb690994a10660e74cff0b6a834c1265ee"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-419/observations.pb.gz": {
+    "bytes": 6308,
+    "sha256": "c13f45b321a74c193d32b9d672e2ea7fe8f8ce4fafb25737f4abd89bff764a27"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-419/replays/M02-false_target-419-stream0_2026-12-06-18-30-08.SC2Replay": {
+    "bytes": 7751,
+    "sha256": "55977f19f3dd0222b35f1fdde962caae39977712a1966498ef05dae358f7113c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-419/steps.jsonl": {
+    "bytes": 579611,
+    "sha256": "0ed467ac58aff38670a16b8e8139119942f91605daf8c865faa99accbd6e4747"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-false_target-419/summary.json": {
+    "bytes": 35358,
+    "sha256": "fe036c7d69ad8f576efa8f862df64452729982c474e2a4dee479e8ac16113db4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-401/episodes.jsonl": {
+    "bytes": 2415,
+    "sha256": "9bc894cc84ae54eed86b12589b018e48af7a328dd05441336e512e35725cd332"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-401/observations.pb.gz": {
+    "bytes": 15029,
+    "sha256": "c9f2c9c896899fb2a7e566701f10b054a120bb0e93c86eb3a83732871d9e3275"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-401/replays/M02-plan-401-stream0_2026-12-06-18-29-12.SC2Replay": {
+    "bytes": 8681,
+    "sha256": "5441c98a83a77bf0226570aa95177be427038f4aef4b7b0046b348cc0b8a493a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-401/steps.jsonl": {
+    "bytes": 1421955,
+    "sha256": "0d4d01c75c25529e4ce8af1006f8d721732f2a5e0046a89a5b458291ee34a8ca"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-401/summary.json": {
+    "bytes": 35485,
+    "sha256": "fd1befe6d520caeb32fd06881c1054ff41e90219a998a424d278aa52ab014acc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-409/episodes.jsonl": {
+    "bytes": 2416,
+    "sha256": "a7f66155295c67be2384f9e7c5e192387073bb012552a92828fd74c9b30af707"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-409/observations.pb.gz": {
+    "bytes": 15149,
+    "sha256": "d96ee8082b05f4f12b75b6b7d25396f27afc1d8713ab102ee249c6fe74a445a5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-409/replays/M02-plan-409-stream0_2026-12-06-18-29-17.SC2Replay": {
+    "bytes": 8681,
+    "sha256": "f2230ca87ecb384c413e71658751d69a3ac81428f4e2d706dbff7f82d1f5b2fd"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-409/steps.jsonl": {
+    "bytes": 1421966,
+    "sha256": "93b0922fa53c68873e47cd099dd6c31886329f76f92b1eaf2555eb77fa56ab75"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-409/summary.json": {
+    "bytes": 35487,
+    "sha256": "4495980f1e71f54a6d81063b00ce593678e2ff4b606627b72b60f0d4f2a05d4b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-419/episodes.jsonl": {
+    "bytes": 2416,
+    "sha256": "08563b926bf9317bf3f313c9265b178a5bee1b71bff6b651f27c5e01afd228d6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-419/observations.pb.gz": {
+    "bytes": 15149,
+    "sha256": "d472cd43d98c999b07524de1d45389df8df53ad66415e2bc3bc9da014fe12655"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-419/replays/M02-plan-419-stream0_2026-12-06-18-29-23.SC2Replay": {
+    "bytes": 8679,
+    "sha256": "dba519f74c4a096aba55c123d9bf68d46b818ce1040e10b081b9a70466d50af6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-419/steps.jsonl": {
+    "bytes": 1423098,
+    "sha256": "28aab710935a2338f4d857fd8c82205b080d29cddab3c4b7ef7ac070aba35db3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-plan-419/summary.json": {
+    "bytes": 35487,
+    "sha256": "22869a6826722e1ee38e7ebb02b09bab5ee125b6a5ca3810e8051927fc7797e7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-401/episodes.jsonl": {
+    "bytes": 7163,
+    "sha256": "7864bfec240f686fda4c673be51b2c840c693d407eac8c9d04e463954375da27"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-401/observations.pb.gz": {
+    "bytes": 64782,
+    "sha256": "b1da1bdad9a7811c96f0aa3b17c88b2e1c565cbc5cdc58e57d6ff72f959f8bdf"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-401/replays/M02-random-401-stream0_2026-12-06-18-28-56.SC2Replay": {
+    "bytes": 17519,
+    "sha256": "c63e751030d98fd6aaf9448c191ddceb48e29c635dbd4a9bc2389b462e6f8ca1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-401/steps.jsonl": {
+    "bytes": 3753005,
+    "sha256": "e192d3dcaad93aa245938b09031d076e342e74477d627f7b141ffe6ef9d8be0f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-401/summary.json": {
+    "bytes": 45437,
+    "sha256": "51857041b3b7adb88aed27555bdfd46f62d21a11efbc8f63058acffa538925bd"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-409/episodes.jsonl": {
+    "bytes": 7219,
+    "sha256": "4ee1119f13617df79e934b835ba69c683d9729b12efdb2e29e8ecbf775cea410"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-409/observations.pb.gz": {
+    "bytes": 69339,
+    "sha256": "7c7f9aedce52ce2bf87b037a4fd7a7bdaadd08db9f28bf49bf3880ad8de0bbb7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-409/replays/M02-random-409-stream0_2026-12-06-18-29-02.SC2Replay": {
+    "bytes": 18543,
+    "sha256": "8bf660e6e62c534940912e00b6560927e07dc6c7d884e0240e5d651de002b40a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-409/steps.jsonl": {
+    "bytes": 4066538,
+    "sha256": "c4d383b0968a0de1feb19e7296829868ea6c43b604be4ff4b4f5fddf971d2f15"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-409/summary.json": {
+    "bytes": 45509,
+    "sha256": "d6954e150068975830b68d01ba6431ac495b464f95ef51c1b109c4e8a21a0223"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-419/episodes.jsonl": {
+    "bytes": 7162,
+    "sha256": "a69a4d5c1cf417c975f233887ec624a2d622477a64050959be707d9a036135d6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-419/observations.pb.gz": {
+    "bytes": 66149,
+    "sha256": "face4264b9a62736dfc3cc8caf86260bc4664ff687f5966ce6c014b31dba532d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-419/replays/M02-random-419-stream0_2026-12-06-18-29-07.SC2Replay": {
+    "bytes": 18082,
+    "sha256": "dc030b9ede29176b215319d65633d10874476ab91b052426fa9c687e0b6971ef"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-419/steps.jsonl": {
+    "bytes": 3796875,
+    "sha256": "527b6a546f3a420bea15d7da45c6e690b1d2ec5eae96e0a50efa71f59a493fd4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M02-random-419/summary.json": {
+    "bytes": 45435,
+    "sha256": "b465337e47194e5cf0dd912ee3940271acbb81aaf4b1570754f6e3c8dd6b07f1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-401/episodes.jsonl": {
+    "bytes": 2301,
+    "sha256": "f8c350b64e4239c57e04dabf36536a7f92f0b82da9ef28c97a8dd95e88f3bdda"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-401/observations.pb.gz": {
+    "bytes": 4780,
+    "sha256": "5bbd9f439f57e8a4c377ab2c7124670fd8517dfd02d5e71e09444f81170c83b7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-401/replays/M03-direct-401-stream0_2026-12-06-18-30-46.SC2Replay": {
+    "bytes": 7535,
+    "sha256": "68d0e3b267059d9c5f4be1c5ed156563e3cceda8af7560984e03d3faac934e35"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-401/steps.jsonl": {
+    "bytes": 377294,
+    "sha256": "cc89f975ca3ef96e8d43f6ef4d3baa2a73318cd1c63b42d16c3c4d67c37ff08e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-401/summary.json": {
+    "bytes": 35343,
+    "sha256": "11373bd85a3d9e32e1b45d500963ae155153a905eaf2c47377221cf9181808b9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-409/episodes.jsonl": {
+    "bytes": 2301,
+    "sha256": "2e9fcc63d61eb71a27e894f7951a2d01bb085bcb440b9a29aca462d65fc3f424"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-409/observations.pb.gz": {
+    "bytes": 5091,
+    "sha256": "8c0b31852982abb174e2f53d781c47561ed43a3a84990492b6ad5d114256ec40"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-409/replays/M03-direct-409-stream0_2026-12-06-18-30-51.SC2Replay": {
+    "bytes": 7555,
+    "sha256": "3d2694c63d42d24260d6bd91d2583bf7153561ebcea09bfc86124aa25f17436e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-409/steps.jsonl": {
+    "bytes": 392550,
+    "sha256": "dc981e65890c3c71dc7422dd37de183009adb97689711e2660185806b0071f19"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-409/summary.json": {
+    "bytes": 35343,
+    "sha256": "5119a27dd0c12f352e4947521126a9c8e4e7d2e1d4258c452a7e1d7fa90b119f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-419/episodes.jsonl": {
+    "bytes": 2301,
+    "sha256": "3f1adf9ff9315bc13323e83a69855554e9f5f05accec1c6e960eea8425859862"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-419/observations.pb.gz": {
+    "bytes": 5005,
+    "sha256": "2a4371a3ad4011a5757f6e29ba46e0806352fccf341ad054b420040f4ef9622d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-419/replays/M03-direct-419-stream0_2026-12-06-18-30-56.SC2Replay": {
+    "bytes": 7562,
+    "sha256": "f252b36ce69846206a54e1cfa5a0c1073ed6a1108439153cd098a8da22892499"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-419/steps.jsonl": {
+    "bytes": 393663,
+    "sha256": "1777c0a50b8e1e6ddd5b5e2871ee17ca6d6eed5677453a9ae1f0c21bc5e8e56c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-direct-419/summary.json": {
+    "bytes": 35343,
+    "sha256": "407cef8dfd8f92f3bab87570b822fc95c66bf380f3416b4c0626172333de9943"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-401/episodes.jsonl": {
+    "bytes": 2581,
+    "sha256": "190cc9c3539e39e68c3f7a98ccb782ef8ddf47715a57e7b2118f7d543dfed590"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-401/observations.pb.gz": {
+    "bytes": 12033,
+    "sha256": "775928f077e3b47fc4332c2ac0c712128425b02c90647e95f8aca1fe64e88dff"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-401/replays/M03-early_main-401-stream0_2026-12-06-18-31-02.SC2Replay": {
+    "bytes": 8191,
+    "sha256": "4baa03a80d433d808eb1313cb01ef3960802aaa809d55ee4ffeddb3155734a93"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-401/steps.jsonl": {
+    "bytes": 940614,
+    "sha256": "b68028ef0ca8a1aa4a0b9a455edfbb76a7fe8f154502dbdf2c87f83a14da0f6e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-401/summary.json": {
+    "bytes": 35786,
+    "sha256": "4b31417f73eab80c9286d15590c22b89844a68edd76df6b9dd69ee3847d46dd5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-409/episodes.jsonl": {
+    "bytes": 2580,
+    "sha256": "024b642914099e0f671d0d0d7de1dd109770e26a41b9d40a0d08bf0b88c49566"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-409/observations.pb.gz": {
+    "bytes": 13411,
+    "sha256": "f9d122dd5ce3ff9c62a85e46df81b17c264ab0e8ebdcfc3f35b474c2f075d913"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-409/replays/M03-early_main-409-stream0_2026-12-06-18-31-07.SC2Replay": {
+    "bytes": 8250,
+    "sha256": "fd77e25f22bdc232c773bece6b3ab4cbf985e6d9b54d7503b053bc7b7a234dd8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-409/steps.jsonl": {
+    "bytes": 1175999,
+    "sha256": "e624326304c3bdc5dbe4d3356cd6540db5d6e4c5bfb17fdfb40c459e57934c59"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-409/summary.json": {
+    "bytes": 35784,
+    "sha256": "10736f383a581b0be21896363a59bc29cb3fbea431b7b1d56301d76c98943aae"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-419/episodes.jsonl": {
+    "bytes": 2581,
+    "sha256": "35a5a8e4327f67c589c87997ca6c82957d73f1a4308a30b0d820d1a482c8038b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-419/observations.pb.gz": {
+    "bytes": 13326,
+    "sha256": "92df378e005abdfc72287492a596025c1caf4b747c19d08db7056af79fcdc555"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-419/replays/M03-early_main-419-stream0_2026-12-06-18-31-12.SC2Replay": {
+    "bytes": 8268,
+    "sha256": "9661c9e9ef73e74d8a580d9fb23c9a9f437c1843f9436d4216e906e41724c036"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-419/steps.jsonl": {
+    "bytes": 1180274,
+    "sha256": "f50571999b90d41a8e3024309df9589ffd62dc731bfa5ebcd5fece5e90def83d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-early_main-419/summary.json": {
+    "bytes": 35786,
+    "sha256": "e99ae71d21f81f0ff63718ef10b824f15309d66daf941c83f51735cf0f5a5e0d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-401/episodes.jsonl": {
+    "bytes": 2301,
+    "sha256": "cba7a67f45d8f59ea7ce7acf8d6fa0133b063c6ff52b70298816819804fad50c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-401/observations.pb.gz": {
+    "bytes": 4843,
+    "sha256": "7c39444d61ea10c8bb9117acf1746dce0ffc43903f34527c8ce548d678de7e02"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-401/replays/M03-false_target-401-stream0_2026-12-06-18-31-17.SC2Replay": {
+    "bytes": 7610,
+    "sha256": "8acb689fba40c21bac309440e673a10cc866b8f93e01b516118ea91f727ec5c5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-401/steps.jsonl": {
+    "bytes": 430668,
+    "sha256": "c4de78a855bc2b7c4b41aef86c54a2795d9fe9db45ccfcc9ec0f2ee4e114633d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-401/summary.json": {
+    "bytes": 35368,
+    "sha256": "6deb5909b11c6d7ff8724954b53a8874fd176f6a2e5556abd3baa4726ae74cfe"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-409/episodes.jsonl": {
+    "bytes": 2301,
+    "sha256": "405352af72556462684f062f8aeb8d470a9dfa10d238c459f3f0cecbe1228a92"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-409/observations.pb.gz": {
+    "bytes": 4873,
+    "sha256": "32f2852d9e679156d537bebd5da9a99c3168b46fcedf06ebd2a0f83495655fc1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-409/replays/M03-false_target-409-stream0_2026-12-06-18-31-22.SC2Replay": {
+    "bytes": 7608,
+    "sha256": "409ae800ee4d2a9b65d48128426ea7bef095bd47802a566d656bae0ce3ee0cde"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-409/steps.jsonl": {
+    "bytes": 436297,
+    "sha256": "8b468cf17680d57b50bf0d4a025e43b365d58fa28e5494f0ad586eb70c97a5cc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-409/summary.json": {
+    "bytes": 35367,
+    "sha256": "d7c3b7907462f6662e12cfbca8546f043e2743ffa58cc8d79b74d6056913f2e8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-419/episodes.jsonl": {
+    "bytes": 2301,
+    "sha256": "ab0695829c25e4d609d733e299af9f050d6edc932a1a59c69e36a6a64f9968ec"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-419/observations.pb.gz": {
+    "bytes": 5216,
+    "sha256": "2d820eb8626ca8e2dd1a4a632620047cbe8dc897ded3ea1a5076c33a31b552a1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-419/replays/M03-false_target-419-stream0_2026-12-06-18-31-28.SC2Replay": {
+    "bytes": 7641,
+    "sha256": "8605b51b9a36a68148085ea155dd4b934c179133487ba61ba43b0c7561c3a3d2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-419/steps.jsonl": {
+    "bytes": 458654,
+    "sha256": "b4e407b0e56d21d00571d7ce6c58d58e4080f3619c4d6aadcfff1f8cf454d681"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-false_target-419/summary.json": {
+    "bytes": 35367,
+    "sha256": "3cdad01a95510ea318850b2161fd7e4a46a3e2f565a046f3bc7831cacce01d9d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-401/episodes.jsonl": {
+    "bytes": 2501,
+    "sha256": "7fb5a38553d60a68733cf8fa33ae4643daf801bdaa011c694f47677fff6138b2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-401/observations.pb.gz": {
+    "bytes": 11741,
+    "sha256": "e4e7084eba754b2f63191101e9b7a4c97e576c8110959ef5cf5675f31b9fd080"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-401/replays/M03-plan-401-stream0_2026-12-06-18-30-30.SC2Replay": {
+    "bytes": 8358,
+    "sha256": "93601954a121281c599114c90feab07b827b15a681bf9dac9a06feb44409839d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-401/steps.jsonl": {
+    "bytes": 1088973,
+    "sha256": "fc71b0e44b0f15c25fb9c7c3027d9f7d3274ec9ef946f29c0dd39dd284b7035c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-401/summary.json": {
+    "bytes": 35675,
+    "sha256": "b3f916d93b98ccac72fa6d1028220059ce5822b30e33e71210c5640029c6e177"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-409/episodes.jsonl": {
+    "bytes": 2501,
+    "sha256": "b2d8101c9ae73fb336e8798193da70a037d67063d8d7d36fa24d7d5a2535e870"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-409/observations.pb.gz": {
+    "bytes": 11749,
+    "sha256": "7d9cdaf0e7ec508727d6db81437fb785f6891be72bbde28384cc23a25e463b81"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-409/replays/M03-plan-409-stream0_2026-12-06-18-30-36.SC2Replay": {
+    "bytes": 8347,
+    "sha256": "51c811f88d5f289b0067dee66e1ea1ec1dda672966e71f96736013efc2ba4281"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-409/steps.jsonl": {
+    "bytes": 1090612,
+    "sha256": "5fdf9c014ec67c93305aa6d728b89b557cdff931d76d809c03e82e52c01e3575"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-409/summary.json": {
+    "bytes": 35675,
+    "sha256": "43aeea11aadaa62c050119c4daf38802dd0490ca4b853e1de5101c2d83393b47"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-419/episodes.jsonl": {
+    "bytes": 2500,
+    "sha256": "ad81b40bedd46d743267177bbe07c08e68915c52d4b7760251071364b628cfd0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-419/observations.pb.gz": {
+    "bytes": 11678,
+    "sha256": "b8dfb55bfab33b69ded24027233ace2d42a84f613233fd66206a34a9642cc513"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-419/replays/M03-plan-419-stream0_2026-12-06-18-30-41.SC2Replay": {
+    "bytes": 8339,
+    "sha256": "ceb78096a2396a89c9711ccd6b685285ebf986bf2b253cf8d9051fb89ef5eaab"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-419/steps.jsonl": {
+    "bytes": 1089628,
+    "sha256": "45b0f21f257c034ee75e3f2d499c3a7fb02e84340c3dd9f400a9b801539ddc74"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-plan-419/summary.json": {
+    "bytes": 35673,
+    "sha256": "8ece7886aa32c821faf8b584073345343c1b0207589e34b5d84de06691c25460"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-401/episodes.jsonl": {
+    "bytes": 7515,
+    "sha256": "c93abcd348e74333b7f0121ea3bd0da86524bec4072617d5c2e1ff216d60c2dd"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-401/observations.pb.gz": {
+    "bytes": 32436,
+    "sha256": "0fb1734ce41f7898c67f005a16d0b808f2282f8698ece2e3beb67db35e2e01d9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-401/replays/M03-random-401-stream0_2026-12-06-18-30-14.SC2Replay": {
+    "bytes": 12688,
+    "sha256": "c1d5b892f7bb17e6111e59061fe26ff395ee3767e8fbe50af17f8101b6686d3a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-401/steps.jsonl": {
+    "bytes": 1807305,
+    "sha256": "aad56d5f02c2e5e7e8253826c650276cb1c49c219d449488247de184554efcc9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-401/summary.json": {
+    "bytes": 45998,
+    "sha256": "72d42cbbb2384678840a3ac06a9c29e108d7217460f7f4a6cbdcbf9d9e0ee326"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-409/episodes.jsonl": {
+    "bytes": 7306,
+    "sha256": "253101d75a358a1783bbec8c782d0398b64d4ff35f0a860c6d47c7160126c41d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-409/observations.pb.gz": {
+    "bytes": 33739,
+    "sha256": "b4804389b36568ee39a802756beb6022608cee4d1befd2083af3107ffdeedabc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-409/replays/M03-random-409-stream0_2026-12-06-18-30-19.SC2Replay": {
+    "bytes": 12757,
+    "sha256": "65f3f214003a80e7d41435b9437840bd9c7c219702718b99fa15363a2d00e1e7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-409/steps.jsonl": {
+    "bytes": 1917268,
+    "sha256": "0487250fa4f82e2327b9344d15fa6892ecb74c2950e6574503dcc3f75467dd30"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-409/summary.json": {
+    "bytes": 45733,
+    "sha256": "3b7e778dd152dc28960dee05b38af6c37b55d5d59fe6e008d01a0686808275c5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-419/episodes.jsonl": {
+    "bytes": 7764,
+    "sha256": "567700d68d2dbeb2a7a2e0c6f220fb1a40b5e933c809de1da823028f81427434"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-419/observations.pb.gz": {
+    "bytes": 119410,
+    "sha256": "4aead97f10be772c6aaca7b4734b4cec6f56556780ab12572b28c52e0c27f06d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-419/replays/M03-random-419-stream0_2026-12-06-18-30-25.SC2Replay": {
+    "bytes": 22602,
+    "sha256": "6bb3c99648cd0d4d2842121f60b8ca6c1f9bf10d3e96b81cb70ec44029dd61be"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-419/steps.jsonl": {
+    "bytes": 8884543,
+    "sha256": "6fc959dfb517293d5d6fa9c127f24c1ad4f98e4cf0904298ed00fbe9d12756bb"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-random-419/summary.json": {
+    "bytes": 46383,
+    "sha256": "b67d53211fb1762cd2f9abd24508891b913cc09b6a11bb97f4732c65a91ddcd7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-401/episodes.jsonl": {
+    "bytes": 2548,
+    "sha256": "23c86f5a37b1c8a0a092f21f849a59818b1df63749ab7a6daf93822baa51ed46"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-401/observations.pb.gz": {
+    "bytes": 10301,
+    "sha256": "c526c08bd1b443d59e793916111a3021a5475fc46e20cb69aef8fc6e156a00ac"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-401/replays/M03-single_signal_assault-401-stream0_2026-12-06-18-31-33.SC2Replay": {
+    "bytes": 8338,
+    "sha256": "af9b240f59eec7b00f0aa60b40a45d3f62ef3cebea867af5b3ea59ee46b51d96"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-401/steps.jsonl": {
+    "bytes": 1104339,
+    "sha256": "1a6073cb938860cb4b7aaf293fdcc569fe4660409b60629b020ab657932e2a9c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-401/summary.json": {
+    "bytes": 35735,
+    "sha256": "63d1ac98db7db5866071ed4a9dfbda1fc2b95eaab996ca637ec02f09c694f7e7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-409/episodes.jsonl": {
+    "bytes": 2548,
+    "sha256": "283dad2478f39a6bfec85674a0bf4128e10772210d0c217122b2179c6dc921c3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-409/observations.pb.gz": {
+    "bytes": 10440,
+    "sha256": "97275b2e9365ba42f363575933e7fa7f9a43dfbfe57a2ea9bf4708eac204f854"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-409/replays/M03-single_signal_assault-409-stream0_2026-12-06-18-31-38.SC2Replay": {
+    "bytes": 8352,
+    "sha256": "09c1fd4f28e8b112fed324891aa9559c797999beeaf5d8ef7f81bc7ccc99b03f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-409/steps.jsonl": {
+    "bytes": 1103953,
+    "sha256": "de6ceeef53fb13ed2b6a879c7ec416faacba243145ae998894aab344103ffe5e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-409/summary.json": {
+    "bytes": 35733,
+    "sha256": "e8e40268c75198304bfcbf79d9e3afecd5b987c3450a7e5dbe60f0b919965b96"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-419/episodes.jsonl": {
+    "bytes": 2548,
+    "sha256": "c8dfb430b52b708f278582d50637c20615186b359aa8229c8290cf60edda1a3d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-419/observations.pb.gz": {
+    "bytes": 10041,
+    "sha256": "24b41b8dd3977e172340f8050b2e9bca5aad0087eb9bf6d2402a21905cfdfb2b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-419/replays/M03-single_signal_assault-419-stream0_2026-12-06-18-31-43.SC2Replay": {
+    "bytes": 8312,
+    "sha256": "98675b335259434f6e29319b1acc8d988c5b7fc292dbda11a252a1b5c2545dec"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-419/steps.jsonl": {
+    "bytes": 1087328,
+    "sha256": "23773b3abb03a038f8d63410ab2788f0d467423b527419c73f88312c6ef8b110"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M03-single_signal_assault-419/summary.json": {
+    "bytes": 35734,
+    "sha256": "f803c5a43b1c187a4a8329de2dca42b389005117117db706a80fd75ec1917030"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-401/episodes.jsonl": {
+    "bytes": 2349,
+    "sha256": "a19a6b9bb5cf3ffad0926c7261698267337e7e8461401c089c95e458fa863115"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-401/observations.pb.gz": {
+    "bytes": 4801,
+    "sha256": "c188c6639324f87999703d5b0b0c53ee7f36c55b8af40d63b31a5ace94f39fc7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-401/replays/M04-direct-401-stream0_2026-12-06-18-32-25.SC2Replay": {
+    "bytes": 7546,
+    "sha256": "e92c6b72223ad0d8242ff75a8517b8cabff303cdc9c3d8529678fcfbb7eabd4f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-401/steps.jsonl": {
+    "bytes": 375436,
+    "sha256": "03edcdbdcf384bc689a18f7c3410669ebbe0ccd49079d42ba0215a900fb2b9b4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-401/summary.json": {
+    "bytes": 35502,
+    "sha256": "222bbcf29d2a79ccb436695c660d49d8c2101045292a71e70710630f7c599c5a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-409/episodes.jsonl": {
+    "bytes": 2348,
+    "sha256": "ac2ea7ee43cbebe8bab200642b961b8b8ed94aff5048e80a6cee4c1477b2bda8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-409/observations.pb.gz": {
+    "bytes": 4868,
+    "sha256": "6d4cb2df7765acec33387a6efc788b239055c9db98528d124f9788beafeb957a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-409/replays/M04-direct-409-stream0_2026-12-06-18-32-30.SC2Replay": {
+    "bytes": 7576,
+    "sha256": "058ce8d1f689608a8dba73ef6f42cac405d61c49d3105447ed7c201a2e1f81d5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-409/steps.jsonl": {
+    "bytes": 375580,
+    "sha256": "b1ddf794b5af555c572b92fbd068c5975efb9a834d6117771bd23e798b0c1f94"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-409/summary.json": {
+    "bytes": 35499,
+    "sha256": "3b177dca7e94ae1db359f4bd4b3e63e3e73f2a30ff0c578e8fc3246030dc31bc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-419/episodes.jsonl": {
+    "bytes": 2350,
+    "sha256": "173c921ab4449ac6cc78d255a6e25387204e1e2b7a312d789786f8f2596778d3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-419/observations.pb.gz": {
+    "bytes": 4695,
+    "sha256": "6cf0fe94062d755fb8ec3ca79fc922318479606609cc0bfb0b47035c82fccd9e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-419/replays/M04-direct-419-stream0_2026-12-06-18-32-35.SC2Replay": {
+    "bytes": 7506,
+    "sha256": "9bcb033419c25c87471d586f8bb01848bb6cd4642dcf93b8423b5a52516f57c4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-419/steps.jsonl": {
+    "bytes": 345252,
+    "sha256": "c8e823531ad9c08cb32c8449342ac63486ca90e5d1ab14840760281110c0a0db"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-direct-419/summary.json": {
+    "bytes": 35503,
+    "sha256": "0cc374d17b5888518db01b343ba3cc84206ea615028a0dcbb44fb20cf0308191"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-401/episodes.jsonl": {
+    "bytes": 2601,
+    "sha256": "cf0e9d61dcc6fe0cf237d0f5d6ae9212c1bc44877e704382961177345b0fe6af"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-401/observations.pb.gz": {
+    "bytes": 11371,
+    "sha256": "4aff8aabf236171b83893f00c406c0ead3b2582fc4f5507d5aa625566ee2ea36"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-401/replays/M04-early_main-401-stream0_2026-12-06-18-32-41.SC2Replay": {
+    "bytes": 7935,
+    "sha256": "1daf863761066aa07046461f49147c8c73fb0702b6ea15fc1168aba218294f55"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-401/steps.jsonl": {
+    "bytes": 714465,
+    "sha256": "b008a06b6db6e2890af794dba5c7e6b8097459a899e0e246a16a35eb7a04f65f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-401/summary.json": {
+    "bytes": 35805,
+    "sha256": "d7a254f7ae6776f5a9bd7e71029cc44a060552fac48ca70d8297167e31041efe"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-409/episodes.jsonl": {
+    "bytes": 2601,
+    "sha256": "9cc08c14277920917e94adf95fc8159d91c9a04d8bfe7ea7248066924a4e0ad0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-409/observations.pb.gz": {
+    "bytes": 11596,
+    "sha256": "8597ff60516d3903f6dd22ef6c13b08a399f65440522488c972230e1793ec6da"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-409/replays/M04-early_main-409-stream0_2026-12-06-18-32-46.SC2Replay": {
+    "bytes": 7921,
+    "sha256": "41c664f222ab88ec7570c837f10257f9023ab7621240dce69b9cfee5dc1c3544"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-409/steps.jsonl": {
+    "bytes": 713273,
+    "sha256": "ea8b39bbc28ac096c876f3201d9cadfb27df1c467849ee894877ed9dd8277bb8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-409/summary.json": {
+    "bytes": 35805,
+    "sha256": "77d7e4b31fd4af842717d51bb5111328f3c691c34f2a2b11d7c98db5dd6e9688"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-419/episodes.jsonl": {
+    "bytes": 2661,
+    "sha256": "67877f46d34ac838d69a22f8d847b21ac37bd11f697991794280d573b774b691"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-419/observations.pb.gz": {
+    "bytes": 11477,
+    "sha256": "7e938edcf8075623cb258ac04e1c363c34a6d44e0ce3dadf58e91365e0f948e7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-419/replays/M04-early_main-419-stream0_2026-12-06-18-32-51.SC2Replay": {
+    "bytes": 7948,
+    "sha256": "26ae697042aa5f39b0f24e3972c0024b8b7c7e1924621004898cbd4686aca60a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-419/steps.jsonl": {
+    "bytes": 713658,
+    "sha256": "7b494a5643c007c424587daaa9a32a7df3ba618e83b7652fb3f1c93962a6905d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-early_main-419/summary.json": {
+    "bytes": 35882,
+    "sha256": "02d471484d99af75df80d671a99be2d9ee860c937a16dfc898e391e9153c7570"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-401/episodes.jsonl": {
+    "bytes": 2391,
+    "sha256": "b5e2a500634a316bd590d11a83b151594631c86e0cfe7ca4e31523ddf38e0e28"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-401/observations.pb.gz": {
+    "bytes": 58396,
+    "sha256": "27c99d14c3e2701035fbaab5ea3e12f1cf8f735d4f1fc12d94694d3fd969bbc2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-401/replays/M04-false_target-401-stream0_2026-12-06-18-32-58.SC2Replay": {
+    "bytes": 11789,
+    "sha256": "faa70e8989ab1a32e483453928ede17db5a97de2e21d640f19132e373f439ed0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-401/steps.jsonl": {
+    "bytes": 8508240,
+    "sha256": "619113a9a17ccc00fb9ff387a3271108db45e232f56b656fab14f815ee102d9d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-401/summary.json": {
+    "bytes": 35602,
+    "sha256": "74e324befecf08cc8f3016190d14ca01d05de920f8cb2c758f64820a6da3ccc6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-409/episodes.jsonl": {
+    "bytes": 2390,
+    "sha256": "ae16e6b24bec15f65bad6bb114c2aef3301b3ed20f260fa0d03839212ce187f3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-409/observations.pb.gz": {
+    "bytes": 58646,
+    "sha256": "90010d8219b9a32b1100ce6e3b66a2bac64df94f773100dc3be7bddfeddcb56f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-409/replays/M04-false_target-409-stream0_2026-12-06-18-33-04.SC2Replay": {
+    "bytes": 11757,
+    "sha256": "da3d3ed40e5ab20137f957f883aa601e17b33931aacdba2b4200f50e87cb48b9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-409/steps.jsonl": {
+    "bytes": 8497627,
+    "sha256": "342a3aaf9315ee7f4a844c8f20980162d29be73957f2c68a965ff419764d423d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-409/summary.json": {
+    "bytes": 35600,
+    "sha256": "5619c3bc07dfb0c041852a65554bc55276ca4f34e7f3b2881efb7eea91b2342b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-419/episodes.jsonl": {
+    "bytes": 2391,
+    "sha256": "b6afe12ad25831d68ddf97e250c2d0c0305d27eb94401cc97bb9f0a5c23a0575"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-419/observations.pb.gz": {
+    "bytes": 58478,
+    "sha256": "2419a348914df14cde151002e9e9aec450b35e2f182eb9bc1a4e5bbf8c41a3d8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-419/replays/M04-false_target-419-stream0_2026-12-06-18-33-10.SC2Replay": {
+    "bytes": 11704,
+    "sha256": "bf864239a1499d1aec6bad5f309cc1fb9f1835bb8a4c15359d337b8506b729be"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-419/steps.jsonl": {
+    "bytes": 8500397,
+    "sha256": "3504ae1c03b6c310836148ef97d4704bdf03453b1a1671e5f9e41d41cc3eae78"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-419/summary.json": {
+    "bytes": 35602,
+    "sha256": "7074138433469299f2225afd2eb39f1db9cf78b16452ecbbabf9741a3647e878"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-401/episodes.jsonl": {
+    "bytes": 2618,
+    "sha256": "d53e770b7553dff2ef91ecc4871cb7a6462c3ed157362c7ff67de97c4964b5b7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-401/observations.pb.gz": {
+    "bytes": 13059,
+    "sha256": "c2d0bcffd496d7066f308a0fa62158c20c0cefc5eff512cf94dade5aedf3ca94"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-401/replays/M04-physical_clear_control-401-stream0_2026-12-06-18-33-16.SC2Replay": {
+    "bytes": 8209,
+    "sha256": "87285c03849392ca437e3bc9bb3af62567c64a2c91f0b788e6480231fffa9767"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-401/steps.jsonl": {
+    "bytes": 941888,
+    "sha256": "a6a42a78793d996526170f64884c9750ed73f2a9c4097ee4c4bef1b3423ff6e3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-401/summary.json": {
+    "bytes": 35870,
+    "sha256": "9c0e5a4a3b194e1865edbe1f86682e1d8792444db5a82372cf55e6021617bb05"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-409/episodes.jsonl": {
+    "bytes": 2618,
+    "sha256": "13bc448365b89cf4be5a42ed574ca0f4394acf2d3dd952287802c8d8f40e1d0e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-409/observations.pb.gz": {
+    "bytes": 13028,
+    "sha256": "2a702e900e69b57063122b4a9cbf0f2f4632a3bc9cccd8d7d5126c38e6fd8b28"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-409/replays/M04-physical_clear_control-409-stream0_2026-12-06-18-33-21.SC2Replay": {
+    "bytes": 8229,
+    "sha256": "aa67aed4728d8861b37e065f4c95316ff0dbd20f997a864e190ae435a819c817"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-409/steps.jsonl": {
+    "bytes": 944960,
+    "sha256": "bf5a85f043e124d455914ec4f7251678152be630428eee8a2c2a1a8bd0513942"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-409/summary.json": {
+    "bytes": 35870,
+    "sha256": "0dacb2cfce8c9d9cda9c7391573d903a89b12c9d1fec75df3a593b96684e6a74"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-419/episodes.jsonl": {
+    "bytes": 2678,
+    "sha256": "a8c0ed1d3577e40f0e597542e2efee369c32e72392f455f518069e812af6d88b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-419/observations.pb.gz": {
+    "bytes": 13140,
+    "sha256": "318b0dd06012740f1c240a783df481165c05c744093c36d527a9ee4710a3d99e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-419/replays/M04-physical_clear_control-419-stream0_2026-12-06-18-33-26.SC2Replay": {
+    "bytes": 8204,
+    "sha256": "1c8c5de5d96e8f84428d27fc2c9dc754bc4e265a03d2be73154e671825e67092"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-419/steps.jsonl": {
+    "bytes": 944050,
+    "sha256": "cfbb93966707518eae34a15ba6d72dd301435af8a057f5baff1a440f27f75ab4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-physical_clear_control-419/summary.json": {
+    "bytes": 35946,
+    "sha256": "2d2e1c6e269400397318bbb992211dea5e85294c0d91d5485f738268da3fed16"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-401/episodes.jsonl": {
+    "bytes": 2541,
+    "sha256": "5b55a725701bc0f5801b6e8c3a003fd2a007a9bfb200bc82205d9a0f98b0964c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-401/observations.pb.gz": {
+    "bytes": 13059,
+    "sha256": "7418b216a19de7a5d0d587cfbef118be0030beee0e160cd606fcc7e7e3bdde1f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-401/replays/M04-plan-401-stream0_2026-12-06-18-32-09.SC2Replay": {
+    "bytes": 8237,
+    "sha256": "cb333af3ecd2b4d70526cc8fdfa9c9a473d08092530e3a969064546f42a7cce2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-401/steps.jsonl": {
+    "bytes": 938133,
+    "sha256": "d4677031fc9c9d08416644581aef09250858b3377fe9b5bf31e57449042e2893"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-401/summary.json": {
+    "bytes": 35721,
+    "sha256": "714dcd69cbdd184223c095a64d1db96419b97a24d302c4f8e5e03eb283bfda56"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-409/episodes.jsonl": {
+    "bytes": 2541,
+    "sha256": "cc3e1904ab99b83b87205fe8d1ec45384e9f4d680a458640a5381020436e173b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-409/observations.pb.gz": {
+    "bytes": 13028,
+    "sha256": "229fcddce062070a9b475c0a7c0cafd5f0f929ddaf56f02765dd118d635a247d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-409/replays/M04-plan-409-stream0_2026-12-06-18-32-14.SC2Replay": {
+    "bytes": 8234,
+    "sha256": "ce722bd196a19d5d9a544994a15c9c012b06d8d03d929a81911a753df7ee8629"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-409/steps.jsonl": {
+    "bytes": 941205,
+    "sha256": "e4c2836fd3da253c11fd9161d4cb79b8439d2cc1a58ff288136ef6ccdcdc9ed4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-409/summary.json": {
+    "bytes": 35721,
+    "sha256": "c1f266c57a391976d47c670c5b7768989921b45132b85bc74e4c59e0d988d1e1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-419/episodes.jsonl": {
+    "bytes": 2601,
+    "sha256": "3af67ea60bd95d11db20744de9602463251859d23bffea7620f9ea5894497e60"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-419/observations.pb.gz": {
+    "bytes": 13140,
+    "sha256": "8e979c1f2424e096c98c9357b9a4ac18c8656b646774716f92f7827da71afcc6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-419/replays/M04-plan-419-stream0_2026-12-06-18-32-19.SC2Replay": {
+    "bytes": 8175,
+    "sha256": "ede4c9d03ba636bdd6ee6c5aa78101a60a65dda302d53383a33bd33d266f5465"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-419/steps.jsonl": {
+    "bytes": 940295,
+    "sha256": "4766d19efea42eba26dcf160a8cb9930ccdac18a18513a762fec775d84a8e4cc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-plan-419/summary.json": {
+    "bytes": 35797,
+    "sha256": "e7fdedd7024ff406b6ad63256eab9af2939c643e38a69d70d9770815a327c491"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-401/episodes.jsonl": {
+    "bytes": 8983,
+    "sha256": "767cb0a6a493f952b986d47ac3bf70ad3acbee6d053070fdf99502e6564ee4f8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-401/observations.pb.gz": {
+    "bytes": 161130,
+    "sha256": "bfdb674ce880baa7b195e34d1f0a4028f2efa7db04bbe51b7e4c42f3d5da4111"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-401/replays/M04-random-401-stream0_2026-12-06-18-31-50.SC2Replay": {
+    "bytes": 27113,
+    "sha256": "358dd6e182b26511b382546a29d760a9eb55f5f1d49c72d40c97ec905db84854"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-401/steps.jsonl": {
+    "bytes": 9790055,
+    "sha256": "c18ac900039058051338bcb709add966f5e927abe8017e66ab2fd177d7b8539b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-401/summary.json": {
+    "bytes": 47766,
+    "sha256": "ed6abdc4d5ea04c05e8339e6fd09812e7c617e5fa73befa81898ea1630adfe7d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-409/episodes.jsonl": {
+    "bytes": 8896,
+    "sha256": "5569ba8c9b27dca6c0093ee30ef8baa8577f302b6fe43bca35c343d858ea969e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-409/observations.pb.gz": {
+    "bytes": 155161,
+    "sha256": "efaef2059cf318a7b1ed6c05f9d06fd5620a09ea24fed00010d77c13518f08fd"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-409/replays/M04-random-409-stream0_2026-12-06-18-31-56.SC2Replay": {
+    "bytes": 27497,
+    "sha256": "4bb73f95b7c09cd28287c71ec342b8289265ae26dc69b311b3f63e4b5695cd28"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-409/steps.jsonl": {
+    "bytes": 8890674,
+    "sha256": "8761c923cfefb1f24c5085c05530301edaa8d7f38128d179700e0f27b23684e6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-409/summary.json": {
+    "bytes": 47654,
+    "sha256": "17efd7a54ee3cb0ee10c64248b2f9b566e1272df08b695eeb5646badb830ffd6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-419/episodes.jsonl": {
+    "bytes": 9022,
+    "sha256": "d83718d63c404196310a61f4bdc88980b8e147b7e37b73c7cdbd25c9a0df7dd0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-419/observations.pb.gz": {
+    "bytes": 160323,
+    "sha256": "1e93c88ce399bf220d7eb883896456036bb18c14376ae2c4f52442c46faeca7a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-419/replays/M04-random-419-stream0_2026-12-06-18-32-03.SC2Replay": {
+    "bytes": 27906,
+    "sha256": "e632c93cdc52ef5667b2357c338889570541f0d4c041eccf6dba0fdeb3e065c3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-419/steps.jsonl": {
+    "bytes": 9399319,
+    "sha256": "5036f0308e3e1e3d2d3c34070fad3cee65c391d00a5428c509d4dc9396cb88b8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-random-419/summary.json": {
+    "bytes": 47813,
+    "sha256": "2e4bd1b5f8d7ac3d6a2bd0ab9293a17858c53fae0a7a9d5b2cac2f66a10e85cc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-401/episodes.jsonl": {
+    "bytes": 2587,
+    "sha256": "70ed47a8a85b6d83b23b5087667695d53e32961285e9afa274e7a7ba960c04bc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-401/observations.pb.gz": {
+    "bytes": 12438,
+    "sha256": "371a267cb8cfdd4754dcdbcfb443891f9e89d1faf8258c3cd3ce0b41e90b97c5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-401/replays/M04-single_feint-401-stream0_2026-12-06-18-33-32.SC2Replay": {
+    "bytes": 8200,
+    "sha256": "30b8ce45ffb84ed6e910b1ad1b42348a46e0e834eb7dd24a9583356900ebe647"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-401/steps.jsonl": {
+    "bytes": 925541,
+    "sha256": "d6c9412df934178d00c8680a68f853fd4d76947eb23a4819ff30c1323dc37e43"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-401/summary.json": {
+    "bytes": 35791,
+    "sha256": "620e191ba15dae22241402a4b62f235ef32ff8142813b34ee487d17d14a96cd7"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-409/episodes.jsonl": {
+    "bytes": 2587,
+    "sha256": "f2f8ea0c2f5e7d5edba995883dd489bc1c090443079f577f23a1deb2b95dadac"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-409/observations.pb.gz": {
+    "bytes": 12681,
+    "sha256": "62ef78c81576e9ab21194178b50bb2b9355737a283b0886e70be977a5e17bf7f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-409/replays/M04-single_feint-409-stream0_2026-12-06-18-33-37.SC2Replay": {
+    "bytes": 8235,
+    "sha256": "5d0976e4598aee879e5a40f76a9b70c7069def439f242ba11261b0927f80efe4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-409/steps.jsonl": {
+    "bytes": 939239,
+    "sha256": "58b07602b77b8d419e076b5de2e80da210b40f7a1677574d2c0d2c907417850a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-409/summary.json": {
+    "bytes": 35791,
+    "sha256": "88417a3883d020bb70b67f66d1a24a3c6f64213905f8a819fa14c9036874c11a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-419/episodes.jsonl": {
+    "bytes": 2587,
+    "sha256": "e10272284e5a7731a22e62d967de8eb84db55c517d4e39141a93da01a5757581"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-419/observations.pb.gz": {
+    "bytes": 12537,
+    "sha256": "a08d1547f10f40a2172618aa1e2d8b2991ad1d411de46900934b3898051557ca"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-419/replays/M04-single_feint-419-stream0_2026-12-06-18-33-43.SC2Replay": {
+    "bytes": 8210,
+    "sha256": "37b570c33e12108b92bcdbd444f539f149ace12b8cb2ee61465f337e1e69603c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-419/steps.jsonl": {
+    "bytes": 938764,
+    "sha256": "b839fd75dd27f193778175a8d0b20fe6d0a07fe2d1fa6fd61b8cfad276f7ad97"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-single_feint-419/summary.json": {
+    "bytes": 35791,
+    "sha256": "8ca01d03fb258a46a58d33fcbd16b97af6d7031934ccb33837e55d5cc7ac54fc"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/protocol.json": {
+    "bytes": 11590,
+    "sha256": "fb7e9e6e195344f7dcf865822bfcfa15db5020dcd085c42aea83daaa4c3929e6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/03c40db0ae3ce6fdfe9d8359fe263ab2188429d9b2a4b69518e302019725b212.py": {
+    "bytes": 846,
+    "sha256": "03c40db0ae3ce6fdfe9d8359fe263ab2188429d9b2a4b69518e302019725b212"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33.py": {
+    "bytes": 52958,
+    "sha256": "07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0ae348e6a45972c488a62c7e5c18e41b556e80cfd042f66e6d99025dd1bf6fb8.py": {
+    "bytes": 1159,
+    "sha256": "0ae348e6a45972c488a62c7e5c18e41b556e80cfd042f66e6d99025dd1bf6fb8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0b40ae73593f3b2d9cde91cb7c1d307fd025468bdce7f8eef2eb6b6606358897.py": {
+    "bytes": 5438,
+    "sha256": "0b40ae73593f3b2d9cde91cb7c1d307fd025468bdce7f8eef2eb6b6606358897"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0d4986c5d081d00c21eebcffa278be3971afa1cbfeba81b4e857df368a3308c8.py": {
+    "bytes": 21285,
+    "sha256": "0d4986c5d081d00c21eebcffa278be3971afa1cbfeba81b4e857df368a3308c8"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca.py": {
+    "bytes": 9589,
+    "sha256": "0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/119bc92e9a0b97cc84d079c0a46d2384a08c37a630fa21cf87de1f7a62f329ea.py": {
+    "bytes": 3621,
+    "sha256": "119bc92e9a0b97cc84d079c0a46d2384a08c37a630fa21cf87de1f7a62f329ea"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/16986e4ab6549afab195ffdf4a57a71635ae4a31f5441940c97062bbb49eae7c.py": {
+    "bytes": 168,
+    "sha256": "16986e4ab6549afab195ffdf4a57a71635ae4a31f5441940c97062bbb49eae7c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/1d7d7fdb8ddb19cb492ec24d5a2786f970d1fadd6ac0ae51af788fc2fab6f960.py": {
+    "bytes": 9577,
+    "sha256": "1d7d7fdb8ddb19cb492ec24d5a2786f970d1fadd6ac0ae51af788fc2fab6f960"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/271d784f3c032a58ddb1aa8e964f691a216619f01fcccc1c4309c038fd31be1a.py": {
+    "bytes": 79,
+    "sha256": "271d784f3c032a58ddb1aa8e964f691a216619f01fcccc1c4309c038fd31be1a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/2dc98d3a3436c510cc32667d6b5e86dd2e267f9cc23e19acccacd0f6c64dd548.py": {
+    "bytes": 5706,
+    "sha256": "2dc98d3a3436c510cc32667d6b5e86dd2e267f9cc23e19acccacd0f6c64dd548"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/2e51b51a9a6f904add75d764adb22dbeb282ed99abce421cbbd2a154a61a5116.py": {
+    "bytes": 365,
+    "sha256": "2e51b51a9a6f904add75d764adb22dbeb282ed99abce421cbbd2a154a61a5116"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/329e40ad3c02899b9daf4fc85ef020780f2e0d721d595c948ceed8954d73e0b3.py": {
+    "bytes": 203272,
+    "sha256": "329e40ad3c02899b9daf4fc85ef020780f2e0d721d595c948ceed8954d73e0b3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/3f4c686fb85ec86a60cd7468fceed577025296e5caa44b5f57c20b98753de9f0.py": {
+    "bytes": 3751,
+    "sha256": "3f4c686fb85ec86a60cd7468fceed577025296e5caa44b5f57c20b98753de9f0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/44c4f662e8cfe055abed15d3b1baa84d173a8f85aaab69895b1cb32642bec7e1.py": {
+    "bytes": 21524,
+    "sha256": "44c4f662e8cfe055abed15d3b1baa84d173a8f85aaab69895b1cb32642bec7e1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/4bca9fde65083650f86e7f3d486f15739d103d8acd035ae11ed6f47e12795607.py": {
+    "bytes": 9370,
+    "sha256": "4bca9fde65083650f86e7f3d486f15739d103d8acd035ae11ed6f47e12795607"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/4f3cff47d08d328a848a7cc974f7607a2f4e31c457b66d3f895cc1caa236550c.py": {
+    "bytes": 8751,
+    "sha256": "4f3cff47d08d328a848a7cc974f7607a2f4e31c457b66d3f895cc1caa236550c"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/57370b053daf1f99b70a89598a3f79367712c99c26286dae8883fbde2dba66db.py": {
+    "bytes": 884,
+    "sha256": "57370b053daf1f99b70a89598a3f79367712c99c26286dae8883fbde2dba66db"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9.py": {
+    "bytes": 7514,
+    "sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/62c38c01ad207adb1435d1680a9443fbf0d989e50787193c6a28c73d5dcf08a3.py": {
+    "bytes": 13501,
+    "sha256": "62c38c01ad207adb1435d1680a9443fbf0d989e50787193c6a28c73d5dcf08a3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2.py": {
+    "bytes": 13257,
+    "sha256": "6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/65bca86b4761e02acee7c19a892ccc505684e6d0fb758476ab47c474fbc0680a.py": {
+    "bytes": 4123,
+    "sha256": "65bca86b4761e02acee7c19a892ccc505684e6d0fb758476ab47c474fbc0680a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/71558feb681db94a9b75ecfb8b03478b7bdabb1960db3d39b840ddc12dc8fd02.py": {
+    "bytes": 1190,
+    "sha256": "71558feb681db94a9b75ecfb8b03478b7bdabb1960db3d39b840ddc12dc8fd02"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf.py": {
+    "bytes": 1490,
+    "sha256": "740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/7ce9c1447a705707d24ac36ee7b1850edb89e84d7d9c1fdc244fb76ad5625f1f.py": {
+    "bytes": 17489,
+    "sha256": "7ce9c1447a705707d24ac36ee7b1850edb89e84d7d9c1fdc244fb76ad5625f1f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/827b67d8b15b0fedfabed98fd09f5dbe3ae85432deed81ff3e711de38dfeeb55.py": {
+    "bytes": 16218,
+    "sha256": "827b67d8b15b0fedfabed98fd09f5dbe3ae85432deed81ff3e711de38dfeeb55"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/8443922c59759208878373e46abed49a76d3ad5c9ccea2f697389bccc4c57335.py": {
+    "bytes": 20534,
+    "sha256": "8443922c59759208878373e46abed49a76d3ad5c9ccea2f697389bccc4c57335"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/86a15fec294d2347e143b32ec700f37de2a7d33dae215bae1d758f4e0f06c5ec.py": {
+    "bytes": 10490,
+    "sha256": "86a15fec294d2347e143b32ec700f37de2a7d33dae215bae1d758f4e0f06c5ec"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/88cdafc7189bb1da62983b5595113ed121865d37d18776c9faf867aa4380bf88.py": {
+    "bytes": 5973,
+    "sha256": "88cdafc7189bb1da62983b5595113ed121865d37d18776c9faf867aa4380bf88"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/8cbd5deacb12112e0313dba29bcdad4751616850bef439aabad3c08d1e58a57d.py": {
+    "bytes": 15398,
+    "sha256": "8cbd5deacb12112e0313dba29bcdad4751616850bef439aabad3c08d1e58a57d"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/960c22dc9f3c243638a64aae9aadbd70119c6bec1fa3d94b40a490a4d4411b49.py": {
+    "bytes": 855,
+    "sha256": "960c22dc9f3c243638a64aae9aadbd70119c6bec1fa3d94b40a490a4d4411b49"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e.py": {
+    "bytes": 11594,
+    "sha256": "979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/985589bc0237477494c5e6c40615389c07f5726940aebea36f2b47fd7091dba5.py": {
+    "bytes": 5972,
+    "sha256": "985589bc0237477494c5e6c40615389c07f5726940aebea36f2b47fd7091dba5"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/999fe94f0449357a5483493e20fd08bb71e7f883561bb550d9cf157b000779b0.py": {
+    "bytes": 26763,
+    "sha256": "999fe94f0449357a5483493e20fd08bb71e7f883561bb550d9cf157b000779b0"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/a28ad1663287ebcbb930ed9dd404a893385a9a233e1f79639f22b1b9d3bc22e6.py": {
+    "bytes": 8595,
+    "sha256": "a28ad1663287ebcbb930ed9dd404a893385a9a233e1f79639f22b1b9d3bc22e6"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3.py": {
+    "bytes": 13469,
+    "sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/addb38e40cb46e919c268807bda5df37208374e1e984c2fd57c383cdd7470028.py": {
+    "bytes": 320,
+    "sha256": "addb38e40cb46e919c268807bda5df37208374e1e984c2fd57c383cdd7470028"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/b1fd8dcbc3c54e657785329219ca1ba86143b85de895ce18ab54822d0bdb6339.py": {
+    "bytes": 5805,
+    "sha256": "b1fd8dcbc3c54e657785329219ca1ba86143b85de895ce18ab54822d0bdb6339"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/b2b7ff9415fd3780dd052387eaaee523712710c61263901cff443c8779c6c94b.py": {
+    "bytes": 1847,
+    "sha256": "b2b7ff9415fd3780dd052387eaaee523712710c61263901cff443c8779c6c94b"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/b50e65a17e331fc8c89a0db93585ecdbc624c050806357acb291c4ab345f865f.py": {
+    "bytes": 920,
+    "sha256": "b50e65a17e331fc8c89a0db93585ecdbc624c050806357acb291c4ab345f865f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/c48d2cf84313b985b216ca56b555387d250bb5bf38dd787ba974a3b671c3a91f.py": {
+    "bytes": 28907,
+    "sha256": "c48d2cf84313b985b216ca56b555387d250bb5bf38dd787ba974a3b671c3a91f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/da87f2f3fd76f32d4ed007f1859b6a603d5932792bd0375c9d47ff9651cd88a1.py": {
+    "bytes": 11631,
+    "sha256": "da87f2f3fd76f32d4ed007f1859b6a603d5932792bd0375c9d47ff9651cd88a1"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/de5b52d41d640fc605d33043d45dbc46cda20e63051c58b103cccb8cefa3b095.py": {
+    "bytes": 19176,
+    "sha256": "de5b52d41d640fc605d33043d45dbc46cda20e63051c58b103cccb8cefa3b095"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/dfd772e985996f258951a67b941fa7310c04145c016f29c7b374ea17aec8ab00.py": {
+    "bytes": 11552,
+    "sha256": "dfd772e985996f258951a67b941fa7310c04145c016f29c7b374ea17aec8ab00"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/e10d7c813844a1239e140445fc456d27acf3b0b7d8eab973c7d0c9050614f560.py": {
+    "bytes": 1837,
+    "sha256": "e10d7c813844a1239e140445fc456d27acf3b0b7d8eab973c7d0c9050614f560"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.py": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/ea5337fea11f536433517df6f6b0c86350e012521b86d2401982fc02d6ef9420.py": {
+    "bytes": 50048,
+    "sha256": "ea5337fea11f536433517df6f6b0c86350e012521b86d2401982fc02d6ef9420"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354.py": {
+    "bytes": 10989,
+    "sha256": "ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/edd9a095242e2eb647b45f9e46274267708283203031f8c8baeceba10c4366e4.py": {
+    "bytes": 81,
+    "sha256": "edd9a095242e2eb647b45f9e46274267708283203031f8c8baeceba10c4366e4"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f52c98a4a255947ad7a9be3c91cf6e8fa2e7860d3f6c35857b4b36776372598a.py": {
+    "bytes": 14047,
+    "sha256": "f52c98a4a255947ad7a9be3c91cf6e8fa2e7860d3f6c35857b4b36776372598a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f61af44954383f4ff4745bd2798179262090112fd7d7c47cd6a99cc1d7cc886f.py": {
+    "bytes": 10560,
+    "sha256": "f61af44954383f4ff4745bd2798179262090112fd7d7c47cd6a99cc1d7cc886f"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f74da17e4b0f7fa4fa7335d68cd6004be292efb9606a220e3db3ec3e038f3d8a.py": {
+    "bytes": 77,
+    "sha256": "f74da17e4b0f7fa4fa7335d68cd6004be292efb9606a220e3db3ec3e038f3d8a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f859af59a7619b7f43545e3661e2d13248b7d88a0fccd4509e53d7be6c8c654a.py": {
+    "bytes": 7754,
+    "sha256": "f859af59a7619b7f43545e3661e2d13248b7d88a0fccd4509e53d7be6c8c654a"
+  },
+  "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/fcb7f0f9bad779bec433d8ad2723e3853246dd6b00f8935f1ecb4bdfc8c7cd2f.py": {
+    "bytes": 18574,
+    "sha256": "fcb7f0f9bad779bec433d8ad2723e3853246dd6b00f8935f1ecb4bdfc8c7cd2f"
+  }
+}

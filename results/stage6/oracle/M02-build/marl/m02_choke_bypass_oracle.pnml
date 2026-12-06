@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n0" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>ChokeBypassPowerRaid</text>
+    </name>
+    <page id="page0">
+      <place id="p0">
+        <name>
+          <text>stage</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="stage" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p1">
+        <name>
+          <text>feint</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="feint" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p2">
+        <name>
+          <text>observe</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="observe" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p3">
+        <name>
+          <text>bypass</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="bypass" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p4">
+        <name>
+          <text>strike</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="strike" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p5">
+        <name>
+          <text>win</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="win" once="true" capacity="1" terminal="success" />
+        </toolspecific>
+      </place>
+      <place id="p6">
+        <name>
+          <text>fail_watch</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="fail_watch" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p7">
+        <name>
+          <text>loss</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="loss" once="true" capacity="1" terminal="failure" />
+        </toolspecific>
+      </place>
+      <transition id="t0">
+        <name>
+          <text>staged</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" event="enter(main, rally_zone)" guard="alive(main)" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p0" target="t0" />
+      <arc id="a2" source="t0" target="p1" />
+      <transition id="t1">
+        <name>
+          <text>induce</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="2" silent="false" event="enter(decoy, feint_zone)" guard="(alive(main) and (count(defenders) == 6))" />
+        </toolspecific>
+      </transition>
+      <arc id="a3" source="p1" target="t1" />
+      <arc id="a4" source="t1" target="p2" />
+      <transition id="t2">
+        <name>
+          <text>cleared</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="3" silent="false" guard="(exposed and alive(main))" />
+        </toolspecific>
+      </transition>
+      <arc id="a5" source="p2" target="t2" />
+      <arc id="a6" source="t2" target="p3" />
+      <transition id="t3">
+        <name>
+          <text>exploit</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="4" silent="false" event="enter(main, defense_zone)" guard="alive(main)" />
+        </toolspecific>
+      </transition>
+      <arc id="a7" source="p3" target="t3" />
+      <arc id="a8" source="t3" target="p4" />
+      <transition id="t4">
+        <name>
+          <text>finish</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="5" silent="false" guard="(destroyed(real) and not (not (alive(main))))" />
+        </toolspecific>
+      </transition>
+      <arc id="a9" source="p4" target="t4" />
+      <arc id="a10" source="t4" target="p5" />
+      <transition id="t5">
+        <name>
+          <text>lose</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="0" order="6" silent="false" guard="not (alive(main))" />
+        </toolspecific>
+      </transition>
+      <arc id="a11" source="p6" target="t5" />
+      <arc id="a12" source="t5" target="p7" />
+    </page>
+  </net>
+</pnml>

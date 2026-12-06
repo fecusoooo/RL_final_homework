@@ -1,0 +1,125 @@
+{
+  "run": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-plan-401",
+  "engine": "sc2",
+  "policy": "plan",
+  "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+  "outcomes": {
+    "success": 1
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "first_enter_events": {
+        "relay:rally_zone": 9,
+        "decoy:feint_zone": 16,
+        "decoy:escape_zone": 36,
+        "defenders:feint_zone": 49,
+        "main:defense_zone": 51
+      },
+      "first_intact_guard_clearance_step": 46,
+      "first_real_damage_step": 74,
+      "real_destroyed_step": 108,
+      "first_damage_guard_state": {
+        "alive": 6,
+        "inside_coverage": 0,
+        "main_alive": 4
+      },
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 1
+        },
+        "win": {
+          "min": 0,
+          "max": 1
+        },
+        "fail_watch": {
+          "min": 0,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 16,
+          "transition": "induce"
+        },
+        {
+          "step": 46,
+          "transition": "exploit"
+        },
+        {
+          "step": 108,
+          "transition": "finish"
+        }
+      ],
+      "sampled_steps": 108,
+      "nonzero_reward_steps": 34,
+      "observed_return": 3.3516483516483513,
+      "tracker_event_counts": {
+        "enter:relay:rally_zone": 1,
+        "enter:decoy:feint_zone": 1,
+        "leave:decoy:feint_zone": 1,
+        "enter:decoy:escape_zone": 1,
+        "leave:defenders:defense_zone": 1,
+        "enter:defenders:feint_zone": 1,
+        "enter:main:defense_zone": 1,
+        "leave:main:rally_zone": 1,
+        "died:real:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        55.0,
+        47.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 0.0,
+      "outcome": "success",
+      "hit_after_intact_clearance": true,
+      "sampled_feint_chain_success": true,
+      "nonzero_reward_fraction": 0.3148148148148148,
+      "main_losses": 0,
+      "guard_losses": 0,
+      "battle_nonzero_steps": 34,
+      "phase_nonzero_steps": 0,
+      "terminal_nonzero_steps": 1,
+      "plan_entered_count": 3,
+      "fake_positive_damage": 0.0,
+      "fake_destroyed_step": null,
+      "component_totals_unscaled": {
+        "battle": 410.0,
+        "phase": 0.0,
+        "terminal": 200.0
+      },
+      "initial_fake_hp_plus_shield": 2000.0,
+      "final_fake_hp_plus_shield": 2000.0,
+      "seed": 401,
+      "run_id": "M01-plan-401",
+      "decoy_rally_entries": 0,
+      "relay_escape_entries": 0,
+      "decoy_feint_entries": 1,
+      "both_signals_observed": false,
+      "exactly_decoy_signal_observed": false,
+      "fake_destroyed_without_real": false
+    }
+  ],
+  "analysis_sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9",
+  "input_sha256": {
+    "summary.json": "ca607c716ed2f4c30d497459d4f46f70376b50b59fec3b1b36d001419fc0e9e2",
+    "steps.jsonl": "c74d5882a24c034ad7db968eb22408717ae93a4b8d7eb268a71ddb2773c9c32c"
+  },
+  "boundary": "Frozen fog=false scene records: sampled unit fields and tracker-derived events, not native events or internal tokens. Chain success is a defined behavioral metric, not strategic understanding or universal necessity."
+}

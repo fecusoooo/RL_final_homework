@@ -1,0 +1,122 @@
+{
+  "status": "completed",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_oracle_control.py",
+    "build",
+    "--map",
+    "M02",
+    "--output",
+    "results/stage6/oracle/M02-build"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "map_id": "M02",
+  "oracle": true,
+  "gameover": false,
+  "source_sha256": "405e87302d341634ca6b5210387d270f5370b6acf7ae1930759b366096743159",
+  "base_map_sha256": "dff62b63571d1a56d3d9127cb706f561aaed60c6f5ff69dc8ebb65778415a71e",
+  "source_manifest_entry": {
+    "id": "M02",
+    "title": "An explicitly terrain-constrained approach through a choke with a distinct safe staging/attack route; not just a renamed M01.",
+    "source": "maps/m02_choke_bypass.strat",
+    "source_sha256": "405e87302d341634ca6b5210387d270f5370b6acf7ae1930759b366096743159",
+    "source_snapshot": "results/stage3/M02/build_v02/m02_choke_bypass.strat",
+    "design_card": "maps/M02.design.json",
+    "acceptance": "results/stage3/M02/acceptance.json",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/gmzz_te.SC2Map",
+    "base_map_sha256": "dff62b63571d1a56d3d9127cb706f561aaed60c6f5ff69dc8ebb65778415a71e",
+    "build": "results/stage3/M02/build_v02/build.json",
+    "map": "results/stage3/M02/build_v02/marl/m02_choke_bypass.SC2Map",
+    "map_sha256": "473d17db2769349945bcce0f68a3e7331b83752d7d008ca4972a6a70c33f3454",
+    "marl_spec": "results/stage3/M02/build_v02/marl/m02_choke_bypass.sc2te.json",
+    "marl_spec_sha256": "8b9ee2df696560f73932f0190a6b43e3f748079b205fa7be0a5a81f1220b842d",
+    "llm_map": "results/stage3/M02/build_v02/llm/m02_choke_bypass.SC2Map",
+    "llm_map_sha256": "40db22abc37de68d435de1c88474008a7844ffc85c6e5281bd91b40b6c51dfd2",
+    "llm_bundle": "results/stage3/M02/build_v02/llm/m02_choke_bypass.llm_pysc2.json",
+    "llm_bundle_sha256": "30c61c4cd161473391f587e3301dff3675a0db6ee406a29b999cbd493553f6f0",
+    "llm_runtime_tested_on_this_map": false,
+    "plan_summary": "results/stage3/M02/plan_v02/summary.json",
+    "direct_summary": "results/stage3/M02/direct_v02/summary.json",
+    "raw_mechanism_evidence": "results/stage3/M02/plan_v02/temporal-evidence.json",
+    "plan_wins": 3,
+    "plan_episodes": 3,
+    "direct_wins": 0,
+    "direct_episodes": 3,
+    "net_states": 12,
+    "diagnostics": [],
+    "replays": [
+      "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep0_2026-12-05-11-40-35.SC2Replay",
+      "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep1_2026-12-05-11-40-35.SC2Replay",
+      "results/stage3/M02/plan_v02/replays/m02_choke_bypass_plan_ep2_2026-12-05-11-40-35.SC2Replay",
+      "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep0_2026-12-05-11-40-40.SC2Replay",
+      "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep1_2026-12-05-11-40-41.SC2Replay",
+      "results/stage3/M02/direct_v02/replays/m02_choke_bypass_direct_ep2_2026-12-05-11-40-41.SC2Replay"
+    ]
+  },
+  "pipeline": {
+    "source": "/home/dyt/RL_hw/results/stage6/oracle/M02-build/m02_choke_bypass_oracle.strat",
+    "until": "pack",
+    "ok": true,
+    "stages": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed",
+      "pack": "passed"
+    },
+    "diagnostics": [],
+    "notes": [
+      "oracle: allied order actions are emitted as Galaxy orders"
+    ],
+    "net": {
+      "places": 8,
+      "transitions": 6,
+      "arcs": 12,
+      "silent": 0,
+      "dispatch": {
+        "event": 3,
+        "polled": 3
+      },
+      "halting": true,
+      "states": 12,
+      "complete": true,
+      "dead_transitions": []
+    },
+    "galaxy_checker": "galaxycc",
+    "map": {
+      "status": "passed",
+      "backend": "stormlib",
+      "point_references": 0,
+      "added_objects": 8,
+      "preserved_members": 29,
+      "objects_preserved_exactly": false,
+      "replaced_members": [
+        "MapScript.galaxy",
+        "Triggers",
+        "Objects"
+      ],
+      "map_sha256": "462e3115c70cf7f1aaea8b0833e8777f41da3d387dcc3df7d41e0bf11b5e2529",
+      "bytes": 193552
+    },
+    "routes": {
+      "legs": 6,
+      "status": {
+        "ok": 3,
+        "air": 2,
+        "already_there": 1
+      },
+      "warnings": [],
+      "files": [
+        "m02_choke_bypass_oracle.routes.json",
+        "m02_choke_bypass_oracle.routes.svg",
+        "m02_choke_bypass_oracle.routes.png"
+      ]
+    }
+  },
+  "scenario": "/home/dyt/RL_hw/results/stage6/oracle/M02-build/marl/m02_choke_bypass_oracle.sc2te.json",
+  "map_sha256": "462e3115c70cf7f1aaea8b0833e8777f41da3d387dcc3df7d41e0bf11b5e2529",
+  "spec_sha256": "776f8b3870c3ac27824003936a72e3509a63018e34615d49986b1d5d8ba8e2c7",
+  "runner_sha256": "575886b8687847ceec189e5fb9a9cd28dc93f8aaa0109a0aeb674fc2b3be3b07",
+  "exporter_sha256": "bed2347293169fe0d9032d77b224aa1dd88a8a5080d985cd59dee6cd22e95272",
+  "wall_seconds": 1.8849748279899359
+}

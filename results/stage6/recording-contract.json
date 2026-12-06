@@ -1,0 +1,11 @@
+{
+  "id": "S6-RECORDING-CONTRACT",
+  "purpose": "Capture actual phase entries and reward components without changing game actions, observations, reward values or termination rules.",
+  "production_change": "StratagemTacticsEnv.last_detail adds plan_entered and reward_components after each normal step; existing scalar return and info_detail=False remain unchanged.",
+  "reward_components": ["battle_unscaled", "phase_unscaled", "terminal_unscaled", "scale_divisor", "total"],
+  "constraint": "Record the actual producer values; verify their recombination equals the actual returned scalar reward in the real pilot and scripted runs. Do not infer entries from fired-count or expose diagnostic telemetry to the policy.",
+  "trace_schema": "Keep run_scene.snapshot fields for analyze_run compatibility; additionally store the actual pre-action obs/state/avail_actions, returned reward components, actual plan_entered, termination/timeout/restart and budget-truncation distinction.",
+  "large_artifacts": "Complete raw logs, models and replay stay under ignored runs/ or checkpoints/ with hashes and manifests; curated results/config/curves go under results/stage6 and research/stage6, never report/.",
+  "initial_frame": "No transition reward at step0; record it explicitly as initial, not a synthetic optimizer sample.",
+  "verification": "Next actual real-SC2 pilot/scripted scenarios exercise the new fields; no source-text or wiring-only test substitutes."
+}

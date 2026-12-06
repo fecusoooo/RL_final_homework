@@ -21,10 +21,11 @@
       "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-MARL.git",
       "revision": "8a9801f815eda776becd7192e3d1b2bd44073684",
       "path": "work/repos/StratagemDSL-MARL",
-      "working_revision": "13fe6400b6648f27679065869abe38d79ddbe201",
+      "working_revision": "b3883656cb290807152bd456a7cdbbf14c284250",
       "patches": [
         "patches/StratagemDSL-MARL/0001-observed-death-transport.patch",
-        "patches/StratagemDSL-MARL/0002-simulated-death-transport.patch"
+        "patches/StratagemDSL-MARL/0002-simulated-death-transport.patch",
+        "patches/StratagemDSL-MARL/0003-learning-signal-diagnostics.patch"
       ]
     },
     {

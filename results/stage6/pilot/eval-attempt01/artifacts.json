@@ -1,0 +1,31 @@
+{
+  "raw_directory": "/home/dyt/RL_hw/runs/stage6/pilot/eval-attempt01",
+  "files": [
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/learning.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/runner-source.py",
+      "bytes": 27566,
+      "sha256": "8d5201a857d551a7190eaac61f91c4fcac33b7c1d9d6f35a23954aeffec5c816"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt01/summary.json",
+      "bytes": 9926,
+      "sha256": "7ae5178b15a6676ed927afb043e3d53089e0e4b9c16f8362352669e36899cd96"
+    }
+  ],
+  "external_stdout_stderr": "The invocation log is outside this directory; indexed in the pilot aggregate manifest."
+}

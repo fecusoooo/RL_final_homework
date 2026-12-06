@@ -1,0 +1,15 @@
+{
+  "id": "S6-CLEAN-LEARNING-DIAGNOSTICS",
+  "engine": "RUN-SC2",
+  "goal": "Apply the third R2 patch to the existing independently reconstructed fixed baseline chain, import actual clean R1/R2 modules, and exercise real scalar reward diagnostics with phase observation/phase bonus enabled",
+  "source_root": "work/repos/stage5-clean",
+  "patch": "patches/StratagemDSL-MARL/0003-learning-signal-diagnostics.patch",
+  "map": "M01 frozen non-oracle manifest map",
+  "policy": "original PlanFollower, not learned",
+  "seed": 501,
+  "episodes": 1,
+  "episode_limit": 600,
+  "wall_seconds_max": 180,
+  "environment": {"engine":"sc2","game_version":"4.10","difficulty":"1","step_mul":8,"reward_tuple":false,"info_detail":true,"plan_tracking":"on","obs_plan_phase":true,"state_plan_phase":false,"reward_phase":10.0,"termination":"intent"},
+  "criteria": ["Actual env/plan/spec/tracker modules under clean R2, DSL under clean R1", "Real version/map hash recorded", "obs168/state252 and real legal actions", "Actual returned info contains complete reward components and entries; recombination matches actual scalar reward", "At least one actual nonterminal phase bonus is observed; terminal phase never gets this bonus", "Preserve outcome/failures/replay and complete command/source; no new RL or M05"]
+}

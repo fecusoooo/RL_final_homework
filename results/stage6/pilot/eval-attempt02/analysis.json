@@ -1,0 +1,368 @@
+{
+  "run": "/home/dyt/RL_hw/runs/stage6/pilot/eval-attempt02",
+  "engine": "sc2",
+  "policy": "qmix",
+  "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+  "outcomes": {
+    "timeout": 4
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "first_enter_events": {
+        "main:defense_zone": 6,
+        "decoy:feint_zone": 18,
+        "relay:feint_zone": 18,
+        "main:feint_zone": 37,
+        "decoy:escape_zone": 40,
+        "relay:escape_zone": 41,
+        "defenders:feint_zone": 50
+      },
+      "first_intact_guard_clearance_step": 48,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 1
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 18,
+          "transition": "induce"
+        },
+        {
+          "step": 48,
+          "transition": "exploit"
+        }
+      ],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 2,
+      "observed_return": 0.06593406593406594,
+      "tracker_event_counts": {
+        "enter:main:defense_zone": 1,
+        "leave:main:rally_zone": 1,
+        "enter:decoy:feint_zone": 1,
+        "enter:relay:feint_zone": 1,
+        "leave:main:defense_zone": 1,
+        "leave:decoy:feint_zone": 1,
+        "leave:relay:feint_zone": 1,
+        "enter:main:feint_zone": 1,
+        "enter:decoy:escape_zone": 65,
+        "enter:relay:escape_zone": 1,
+        "leave:decoy:escape_zone": 64,
+        "leave:defenders:defense_zone": 1,
+        "enter:defenders:feint_zone": 1,
+        "died:main:None": 2,
+        "leave:main:feint_zone": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        55.0,
+        47.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 2,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.0033333333333333335,
+      "main_losses": 2,
+      "guard_losses": 0
+    },
+    {
+      "episode": 1,
+      "first_enter_events": {
+        "main:defense_zone": 6,
+        "decoy:feint_zone": 18,
+        "relay:feint_zone": 18,
+        "main:feint_zone": 37,
+        "decoy:escape_zone": 40,
+        "relay:escape_zone": 41,
+        "defenders:feint_zone": 50
+      },
+      "first_intact_guard_clearance_step": 48,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 1
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 18,
+          "transition": "induce"
+        },
+        {
+          "step": 48,
+          "transition": "exploit"
+        }
+      ],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 1,
+      "observed_return": 0.03296703296703297,
+      "tracker_event_counts": {
+        "enter:main:defense_zone": 1,
+        "leave:main:rally_zone": 1,
+        "enter:decoy:feint_zone": 1,
+        "enter:relay:feint_zone": 1,
+        "leave:main:defense_zone": 1,
+        "leave:decoy:feint_zone": 1,
+        "leave:relay:feint_zone": 1,
+        "enter:main:feint_zone": 1,
+        "enter:decoy:escape_zone": 60,
+        "enter:relay:escape_zone": 1,
+        "leave:decoy:escape_zone": 59,
+        "leave:defenders:defense_zone": 1,
+        "enter:defenders:feint_zone": 1,
+        "died:main:None": 2
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        55.0,
+        47.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 2,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.0016666666666666668,
+      "main_losses": 2,
+      "guard_losses": 0
+    },
+    {
+      "episode": 2,
+      "first_enter_events": {
+        "main:defense_zone": 5,
+        "decoy:feint_zone": 18,
+        "relay:feint_zone": 18,
+        "main:feint_zone": 27,
+        "relay:escape_zone": 40,
+        "decoy:escape_zone": 42,
+        "defenders:feint_zone": 50
+      },
+      "first_intact_guard_clearance_step": 48,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 1
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 18,
+          "transition": "induce"
+        },
+        {
+          "step": 48,
+          "transition": "exploit"
+        }
+      ],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 2,
+      "observed_return": 0.06593406593406594,
+      "tracker_event_counts": {
+        "enter:main:defense_zone": 1,
+        "leave:main:rally_zone": 1,
+        "enter:decoy:feint_zone": 2,
+        "enter:relay:feint_zone": 1,
+        "enter:main:feint_zone": 3,
+        "leave:main:defense_zone": 1,
+        "leave:relay:feint_zone": 1,
+        "leave:decoy:feint_zone": 2,
+        "enter:relay:escape_zone": 1,
+        "enter:decoy:escape_zone": 2,
+        "leave:decoy:escape_zone": 2,
+        "leave:defenders:defense_zone": 1,
+        "enter:defenders:feint_zone": 1,
+        "died:main:None": 2,
+        "leave:main:feint_zone": 3,
+        "leave:relay:escape_zone": 1,
+        "died:decoy:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        55.0,
+        47.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 2,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.0033333333333333335,
+      "main_losses": 2,
+      "guard_losses": 0
+    },
+    {
+      "episode": 3,
+      "first_enter_events": {
+        "main:defense_zone": 5,
+        "decoy:feint_zone": 18,
+        "relay:feint_zone": 18,
+        "main:feint_zone": 27,
+        "relay:escape_zone": 40,
+        "decoy:escape_zone": 42,
+        "defenders:feint_zone": 50
+      },
+      "first_intact_guard_clearance_step": 48,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 1
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 18,
+          "transition": "induce"
+        },
+        {
+          "step": 48,
+          "transition": "exploit"
+        }
+      ],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 3,
+      "observed_return": 0.09890109890109891,
+      "tracker_event_counts": {
+        "enter:main:defense_zone": 1,
+        "leave:main:rally_zone": 1,
+        "enter:decoy:feint_zone": 2,
+        "enter:relay:feint_zone": 1,
+        "enter:main:feint_zone": 3,
+        "leave:main:defense_zone": 1,
+        "leave:relay:feint_zone": 1,
+        "leave:decoy:feint_zone": 2,
+        "enter:relay:escape_zone": 1,
+        "enter:decoy:escape_zone": 2,
+        "leave:decoy:escape_zone": 2,
+        "leave:defenders:defense_zone": 1,
+        "enter:defenders:feint_zone": 1,
+        "died:main:None": 2,
+        "leave:main:feint_zone": 3,
+        "leave:relay:escape_zone": 1,
+        "died:decoy:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        55.0,
+        47.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 2,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.005,
+      "main_losses": 2,
+      "guard_losses": 0
+    }
+  ],
+  "analysis_sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9",
+  "input_sha256": {
+    "summary.json": "4cc03ef0e7e75beb1eae1531f3fe183da302d8248304e36d379510357456ea2c",
+    "steps.jsonl": "ee5abfea1a9ed45091af2604fc339a753eb78f75ade7e32a0e04bd752913cd2d"
+  },
+  "boundary": "Frozen fog=false scene records: sampled unit fields and tracker-derived events, not native events or internal tokens. Chain success is a defined behavioral metric, not strategic understanding or universal necessity."
+}

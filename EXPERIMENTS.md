@@ -473,3 +473,33 @@ RegionReview和SimulatorReview独立followup分别判correct并关闭F1/F2，无
 ### G5最终集成与门禁
 
 F1/F2独立followup报告均correct，Main非作者R3review完成。按final-replay/protocol.json，在最终clean R1/R2源码重放M01/M03/M04既有完整真实输入，三个命令exit0，503行consumer/state全部等于先前修改版，模块导入来自clean；没有新增SC2或训练。G5总门禁results/stage5/acceptance.json已通过，保留所有原failed/incorrect记录。保存后自动进入⑥，先测真实优化与checkpoint吞吐，再冻结完整实验配置和预算。
+
+## 16. S6真实训练与场景实验
+
+G5保存：选择性提交a8d496bccd2f5772c7d5cb809196e085876838ed，普通SSH push实际返回79dad30→a8d496b main成功。此后才开始⑥实现，未向原始检出写入。
+
+S6资源OBS：2026-12-07T01:34:35+08:00，`df -h .; free -h; nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader`与独立sc2 Python导入torch实际返回磁盘65G可用、内存41Gi available、4090仅332MiB/0%瞬时利用率；torch2.5.1+cpu、cuda_available=False、默认16线程。执行约束改为每任务4线程/1引擎、总并发2，不更换依赖或抢占GPU。
+
+S6-PILOT执行前登记：results/stage6/pilot-protocol.json规定M01/QMIX/seed11/精确6000步、训练墙钟900秒、独立新进程seed11101四局、真实参数优化与保存加载；只测接口/吞吐，不据它声称收敛。正式矩阵预算尚未冻结，M05仍禁跑。S6-RECORDING-CONTRACT记录actual entered与battle/phase/terminal/scale/total；Main仅扩展R2诊断字段，不改奖励/动作/终止，验证将由真实pilot与脚本运行覆盖。
+
+当前LSP references(env.py:step)实际返回No language server for .py，未强装服务；使用已读源码定位。LearningPilot/SceneExperiments在已划定文件内实现并执行各自预登记实验，结果尚待真实回传，不能预填通过。
+
+### S6-PILOT：真实优化与独立恢复已执行
+
+train-attempt01实际6000步/22次optimiser.step，22条loss/gradient均有限，actor哈希改变；SC2 4.10.0.75689。训练18败/6任务超时/1外部budget截断/0胜；rollout+reset+优化20.787096秒、288.640603步/秒，runner21.525122秒。最终batch4含315转移非终态截断，保留实际next state/mask并按上游TD-lambda终端初始化约束裁剪到horizon316；具体采样偏离在pilot.md，不冒称原stock runner。
+
+eval-attempt01在启动游戏前因JSON tuple/list比较退出1，原失败/源码保留；canonical JSON比较修复后eval-attempt02新PID/seed11101/greedy/test_noise0，4局×600步全超时、0更新、actor和checkpoint全部SHA不变，9.669458秒。没有重训或挑选checkpoint。共8400次实际奖励分项重组、零非法action/技术restart，完整索引results/stage6/pilot/manifest.json。
+
+### S6-SCENES与ORACLE：开发图已执行
+
+SceneExperiments按preregistration执行105局、69streams、17073转移，379.554秒，27胜/66败/12超时；17073次重组最大误差0，无重启、重试或replay失败。原始轨迹/full protobuf/69回放238415570 bytes保留runs/stage6/scenes/attempt01，索引results/stage6/scenes/attempt01/。M04单次佯攻3/3物理成功、estimated signals仅1；M03单信号实际刺激并有限等候进攻仍3败；early_main9胜却严格链0；H05在M01/M04共6个错误目标高回报超时得到真机支持。独立review仍待回传。
+
+Main按oracle/protocol另建四图并运行各seed401/409/419一个fresh-game：12局均成功，完整命令runs-execution.json；真实RemoteController step/observe正计数、actions/act/debug零，非学习。原图未改；其回报是明确注明的诊断重算，不是假称Env.step返回，不参与公平RL排名。总66.54秒。
+
+### S6-CLEAN与存储校准：已执行
+
+R2两文件选择性提交b3883656cb290807152bd456a7cdbbf14c284250，根0003补丁SHA3d472f73ad58d783e1aa7ec1ce352a3fede2987f037747c85a7387ee0b37c7bb。在已有独立固定基线+0001/0002上实际apply成功，再按reconstruction/run-code.txt运行clean R1/R2真实M01/seed501/plan：109步success，实际info_detail字段重组109次通过，phase奖励合计20，obs168/state252，模块均来自clean。命令、原始帧/回放/模块hash在reconstruction/；这是一局新非学习诊断，不混入105局或pilot。
+
+存储校准按storage-protocol执行：原pilot steps131382126 bytes，独立gzip副本6235041 bytes，2.414秒；解压SHA精确等于原始450349a5...，原pilot不删除。先前gzip-only analyzer消费者3局全部指标/输入SHA相等、无新游戏。main-v1据实际吞吐与存储冻结60训练×48000步，四图各QMIX 2×2及VDN、三种子、每模型32独立评测；不是由M05或好成绩挑预算。主矩阵尚待独立正确性审查后运行。
+
+S6-RELEASE-GATES实际5个CLI拒绝探针通过（3.67秒）：M05训练、新M05评测无release、M01时距扰动无release、M05脚本无release、M05 oracle构建无release均在环境/构建前拒绝。NN runner保留真实非零退出与0环境/优化步summary，脚本/oracle未创建输出目录；没有新M05观察或游戏。协议、完整命令/stdout/stderr在results/stage6/release-probes/，不是5场失败对局，也不是M05性能。

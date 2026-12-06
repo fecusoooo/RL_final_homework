@@ -1,0 +1,7 @@
+/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/tools/run_rl.py", line 160, in main
+    raise ValueError("M05 is strictly held out: training is forbidden")
+ValueError: M05 is strictly held out: training is forbidden
+

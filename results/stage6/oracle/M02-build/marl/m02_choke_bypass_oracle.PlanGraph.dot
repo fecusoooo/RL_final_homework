@@ -1,0 +1,22 @@
+digraph PlanGraph {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  "__start__" [shape=point];
+  "__start__" -> "stage";
+  "__start__" -> "fail_watch";
+  "stage" [shape=box, label="stage\nStage east across P1, remaining south of the gua…"];
+  "feint" [shape=box, label="feint\nSignal at the northwest Nexus while the main for…"];
+  "observe" [shape=box, label="observe\nLet all six guards descend R4 westward before re…"];
+  "bypass" [shape=box, label="bypass\nApproach through R3 on the eastern lane, away fr…"];
+  "strike" [shape=box, label="strike\nDestroy the Pylon after entering its now vacant …"];
+  "win" [shape=box, peripheries=2, color="#2e7d32", label="win\nConfirm physical objective destruction"];
+  "fail_watch" [shape=box, label="fail_watch\nMonitor loss of the strike force independently"];
+  "loss" [shape=box, peripheries=2, color="#c62828", label="loss\nRecord strike-force defeat"];
+  "stage" -> "feint" [label="staged\non enter(main, rally_zone)\nwhen alive(main)\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "feint" -> "observe" [label="induce\non enter(decoy, feint_zone)\nwhen (alive(main) and (count(defenders) == 6))\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "observe" -> "bypass" [label="cleared\nwhen (exposed and alive(main))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "bypass" -> "strike" [label="exploit\non enter(main, defense_zone)\nwhen alive(main)\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "strike" -> "win" [label="finish\nwhen (destroyed(real) and not (not (alive(main))))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "fail_watch" -> "loss" [label="lose\nwhen not (alive(main))\np=0\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+}

@@ -1,0 +1,66 @@
+{
+  "raw_directory": "/home/dyt/RL_hw/runs/stage6/pilot/train-attempt01",
+  "files": [
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/agent.th",
+      "bytes": 156584,
+      "sha256": "d06f306fb7c6a23c357e0e6b18330f405ecfaf07a21785db1424e64cecce9634"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/metadata.json",
+      "bytes": 5499,
+      "sha256": "a945183997e8822860892f580c14ad3df3acd693044ca3c974ef40c43021da07"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/mixer.th",
+      "bytes": 256840,
+      "sha256": "95abeb0773eb4a7f65bdd2815581253b6f210f33f45e87a7498ceea3b24f09df"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/checkpoint/opt.th",
+      "bytes": 828024,
+      "sha256": "6eaa484170e76bbd846b516dbbe1c5020fdbcb90ab5ab12b9cd8dfd495e54519"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/episodes.jsonl",
+      "bytes": 46588,
+      "sha256": "bdd742aa8ff6be04f480566a859f28bd7b1238ebd9e0c5a5d05c741112da84be"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/learning.jsonl",
+      "bytes": 69721,
+      "sha256": "2c616c547be5b955dea53a66749da337584796442084c0aab5b744f6dea8b7aa"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/replays/M01_train_2026-12-06-18-21-46.SC2Replay",
+      "bytes": 198209,
+      "sha256": "d98dd947388434b4bb573484ecebce72b667e085c6b53ddba0f21a0e08c2a429"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/runner-source.py",
+      "bytes": 27566,
+      "sha256": "8d5201a857d551a7190eaac61f91c4fcac33b7c1d9d6f35a23954aeffec5c816"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/steps.jsonl",
+      "bytes": 131382126,
+      "sha256": "450349a5e0211f5705c84da1c64dcca008760e9c7007a902969ee914b37e86ca"
+    },
+    {
+      "path": "runs/stage6/pilot/train-attempt01/summary.json",
+      "bytes": 121137,
+      "sha256": "84dbf9130500ad1b90612d0ed2cebece33d666a98610caf2dcf1f1bdf14a28ed"
+    }
+  ],
+  "external_stdout_stderr": "The invocation log is outside this directory; indexed in the pilot aggregate manifest."
+}

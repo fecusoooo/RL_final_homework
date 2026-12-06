@@ -1,0 +1,46 @@
+{
+  "raw_directory": "/home/dyt/RL_hw/runs/stage6/pilot/eval-attempt02",
+  "files": [
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/episodes.jsonl",
+      "bytes": 7400,
+      "sha256": "a9488c713afc047f7489d1aad3284943fe83c965e3e3cd945ed858f2f29fff67"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/learning.jsonl",
+      "bytes": 7476,
+      "sha256": "ae15d931e1b4d0a931f0ab163c286c08db194e71ab132de614f2b3a078ed5c64"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/replays/M01_eval_2026-12-06-18-37-03.SC2Replay",
+      "bytes": 34039,
+      "sha256": "1118dd7ffd341aab82f62646b4b1d932b7c768f859775559662778998e900246"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/resolved-config.json",
+      "bytes": 2635,
+      "sha256": "e3dfa4f9b20babff8b7cf7d7c64f4d5395ae7d8cd8d5060a4ffec404f8749794"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/resolved-learner-args.json",
+      "bytes": 1047,
+      "sha256": "f7fbcd96ebcdbcca471990961867a55e76585ea065e884bcc9513785cb174dcf"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/runner-source.py",
+      "bytes": 27758,
+      "sha256": "cf0a1abc181cc367072e76ff152a290edea366f193fec30dc90bb2ce3120a3bc"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/steps.jsonl",
+      "bytes": 48273787,
+      "sha256": "ee5abfea1a9ed45091af2604fc339a753eb78f75ade7e32a0e04bd752913cd2d"
+    },
+    {
+      "path": "runs/stage6/pilot/eval-attempt02/summary.json",
+      "bytes": 42774,
+      "sha256": "4cc03ef0e7e75beb1eae1531f3fe183da302d8248304e36d379510357456ea2c"
+    }
+  ],
+  "external_stdout_stderr": "The invocation log is outside this directory; indexed in the pilot aggregate manifest."
+}

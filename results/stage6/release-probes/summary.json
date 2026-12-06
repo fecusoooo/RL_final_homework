@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "train_m05",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "-B",
+        "tools/run_rl.py",
+        "train",
+        "--config",
+        "/home/dyt/RL_hw/results/stage6/release-probes/m05-denial-config.json",
+        "--output",
+        "/home/dyt/RL_hw/runs/stage6/release-probes/train",
+        "--results",
+        "/home/dyt/RL_hw/results/stage6/release-probes/train"
+      ],
+      "cwd": "/home/dyt/RL_hw",
+      "exit_code": 1,
+      "expected_refusal": "M05 is strictly held out: training is forbidden",
+      "passed": true,
+      "wall_seconds": 1.438870258629322
+    },
+    {
+      "case": "eval_m05",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "-B",
+        "tools/run_rl.py",
+        "eval",
+        "--config",
+        "/home/dyt/RL_hw/results/stage6/release-probes/m05-denial-config.json",
+        "--checkpoint",
+        "/home/dyt/RL_hw/runs/stage6/pilot/train-attempt01/checkpoint",
+        "--output",
+        "/home/dyt/RL_hw/runs/stage6/release-probes/eval",
+        "--results",
+        "/home/dyt/RL_hw/results/stage6/release-probes/eval"
+      ],
+      "cwd": "/home/dyt/RL_hw",
+      "exit_code": 1,
+      "expected_refusal": "M05 is sealed until",
+      "passed": true,
+      "wall_seconds": 0.9759297370910645
+    },
+    {
+      "case": "timing",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "-B",
+        "tools/run_rl.py",
+        "eval",
+        "--config",
+        "configs/stage6/pilot.json",
+        "--checkpoint",
+        "/home/dyt/RL_hw/runs/stage6/pilot/train-attempt01/checkpoint",
+        "--timing-perturbation",
+        "--output",
+        "/home/dyt/RL_hw/runs/stage6/release-probes/timing",
+        "--results",
+        "/home/dyt/RL_hw/results/stage6/release-probes/timing"
+      ],
+      "cwd": "/home/dyt/RL_hw",
+      "exit_code": 1,
+      "expected_refusal": "M05 is sealed until",
+      "passed": true,
+      "wall_seconds": 0.9765669349581003
+    },
+    {
+      "case": "scene",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "-B",
+        "tools/run_interventions.py",
+        "--config",
+        "configs/stage6/scenes.json",
+        "--maps",
+        "M05",
+        "--output",
+        "/home/dyt/RL_hw/results/stage6/release-probes/scene",
+        "--raw",
+        "/home/dyt/RL_hw/runs/stage6/release-probes/scene"
+      ],
+      "cwd": "/home/dyt/RL_hw",
+      "exit_code": 1,
+      "expected_refusal": "M05 is sealed until",
+      "passed": true,
+      "wall_seconds": 0.11029054038226604
+    },
+    {
+      "case": "oracle",
+      "command": [
+        "/home/dyt/RL_hw/.conda/sc2/bin/python",
+        "-B",
+        "tools/run_oracle_control.py",
+        "build",
+        "--map",
+        "M05",
+        "--output",
+        "/home/dyt/RL_hw/runs/stage6/release-probes/oracle"
+      ],
+      "cwd": "/home/dyt/RL_hw",
+      "exit_code": 1,
+      "expected_refusal": "M05 is sealed until",
+      "passed": true,
+      "wall_seconds": 0.09243174083530903
+    }
+  ],
+  "new_games": 0,
+  "new_m05_observations": 0,
+  "new_optimizer_steps": 0
+}

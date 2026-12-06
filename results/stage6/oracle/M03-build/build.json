@@ -1,0 +1,122 @@
+{
+  "status": "completed",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_oracle_control.py",
+    "build",
+    "--map",
+    "M03",
+    "--output",
+    "results/stage6/oracle/M03-build"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "map_id": "M03",
+  "oracle": true,
+  "gameover": false,
+  "source_sha256": "47ed635b7d63d57ac36d55e0ced021bc47b9425788b6a944b85a380ef1bd4a16",
+  "base_map_sha256": "2cc0c3b99779e28b48a9aa0b48d74d82f9bbef43dea68205344ff299d68f86e8",
+  "source_manifest_entry": {
+    "id": "M03",
+    "title": "Two independent scouts must produce distinct region-entry signals joined with all before the decoy makes the final credible feint; losing one signal must not release the next stage.",
+    "source": "maps/m03_two_signals.strat",
+    "source_sha256": "47ed635b7d63d57ac36d55e0ced021bc47b9425788b6a944b85a380ef1bd4a16",
+    "source_snapshot": "results/stage3/M03/build-v3/m03_two_signals.strat",
+    "design_card": "maps/M03.design.json",
+    "acceptance": "results/stage3/M03/acceptance.json",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/wwjz_te.SC2Map",
+    "base_map_sha256": "2cc0c3b99779e28b48a9aa0b48d74d82f9bbef43dea68205344ff299d68f86e8",
+    "build": "results/stage3/M03/build-v3/build.json",
+    "map": "results/stage3/M03/build-v3/marl/m03_two_signals.SC2Map",
+    "map_sha256": "f7612300b7b635b49c51293cb8447295e443f47e8414af909d6eb5cc240f49d0",
+    "marl_spec": "results/stage3/M03/build-v3/marl/m03_two_signals.sc2te.json",
+    "marl_spec_sha256": "97fc199aaeb09fcfb5e440a939fbf26fa2c35542b1f79fced56ea68debd9972c",
+    "llm_map": "results/stage3/M03/build-v3/llm/m03_two_signals.SC2Map",
+    "llm_map_sha256": "a99da7ff701f5ddc31cbcdd88cf9ceb5fb8e01e61b260e8b997fd18548433145",
+    "llm_bundle": "results/stage3/M03/build-v3/llm/m03_two_signals.llm_pysc2.json",
+    "llm_bundle_sha256": "1172a26449df5ef9378a573ebe1241498fc93ee6eb53ae8845035aa9f97da3e9",
+    "llm_runtime_tested_on_this_map": false,
+    "plan_summary": "results/stage3/M03/plan-v3/summary.json",
+    "direct_summary": "results/stage3/M03/direct-v3/summary.json",
+    "raw_mechanism_evidence": "results/stage3/M03/plan-v3/trajectory-analysis.json",
+    "plan_wins": 3,
+    "plan_episodes": 3,
+    "direct_wins": 0,
+    "direct_episodes": 3,
+    "net_states": 16,
+    "diagnostics": [],
+    "replays": [
+      "results/stage3/M03/plan-v3/replays/m03_two_signals_plan_ep0_2026-12-05-12-09-16.SC2Replay",
+      "results/stage3/M03/plan-v3/replays/m03_two_signals_plan_ep1_2026-12-05-12-09-16.SC2Replay",
+      "results/stage3/M03/plan-v3/replays/m03_two_signals_plan_ep2_2026-12-05-12-09-16.SC2Replay",
+      "results/stage3/M03/direct-v3/replays/m03_two_signals_direct_ep0_2026-12-05-12-09-22.SC2Replay",
+      "results/stage3/M03/direct-v3/replays/m03_two_signals_direct_ep1_2026-12-05-12-09-22.SC2Replay",
+      "results/stage3/M03/direct-v3/replays/m03_two_signals_direct_ep2_2026-12-05-12-09-22.SC2Replay"
+    ]
+  },
+  "pipeline": {
+    "source": "/home/dyt/RL_hw/results/stage6/oracle/M03-build/m03_two_signals_oracle.strat",
+    "until": "pack",
+    "ok": true,
+    "stages": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed",
+      "pack": "passed"
+    },
+    "diagnostics": [],
+    "notes": [
+      "oracle: allied order actions are emitted as Galaxy orders"
+    ],
+    "net": {
+      "places": 11,
+      "transitions": 8,
+      "arcs": 17,
+      "silent": 1,
+      "dispatch": {
+        "event": 3,
+        "polled": 4,
+        "immediate": 1
+      },
+      "halting": true,
+      "states": 16,
+      "complete": true,
+      "dead_transitions": []
+    },
+    "galaxy_checker": "galaxycc",
+    "map": {
+      "status": "passed",
+      "backend": "stormlib",
+      "point_references": 0,
+      "added_objects": 8,
+      "preserved_members": 34,
+      "objects_preserved_exactly": false,
+      "replaced_members": [
+        "MapScript.galaxy",
+        "Triggers",
+        "Objects"
+      ],
+      "map_sha256": "1675d21df4488f650a4af112850757f3db6c1340ede8e1a3b0a9475f1dc17123",
+      "bytes": 176077
+    },
+    "routes": {
+      "legs": 6,
+      "status": {
+        "air": 4,
+        "ok": 2
+      },
+      "warnings": [],
+      "files": [
+        "m03_two_signals_oracle.routes.json",
+        "m03_two_signals_oracle.routes.svg",
+        "m03_two_signals_oracle.routes.png"
+      ]
+    }
+  },
+  "scenario": "/home/dyt/RL_hw/results/stage6/oracle/M03-build/marl/m03_two_signals_oracle.sc2te.json",
+  "map_sha256": "1675d21df4488f650a4af112850757f3db6c1340ede8e1a3b0a9475f1dc17123",
+  "spec_sha256": "263488c47b4aa49aa4017eed0c027a81966fcd590cf77d7505fa3499209ee766",
+  "runner_sha256": "575886b8687847ceec189e5fb9a9cd28dc93f8aaa0109a0aeb674fc2b3be3b07",
+  "exporter_sha256": "bed2347293169fe0d9032d77b224aa1dd88a8a5080d985cd59dee6cd22e95272",
+  "wall_seconds": 2.009936513379216
+}

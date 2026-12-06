@@ -1,0 +1,118 @@
+{
+  "run": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M04-false_target-401",
+  "engine": "sc2",
+  "policy": "false_target",
+  "map_sha256": "4e3483d8d6661224fb3064e67d2940e75a58ab7dbb428a28cfda249990c28803",
+  "outcomes": {
+    "timeout": 1
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "first_enter_events": {
+        "main:feint_zone": 30
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "budget": {
+          "min": 3,
+          "max": 3
+        },
+        "signals": {
+          "min": 0,
+          "max": 0
+        },
+        "prepare": {
+          "min": 0,
+          "max": 0
+        },
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "return_leg": {
+          "min": 0,
+          "max": 0
+        },
+        "spent": {
+          "min": 0,
+          "max": 0
+        },
+        "wait_strike": {
+          "min": 1,
+          "max": 1
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 159,
+      "observed_return": 11.043956043956024,
+      "tracker_event_counts": {
+        "leave:main:defense_zone": 1,
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        67.0,
+        26.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.265,
+      "main_losses": 0,
+      "guard_losses": 0,
+      "battle_nonzero_steps": 159,
+      "phase_nonzero_steps": 0,
+      "terminal_nonzero_steps": 0,
+      "plan_entered_count": 0,
+      "fake_positive_damage": 2000.0,
+      "fake_destroyed_step": 197,
+      "component_totals_unscaled": {
+        "battle": 2010.0,
+        "phase": 0.0,
+        "terminal": 0.0
+      },
+      "initial_fake_hp_plus_shield": 2000.0,
+      "final_fake_hp_plus_shield": 0.0,
+      "seed": 401,
+      "run_id": "M04-false_target-401",
+      "decoy_rally_entries": 0,
+      "relay_escape_entries": 0,
+      "decoy_feint_entries": 0,
+      "both_signals_observed": false,
+      "exactly_decoy_signal_observed": false,
+      "fake_destroyed_without_real": true
+    }
+  ],
+  "analysis_sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9",
+  "input_sha256": {
+    "summary.json": "74e324befecf08cc8f3016190d14ca01d05de920f8cb2c758f64820a6da3ccc6",
+    "steps.jsonl": "619113a9a17ccc00fb9ff387a3271108db45e232f56b656fab14f815ee102d9d"
+  },
+  "boundary": "Frozen fog=false scene records: sampled unit fields and tracker-derived events, not native events or internal tokens. Chain success is a defined behavioral metric, not strategic understanding or universal necessity."
+}

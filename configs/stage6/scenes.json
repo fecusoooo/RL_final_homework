@@ -1,0 +1,25 @@
+{
+  "id": "S6-SCENES-DEV-01",
+  "maps": ["M01", "M02", "M03", "M04"],
+  "engine_seeds": [401, 409, 419],
+  "policies": {"random": 4, "plan": 1, "direct": 1, "early_main": 1, "false_target": 1},
+  "map_policies": {"M03": {"single_signal_assault": 1}, "M04": {"physical_clear_control": 1, "single_feint": 1}},
+  "episode_limit": 600,
+  "wall_cap_seconds": 2400,
+  "cpu_threads": 4,
+  "max_sc2_processes": 1,
+  "stimulation_wait_steps": 32,
+  "env": {
+    "engine": "sc2", "game_version": "4.10", "difficulty": "1", "step_mul": 8,
+    "termination": "intent", "plan_tracking": "on", "reward_tuple": false,
+    "info_detail": false, "obs_plan_phase": false, "state_plan_phase": false,
+    "reward_phase": 0.0, "reward_sparse": false, "reward_only_positive": true,
+    "reward_death_value": 10, "reward_win": 200, "reward_defeat": 0,
+    "reward_scale": true, "reward_scale_rate": 20,
+    "region_actions": true, "force_actions": true
+  },
+  "order": "manifest map order, policy insertion order including map additions, engine seed order; random respawns share a stream",
+  "policy_rng_seed": "engine_seed*100000 + numeric_map_id*1000 + policy_index*100 + zero_based_episode",
+  "definitions": "research/stage5/interventions.md",
+  "limits": "Scripted bounded counterfactuals, not RL, not universal necessity. All 105 requested episodes count only when normally terminated. Technical restarts and budget truncations separate. No tuning on outcomes."
+}

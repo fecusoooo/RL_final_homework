@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/tools/run_interventions.py", line 439, in <module>
+    raise SystemExit(main())
+  File "/home/dyt/RL_hw/tools/run_interventions.py", line 373, in main
+    authorize_held_out(args.held_out_release)
+  File "/home/dyt/RL_hw/tools/stage6_release.py", line 21, in authorize_held_out
+    raise ValueError("M05 is sealed until an explicit frozen-model-set release")
+ValueError: M05 is sealed until an explicit frozen-model-set release

@@ -1,0 +1,701 @@
+{
+  "id": "M01-false_target-409",
+  "status": "completed",
+  "engine": "sc2",
+  "policy": "false_target",
+  "map_id": "M01",
+  "scenario": "/home/dyt/RL_hw/results/stage3/M01/build_v02/marl/m01_dual_lane.sc2te.json",
+  "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+  "spec_sha256": "9ff0c5c62d3e877a3db6a2766f19ce7bfa66d360418d5c48b11140a76b9f68b6",
+  "seed": 409,
+  "requested_episodes": 1,
+  "episodes": [
+    {
+      "episode": 0,
+      "stream": 0,
+      "outcome": "timeout",
+      "steps": 600,
+      "reward": 11.043956043956022,
+      "initial_game_loop": 0,
+      "final_game_loop": 4800,
+      "initial_tags": [
+        "4294967297",
+        "4295229441",
+        "4295491585",
+        "4295753729",
+        "4296015873",
+        "4296278017",
+        "4296540161",
+        "4296802305",
+        "4297064449",
+        "4297326593",
+        "4297588737",
+        "4297850881",
+        "4298113025",
+        "4298375169"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            20.9,
+            27.9
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 0,
+          "slots": 1,
+          "spawned": 1,
+          "at": null,
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "event_counts": {
+        "leave:main:rally_zone": 1,
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "policy_rng_seed": 40901400,
+      "final_intervention": {
+        "requested_overrides": [
+          "stop",
+          "stop",
+          "attack_force:fake",
+          "attack_force:fake",
+          "attack_force:fake",
+          "attack_force:fake"
+        ],
+        "decoy_stage": "feint",
+        "actual_stimulation_step": null,
+        "main_release_step": null,
+        "main_release_reason": null,
+        "physical_pre_action": {
+          "intact_clear": false,
+          "guard_alive": 6,
+          "guard_inside": 6,
+          "inside": {
+            "decoy:defense_zone": false,
+            "decoy:escape_zone": false,
+            "decoy:feint_zone": false,
+            "decoy:rally_zone": false,
+            "relay:defense_zone": false,
+            "relay:escape_zone": false,
+            "relay:feint_zone": false,
+            "relay:rally_zone": false
+          }
+        }
+      },
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 1,
+        "battles_draw": 1,
+        "win_rate": 0.0,
+        "timeouts": 1,
+        "restarts": 0
+      },
+      "reset_mode": "respawn"
+    }
+  ],
+  "attempts": [
+    {
+      "episode": 0,
+      "status": "completed",
+      "stream": 0,
+      "policy_rng_seed": 40901400,
+      "initial_game_loop": 0,
+      "steps": 600,
+      "final_game_loop": 4800,
+      "reward": 11.043956043956022
+    }
+  ],
+  "outcomes": {
+    "timeout": 1
+  },
+  "replays": [
+    {
+      "stream": 0,
+      "reason": "stream_end",
+      "path": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/M01-false_target-409/replays/M01-false_target-409-stream0_2026-12-06-18-28-45.SC2Replay",
+      "sha256": "c225839d1045b3c728d5b6ab2a0ef60e943a98e5d295433cdb0f189b57104f96"
+    }
+  ],
+  "failures": [],
+  "env_flags": {
+    "engine": "sc2",
+    "game_version": "4.10",
+    "difficulty": "1",
+    "step_mul": 8,
+    "termination": "intent",
+    "plan_tracking": "on",
+    "reward_tuple": false,
+    "info_detail": false,
+    "obs_plan_phase": false,
+    "state_plan_phase": false,
+    "reward_phase": 0.0,
+    "reward_sparse": false,
+    "reward_only_positive": true,
+    "reward_death_value": 10,
+    "reward_win": 200,
+    "reward_defeat": 0,
+    "reward_scale": true,
+    "reward_scale_rate": 20,
+    "region_actions": true,
+    "force_actions": true
+  },
+  "reset_mode": "respawn",
+  "formal_rl_training": false,
+  "oracle": false,
+  "fog": false,
+  "reward_recombination_checks": 600,
+  "maximum_recombination_error": 0.0,
+  "actual_game_version": "4.10.0.75689",
+  "actual_base_build": 75689,
+  "env_info": {
+    "state_shape": 252,
+    "obs_shape": 162,
+    "n_actions": 21,
+    "n_agents": 6,
+    "episode_limit": 600,
+    "agent_features": [
+      "health",
+      "energy/cooldown",
+      "rel_x",
+      "rel_y",
+      "type_0",
+      "type_1",
+      "type_2",
+      "type_3",
+      "type_4"
+    ],
+    "enemy_features": [
+      "health",
+      "rel_x",
+      "rel_y",
+      "shield",
+      "type_0",
+      "type_1",
+      "type_2",
+      "type_3",
+      "type_4"
+    ],
+    "n_enemies": 8,
+    "n_ally_assets": 0,
+    "n_regions": 4,
+    "action_names": [
+      "noop",
+      "stop",
+      "move_north",
+      "move_south",
+      "move_east",
+      "move_west",
+      "move_to:defense_zone",
+      "move_to:escape_zone",
+      "move_to:feint_zone",
+      "move_to:rally_zone",
+      "attack_force:defenders",
+      "attack_force:fake",
+      "attack_force:real",
+      "attack:enemy_0",
+      "attack:enemy_1",
+      "attack:enemy_2",
+      "attack:enemy_3",
+      "attack:enemy_4",
+      "attack:enemy_5",
+      "attack:enemy_6",
+      "attack:enemy_7"
+    ],
+    "unit_families": [
+      "Medivac",
+      "Marine",
+      "Stalker",
+      "Nexus",
+      "Pylon"
+    ],
+    "regions": [
+      "defense_zone",
+      "escape_zone",
+      "feint_zone",
+      "rally_zone"
+    ],
+    "phases": [
+      "feint",
+      "observe",
+      "strike",
+      "win",
+      "fail_watch",
+      "loss"
+    ],
+    "unit_dim": 9,
+    "n_allies": 5,
+    "state_ally_feats_size": 9,
+    "state_enemy_feats_size": 9,
+    "obs_component": [
+      4,
+      [
+        8,
+        11
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        4,
+        3
+      ],
+      8
+    ],
+    "state_component": [
+      54,
+      72,
+      126
+    ],
+    "map_type": "stratagem"
+  },
+  "action_names": [
+    "noop",
+    "stop",
+    "move_north",
+    "move_south",
+    "move_east",
+    "move_west",
+    "move_to:defense_zone",
+    "move_to:escape_zone",
+    "move_to:feint_zone",
+    "move_to:rally_zone",
+    "attack_force:defenders",
+    "attack_force:fake",
+    "attack_force:real",
+    "attack:enemy_0",
+    "attack:enemy_1",
+    "attack:enemy_2",
+    "attack:enemy_3",
+    "attack:enemy_4",
+    "attack:enemy_5",
+    "attack:enemy_6",
+    "attack:enemy_7"
+  ],
+  "runtime_sources": {
+    "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/numpy/__init__.py": {
+      "sha256": "8cbd5deacb12112e0313dba29bcdad4751616850bef439aabad3c08d1e58a57d",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/8cbd5deacb12112e0313dba29bcdad4751616850bef439aabad3c08d1e58a57d.py"
+    },
+    "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.py"
+    },
+    "/home/dyt/RL_hw/tools/analyze_scene.py": {
+      "sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9.py"
+    },
+    "/home/dyt/RL_hw/tools/run_interventions.py": {
+      "sha256": "999fe94f0449357a5483493e20fd08bb71e7f883561bb550d9cf157b000779b0",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/999fe94f0449357a5483493e20fd08bb71e7f883561bb550d9cf157b000779b0.py"
+    },
+    "/home/dyt/RL_hw/tools/run_scene.py": {
+      "sha256": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/__init__.py": {
+      "sha256": "b50e65a17e331fc8c89a0db93585ecdbc624c050806357acb291c4ab345f865f",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/b50e65a17e331fc8c89a0db93585ecdbc624c050806357acb291c4ab345f865f.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/conditions.py": {
+      "sha256": "1d7d7fdb8ddb19cb492ec24d5a2786f970d1fadd6ac0ae51af788fc2fab6f960",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/1d7d7fdb8ddb19cb492ec24d5a2786f970d1fadd6ac0ae51af788fc2fab6f960.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/env.py": {
+      "sha256": "07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/maps.py": {
+      "sha256": "65bca86b4761e02acee7c19a892ccc505684e6d0fb758476ab47c474fbc0680a",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/65bca86b4761e02acee7c19a892ccc505684e6d0fb758476ab47c474fbc0680a.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py": {
+      "sha256": "4bca9fde65083650f86e7f3d486f15739d103d8acd035ae11ed6f47e12795607",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/4bca9fde65083650f86e7f3d486f15739d103d8acd035ae11ed6f47e12795607.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/spec.py": {
+      "sha256": "979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/tracker.py": {
+      "sha256": "6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/__init__.py": {
+      "sha256": "960c22dc9f3c243638a64aae9aadbd70119c6bec1fa3d94b40a490a4d4411b49",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/960c22dc9f3c243638a64aae9aadbd70119c6bec1fa3d94b40a490a4d4411b49.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/__init__.py": {
+      "sha256": "f74da17e4b0f7fa4fa7335d68cd6004be292efb9606a220e3db3ec3e038f3d8a",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f74da17e4b0f7fa4fa7335d68cd6004be292efb9606a220e3db3ec3e038f3d8a.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/ast_utils.py": {
+      "sha256": "0ae348e6a45972c488a62c7e5c18e41b556e80cfd042f66e6d99025dd1bf6fb8",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0ae348e6a45972c488a62c7e5c18e41b556e80cfd042f66e6d99025dd1bf6fb8.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/diagnostics.py": {
+      "sha256": "03c40db0ae3ce6fdfe9d8359fe263ab2188429d9b2a4b69518e302019725b212",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/03c40db0ae3ce6fdfe9d8359fe263ab2188429d9b2a4b69518e302019725b212.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/model.py": {
+      "sha256": "88cdafc7189bb1da62983b5595113ed121865d37d18776c9faf867aa4380bf88",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/88cdafc7189bb1da62983b5595113ed121865d37d18776c9faf867aa4380bf88.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py": {
+      "sha256": "71558feb681db94a9b75ecfb8b03478b7bdabb1960db3d39b840ddc12dc8fd02",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/71558feb681db94a9b75ecfb8b03478b7bdabb1960db3d39b840ddc12dc8fd02.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLLexer.py": {
+      "sha256": "8443922c59759208878373e46abed49a76d3ad5c9ccea2f697389bccc4c57335",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/8443922c59759208878373e46abed49a76d3ad5c9ccea2f697389bccc4c57335.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLParser.py": {
+      "sha256": "329e40ad3c02899b9daf4fc85ef020780f2e0d721d595c948ceed8954d73e0b3",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/329e40ad3c02899b9daf4fc85ef020780f2e0d721d595c948ceed8954d73e0b3.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLVisitor.py": {
+      "sha256": "7ce9c1447a705707d24ac36ee7b1850edb89e84d7d9c1fdc244fb76ad5625f1f",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/7ce9c1447a705707d24ac36ee7b1850edb89e84d7d9c1fdc244fb76ad5625f1f.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py": {
+      "sha256": "f52c98a4a255947ad7a9be3c91cf6e8fa2e7860d3f6c35857b4b36776372598a",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f52c98a4a255947ad7a9be3c91cf6e8fa2e7860d3f6c35857b4b36776372598a.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py": {
+      "sha256": "dfd772e985996f258951a67b941fa7310c04145c016f29c7b374ea17aec8ab00",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/dfd772e985996f258951a67b941fa7310c04145c016f29c7b374ea17aec8ab00.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/unparse.py": {
+      "sha256": "a28ad1663287ebcbb930ed9dd404a893385a9a233e1f79639f22b1b9d3bc22e6",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/a28ad1663287ebcbb930ed9dd404a893385a9a233e1f79639f22b1b9d3bc22e6.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/__init__.py": {
+      "sha256": "57370b053daf1f99b70a89598a3f79367712c99c26286dae8883fbde2dba66db",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/57370b053daf1f99b70a89598a3f79367712c99c26286dae8883fbde2dba66db.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py": {
+      "sha256": "f61af44954383f4ff4745bd2798179262090112fd7d7c47cd6a99cc1d7cc886f",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f61af44954383f4ff4745bd2798179262090112fd7d7c47cd6a99cc1d7cc886f.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py": {
+      "sha256": "4f3cff47d08d328a848a7cc974f7607a2f4e31c457b66d3f895cc1caa236550c",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/4f3cff47d08d328a848a7cc974f7607a2f4e31c457b66d3f895cc1caa236550c.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/guards.py": {
+      "sha256": "b1fd8dcbc3c54e657785329219ca1ba86143b85de895ce18ab54822d0bdb6339",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/b1fd8dcbc3c54e657785329219ca1ba86143b85de895ce18ab54822d0bdb6339.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/model.py": {
+      "sha256": "0b40ae73593f3b2d9cde91cb7c1d307fd025468bdce7f8eef2eb6b6606358897",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0b40ae73593f3b2d9cde91cb7c1d307fd025468bdce7f8eef2eb6b6606358897.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/semantics.py": {
+      "sha256": "da87f2f3fd76f32d4ed007f1859b6a603d5932792bd0375c9d47ff9651cd88a1",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/da87f2f3fd76f32d4ed007f1859b6a603d5932792bd0375c9d47ff9651cd88a1.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/__init__.py": {
+      "sha256": "16986e4ab6549afab195ffdf4a57a71635ae4a31f5441940c97062bbb49eae7c",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/16986e4ab6549afab195ffdf4a57a71635ae4a31f5441940c97062bbb49eae7c.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/mpq.py": {
+      "sha256": "86a15fec294d2347e143b32ec700f37de2a7d33dae215bae1d758f4e0f06c5ec",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/86a15fec294d2347e143b32ec700f37de2a7d33dae215bae1d758f4e0f06c5ec.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/terrain.py": {
+      "sha256": "0d4986c5d081d00c21eebcffa278be3971afa1cbfeba81b4e857df368a3308c8",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0d4986c5d081d00c21eebcffa278be3971afa1cbfeba81b4e857df368a3308c8.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/paths.py": {
+      "sha256": "e10d7c813844a1239e140445fc456d27acf3b0b7d8eab973c7d0c9050614f560",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/e10d7c813844a1239e140445fc456d27acf3b0b7d8eab973c7d0c9050614f560.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/__init__.py": {
+      "sha256": "b2b7ff9415fd3780dd052387eaaee523712710c61263901cff443c8779c6c94b",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/b2b7ff9415fd3780dd052387eaaee523712710c61263901cff443c8779c6c94b.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/game.py": {
+      "sha256": "740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py": {
+      "sha256": "ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py": {
+      "sha256": "0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/scenario.py": {
+      "sha256": "2dc98d3a3436c510cc32667d6b5e86dd2e267f9cc23e19acccacd0f6c64dd548",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/2dc98d3a3436c510cc32667d6b5e86dd2e267f9cc23e19acccacd0f6c64dd548.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/worldguards.py": {
+      "sha256": "f859af59a7619b7f43545e3661e2d13248b7d88a0fccd4509e53d7be6c8c654a",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/f859af59a7619b7f43545e3661e2d13248b7d88a0fccd4509e53d7be6c8c654a.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/__init__.py": {
+      "sha256": "2e51b51a9a6f904add75d764adb22dbeb282ed99abce421cbbd2a154a61a5116",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/2e51b51a9a6f904add75d764adb22dbeb282ed99abce421cbbd2a154a61a5116.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/builtins.py": {
+      "sha256": "119bc92e9a0b97cc84d079c0a46d2384a08c37a630fa21cf87de1f7a62f329ea",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/119bc92e9a0b97cc84d079c0a46d2384a08c37a630fa21cf87de1f7a62f329ea.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/contracts.py": {
+      "sha256": "de5b52d41d640fc605d33043d45dbc46cda20e63051c58b103cccb8cefa3b095",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/de5b52d41d640fc605d33043d45dbc46cda20e63051c58b103cccb8cefa3b095.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/extensions.py": {
+      "sha256": "44c4f662e8cfe055abed15d3b1baa84d173a8f85aaab69895b1cb32642bec7e1",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/44c4f662e8cfe055abed15d3b1baa84d173a8f85aaab69895b1cb32642bec7e1.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/__init__.py": {
+      "sha256": "addb38e40cb46e919c268807bda5df37208374e1e984c2fd57c383cdd7470028",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/addb38e40cb46e919c268807bda5df37208374e1e984c2fd57c383cdd7470028.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py": {
+      "sha256": "fcb7f0f9bad779bec433d8ad2723e3853246dd6b00f8935f1ecb4bdfc8c7cd2f",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/fcb7f0f9bad779bec433d8ad2723e3853246dd6b00f8935f1ecb4bdfc8c7cd2f.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/__init__.py": {
+      "sha256": "271d784f3c032a58ddb1aa8e964f691a216619f01fcccc1c4309c038fd31be1a",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/271d784f3c032a58ddb1aa8e964f691a216619f01fcccc1c4309c038fd31be1a.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py": {
+      "sha256": "985589bc0237477494c5e6c40615389c07f5726940aebea36f2b47fd7091dba5",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/985589bc0237477494c5e6c40615389c07f5726940aebea36f2b47fd7091dba5.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/facts.py": {
+      "sha256": "62c38c01ad207adb1435d1680a9443fbf0d989e50787193c6a28c73d5dcf08a3",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/62c38c01ad207adb1435d1680a9443fbf0d989e50787193c6a28c73d5dcf08a3.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py": {
+      "sha256": "827b67d8b15b0fedfabed98fd09f5dbe3ae85432deed81ff3e711de38dfeeb55",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/827b67d8b15b0fedfabed98fd09f5dbe3ae85432deed81ff3e711de38dfeeb55.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py": {
+      "sha256": "ea5337fea11f536433517df6f6b0c86350e012521b86d2401982fc02d6ef9420",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/ea5337fea11f536433517df6f6b0c86350e012521b86d2401982fc02d6ef9420.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/views/__init__.py": {
+      "sha256": "edd9a095242e2eb647b45f9e46274267708283203031f8c8baeceba10c4366e4",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/edd9a095242e2eb647b45f9e46274267708283203031f8c8baeceba10c4366e4.py"
+    },
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/views/routes.py": {
+      "sha256": "c48d2cf84313b985b216ca56b555387d250bb5bf38dd787ba974a3b671c3a91f",
+      "snapshot": "/home/dyt/RL_hw/runs/stage6/scenes/attempt01/sources/c48d2cf84313b985b216ca56b555387d250bb5bf38dd787ba974a3b671c3a91f.py"
+    }
+  },
+  "module_paths": {
+    "smac": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/__init__.py",
+    "smac.env.multiagentenv": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/multiagentenv.py",
+    "smac.env.starcraft2": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/starcraft2/__init__.py",
+    "pysc2": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/__init__.py",
+    "pysc2.maps.lib": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/maps/lib.py",
+    "pysc2.maps.ladder": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/maps/ladder.py",
+    "pysc2.maps.melee": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/maps/melee.py",
+    "pysc2.maps.mini_games": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/maps/mini_games.py",
+    "pysc2.maps": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/maps/__init__.py",
+    "smac.env.starcraft2.maps.smac_maps": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/starcraft2/maps/smac_maps.py",
+    "smac.env.starcraft2.maps": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/starcraft2/maps/__init__.py",
+    "pysc2.lib": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/__init__.py",
+    "pysc2.lib.stopwatch": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/stopwatch.py",
+    "pysc2.lib.protocol": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/protocol.py",
+    "pysc2.lib.static_data": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/static_data.py",
+    "pysc2.lib.remote_controller": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/remote_controller.py",
+    "pysc2.lib.sc_process": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/sc_process.py",
+    "pysc2.lib.gfile": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/gfile.py",
+    "pysc2.run_configs.lib": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/run_configs/lib.py",
+    "pysc2.run_configs.platforms": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/run_configs/platforms.py",
+    "pysc2.run_configs": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/run_configs/__init__.py",
+    "smac.env.starcraft2.starcraft2": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/starcraft2/starcraft2.py",
+    "smac.env.sc2_tactics": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/sc2_tactics/__init__.py",
+    "smac.env.sc2_tactics.maps.sc2_tactics_maps": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/sc2_tactics/maps/sc2_tactics_maps.py",
+    "smac.env.sc2_tactics.maps": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/sc2_tactics/maps/__init__.py",
+    "pysc2.lib.units": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/pysc2/lib/units.py",
+    "smac.env.sc2_tactics.utils.common_utils": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/sc2_tactics/utils/common_utils.py",
+    "smac.env.sc2_tactics.utils.map_specific_utils": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/sc2_tactics/utils/map_specific_utils.py",
+    "smac.env.sc2_tactics.utils": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/sc2_tactics/utils/__init__.py",
+    "smac.env.sc2_tactics.sc2_tactics_env": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/sc2_tactics/sc2_tactics_env.py",
+    "smac.env": "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/smac/env/__init__.py",
+    "smac.env.sc2_tactics.stratagem.spec": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/spec.py",
+    "smac.env.sc2_tactics.stratagem.conditions": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/conditions.py",
+    "smac.env.sc2_tactics.stratagem.maps": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/maps.py",
+    "smac.env.sc2_tactics.stratagem.tracker": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/tracker.py",
+    "smac.env.sc2_tactics.stratagem.env": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/env.py",
+    "smac.env.sc2_tactics.stratagem": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/__init__.py",
+    "smac.env.sc2_tactics.stratagem.plan": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py",
+    "stratagemdsl": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/__init__.py",
+    "stratagemdsl.play": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/__init__.py",
+    "stratagemdsl.core": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/__init__.py",
+    "stratagemdsl.core.model": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/model.py",
+    "stratagemdsl.net.guards": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/guards.py",
+    "stratagemdsl.net.model": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/model.py",
+    "stratagemdsl.net.semantics": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/semantics.py",
+    "stratagemdsl.net.analysis": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "stratagemdsl.core.ast_utils": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/ast_utils.py",
+    "stratagemdsl.net.build": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "stratagemdsl.net": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/__init__.py",
+    "stratagemdsl.play.game": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/game.py",
+    "stratagemdsl.frontend": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "stratagemdsl.frontend.unparse": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/unparse.py",
+    "stratagemdsl.paths": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/paths.py",
+    "stratagemdsl.packaging.mpq": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/mpq.py",
+    "stratagemdsl.packaging": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/__init__.py",
+    "stratagemdsl.packaging.terrain": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/terrain.py",
+    "stratagemdsl.views": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/views/__init__.py",
+    "stratagemdsl.views.routes": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/views/routes.py",
+    "stratagemdsl.play.scenario": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/scenario.py",
+    "stratagemdsl.play.observe": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py",
+    "stratagemdsl.play.worldguards": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/worldguards.py",
+    "stratagemdsl.play.plantracker": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py",
+    "stratagemdsl.frontend.antlr_parser": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py",
+    "stratagemdsl.frontend._generated": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/__init__.py",
+    "stratagemdsl.frontend._generated.StratagemDSLLexer": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLLexer.py",
+    "stratagemdsl.frontend._generated.StratagemDSLParser": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLParser.py",
+    "stratagemdsl.frontend._generated.StratagemDSLVisitor": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLVisitor.py",
+    "stratagemdsl.frontend.lark_parser": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py",
+    "stratagemdsl.registry.contracts": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/contracts.py",
+    "stratagemdsl.registry.builtins": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/builtins.py",
+    "stratagemdsl.registry.extensions": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/extensions.py",
+    "stratagemdsl.registry": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/__init__.py",
+    "stratagemdsl.core.diagnostics": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/diagnostics.py",
+    "stratagemdsl.semantics.execution": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+    "stratagemdsl.semantics.patterns": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/__init__.py",
+    "stratagemdsl.semantics.patterns.library": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+    "stratagemdsl.semantics.patterns.facts": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/facts.py",
+    "stratagemdsl.semantics.patterns.checker": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+    "stratagemdsl.semantics.validator": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "stratagemdsl.semantics": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/__init__.py"
+  },
+  "env_stats": {
+    "battles_won": 0,
+    "battles_game": 1,
+    "battles_draw": 1,
+    "win_rate": 0.0,
+    "timeouts": 1,
+    "restarts": 0
+  },
+  "wall_seconds": 5.8305196184664965
+}

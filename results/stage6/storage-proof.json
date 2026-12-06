@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "source": "runs/stage6/pilot/train-attempt01/steps.jsonl",
+  "source_sha256": "450349a5e0211f5705c84da1c64dcca008760e9c7007a902969ee914b37e86ca",
+  "original_bytes": 131382126,
+  "archive": "runs/stage6/storage-proof/pilot-steps.jsonl.gz",
+  "archive_sha256": "7985c280fd1ba2a2e8493c12d0364706fb52b6b9257f243fb6234c2a78a0eeb4",
+  "archive_bytes": 6235041,
+  "wall_seconds": 2.4140514191240072,
+  "source_retained": true,
+  "new_games": 0
+}

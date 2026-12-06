@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/run_oracle_control.py",
+    "run",
+    "--map",
+    "M02",
+    "--build",
+    "/home/dyt/RL_hw/results/stage6/oracle/M02-build",
+    "--seed",
+    "409",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/oracle/M02-seed409"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "started_at": "2026-12-06T19:04:42.251633+00:00",
+  "timeout_seconds": 180
+}

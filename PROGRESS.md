@@ -4,10 +4,10 @@
 
 ## 1. 当前状态
 
-- **当前状态：G5已验收，保存后自动进入⑥真实训练与场景实验。** G4入口research/stage4/README.md，G5入口research/stage5/README.md；原图/30局/查看器不变。
+- **当前状态：G5已验收并推送，⑥真实训练与场景实验进行中。** G4入口research/stage4/README.md，G5入口research/stage5/README.md；原图/30局/查看器不变。
 - **授权边界：每阶段独立审查、修复、验收保存后自动继续，完成G6综合审查后停止。** 允许受控真实训练，不允许付费、凭证变更、无关破坏性操作或阶段⑦正式整理。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：保存G5总门禁，然后做真实SC2训练smoke并实测吞吐。** 三仓源码/补丁重建、全部review修正和最终503输入一致性已闭合；正式训练尚未启动，预算需在smoke后冻结，M05不得参与选择。
+- **当前步骤：保存已完成pilot/开发图反事实/干净重建，等待独立正确性审查后执行冻结的60-run主矩阵。** pilot实际6000步/22次优化，独立4局均超时；开发图脚本105局及独立oracle12局已完成。main-v1固定每run48000步/三种子/32局末端评测；M05仍无任何新增观察，完整模型集合冻结后才放行。
 
 ## 2. 首次规划已完成
 
@@ -128,3 +128,11 @@ F2已完成：PlanSim实际可观察死亡账本→Frame/R2 fake protobuf→原l
 R3已完成并commit ec7a707b70，8项确定性/既有bridge回归及clean重建均通过；仅补装独立llm环境缺失的五个测试包，运行依赖不改、旧wheel不重装。F1/F2独立followup已闭合，Main非作者R3复核通过。当前只待最终组合503输入重放结果和G5门禁保存；随后按授权进入⑥。
 
 G5总验收已建立results/stage5/acceptance.json；F1/F2独立followup正确，R3非作者集成review与clean8项通过，最终clean R1/R2三图503 consumer/state逐行等于既有修改版。此处没有新RL结果。按连续授权保存后进入⑥，不向用户再次索取阶段确认。
+
+G6启动：LearningPilot负责薄训练编排/完整诊断记录器及真实优化—checkpoint—新进程greedy闭环；SceneExperiments负责M01–M04随机与指定反事实105局。每切片最多一个SC2进程/4 CPU线程，总并发2。Main新增实际plan_entered与奖励分项只读诊断字段，待上述真实运行验证；不改变原地图、动作、奖励值或终止规则。当前资源实测可用磁盘65GiB、可用内存41GiB，既有torch2.5.1+cpu；不安装CUDA、不付费。protocol在results/stage6/。
+
+G6实测检查点：真实pilot及fresh-process restore闭环完成，训练18败/6超时/1budget截断/0胜，独立4局均超时；原eval-attempt01在游戏前的tuple/list比较错误保留，只修复并重做eval。记录器实际8400步奖励检查通过，不能据此声称学会计策。
+
+开发图反事实105局已交付：27胜/66败/12超时、17073真实转移、69累计回放，无技术重启；Main原始输入/方法已读，独立SceneReview继续核对。M04一次佯攻可胜、early_main在三图获胜但不满足严格采样链、M01/M04错误目标回报更高等具体反例必须保留，不能继续主张严格物理必要性。
+
+R2诊断core提交b3883656cb及0003补丁保存；clean R1/R2真实M01正phase消费者109步通过，阶段奖励合计20、obs168/state252，非RL。正式main-v1已冻结60×48000=2880000训练步、1920开发评测回合；CPU总并发2、每进程4线程、4小时墙钟上限、磁盘至少留20GiB。M05后续只测试全部15个M01末端模型；预注册M01时距扰动与固定模型复评，不选赢家。

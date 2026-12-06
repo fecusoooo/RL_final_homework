@@ -1,0 +1,27 @@
+[
+  {
+    "label": "apply",
+    "command": [
+      "git",
+      "-C",
+      "work/repos/stage5-clean/StratagemDSL-MARL",
+      "apply",
+      "/home/dyt/RL_hw/patches/StratagemDSL-MARL/0003-learning-signal-diagnostics.patch"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 0.0016672071069478989
+  },
+  {
+    "label": "consumer",
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "-c",
+      "from pathlib import Path; exec(compile(Path('results/stage6/reconstruction/run-code.txt').read_text(), '<S6-clean-consumer>', 'exec'))"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 5.2990568950772285
+  }
+]

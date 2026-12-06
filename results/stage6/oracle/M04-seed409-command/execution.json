@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/run_oracle_control.py",
+    "run",
+    "--map",
+    "M04",
+    "--build",
+    "/home/dyt/RL_hw/results/stage6/oracle/M04-build",
+    "--seed",
+    "409",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/oracle/M04-seed409"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "started_at": "2026-12-06T19:05:15.649994+00:00",
+  "timeout_seconds": 180,
+  "pid": 1466032,
+  "exit_code": 0,
+  "wall_seconds": 5.722895922139287,
+  "stdout_sha256": "b38badbdc9e406fe38e58cdeba2722523484bb8cbe57db93a4a46bccf8dc8167",
+  "stderr_sha256": "e9c1e0629493b8284e2af64cabd80484201c5e885c00cc645fe3195a79eba61b"
+}
