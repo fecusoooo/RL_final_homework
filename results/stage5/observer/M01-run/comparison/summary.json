@@ -1,0 +1,172 @@
+{
+  "status": "completed",
+  "samples": 219,
+  "terminal_consumer_differences": [
+    {
+      "episode": 0,
+      "step": 108,
+      "dead_tags": [
+        4298375169
+      ],
+      "original": {
+        "episode": 0,
+        "step": 108,
+        "input_sha256": "f0852e3312761a9bba5a8e553cbeaee8cadb8d252775bdaaa9f7ac44268a2f33",
+        "consumer_outcome": null,
+        "plan_outcome": null,
+        "active": [
+          "strike",
+          "fail_watch"
+        ],
+        "state": {
+          "marking": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "seen": 23,
+          "outcome": 0
+        }
+      },
+      "modified": {
+        "episode": 0,
+        "step": 108,
+        "input_sha256": "f0852e3312761a9bba5a8e553cbeaee8cadb8d252775bdaaa9f7ac44268a2f33",
+        "consumer_outcome": 1,
+        "plan_outcome": 1,
+        "active": [
+          "win"
+        ],
+        "state": {
+          "marking": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "seen": 31,
+          "outcome": 1
+        }
+      }
+    },
+    {
+      "episode": 1,
+      "step": 109,
+      "dead_tags": [
+        4301783041
+      ],
+      "original": {
+        "episode": 1,
+        "step": 109,
+        "input_sha256": "3d78661f9a990f117dd74e5d5e775af16432ccd72b18ae7d434ddc5ab19beec4",
+        "consumer_outcome": null,
+        "plan_outcome": null,
+        "active": [
+          "strike",
+          "fail_watch"
+        ],
+        "state": {
+          "marking": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "seen": 23,
+          "outcome": 0
+        }
+      },
+      "modified": {
+        "episode": 1,
+        "step": 109,
+        "input_sha256": "3d78661f9a990f117dd74e5d5e775af16432ccd72b18ae7d434ddc5ab19beec4",
+        "consumer_outcome": 1,
+        "plan_outcome": 1,
+        "active": [
+          "win"
+        ],
+        "state": {
+          "marking": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "seen": 31,
+          "outcome": 1
+        }
+      }
+    }
+  ],
+  "all_remaining_internal_state_differences": [
+    {
+      "episode": 1,
+      "step": 47,
+      "internal": {
+        "marking": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "seen": 19,
+        "outcome": 0
+      },
+      "modified": {
+        "marking": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "seen": 23,
+        "outcome": 0
+      }
+    },
+    {
+      "episode": 1,
+      "step": 109,
+      "internal": {
+        "marking": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "seen": 23,
+        "outcome": 0
+      },
+      "modified": {
+        "marking": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "seen": 31,
+        "outcome": 1
+      }
+    }
+  ],
+  "limit": "New fixed trajectories only; historical 503 frames and their other nine poll disagreements remain unchanged.",
+  "exit_code": 0,
+  "wall_seconds": 0.006489869207143784,
+  "ended_at": "2026-12-06T12:37:15.087689+00:00"
+}

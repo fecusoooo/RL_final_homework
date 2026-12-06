@@ -7,7 +7,7 @@
 - **当前状态：G5进行中；G4完整验收已提交并推送34ce87b702。** 十一问入口research/stage4/README.md；原图/30局/查看器不变。
 - **授权边界：每阶段独立审查、修复、验收保存后自动继续，完成G6综合审查后停止。** 允许受控真实训练，不允许付费、凭证变更、无关破坏性操作或阶段⑦正式整理。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：并行修复PNML/辅助节点身份和证据感知计划死亡判定；主助手审计阶段奖励/观测来源并负责集成。** 两工作检出已切course/stages-4-6，协议results/stage5/protocol.json；G5未验收前不训练。
+- **当前步骤：G5实现和clean重建已完成，等待观察器两份独立审查收齐。** R1最新commit248b69888b、R2 19c48063fc；新6局plan终止真实成功，原版/新版同503输入consumer为0/6对6/6，仍有11内部状态采样差异。G5未验收前不训练。
 
 ## 2. 首次规划已完成
 
@@ -116,3 +116,5 @@ PNML切片已独立验收：PnmlReview无阻断，原文由Main代落盘research
 信息/度量切片也已独立验收（results/stage5/metrics/acceptance.json，review-signals.md）；补充实际entered、奖励分项、test_noise=0及训练记录器需要兼容raw/slot字段的约束。两个反例与修复设计已固定；当前剩余关键依赖为ObserverRepair的修复后窄回归/真机对照、其独立review与R1/R2干净补丁重建。不得因两个子验收完成就进入⑥。
 
 G5干预设计已持久化：random、plan、取消诱敌direct、early_main，M03单信号后继续刺激/有限等待进攻，M04单次佯攻与同物理离区规则控制，以及false_target奖励目标错配探针。均为PLAN，未执行⑥。新增H05只作源码推导，物理可行性/学习影响待实测；不据旧M05工程记录调参。
+
+观察器切片已交付并由Main集成：原版/修改版分别独立进程加载，完整protobuf留存，三个fixture失败与jq编排失败均保留。Main加强count fixture后六参数通过，R1/R2 core均选择性commit并导出根补丁；新固定基线检出应用后当前19项通过、三图503行重放逐行相等，未新增SC2。新增replay-only --source-root已实测，旧执行脚本快照保存；Code/Evidence两个独立review正在进行，整体G5仍未批准。

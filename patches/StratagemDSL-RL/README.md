@@ -1,6 +1,6 @@
 # StratagemDSL-RL课程补丁
 
-原始目录`StratagemDSL-RL/`只读；开发在`work/repos/StratagemDSL-RL`的`course/stages-4-6`。上游基线：`a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71`。本节先记录已完成的PNML切片，不等于整个G5已验收。
+原始目录`StratagemDSL-RL/`只读；开发在`work/repos/StratagemDSL-RL`的`course/stages-4-6`。上游基线：`a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71`。补丁顺序以env/upstreams.json为准；两个切片的验收与整体G5门禁分别记录。
 
 ## 0001-pnml-node-identity.patch
 
@@ -27,3 +27,9 @@ python tools/research_pnml_fix.py --repo "$NEW_R1" --output results/stage5/pnml/
 原反例和失败：`results/stage4/net/run02/pnml_identifier_collision/`、`run03/plain_halt_collision/`。修后同字节输入：`results/stage5/pnml/run01/`。普通PNML/plain XML和直接IR SNAKES分别检查；没有声称测试第三方PNML importer或真实SC2。
 
 补丁SHA-256：`7805c5d266f2665af75000a2be87b64827092bcb8d00a7d1905b984fe898c9a7`。完整工作提交`9600d3f75d17197d9b0da364fb2e45bbf12a9566`与顺序已登记env/upstreams.json；标准入口`python tools/prepare_sources.py`会按该列表应用或保留已应用补丁。上述独立clean重建实际使用显式apply命令，不冒称本轮重新运行过整个prepare_sources。
+
+## 0002-observed-death-evidence.patch
+
+在0001之后应用；工作提交`248b69888b76726b6ae0adbf23da4d926771adc7`，补丁SHA-256 `9ab8335c0a891941c7f0996c35ca1b232a719c26122b647d0a1d79ebd1f1053c`。只改play/game、observe、plantracker、pysc2_backend四文件，增加同响应明确死亡证据及封闭完整roster的零计数知识；count与count_in共同消费，动态成员/不完整roster仍未知。
+
+需搭配R2 `0001-observed-death-transport.patch`，应用与重放见相邻`patches/StratagemDSL-MARL/README.md`。Main已在独立固定基线检出应用两仓补丁，当前19项回归通过，并以新`--source-root`模式重放三图503个完整已记录输入，逐行等于已验证的修改版结果；没有新增游戏。原版/修改版、当前source/patch/hash与真实失败分别保存，不把此修复称为完整Galaxy/observer同步。

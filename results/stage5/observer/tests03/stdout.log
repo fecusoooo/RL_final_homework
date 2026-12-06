@@ -1,0 +1,65 @@
+F......FFF.                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_confirmed_deaths_reach_real_termination_consumer _____________
+
+    def test_confirmed_deaths_reach_real_termination_consumer():
+        plan = plan_for()
+        plan.update([raw_unit(10), raw_unit(11)], 0)
+        plan.update([raw_unit(11)], 8, [10])
+        assert consumer(plan) is None
+        plan.update([], 16, [11])
+>       assert consumer(plan) == 1
+E       assert None == 1
+E        +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140eab04f10>)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:81: AssertionError
+_______ test_death_event_consumer_does_not_treat_disappearance_as_death ________
+
+    def test_death_event_consumer_does_not_treat_disappearance_as_death():
+        plan = plan_for(event=True)
+        plan.update([raw_unit(10), raw_unit(11)], 0)
+        plan.update([raw_unit(11)], 8)
+        plan.update([], 16)
+        assert consumer(plan) is None
+        plan.update([], 24, [10])
+>       assert consumer(plan) == 1
+E       assert None == 1
+E        +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140ea8d33d0>)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:109: AssertionError
+______________________ test_duplicate_evidence_and_reset _______________________
+
+    def test_duplicate_evidence_and_reset():
+        plan = plan_for()
+        plan.update([raw_unit(10), raw_unit(11)], 0)
+        plan.update([], 8, [10, 11])
+>       assert consumer(plan) == 1
+E       assert None == 1
+E        +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140ea737c70>)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:116: AssertionError
+_____________ test_r1_plan_event_consumer_requires_death_evidence ______________
+
+    def test_r1_plan_event_consumer_requires_death_evidence():
+        from stratagemdsl.play.game import Frame, Unit
+        plan = plan_for(event=True)
+        unit = Unit(10, "Pylon", 2, 10, 10, 100)
+        plan.pt.update(Frame(0, [unit]), update_tracker=True)
+        plan.pt.update(Frame(8, []), update_tracker=True)
+        assert consumer(plan) is None
+        plan.pt.update(Frame(16, [], dead_tags=(10,)), update_tracker=True)
+>       assert consumer(plan) == 1
+E       assert None == 1
+E        +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140f702e1d0>)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:139: AssertionError
+=========================== short test summary info ============================
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_confirmed_deaths_reach_real_termination_consumer - assert None == 1
+ +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140eab04f10>)
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_death_event_consumer_does_not_treat_disappearance_as_death - assert None == 1
+ +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140ea8d33d0>)
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_duplicate_evidence_and_reset - assert None == 1
+ +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140ea737c70>)
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_r1_plan_event_consumer_requires_death_evidence - assert None == 1
+ +  where None = consumer(<observed_death_test_marl.plan.PlanProgress object at 0x7140f702e1d0>)
+4 failed, 7 passed in 0.17s

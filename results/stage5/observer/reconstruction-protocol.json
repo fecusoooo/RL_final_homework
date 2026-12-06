@@ -1,0 +1,13 @@
+{
+  "id": "S5-OBSERVER-CLEAN-REPLAY",
+  "goal": "Apply exported R1/R2 observer patches onto the separately prepared exact upstream baselines, then test and replay the real archived inputs using those reconstructed source paths.",
+  "baselines": {"R1": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71", "R2": "8a9801f815eda776becd7192e3d1b2bd44073684"},
+  "source_root": "work/repos/stage5-clean",
+  "ordered_dependency": "R1 PNML patch already applied and verified; next R1 observed-death patch, then R2 observed-death transport/test patch.",
+  "runner_change": "Add an explicit replay-only --source-root override to the existing verifier; preserve its previously executed source snapshot and default original/modified paths. No production behavior change.",
+  "checks": ["19 consumer regressions from clean R2 with clean R1 PYTHONPATH", "Replay M01/M03/M04 archived complete protobufs with source imports asserted under reconstructed root", "Compare every clean-replay consumer/state row to the previously observed modified run", "Retain current source, patch, input and test hashes plus commands/exit codes"],
+  "budget_seconds": 300,
+  "new_sc2_runs": 0,
+  "new_rl_runs": 0,
+  "preservation": "Original tests01-04, tests05 targeted fixture strengthening and all real/replay records remain unchanged."
+}

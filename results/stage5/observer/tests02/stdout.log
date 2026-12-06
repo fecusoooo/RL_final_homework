@@ -1,0 +1,1191 @@
+FFFFFFFFFF.                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_confirmed_deaths_reach_real_termination_consumer _____________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b9c2b00>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b9c2540>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b9c2b00>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b9c2540>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+    def test_confirmed_deaths_reach_real_termination_consumer():
+>       plan = plan_for()
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b9c2b00>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b9c2540>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+______________ test_unknown_rosters_do_not_win[2-units0-deaths0] _______________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b71b900>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b71b5c0>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b71b900>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b71b5c0>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+count = 2
+units = [display_type: Visible
+tag: 10
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+, display_type: Visible
+tag: 11
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+]
+deaths = []
+
+    @pytest.mark.parametrize("count,units,deaths", [
+        (2, [raw_unit(10), raw_unit(11)], []),  # fog disappearance
+        (2, [], [10, 11]),                    # never identified
+        (2, [raw_unit(10)], [10]),             # partial roster
+        (0, [raw_unit(10)], [10]),             # unknown roster
+        (1, [raw_unit(10), raw_unit(11)], [10, 11]),  # overflow
+        (2, [raw_unit(10, raw_pb2.Snapshot), raw_unit(11, raw_pb2.Snapshot)], [10, 11]),
+    ])
+    def test_unknown_rosters_do_not_win(count, units, deaths):
+>       plan = plan_for(count)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b71b900>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b71b5c0>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+______________ test_unknown_rosters_do_not_win[2-units1-deaths1] _______________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b5f7540>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b5f7600>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b5f7540>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b5f7600>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+count = 2, units = [], deaths = [10, 11]
+
+    @pytest.mark.parametrize("count,units,deaths", [
+        (2, [raw_unit(10), raw_unit(11)], []),  # fog disappearance
+        (2, [], [10, 11]),                    # never identified
+        (2, [raw_unit(10)], [10]),             # partial roster
+        (0, [raw_unit(10)], [10]),             # unknown roster
+        (1, [raw_unit(10), raw_unit(11)], [10, 11]),  # overflow
+        (2, [raw_unit(10, raw_pb2.Snapshot), raw_unit(11, raw_pb2.Snapshot)], [10, 11]),
+    ])
+    def test_unknown_rosters_do_not_win(count, units, deaths):
+>       plan = plan_for(count)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b5f7540>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b5f7600>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+______________ test_unknown_rosters_do_not_win[2-units2-deaths2] _______________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b415200>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b415100>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b415200>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b415100>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+count = 2
+units = [display_type: Visible
+tag: 10
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+]
+deaths = [10]
+
+    @pytest.mark.parametrize("count,units,deaths", [
+        (2, [raw_unit(10), raw_unit(11)], []),  # fog disappearance
+        (2, [], [10, 11]),                    # never identified
+        (2, [raw_unit(10)], [10]),             # partial roster
+        (0, [raw_unit(10)], [10]),             # unknown roster
+        (1, [raw_unit(10), raw_unit(11)], [10, 11]),  # overflow
+        (2, [raw_unit(10, raw_pb2.Snapshot), raw_unit(11, raw_pb2.Snapshot)], [10, 11]),
+    ])
+    def test_unknown_rosters_do_not_win(count, units, deaths):
+>       plan = plan_for(count)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b415200>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b415100>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+______________ test_unknown_rosters_do_not_win[0-units3-deaths3] _______________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b843240>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b842940>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b843240>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b842940>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+count = 0
+units = [display_type: Visible
+tag: 10
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+]
+deaths = [10]
+
+    @pytest.mark.parametrize("count,units,deaths", [
+        (2, [raw_unit(10), raw_unit(11)], []),  # fog disappearance
+        (2, [], [10, 11]),                    # never identified
+        (2, [raw_unit(10)], [10]),             # partial roster
+        (0, [raw_unit(10)], [10]),             # unknown roster
+        (1, [raw_unit(10), raw_unit(11)], [10, 11]),  # overflow
+        (2, [raw_unit(10, raw_pb2.Snapshot), raw_unit(11, raw_pb2.Snapshot)], [10, 11]),
+    ])
+    def test_unknown_rosters_do_not_win(count, units, deaths):
+>       plan = plan_for(count)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b843240>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b842940>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+______________ test_unknown_rosters_do_not_win[1-units4-deaths4] _______________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b414ec0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b415b00>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b414ec0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b415b00>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+count = 1
+units = [display_type: Visible
+tag: 10
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+, display_type: Visible
+tag: 11
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+]
+deaths = [10, 11]
+
+    @pytest.mark.parametrize("count,units,deaths", [
+        (2, [raw_unit(10), raw_unit(11)], []),  # fog disappearance
+        (2, [], [10, 11]),                    # never identified
+        (2, [raw_unit(10)], [10]),             # partial roster
+        (0, [raw_unit(10)], [10]),             # unknown roster
+        (1, [raw_unit(10), raw_unit(11)], [10, 11]),  # overflow
+        (2, [raw_unit(10, raw_pb2.Snapshot), raw_unit(11, raw_pb2.Snapshot)], [10, 11]),
+    ])
+    def test_unknown_rosters_do_not_win(count, units, deaths):
+>       plan = plan_for(count)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b414ec0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b415b00>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+______________ test_unknown_rosters_do_not_win[2-units5-deaths5] _______________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b842380>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b840600>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b842380>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b840600>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+count = 2
+units = [display_type: Snapshot
+tag: 10
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+, display_type: Snapshot
+tag: 11
+unit_type: 60
+owner: 2
+pos {
+  x: 10.0
+  y: 10.0
+}
+health: 100.0
+health_max: 100.0
+]
+deaths = [10, 11]
+
+    @pytest.mark.parametrize("count,units,deaths", [
+        (2, [raw_unit(10), raw_unit(11)], []),  # fog disappearance
+        (2, [], [10, 11]),                    # never identified
+        (2, [raw_unit(10)], [10]),             # partial roster
+        (0, [raw_unit(10)], [10]),             # unknown roster
+        (1, [raw_unit(10), raw_unit(11)], [10, 11]),  # overflow
+        (2, [raw_unit(10, raw_pb2.Snapshot), raw_unit(11, raw_pb2.Snapshot)], [10, 11]),
+    ])
+    def test_unknown_rosters_do_not_win(count, units, deaths):
+>       plan = plan_for(count)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b842380>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b840600>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+_______ test_death_event_consumer_does_not_treat_disappearance_as_death ________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b959bc0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b959a80>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b82b2b0>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b959bc0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b959a80>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 61
+E               
+E               h: watch -> win { on unit_died(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* WHEN
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+    def test_death_event_consumer_does_not_treat_disappearance_as_death():
+>       plan = plan_for(event=True)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b959bc0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b959a80>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 61.
+E               Expected one of: 
+E               	* WHEN
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+______________________ test_duplicate_evidence_and_reset _______________________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b67b140>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b67bfc0>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b828700>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b67b140>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b67bfc0>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 63
+E               
+E                watch -> win { when destroyed(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+    def test_duplicate_evidence_and_reset():
+>       plan = plan_for()
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b67b140>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b67bfc0>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+E               Expected one of: 
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+_____________ test_r1_plan_event_consumer_requires_death_evidence ______________
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b85adc0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b85ac00>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+>               yield lexer.next_token(lexer_state, parser_state)
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.BasicLexer object at 0x7cbb5b82b2b0>
+lex_state = <lark.lexer.LexerState object at 0x7cbb5b85adc0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b85ac00>
+
+    def next_token(self, lex_state: LexerState, parser_state: Any = None) -> Token:
+        line_ctr = lex_state.line_ctr
+        while line_ctr.char_pos < len(lex_state.text):
+            res = self.match(lex_state.text, line_ctr.char_pos)
+            if not res:
+                allowed = self.scanner.allowed_types - self.ignore_types
+                if not allowed:
+                    allowed = {"<END-OF-FILE>"}
+>               raise UnexpectedCharacters(lex_state.text, line_ctr.char_pos, line_ctr.line, line_ctr.column,
+                                           allowed=allowed, token_history=lex_state.last_token and [lex_state.last_token],
+                                           state=parser_state, terminals_by_name=self.terminals_by_name)
+E               lark.exceptions.UnexpectedCharacters: No terminal matches '}' in the current parser context, at line 8 col 61
+E               
+E               h: watch -> win { on unit_died(target); }
+E                                                       ^
+E               Expected one of: 
+E               	* WHEN
+E               	* PRIORITY
+E               	* DO
+E               
+E               Previous tokens: Token('SEMICOLON', ';')
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:598: UnexpectedCharacters
+
+During handling of the above exception, another exception occurred:
+
+    def test_r1_plan_event_consumer_requires_death_evidence():
+        from stratagemdsl.play.game import Frame, Unit
+>       plan = plan_for(event=True)
+
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/repos/StratagemDSL-MARL/tests/test_observed_death.py:72: in plan_for
+    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
+work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py:41: in __init__
+    self.strategy = parse_source(spec.strategy_source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py:30: in parse_source
+    return lark_parser.parse_source(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:332: in parse_source
+    tree = parse_tree(source)
+work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py:328: in parse_tree
+    return make_parser().parse(source)
+.conda/sc2/lib/python3.10/site-packages/lark/lark.py:655: in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+.conda/sc2/lib/python3.10/site-packages/lark/parser_frontends.py:104: in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:42: in parse
+    return self.parser.parse(lexer, start)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:88: in parse
+    return self.parse_from_state(parser_state)
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:111: in parse_from_state
+    raise e
+.conda/sc2/lib/python3.10/site-packages/lark/parsers/lalr_parser.py:100: in parse_from_state
+    for token in state.lexer.lex(state):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lark.lexer.ContextualLexer object at 0x7cbb5b900130>
+lexer_state = <lark.lexer.LexerState object at 0x7cbb5b85adc0>
+parser_state = <lark.parsers.lalr_parser_state.ParserState object at 0x7cbb5b85ac00>
+
+    def lex(self, lexer_state: LexerState, parser_state: 'ParserState') -> Iterator[Token]:
+        try:
+            while True:
+                lexer = self.lexers[parser_state.position]
+                yield lexer.next_token(lexer_state, parser_state)
+        except EOFError:
+            pass
+        except UnexpectedCharacters as e:
+            # In the contextual lexer, UnexpectedCharacters can mean that the terminal is defined, but not in the current context.
+            # This tests the input against the global context, to provide a nicer error.
+            try:
+                last_token = lexer_state.last_token  # Save last_token. Calling root_lexer.next_token will change this to the wrong token
+                token = self.root_lexer.next_token(lexer_state, parser_state)
+>               raise UnexpectedToken(token, e.allowed, state=parser_state, token_history=[last_token], terminals_by_name=self.root_lexer.terminals_by_name)
+E               lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 61.
+E               Expected one of: 
+E               	* WHEN
+E               	* PRIORITY
+E               	* DO
+E               Previous tokens: [Token('SEMICOLON', ';')]
+
+.conda/sc2/lib/python3.10/site-packages/lark/lexer.py:674: UnexpectedToken
+=========================== short test summary info ============================
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_confirmed_deaths_reach_real_termination_consumer - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_unknown_rosters_do_not_win[2-units0-deaths0] - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_unknown_rosters_do_not_win[2-units1-deaths1] - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_unknown_rosters_do_not_win[2-units2-deaths2] - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_unknown_rosters_do_not_win[0-units3-deaths3] - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_unknown_rosters_do_not_win[1-units4-deaths4] - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_unknown_rosters_do_not_win[2-units5-deaths5] - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_death_event_consumer_does_not_treat_disappearance_as_death - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 61.
+Expected one of: 
+	* WHEN
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_duplicate_evidence_and_reset - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 63.
+Expected one of: 
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+FAILED work/repos/StratagemDSL-MARL/tests/test_observed_death.py::test_r1_plan_event_consumer_requires_death_evidence - lark.exceptions.UnexpectedToken: Unexpected token Token('RBRACE', '}') at line 8, column 61.
+Expected one of: 
+	* WHEN
+	* PRIORITY
+	* DO
+Previous tokens: [Token('SEMICOLON', ';')]
+10 failed, 1 passed in 0.55s

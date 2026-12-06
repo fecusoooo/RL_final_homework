@@ -1,0 +1,13 @@
+{
+  "id": "S5-OBSERVED-DEATH",
+  "prerequisite_evidence": ["research/stage4/runtime.md", "research/stage4/review-runtime.md", "results/stage4/runtime/comparison.json"],
+  "minimal_existing_counterexample": "M01/0/108, M03/1/76, M04/0/64: real internal win, observed plan not terminal; original archives have no raw dead_units and will not be augmented.",
+  "contract": "An enemy binding is known destroyed only after all its declared positive roster count has been assigned observed tags and each assigned tag has an explicit death event. Missing, unseen, snapshot-only or partial rosters cannot certify zero. This is scoped to the declared bound force roster, not all units a player might produce. Death events are de-duplicated per episode; reset constructs fresh knowledge.",
+  "comparison": "Separate baseline subprocess imports original read-only top-level R1/R2; modified process loads working R2 directly and working R1 editable path. Both consume identical retained raw protobuf frames. Record actual module paths and SHA256. Real env uses termination=plan, revised PlanFollower control; original consumer is evaluated offline on every same frame, not a separate control trajectory.",
+  "deterministic_regressions": ["confirmed complete objective death", "fog disappearance", "never seen", "partial roster death", "unknown roster", "snapshot-only roster", "unit_died cannot be invented from disappearance", "duplicate evidence", "episode reset"],
+  "real_run": {"maps": ["M01", "M03", "M04"], "episodes_per_map": 2, "seed": 406, "step_mul": 8, "steps_per_episode": 600, "termination": "plan", "engine": "sc2", "map_source": "unchanged independent stage4 telemetry map", "telemetry_used_by_policy_reward_or_observer": false, "maximum_total_episodes": 12, "maximum_total_wall_seconds": 600, "maximum_concurrent_sc2": 1},
+  "offline_wall_seconds_max": 300,
+  "verification": "After complete edits run narrow consumer regressions once, then sequential SC2 runs. Retain failures, input hashes, source hashes, stdout/stderr, commands, timestamps and exit codes. No training, GPU, paid calls, map edits or original archive changes.",
+  "lsp": "references requests for PlanProgress.update and Frame returned no available Python language server; precise known callsites inspected instead.",
+  "limits": ["No general event synchronization claim", "22.4 observation loop conversion is not Galaxy c_timeGame calibration", "Prior remaining nine poll-disagreement frames remain historical evidence"]
+}

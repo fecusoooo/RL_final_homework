@@ -1,0 +1,202 @@
+From 248b69888b76726b6ae0adbf23da4d926771adc7 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Sun, 6 Dec 2026 20:56:58 +0800
+Subject: [PATCH] fix: carry explicit death evidence into observed plan facts
+
+- Preserve same-response dead tags through backend-neutral frames and the PySC2 adapter.
+- Certify zero only for complete closed observed rosters; propagate it to count and count_in.
+- Keep disappearance unknown and preserve existing optimistic-event and identity-estimation boundaries.
+- Verified by targeted consumers and paired recorded real SC2 inputs; not a general synchronization claim.
+---
+ src/stratagemdsl/play/game.py          |  1 +
+ src/stratagemdsl/play/observe.py       | 34 +++++++++++++++++++++++---
+ src/stratagemdsl/play/plantracker.py   | 19 ++++++++------
+ src/stratagemdsl/play/pysc2_backend.py |  7 +++++-
+ 4 files changed, 50 insertions(+), 11 deletions(-)
+
+diff --git a/src/stratagemdsl/play/game.py b/src/stratagemdsl/play/game.py
+index 88d299d..f313502 100644
+--- a/src/stratagemdsl/play/game.py
++++ b/src/stratagemdsl/play/game.py
+@@ -31,6 +31,7 @@ class Frame:
+     player_id: int = 1
+     done: bool = False
+     result: Optional[str] = None      # victory | defeat | tie | timeout (when done)
++    dead_tags: tuple[int, ...] = ()   # explicit observed deaths, never inferred from absence
+ 
+     @property
+     def seconds(self) -> float:
+diff --git a/src/stratagemdsl/play/observe.py b/src/stratagemdsl/play/observe.py
+index 1d75d25..b2da3ca 100644
+--- a/src/stratagemdsl/play/observe.py
++++ b/src/stratagemdsl/play/observe.py
+@@ -27,6 +27,8 @@ class ForceState:
+     last_seen: Optional[tuple[float, float]] = None
+     last_seen_loop: int = -1
+     regions: set[str] = field(default_factory=set)
++    known_tags: set[int] = field(default_factory=set)
++    dead_tags: set[int] = field(default_factory=set)
+ 
+     @property
+     def centroid(self) -> Optional[tuple[float, float]]:
+@@ -41,6 +43,7 @@ class ForceState:
+ 
+ class ForceTracker:
+     def __init__(self, scenario: Scenario, player_id: int = 1):
++        from stratagemdsl.semantics.execution import capacities_for
+         self.sc = scenario
+         self.player_id = player_id
+         self.force_of: dict[int, str] = {}
+@@ -48,6 +51,7 @@ class ForceTracker:
+         self.events: list[dict] = []          # enter / leave / destroyed, with game loop
+         self.calibration: dict[str, float] = {}   # force -> distance of first sighting from its spawn
+         self._destroyed: set[str] = set()
++        self._closed_rosters = capacities_for(scenario.strategy)
+ 
+     # ------------------------------------------------------------ matching
+     def _candidates(self, u: Unit) -> list[str]:
+@@ -90,12 +94,22 @@ class ForceTracker:
+         new = [u for u in frame.units if u.tag not in self.force_of]
+         if new:
+             self._assign_new(new)
++        for tag in frame.dead_tags:
++            name = self.force_of.get(tag)
++            if name in self.states:
++                st = self.states[name]
++                if tag not in st.dead_tags:
++                    st.dead_tags.add(tag)
++                    self.events.append({"loop": frame.game_loop, "event": "unit_died", "force": name})
+         for st in self.states.values():
+             st.alive = []
+         for u in frame.units:
+             name = self.force_of.get(u.tag)
+             if name in self.states:
+-                self.states[name].alive.append(u)
++                st = self.states[name]
++                st.known_tags.add(u.tag)
++                if u.tag not in st.dead_tags:
++                    st.alive.append(u)
+         for name, st in self.states.items():
+             c = st.centroid
+             if c is not None:
+@@ -116,7 +130,7 @@ class ForceTracker:
+                 for r in sorted(st.regions - inside):
+                     self.events.append({"loop": frame.game_loop, "event": "leave", "force": name, "region": r})
+                 st.regions = inside
+-            elif st.seen and name not in self._destroyed and self._is_own(name):
++            elif st.seen and name not in self._destroyed and (self._is_own(name) or self.confirmed_destroyed(name)):
+                 self._destroyed.add(name)
+                 self.events.append({"loop": frame.game_loop, "event": "destroyed", "force": name})
+ 
+@@ -124,6 +138,20 @@ class ForceTracker:
+         return self.sc.forces[name].owner == self.player_id
+ 
+     # -------------------------------------------------------------- queries
++    def confirmed_destroyed(self, name: str) -> bool:
++        """All tags of a declared, fully observed bound roster have explicit deaths.
++
++        A positive binding count is the roster contract, not a visibility claim.
++        Unknown, incomplete or overflow rosters stay unknown even when every
++        currently known tag died. Force membership remains an observed estimate.
++        """
++        st = self.states[name]
++        expected = self.sc.forces[name].count
++        if self._closed_rosters.get(name) != expected:
++            return False
++        return (expected > 0 and len(st.known_tags) == expected
++                and st.known_tags <= st.dead_tags and not st.alive)
++
+     def tags(self, force: str) -> list[int]:
+         return [u.tag for u in self.states[force].alive]
+ 
+@@ -172,7 +200,7 @@ class ForceTracker:
+             if not st.seen:
+                 where = f" (expected near ({f.spawn[0]:g}, {f.spawn[1]:g}))" if f.spawn else ""
+                 return f"{name}: not seen yet{where}"
+-            if self._is_own(name):
++            if self._is_own(name) or self.confirmed_destroyed(name):
+                 return f"{name}: destroyed"
+             secs = (frame.game_loop - st.last_seen_loop) / 22.4
+             x, y = st.last_seen
+diff --git a/src/stratagemdsl/play/plantracker.py b/src/stratagemdsl/play/plantracker.py
+index 0c32551..60d820e 100644
+--- a/src/stratagemdsl/play/plantracker.py
++++ b/src/stratagemdsl/play/plantracker.py
+@@ -4,8 +4,8 @@ An agent does not see the map script's marking. `PlanTracker` replays the
+ plan's Petri net on the events an agent can observe -- its own forces
+ entering/leaving regions and losing units, enemy forces it sees -- with the
+ world guards evaluated on the observation (`play.worldguards`): own forces
+-are known exactly, an enemy force only while some of it is visible (else
+-unknown, so a guard that needs it does not fire). The result is an
++are known exactly; an empty enemy force is unknown unless its complete bound
++roster has explicit observed death evidence. The result is an
+ estimate of the current phases, used to brief an agent ("which step of
+ the plan are we in") and by the offline planner in LLM-PySC2.
+ 
+@@ -46,7 +46,7 @@ class _ObservedWorld:
+             return None
+         if self._own(name):
+             return len(st.alive)
+-        return len(st.alive) if st.alive else None
++        return len(st.alive) if st.alive or self.t.confirmed_destroyed(name) else None
+ 
+     def centroid(self, name: str) -> Optional[tuple[float, float]]:
+         st = self.t.states.get(name)
+@@ -58,7 +58,7 @@ class _ObservedWorld:
+         if st is None or loc is None:
+             return None
+         n = sum(1 for u in st.alive if math.hypot(u.x - loc.x, u.y - loc.y) <= loc.radius)
+-        if n == 0 and not self._own(name) and not st.alive:
++        if n == 0 and not self._own(name) and not st.alive and not self.t.confirmed_destroyed(name):
+             return None
+         return n
+ 
+@@ -108,12 +108,17 @@ class PlanTracker:
+         for e in self.tracker.events[self.cursor:]:
+             if e["event"] in ("enter", "leave"):
+                 occurrences.append((e["event"], (e["force"], e["region"])))
++            elif e["event"] == "unit_died":
++                occurrences.append(("unit_died", (e["force"],)))
+         self.cursor = len(self.tracker.events)
+-        for name, st in self.tracker.states.items():   # deaths of own units (enemies: only visible ones)
++        for name, st in self.tracker.states.items():
+             n = len(st.alive)
+             before = self.counts.get(name)
+-            if before is not None and n < before and (self.sc.forces[name].owner == self.tracker.player_id or n > 0):
+-                occurrences += [("unit_died", (name,))] * (before - n)
++            # Own units are fully observed. Explicit events already cover some
++            # losses; enemy disappearance alone is never a death event.
++            explicit = sum(ev == "unit_died" and args == (name,) for ev, args in occurrences)
++            if before is not None and self.sc.forces[name].owner == self.tracker.player_id:
++                occurrences += [("unit_died", (name,))] * max(0, before - n - explicit)
+             self.counts[name] = n
+         if self.state.outcome:
+             return
+diff --git a/src/stratagemdsl/play/pysc2_backend.py b/src/stratagemdsl/play/pysc2_backend.py
+index 92120b3..d4c943b 100644
+--- a/src/stratagemdsl/play/pysc2_backend.py
++++ b/src/stratagemdsl/play/pysc2_backend.py
+@@ -90,6 +90,8 @@ class PySC2Backend:
+         H = self._map_height()
+         out = []
+         for u in obs.raw_units:
++            if u.display_type != 1 or u.hallucination:
++                continue
+             try:
+                 name = self._units.get_unit_type(int(u.unit_type)).name
+             except Exception:
+@@ -98,7 +100,10 @@ class PySC2Backend:
+             out.append(Unit(int(u.tag), name, int(u.owner), x, y,
+                             float(u.health), float(u.shield), float(u.health_ratio) / 255.0,
+                             structure=name in FOOTPRINT))
+-        frame = Frame(int(obs.game_loop[0]), out, int(obs.player.player_id))
++        # PySC2's transformed observation omits the raw death event. Preserve it
++        # from the same response used to create this timestep, without another poll.
++        dead_tags = tuple(int(tag) for tag in self.env._obs[0].observation.raw_data.event.dead_units)
++        frame = Frame(int(obs.game_loop[0]), out, int(obs.player.player_id), dead_tags=dead_tags)
+         if ts.last():
+             frame.done = True
+             frame.result = RESULT.get(int(ts.reward), "tie")
+-- 
+2.34.1
+

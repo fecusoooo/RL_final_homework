@@ -423,3 +423,15 @@ Main选择性提交R1三文件为9600d3f75d，导出patches/StratagemDSL-RL/0001
 PNML切片独立审查完成：PnmlReview基于源码、精确输入/弧/状态集合、69项日志与--repo导入路径证据判correct/no blockers；它未重跑测试。因reviewer没有write/edit，Main按其最终输出原文代存research/stage5/review-pnml.md，独立作者归属不变。子验收results/stage5/pnml/acceptance.json；根检查点e328447ce1已推送，整体G5仍未验收。
 
 SignalReview独立复核原30局/1751帧（1721环境步）和180个旧plan字段、R2→PyMARL真实消费链，判本切片correct/no blockers。reviewer工具无write/edit，Main原文代存research/stage5/review-signals.md。其只读对账的浮点sum末位与完整phase对象purpose差异已经原文解释，不将其说成新bug或笼统errors=[]。训练需另存reward分项/实际entered/obs-state-mask，并显式test_noise=0；当前默认训练worker不包含raw诊断字段，未把可导入分析器冒称训练证据已齐备。
+
+### S5-OBSERVED-DEATH：真实死亡证据与相同输入对照（已执行）
+
+ObserverRepair完成R1 Frame/观察器/PySC2适配及R2 reset/step传递；封闭完整roster用明确death tags判断空enemy全灭，count/count_in贯通，敌军消失不伪造unit_died，隐藏重见不制造enter，原optimistic行为保留。tests04实际19 passed/0.20秒；此前tests01缺intent、tests02缺priority、tests03缺first_wins的fixture失败和全部输出保留，未弱化断言。编排首次因外部bash无jq失败，未启动游戏；改Python标准库后继续。
+
+M01/M03/M04各2回合真实SC2、seed406、termination=plan、上限600，串行3次启动，总墙钟16.514秒，6/6真实env.step成功终止。使用原有PlanFollower读取修改观察器，不是改了策略源码或训练。新frames.jsonl保存完整ResponseObservation base64/每帧hash和实际death tags；原始只读R1/R2和修改版分别独立进程消费同503输入，六终帧真实_outcome为None→1。不是原版独立控制的新对局，不声称原版新跑了600步超时。新数据仍11个内部/估计不等，4终帧observer早于内部poll；不拿12→11作效果统计、不补造旧G4 death字段。入口results/stage5/observer/summary.json。
+
+### S5-CLEAN-OBSERVER：协调补丁和隔离重建（已执行）
+
+Main发现tests的count=0/1参数与DSL count=2不一致，使overflow路径可能被更早的mismatch挡住；对齐fixture source、不改production/断言。预登记后仅执行`python -B -m pytest -q work/repos/StratagemDSL-MARL/tests/test_observed_death.py -k unknown_rosters`：6 passed、13 deselected、0.15秒，tests05保留。R1四文件提交248b69888b，R2四文件提交19c48063fc，根补丁顺序及SHA见env/upstreams.json与patches各README。
+
+新固定基线两检出实际apply后，PYTHONPATH指向clean R1、测试文件指向clean R2，完整当前19项通过（0.25秒）；existing verifier新增replay-only --source-root与导入断言，三图503输入逐行等于已验证修改版，七模块路径均在clean下。总检查墙钟1.20秒，四子命令exit0，无新游戏/训练；记录reconstruction/{execution,summary}.json。旧实际工具快照af55fd44...保存在executed-runner.py，不用当前hash冒充旧脚本。两份观察器独立review未收齐，G5未验收。

@@ -1,0 +1,8 @@
+{
+  "parent_protocol": "results/stage5/observer/protocol.json",
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; set -e; for m in M01 M03 M04; do r=results/stage5/observer/${m}-run; spec=$(jq -r .spec_path \"$r/summary.json\"); for v in original modified; do python -B tools/research_observed_death.py replay --version \"$v\" --spec \"$spec\" --input \"$r/frames.jsonl\" --output \"$r/$v\"; done; python -B tools/research_observed_death.py compare --input \"$r\" --output \"$r/comparison\"; done'",
+  "exit_code": 127,
+  "stdout": "",
+  "stderr": "/bin/bash: line 1: jq: command not found",
+  "effect": "No replay process or SC2 process started. Retried using Python standard-library JSON extraction, not changing environment. Exact wall time not emitted by tool."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "S5-OBSERVED-DEATH",
+  "status": "implementation_and_slice_verification_completed_pending_independent_review",
+  "author": "AI assistant",
+  "tests": {"path": "results/stage5/observer/tests04", "passed": 19, "failed": 0, "exit_code": 0},
+  "retained_failed_runs": [
+    {"path": "tests01", "cause": "Regression DSL fixture omitted required intent block; 10 fixture-construction failures, 1 adapter test passed."},
+    {"path": "tests02", "cause": "Regression DSL fixture omitted required transition priority; 10 fixture-construction failures, 1 adapter test passed."},
+    {"path": "tests03", "cause": "Fixture did not request first_wins halting policy, so terminal phase did not latch outcome; 4 consumer assertions failed, 7 passed. Corrected fixture to the real maps' explicit first_wins contract without weakening assertions."},
+    {"path": "replay-orchestration01.json", "cause": "External bash had no jq; no replay or SC2 process started. Replaced shell JSON extraction with Python standard library."}
+  ],
+  "real_sc2": {
+    "engine": "sc2", "version": "4.10.0.75689", "seed": 406,
+    "episodes": 6, "starts": 3, "max_concurrent_processes": 1,
+    "max_steps_per_episode": 600, "observed_max_steps": 109,
+    "run_wall_seconds_sum": 16.51381482742727,
+    "controller": "unchanged upstream PlanFollower using the modified observer", "termination": "plan",
+    "successes_via_real_env_step": 6,
+    "original_consumer_successes_on_same_inputs": 0,
+    "modified_consumer_successes_on_same_inputs": 6,
+    "paired_samples": 503,
+    "original_comparison": "Original read-only R1 and R2 imported in separate subprocesses. This evaluates the real _outcome consumer on identical archived inputs, not a counterfactual original-policy game."
+  },
+  "maps": [
+    {"id": "M01", "samples": 219, "steps": [108, 109], "remaining_internal_mismatches": [[1,47],[1,109]], "input_sha256": "24bc3e60cc782f0267a61697a51e361c9688fb0d3e899c7a07cf1f3506040fe8"},
+    {"id": "M03", "samples": 153, "steps": [75,76], "remaining_internal_mismatches": [[0,9],[0,75],[1,32],[1,76]], "input_sha256": "49b51b4bedf91f6d34e50363db4c1bb290bf99f0d2478e54a1c2321fc5644f62"},
+    {"id": "M04", "samples": 131, "steps": [64,65], "remaining_internal_mismatches": [[0,0],[0,1],[1,0],[1,1],[1,65]], "input_sha256": "bdb50bc706b2a0434f07ef40728ab25beacd8f3f3d0276ffbc6557537b8821bb"}
+  ],
+  "implementation_contract": [
+    "Same raw response death events feed R2 reset and step and R1 PySC2 Frame; no death fabricated from enemy disappearance.",
+    "Positive declared roster must match R1 capacities_for closed bound and all assigned observed tags must have explicit death evidence; unknown/partial/overflow/dynamic/spawn/regroup/adopt rosters cannot certify zero.",
+    "Known destruction reaches both count and count_in, plus unit_died events; evidence de-duplicates by tag and resets per episode.",
+    "Snapshots/hallucinations do not establish visible roster; hiding keeps last region knowledge so same-region resighting does not create a new enter.",
+    "Original optimistic_events behavior remains: UNKNOWN event guards can still be accepted. No universal conservative-event or synchronization claim."
+  ],
+  "limits": [
+    "Original stage4 archives and their 12 disagreements remain unchanged; never reconstructed missing historical dead_units.",
+    "The new 503 samples have 11 internal/estimated state disagreements, including four revised consumer wins before the sampled internal poll win. This is not complete internal-state agreement.",
+    "No tail samples or general clock calibration; observation 22.4 conversion is not Galaxy c_timeGame.",
+    "Full ResponseObservation protobufs retained as base64 with per-frame SHA256; only units, loops and deaths feed plan estimation. Resource telemetry is diagnostic only.",
+    "Single seed and two reset rounds per map, not independent multi-seed reliability or RL results.",
+    "Core source remains uncommitted by worker; Main owns review, selective source commits, patches and clean baseline reconstruction."
+  ]
+}

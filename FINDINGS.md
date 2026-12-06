@@ -328,3 +328,9 @@ PNML文档ordinal ID与统一端点映射消除NET-01；plain辅助名预留所�
 ### H05：错误目标的稠密回报可能高于真实任务完成（SRC推导 / PLAN）
 
 R2奖励覆盖所有敌单位，而五图intent目标仅real。独立SignalReview从原raw/默认参数核对max_reward=3640、缩放除数182；若物理上能在不毁real时单独摧毁2000HP+shield的fake，忽略再生时可得2010/182，而只毁real并赢对应610/182。这只是奖励公式与已观测初值的推导，不是已跑出的可行策略或学习结果。⑥预登记false_target（main只攻fake、其余stop）作为单独反事实，以真实环境检验；不能据此提前改reward或称已经发现RL投机。其他干预固定含义见research/stage5/interventions.md，M05新结果须在配置/checkpoint冻结之后取得。
+
+### F28：明确死亡可修复计划终态，但不是一般内部同步（RUN-SC2 / RUN-OFFLINE）
+
+R1/R2新证据通道让同响应death tags进入观察器，封闭且完整已见roster全员明确死亡时给空enemy确知0，count_in同源；不把失踪/未见/overflow/动态成员当全灭，并保留隐藏期间region记忆。新6局真实termination=plan成功；同503完整protobuf真实consumer在六终帧原None、新1。原版是同输入重放而非它自己控制的新游戏。新内部/估计仍11帧不等，四个终帧估计先于内部poll；不能声称一般等价或RL收益。当前19回归、六参数fixture强化、干净补丁重建/503逐行重放均有证据，独立review待收齐。
+
+知识保证有前提：force归属仍估计，原optimistic UNKNOWN事件处理保留；完整death条件只为新增空enemy全灭推断，不让所有部分可见count/count_in变成真实全局计数。其他H01/H02和时序问题未因此解决。

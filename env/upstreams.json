@@ -8,14 +8,19 @@
       "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-RL.git",
       "revision": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
       "path": "work/repos/StratagemDSL-RL",
-      "working_revision": "9600d3f75d17197d9b0da364fb2e45bbf12a9566",
-      "patches": ["patches/StratagemDSL-RL/0001-pnml-node-identity.patch"]
+      "working_revision": "248b69888b76726b6ae0adbf23da4d926771adc7",
+      "patches": [
+        "patches/StratagemDSL-RL/0001-pnml-node-identity.patch",
+        "patches/StratagemDSL-RL/0002-observed-death-evidence.patch"
+      ]
     },
     {
       "name": "StratagemDSL-MARL",
       "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-MARL.git",
       "revision": "8a9801f815eda776becd7192e3d1b2bd44073684",
-      "path": "work/repos/StratagemDSL-MARL"
+      "path": "work/repos/StratagemDSL-MARL",
+      "working_revision": "19c48063fc735824d7021e95a8c2cad94ed02098",
+      "patches": ["patches/StratagemDSL-MARL/0001-observed-death-transport.patch"]
     },
     {
       "name": "LLM-PySC2",

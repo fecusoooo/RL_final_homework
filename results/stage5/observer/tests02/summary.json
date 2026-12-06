@@ -1,0 +1,45 @@
+{
+  "status": "failed",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/tests/test_observed_death.py"
+  ],
+  "test_sha256": "d6d24fdcaff57ca5ff950ea5e3d4625657165dd6cdb7fb15591d29834d570d9a",
+  "sources": {
+    "observed_death_marl.plan": {
+      "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py",
+      "sha256": "5088877fca434086ba155a2f9ae00941991eaf1c1ababe8dd5e2f5b993bedb40"
+    },
+    "observed_death_marl.env": {
+      "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/env.py",
+      "sha256": "2b19069514650e7b79a3b5e742bbc7bd9c774c6ecc647119ed347b4d612c3b33"
+    },
+    "observed_death_marl.tracker": {
+      "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/tracker.py",
+      "sha256": "6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2"
+    },
+    "observed_death_marl.spec": {
+      "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/spec.py",
+      "sha256": "979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e"
+    },
+    "stratagemdsl.play.game": {
+      "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/game.py",
+      "sha256": "740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf"
+    },
+    "stratagemdsl.play.observe": {
+      "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py",
+      "sha256": "f134ed3b93a1b022c087f7daf6fe62dbc3ea35d987872894b49458acd24af0c7"
+    },
+    "stratagemdsl.play.plantracker": {
+      "path": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py",
+      "sha256": "a8e90c7bdc510466cfb21ba5678ad44652d974f804c5f3dc65f9002df5cd2c14"
+    }
+  },
+  "exit_code": 1,
+  "wall_seconds": 0.7954833898693323,
+  "ended_at": "2026-12-06T11:17:04.852343+00:00"
+}

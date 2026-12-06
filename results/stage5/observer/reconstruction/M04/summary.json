@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "version": "modified",
+  "sources": {
+    "observed_death_marl.plan": {
+      "path": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py",
+      "sha256": "4bca9fde65083650f86e7f3d486f15739d103d8acd035ae11ed6f47e12795607"
+    },
+    "observed_death_marl.env": {
+      "path": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-MARL/sc2_tactics/stratagem/env.py",
+      "sha256": "2b19069514650e7b79a3b5e742bbc7bd9c774c6ecc647119ed347b4d612c3b33"
+    },
+    "observed_death_marl.tracker": {
+      "path": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-MARL/sc2_tactics/stratagem/tracker.py",
+      "sha256": "6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2"
+    },
+    "observed_death_marl.spec": {
+      "path": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-MARL/sc2_tactics/stratagem/spec.py",
+      "sha256": "979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e"
+    },
+    "stratagemdsl.play.game": {
+      "path": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-RL/src/stratagemdsl/play/game.py",
+      "sha256": "740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf"
+    },
+    "stratagemdsl.play.observe": {
+      "path": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-RL/src/stratagemdsl/play/observe.py",
+      "sha256": "11501a0b5b7f1112636e615e153af3c3c38f81307140fda0e540d3b7e899af57"
+    },
+    "stratagemdsl.play.plantracker": {
+      "path": "/home/dyt/RL_hw/work/repos/stage5-clean/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py",
+      "sha256": "0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca"
+    }
+  },
+  "samples": 131,
+  "input_path": "/home/dyt/RL_hw/results/stage5/observer/M04-run/frames.jsonl",
+  "input_sha256": "bdb50bc706b2a0434f07ef40728ab25beacd8f3f3d0276ffbc6557537b8821bb",
+  "spec_sha256": "c443ae068d96ded9031609a755db69938f32cc58dab122c1fa272311e24207d0",
+  "exit_code": 0,
+  "wall_seconds": 0.2153850793838501,
+  "ended_at": "2026-12-06T13:00:19.051477+00:00"
+}

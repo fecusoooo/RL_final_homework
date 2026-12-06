@@ -1,0 +1,382 @@
+From 19c48063fc735824d7021e95a8c2cad94ed02098 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Sun, 6 Dec 2026 20:56:58 +0800
+Subject: [PATCH] fix: preserve observed deaths and hidden-unit event history
+
+- Pass raw death evidence through reset and step without inferring enemy death from absence.
+- Preserve last known region membership across hidden snapshots and clear it on confirmed death.
+- Exercise real plan termination consumers, uncertain rosters and reset isolation.
+- Keep all failed fixtures; align count fixtures and verify six affected cases after nineteen passing regressions.
+---
+ README.md                     |  13 ++
+ sc2_tactics/stratagem/env.py  |   6 +-
+ sc2_tactics/stratagem/plan.py |  38 ++++--
+ tests/test_observed_death.py  | 225 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 268 insertions(+), 14 deletions(-)
+ create mode 100644 tests/test_observed_death.py
+
+diff --git a/README.md b/README.md
+index 54356ef..864bfb9 100644
+--- a/README.md
++++ b/README.md
+@@ -44,6 +44,19 @@ StratagemDSL 默认打出来的地图本来就是给 MARL 用的：每回合结
+ 
+ 本包就是补上这一层。
+ 
++计划终止的死亡证据：`env` 将同帧 `raw_data.event.dead_units` 传给
++`PlanProgress.update(raw_units, game_loop, dead_tags)`。只有正数 binding roster
++完整见过、全部已匹配 tag 均收到明确死亡事件且当前无存活单位时，才可将空敌军计数判为 0。
++未见、迷雾失踪、仅 snapshot、未知/不完整/溢出 roster 不证明摧毁；不依赖 fog 默认值，
++也不读取玩家资源或隐藏地图状态。reset 重建 tracker，清除 tag 和死亡知识。
++`unit_died` 不再由敌军可见数下降伪造；明确事件每个 tag 每回合只处理一次。
++复用上游 `capacities_for` 的封闭 roster 分析：spawn、regroup/ownership/build 等成员变更、
++adopt 和动态查询不具封闭 roster 保证，因此不能用初始 binding 数量证明全灭。
++原有 `optimistic_events=True` 仍允许事件 guard 的 UNKNOWN；本修复不宣称所有事件 guard 保守。
++这仍是计划估计，不保证采样事件与 Galaxy 全局同步。
++22.4-loop 的观察器换算也不是 Galaxy `c_timeGame` 的时间校准。
++
++
+ ## 1. 包里有什么
+ 
+ ```text
+diff --git a/sc2_tactics/stratagem/env.py b/sc2_tactics/stratagem/env.py
+index 4626433..1e8ffa2 100644
+--- a/sc2_tactics/stratagem/env.py
++++ b/sc2_tactics/stratagem/env.py
+@@ -559,7 +559,8 @@ class StratagemTacticsEnv(SC2TacticsEnv):
+         self.tracker.observe(self._obs.observation.raw_data.units, loop0)
+         if self.plan is not None:
+             self.plan.reset(loop0)
+-            self.plan.update(self._obs.observation.raw_data.units, loop0)
++            self.plan.update(self._obs.observation.raw_data.units, loop0,
++                             self._obs.observation.raw_data.event.dead_units)
+         self._sync_units()
+         if not self._max_reward_ready:
+             hp = sum(s.unit.health_max + s.unit.shield_max for s in self.tracker.slots("enemy") if s.present)
+@@ -609,7 +610,8 @@ class StratagemTacticsEnv(SC2TacticsEnv):
+         self._episode_steps += 1
+         units = self._obs.observation.raw_data.units
+         events = self.tracker.observe(units, self._obs.observation.game_loop)
+-        plan_info = self.plan.update(units, self._obs.observation.game_loop) if self.plan is not None else None
++        plan_info = self.plan.update(units, self._obs.observation.game_loop,
++                                     self._obs.observation.raw_data.event.dead_units) if self.plan is not None else None
+         self._sync_units()
+ 
+         reward = self.reward_battle()
+diff --git a/sc2_tactics/stratagem/plan.py b/sc2_tactics/stratagem/plan.py
+index 132fdff..4f92f35 100644
+--- a/sc2_tactics/stratagem/plan.py
++++ b/sc2_tactics/stratagem/plan.py
+@@ -2,10 +2,10 @@
+ 
+ Needs StratagemDSL importable (``pip install -e StratagemDSL-RL``; Python >= 3.10).
+ It reuses StratagemDSL's own ``play.plantracker.PlanTracker`` -- the same
+-token game the map script plays -- fed with the raw units of each step. The map
+-script keeps the real marking inside the game where the API cannot read it, so
+-this is an estimate; with fog disabled (the default of generated maps) it
+-follows the script closely.
++token game the map script plays -- fed with raw units and explicit death events.
++This remains an estimate: missing enemies are not dead, and sampled events and
++polls need not coincide with the map script. A complete declared bound roster
++with observed death evidence can certify destruction, regardless of fog settings.
+ 
+ What the env does with it (all optional):
+     reward_phase      bonus the first time an episode enters each non-terminal phase
+@@ -74,21 +74,27 @@ class PlanProgress:
+                 n = None
+         return n or str(int(tid))
+ 
+-    def update(self, raw_units, game_loop: int) -> dict:
+-        """Feed one observation. Returns {"entered": [...new phases this episode...], "fired": [...]}."""
++    def update(self, raw_units, game_loop: int, dead_tags=()) -> dict:
++        """Feed observed units and raw_data.event.dead_units (empty if unavailable).
++
++        Death evidence is episode-local; reset discards it. Absence is not evidence.
++        Returns {"entered": [...new phases this episode...], "fired": [...]}.
++        """
+         from stratagemdsl.play.game import Frame, Unit
+ 
+         players = (self.spec.ally_player, self.spec.enemy_player)
+         units = []
+         for u in raw_units:
+-            if u.owner not in players or getattr(u, "is_hallucination", False):
++            if (u.owner not in players or getattr(u, "is_hallucination", False)
++                    or getattr(u, "display_type", 1) != 1):
+                 continue
+             name = self._type_name(u.unit_type)
+             st = self.spec.unit_stats.get(name, {})
+             units.append(Unit(int(u.tag), name, int(u.owner), float(u.pos.x), float(u.pos.y), float(u.health),
+                               float(u.shield), float(u.health) / u.health_max if u.health_max else 1.0,
+                               structure=bool(st.get("structure", False))))
+-        self._update(Frame(int(game_loop - self.loop0), units, self.spec.ally_player))
++        self._update(Frame(int(game_loop - self.loop0), units, self.spec.ally_player,
++                           dead_tags=tuple(int(tag) for tag in dead_tags)))
+         fired = []
+         for h in self.pt.history[self._history_seen:]:
+             fired.extend(h.get("fired", []))
+@@ -112,10 +118,17 @@ class PlanProgress:
+         pt = self.pt
+         pt.tracker.update(frame)
+         pt.loop = frame.game_loop
++        occurrences = [("unit_died", (e["force"],)) for e in pt.tracker.events[pt.cursor:]
++                       if e["event"] == "unit_died"]
+         pt.cursor = len(pt.tracker.events)
+-        occurrences = []
+-        inside_now: dict[int, frozenset] = {}
++        # Invisible is not outside: retain the last known membership until a
++        # visible position or explicit death supplies new evidence.
++        inside_now = self._inside.copy()
++        for tag in frame.dead_tags:
++            inside_now.pop(tag, None)
+         for u in frame.units:
++            if u.tag in frame.dead_tags:
++                continue
+             force = pt.tracker.force_of.get(u.tag)
+             if force not in self.scenario.forces or self.scenario.forces[force].kind == "asset":
+                 continue
+@@ -129,8 +142,9 @@ class PlanProgress:
+         for name, st in pt.tracker.states.items():
+             n = len(st.alive)
+             before = pt.counts.get(name)
+-            if before is not None and n < before:
+-                occurrences += [("unit_died", (name,))] * (before - n)
++            explicit = sum(ev == "unit_died" and args == (name,) for ev, args in occurrences)
++            if before is not None and self.scenario.forces[name].owner == frame.player_id:
++                occurrences += [("unit_died", (name,))] * max(0, before - n - explicit)
+             pt.counts[name] = n
+         if pt.state.outcome:
+             return
+diff --git a/tests/test_observed_death.py b/tests/test_observed_death.py
+new file mode 100644
+index 0000000..59dda41
+--- /dev/null
++++ b/tests/test_observed_death.py
+@@ -0,0 +1,225 @@
++"""Deterministic observer/termination regressions, not simulated SC2 evidence."""
++from __future__ import annotations
++
++import importlib.util
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++
++import pytest
++from s2clientprotocol import raw_pb2, sc2api_pb2
++
++
++def load_package():
++    root = Path(__file__).resolve().parents[1] / "sc2_tactics/stratagem"
++    name = "observed_death_test_marl"
++    if name not in sys.modules:
++        spec = importlib.util.spec_from_file_location(name, root / "__init__.py", submodule_search_locations=[str(root)])
++        module = importlib.util.module_from_spec(spec)
++        sys.modules[name] = module
++        spec.loader.exec_module(module)
++    return sys.modules[name]
++
++
++SOURCE = '''strategy DeathEvidence {
++  world { force main { side = ally; } asset target { side = enemy; } region zone { role = "objective"; } }
++  intent { pattern Test; primary destroyed(target); success destroyed(target); failure not alive(main); }
++  plan {
++    start [watch];
++    phase watch { purpose "Observe the objective"; }
++    phase win { purpose "Objective destroyed"; terminal success; }
++    transition finish: watch -> win { when destroyed(target); priority 10; }
++  }
++  binding sc2 {
++    main = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(0, 0));
++    target = unit_group(owner=2, unit_type="Pylon", count=2, spawn=point_xy(10, 10));
++    zone = circle(center=point_xy(10, 10), radius=5);
++    __setup__ = setup(terminal_policy="first_wins");
++  }
++}'''
++
++
++def make_spec(count=2, event=False):
++    from importlib import import_module
++    package = load_package()
++    ForceSpec = import_module(package.__name__ + ".spec").ForceSpec
++    source = SOURCE.replace("when destroyed(target);", "on unit_died(target); when true;" if event else "when destroyed(target);")
++    source = source.replace('unit_type="Pylon", count=2,', f'unit_type="Pylon", count={count},')
++    forces = [ForceSpec("main", "force", "ally", 1, "", [("Marine", 1)], 1, ["Marine"], (0, 0), True, True, False),
++              ForceSpec("target", "asset", "enemy", 2, "", [("Pylon", count)], count, ["Pylon"], (10, 10), True, False, False)]
++    return SimpleNamespace(strategy_source=source, forces=forces, regions=[], type_ids={"Marine": 48, "Pylon": 60},
++                           phase_ids=["watch", "win"], ally_player=1, enemy_player=2, unit_stats={},
++                           plan={"phases": [{"id": "watch"}, {"id": "win", "terminal": "success"}]})
++
++
++def raw_unit(tag, display=raw_pb2.Visible):
++    u = raw_pb2.Unit(tag=tag, owner=2, unit_type=60, health=100, health_max=100, display_type=display)
++    u.pos.x = u.pos.y = 10
++    return u
++
++
++def consumer(plan):
++    """Call the real environment termination function, without launching SC2."""
++    env = object.__new__(load_package().StratagemTacticsEnv)
++    env._obs = sc2api_pb2.ResponseObservation()
++    env.spec = plan.spec
++    env.plan = plan
++    env.termination = "plan"
++    env.defeat_on_army_loss = False
++    return env._outcome()
++
++
++def plan_for(count=2, event=False):
++    from importlib import import_module
++    package = load_package()
++    return import_module(package.__name__ + ".plan").PlanProgress(make_spec(count, event))
++
++
++def test_confirmed_deaths_reach_real_termination_consumer():
++    plan = plan_for()
++    plan.update([raw_unit(10), raw_unit(11)], 0)
++    plan.update([raw_unit(11)], 8, [10])
++    assert consumer(plan) is None
++    plan.update([], 16, [11])
++    assert consumer(plan) == 1
++    assert plan.active_phases() == ["win"]
++    assert plan.one_hot() == [0.0, 1.0]
++
++
++@pytest.mark.parametrize("count,units,deaths", [
++    (2, [raw_unit(10), raw_unit(11)], []),  # fog disappearance
++    (2, [], [10, 11]),                    # never identified
++    (2, [raw_unit(10)], [10]),             # partial roster
++    (0, [raw_unit(10)], [10]),             # unknown roster
++    (1, [raw_unit(10), raw_unit(11)], [10, 11]),  # overflow
++    (2, [raw_unit(10, raw_pb2.Snapshot), raw_unit(11, raw_pb2.Snapshot)], [10, 11]),
++])
++def test_unknown_rosters_do_not_win(count, units, deaths):
++    plan = plan_for(count)
++    plan.update(units, 0)
++    plan.update([], 8, deaths)
++    assert consumer(plan) is None
++    assert plan.active_phases() == ["watch"]
++
++
++def test_death_event_consumer_does_not_treat_disappearance_as_death():
++    plan = plan_for(event=True)
++    plan.update([raw_unit(10), raw_unit(11)], 0)
++    plan.update([raw_unit(11)], 8)
++    plan.update([], 16)
++    assert consumer(plan) is None
++    plan.update([], 24, [10])
++    assert consumer(plan) == 1
++
++
++def test_duplicate_evidence_and_reset():
++    plan = plan_for()
++    plan.update([raw_unit(10), raw_unit(11)], 0)
++    plan.update([], 8, [10, 11])
++    assert consumer(plan) == 1
++    history = len(plan.pt.history)
++    plan.update([], 16, [10, 11])
++    assert len(plan.pt.history) == history
++    assert sum(e["event"] == "unit_died" for e in plan.tracker.events) == 2
++    plan.reset(100)
++    plan.update([], 100, [10, 11])
++    assert consumer(plan) is None
++    plan.update([raw_unit(20), raw_unit(21)], 108)
++    plan.update([], 116, [10, 11])
++    assert consumer(plan) is None
++    plan.update([], 124, [20, 21])
++    assert consumer(plan) == 1
++
++
++def test_r1_plan_event_consumer_requires_death_evidence():
++    from stratagemdsl.play.game import Frame, Unit
++    plan = plan_for(event=True)
++    unit = Unit(10, "Pylon", 2, 10, 10, 100)
++    plan.pt.update(Frame(0, [unit]), update_tracker=True)
++    plan.pt.update(Frame(8, []), update_tracker=True)
++    assert consumer(plan) is None
++    plan.pt.update(Frame(16, [], dead_tags=(10,)), update_tracker=True)
++    assert consumer(plan) == 1
++
++
++def test_pysc2_adapter_preserves_same_response_deaths():
++    from stratagemdsl.play.pysc2_backend import PySC2Backend
++    from pysc2.lib import units
++    backend = object.__new__(PySC2Backend)
++    response = sc2api_pb2.ResponseObservation()
++    response.observation.raw_data.event.dead_units.append(10)
++    backend.env = SimpleNamespace(_obs=[response])
++    backend.height = 64
++    backend._units = units
++    visible = SimpleNamespace(unit_type=60, display_type=1, hallucination=0, x=10, y=10,
++                              tag=11, owner=2, health=100, shield=0, health_ratio=255)
++    snapshot = SimpleNamespace(display_type=2, hallucination=0)
++    ts = SimpleNamespace(observation=SimpleNamespace(raw_units=[visible, snapshot], game_loop=[8],
++                         player=SimpleNamespace(player_id=1)), last=lambda: False)
++    frame = backend._frame(ts)
++    assert frame.dead_tags == (10,)
++    assert [u.tag for u in frame.units] == [11]
++
++
++def test_confirmed_death_satisfies_region_guard_consumer():
++    from importlib import import_module
++    pkg = load_package()
++    spec = make_spec()
++    spec.strategy_source = spec.strategy_source.replace("when destroyed(target);",
++        "when destroyed(target) and count_in(target, zone) == 0;")
++    spec.regions = [SimpleNamespace(name="zone", center=(10, 10), radius=5)]
++    plan = import_module(pkg.__name__ + ".plan").PlanProgress(spec)
++    plan.update([raw_unit(10), raw_unit(11)], 0)
++    plan.update([], 8, [10, 11])
++    assert consumer(plan) == 1
++
++
++@pytest.mark.parametrize("action", ["spawn(target)", "transfer(target, main)", "release(target)",
++                                    "force_replace(target, Pylon)", "build(main, target)"])
++def test_dynamic_roster_cannot_certify_terminal(action):
++    from importlib import import_module
++    pkg = load_package()
++    spec = make_spec()
++    spec.strategy_source = spec.strategy_source.replace('purpose "Observe the objective";',
++        'purpose "Observe the objective"; do { ' + action + '; }')
++    plan = import_module(pkg.__name__ + ".plan").PlanProgress(spec)
++    plan.update([raw_unit(10), raw_unit(11)], 0)
++    plan.update([], 8, [10, 11])
++    assert consumer(plan) is None
++
++
++def test_adopted_roster_cannot_certify_terminal():
++    from importlib import import_module
++    pkg = load_package()
++    spec = make_spec()
++    spec.strategy_source = spec.strategy_source.replace('count=2, spawn=', 'count=2, adopt="existing", spawn=')
++    plan = import_module(pkg.__name__ + ".plan").PlanProgress(spec)
++    plan.update([raw_unit(10), raw_unit(11)], 0)
++    plan.update([], 8, [10, 11])
++    assert consumer(plan) is None
++
++
++def test_same_region_resighting_does_not_repeat_enter_consumer():
++    from importlib import import_module
++    pkg = load_package()
++    spec = make_spec()
++    spec.forces[1].kind = "force"
++    spec.regions = [SimpleNamespace(name="zone", center=(10, 10), radius=5)]
++    spec.strategy_source = spec.strategy_source.replace('phase watch {', 'phase entered { purpose "First entry"; } phase watch {')
++    spec.strategy_source = spec.strategy_source.replace(
++        'transition finish: watch -> win { when destroyed(target); priority 10; }',
++        'transition first: watch -> entered { on enter(target, zone); when true; priority 10; } '
++        'transition second: entered -> win { on enter(target, zone); when true; priority 10; }')
++    plan = import_module(pkg.__name__ + ".plan").PlanProgress(spec)
++    plan.update([raw_unit(10)], 0)
++    assert plan.active_phases() == ["entered"]
++    plan.update([raw_unit(10, raw_pb2.Snapshot)], 8)
++    plan.update([], 16)
++    plan.update([raw_unit(10)], 24)
++    assert consumer(plan) is None
++    assert plan.active_phases() == ["entered"]
++    outside = raw_unit(10)
++    outside.pos.x = 30
++    plan.update([outside], 32)
++    plan.update([raw_unit(10)], 40)
++    assert consumer(plan) == 1
+-- 
+2.34.1
+

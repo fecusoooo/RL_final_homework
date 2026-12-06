@@ -1,0 +1,28 @@
+{
+  "parent": "results/stage5/observer/protocol.json",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "/home/dyt/RL_hw/tools/research_observed_death.py",
+    "replay",
+    "--version",
+    "modified",
+    "--source-root",
+    "/home/dyt/RL_hw/work/repos/stage5-clean",
+    "--input",
+    "/home/dyt/RL_hw/results/stage5/observer/M01-run/frames.jsonl",
+    "--spec",
+    "/home/dyt/RL_hw/results/stage4/runtime/M01-build/m01_dual_lane_telemetry.sc2te.json",
+    "--output",
+    "/home/dyt/RL_hw/results/stage5/observer/reconstruction/M01"
+  ],
+  "created_at": "2026-12-06T13:00:18.298093+00:00",
+  "cwd": "/home/dyt/RL_hw",
+  "tool_sha256": "9d76aa8538f76615bc69c14f4d5568a1a58d50e976dc21134e4277fb0521d6cb",
+  "mode": "replay",
+  "version": "modified",
+  "build": "None",
+  "input": "/home/dyt/RL_hw/results/stage5/observer/M01-run/frames.jsonl",
+  "selected_source_root": "/home/dyt/RL_hw/work/repos/stage5-clean",
+  "hypothesis": "Explicit observed deaths of a complete declared roster resolve plan termination, absence alone cannot.",
+  "budget": "two episodes, 600 steps each, 180 seconds per real map; offline 300 seconds total"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "episode": 0,
+    "steps": 75,
+    "outcome": "success",
+    "consumer_outcome": 1,
+    "replay": "/home/dyt/RL_hw/results/stage5/observer/M03-run/replays/death_ep0_2026-12-06-12-23-54.SC2Replay",
+    "replay_sha256": "f43b398551132683e279ad0033a7922918aa90b28f6e904f08163ac2e83e8496"
+  },
+  {
+    "episode": 1,
+    "steps": 76,
+    "outcome": "success",
+    "consumer_outcome": 1,
+    "replay": "/home/dyt/RL_hw/results/stage5/observer/M03-run/replays/death_ep1_2026-12-06-12-23-54.SC2Replay",
+    "replay_sha256": "91f7eb35bf2c68cad0525d2389310564ced9f508f35fb9dcb4f16c6e6472250c"
+  }
+]

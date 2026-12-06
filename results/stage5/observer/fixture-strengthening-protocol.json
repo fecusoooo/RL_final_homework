@@ -1,0 +1,10 @@
+{
+  "id": "S5-OBSERVER-FIXTURE-STRENGTHENING",
+  "reason": "Integration review found make_spec(count=0/1) changed ForceSpec.count but left DSL binding count=2. The overflow case could pass due to count-contract mismatch without exercising actual overflow rejection. Align source count with metadata; do not weaken any assertion or change production code.",
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; python -B -m pytest -q work/repos/StratagemDSL-MARL/tests/test_observed_death.py -k unknown_rosters'",
+  "budget_seconds": 120,
+  "scope": "Only six parameterized cases using the changed fixture count. All other tests use count=2 and their source is unchanged.",
+  "criterion": "Fog absence, unseen, partial, unknown, actual overflow and snapshots all remain non-winning with source/metadata counts aligned.",
+  "new_sc2_runs": 0,
+  "preservation": "tests01-04 and their recorded source/test hashes remain unchanged; this is a separate new fixture-quality check."
+}

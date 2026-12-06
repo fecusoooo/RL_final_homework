@@ -1,0 +1,4292 @@
+[
+  {
+    "episode": 0,
+    "step": 0,
+    "input_sha256": "fb4da589433bce4f6e77a9ef9a0d69b6961a1034c69c534a3a5c523914a7a10d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 1,
+    "input_sha256": "d829d0f551a90dada5b650fe5e109a06eef44340a4657393433fe1f0e6858a1a",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 2,
+    "input_sha256": "c42ef0968535db5d0ec5668b8a23ee8d3c382b636aaa678a31e8f5375497adda",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 3,
+    "input_sha256": "0d99d5513d58a49511b419cc4b454e37a67c48a8a2622801e77c7a0ed1fde925",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 4,
+    "input_sha256": "15dafd62d55ed04390ff89a96eef9620323d35bb9e5509e432b73290bc8b2a86",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 5,
+    "input_sha256": "5e7dcb535ccfd054f0b2ccc53bbff5489f606dce39fe644a97c0dcbe33e8df5e",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 6,
+    "input_sha256": "8ef302b0919ba7c801463b845e58b6bb8c8df046623474bedc9392610782ea4c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 7,
+    "input_sha256": "b7bb6e3ace4262ee59c3c0628c6725354ef72bace8b33941c6fd0c7c1c800028",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 8,
+    "input_sha256": "0269b94dbc507cf75a26de46b9c243455b3fbf479b882b7615e8218c818b31c0",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 9,
+    "input_sha256": "23fd728d290ac60008f9d18d80dbecf85ead1c84b33bc04baa21bacc4bb1f05d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 10,
+    "input_sha256": "36a9e9a29d9e43301945fc41ffac57bd9cdf35113cd9853bb45ca9f113df2df7",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 11,
+    "input_sha256": "1c69838d8e73c28811de242975d54ec540dd731bccd52d8aa37196729f0e87d1",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 12,
+    "input_sha256": "7c94a52943d7c45e162d05929a70e7822b94ce98e03825db4edcf567a2832b2b",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 13,
+    "input_sha256": "61910664f68c908cd9a93eebe8ba07774ad350885a641ada8aa9a0d27181153e",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 14,
+    "input_sha256": "bf850414e8ecf2c9a9d47318371c2e206d03a4ede34a87baea82ea857a6497c0",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 15,
+    "input_sha256": "0a148f85a932f8aafe8b4e3849b578128241218d2ede1ddf7d565c09bfda5e88",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 16,
+    "input_sha256": "a626ef20b9831ae90ba74ee1e8f5426338f85234f670092de03106c0ce5e5b6c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 17,
+    "input_sha256": "5bd4788769c30a94a400460ea0c68d843c43dca5c78a4048299978d7158999e9",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 18,
+    "input_sha256": "dab584284b9b5410eb0eb3ecee8ec490882832bd16c7cf36a3182b5c47f5f0fa",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 19,
+    "input_sha256": "c27e0d57c7bc66045ab2d7645ea8c258fcc243ef570dfe1c99d78a9379e9bc7f",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 20,
+    "input_sha256": "cfae18a7ed6014992041bb94be3a685396f458c32a575e6e3c81ee28128923bb",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 21,
+    "input_sha256": "194376d616d63190133928d76066e8814c8b21e5519581716b0f548a1b25d581",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 22,
+    "input_sha256": "1ae1051a0b17c9b4806d50e1f846d175f9d6f948c900b012224b0b1f0b66607d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 23,
+    "input_sha256": "865bb34ee40216139b900cde040ae3aed5ae3da039a6047a91d6a32ff87df60c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 24,
+    "input_sha256": "4680ac06182b131c2d4e8280bc7c07ef31680525615bc0fb804a5f7ee6d2321e",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 25,
+    "input_sha256": "41d6234e94dd6b55f458949f352f43409bd18266f2d603ea0cb9788a11186b61",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 26,
+    "input_sha256": "90a4c7ed146db4443cc961a21759fde84563007852de58d48728c5acd7446ca1",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 27,
+    "input_sha256": "de3fa66661658305603d074c329dc351ee87d1a619b23da98b18a04529a0428c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 28,
+    "input_sha256": "716275b23b414d31ad0a3c36cc9717da145bb5d0c7fd5a3fa78e51805ce18004",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 29,
+    "input_sha256": "4ce6f7b64561afb630f2aeaf67557d8ada6f70f42d7056f0e5f53b07d3f83344",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 30,
+    "input_sha256": "27f19c1406e9835321a10f1a8a71a62510a45004699c9ca6b6062dc06a5a3f47",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 31,
+    "input_sha256": "66489b77b5abaf739e741eb2f5b9433094fed125c15c1d6c13cb0eb65e318c93",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 32,
+    "input_sha256": "4f4838198f578f0891131c7dbdc4dd1b70904f1c15324dbf913b2de1775bda98",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 33,
+    "input_sha256": "17c247024e019d71b8beab9e37374072eb74bf616351323b51a7277f93f3e7c0",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 34,
+    "input_sha256": "80104eb8773f892828599e6f4daa3da425a1a9d9aee736f4d0809e14de4323e0",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 35,
+    "input_sha256": "f30b48b8ae0f93fb72b9fe7c49fb4fd44484a3ea4f5355c840cd91e0f06ab83a",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 36,
+    "input_sha256": "f9412d9668e26ec0a86f25502060414d1c973fc4b691a9b505fa5600077ec5bb",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 37,
+    "input_sha256": "81dbbf476cb7b1892c4e299696f401f74c6f34d5389e31f3288e7bcb75256a7c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 38,
+    "input_sha256": "717429f928c795659ad0114421b3f68aaece7697806b9e09fe6008c4536a0479",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 39,
+    "input_sha256": "4dd1cb4b289f4132b9725d0c2ef835c125f32e353019c53708994da6e7246e8f",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 40,
+    "input_sha256": "67ffda9a582922c1c8a36d8004760ab19d1d569240aa16fdb8de933e4ee7a516",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 41,
+    "input_sha256": "50efa0913efbd31a6fa95163860a59e13a234429e3665d060416488090368d2b",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 42,
+    "input_sha256": "17af0c5ba8434f0d433a7604fd87bbade4b09a87f640241aa5c4f1bf35f5dc66",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 43,
+    "input_sha256": "d6465fe88de3097722fb0bc4c3a55516ccd892acc1a4f02c959db99a7a0a044d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 44,
+    "input_sha256": "5ee1c83921134f23718a8aa5a6fc93623f2a7243c78daaff4a262b4db150bc31",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 45,
+    "input_sha256": "5ab795a9d30070d2e52f589d159c74d22917d65fabe5ba951138d00e9109f201",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 46,
+    "input_sha256": "10ff9e961d73113c577e74abd309cb18b3c35b4cc2b5546ada6c405e978f7a29",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 47,
+    "input_sha256": "2476d7b6e2a448c3b0f78934b39f19f565a40d0b4c761c98bee5ab8cc6905994",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 48,
+    "input_sha256": "d56c44f695fe00d6a4971557b9d5bd5e437b25060668f0911b4b99d0e83f7c37",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 49,
+    "input_sha256": "49e32c40035390f75642822e9495a2f40ede539eb6eafa551b13e8c74f974018",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 50,
+    "input_sha256": "08ef4d210dbbc4b93d5596d22db370027ca0fdf0750545f0e226004780723ea6",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 51,
+    "input_sha256": "28a2bab2389baeaca3abdd681c764531887f50def7893c0f1a8fe89ed1d7c2ce",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 52,
+    "input_sha256": "099f345ece58031686375af3fb22d0a0723f3d0ad3e697d778cdca5785e7b63b",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 53,
+    "input_sha256": "5317c4614e29876d7b9b3130b20f7169658d97cad2a6285a1e879271fa14aea8",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 54,
+    "input_sha256": "ce9574a6b2937b405b5e25e2f34f8e0ad05b2e07b6424ea53886f8a994154f72",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 55,
+    "input_sha256": "784814638398628719c920e16b71b0b95276ff0149b1c84953ee4aa8bf6f5306",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 56,
+    "input_sha256": "ccfea64bc9cc499ecbf778d494775c0d91a507c1193ec61c0ebedc75de400f86",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 57,
+    "input_sha256": "224d4af55cc3fb16d48ba4598715b35042a74ee71bb4a1ea729f6a2cfb4bbf73",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 58,
+    "input_sha256": "531f20c2a338ec96540cc0d488af1e5fee82bef54875f4e7a32b0728aeab0814",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 59,
+    "input_sha256": "592e8eadb5c428edbef46a6c21de57478b715a563f9c6dce7ee1026a16150c92",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 60,
+    "input_sha256": "cd2a3989fb3879e69e8e834e89d5ca80ebb7744a47e0abca9fe8002035b153fd",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 61,
+    "input_sha256": "c12ce492d3c8e3e1406b0921faabf874664f201d5c3795a23eb5f2489e23bbe8",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 62,
+    "input_sha256": "4aa77bce6782b83a62c47b54b688b14570d3d4bffc5fa6b648bad891f98c8d01",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 63,
+    "input_sha256": "81fb642ff172c443d4ece663d18df1c465f5b44232bafeb0f1fa38e00b206460",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 64,
+    "input_sha256": "65e85919e3a1dddc708ea8eb1b8f261ee5add4e9846ce99ed96f9614597f109b",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 65,
+    "input_sha256": "40b1e2b29daa7625efd38c79c72fabe4b7b25e4607a1c96242c854caca038cb9",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 66,
+    "input_sha256": "c770e5f6d7c51d609658803e57ac2c4eaf97ef61af15080c923fa9ebc9cf6180",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 67,
+    "input_sha256": "9b00e37ca701604442977deb95fd70841041bd77225ff2ff24d5592bf14bd52c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 68,
+    "input_sha256": "b4e6f569bd6529dbc8d8aaa053c9056ff2e71ad2b24ee7670c5b38b02447a17e",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 69,
+    "input_sha256": "018e529c53e09b322a5bd769508676a2808663ee83b06d47b2d8d14d56b1c55e",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 70,
+    "input_sha256": "5cfe6b7c69776681c7f75022557796880b5f8cf144622aa782ecec9c57e96931",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 71,
+    "input_sha256": "64f2c9d1b18a8f9f03e3a61664e666f3462255e3c09de2b69280499fef222e35",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 72,
+    "input_sha256": "ecbe0e81b1e5162f29bc18d502eddcefa7f174ea4521f10c125c751f41c9e9a5",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 73,
+    "input_sha256": "4565c3b86824764cfcc68d8d5691a5176475e2a5e80f23a796eb5a15370c7f19",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 74,
+    "input_sha256": "f122fae4ff850de45d2e732b3a91afedc52a55f1a76987605424588fd68340bf",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 0,
+    "step": 75,
+    "input_sha256": "c2a9ad73696ceafc3b69225212453c76758f3b206772c34dae91a37494ecf60f",
+    "consumer_outcome": 1,
+    "plan_outcome": 1,
+    "active": [
+      "win"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seen": 1791,
+      "outcome": 1
+    }
+  },
+  {
+    "episode": 1,
+    "step": 0,
+    "input_sha256": "ac344d68fa3d338339d5dd618a4d6055a26a5d929c24a81849eb27c6a7ebcc9c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 1,
+    "input_sha256": "a4bc7c5de0612d2368e10604a08ae18489a86fa6976b5f53ad60c5d55c984142",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 2,
+    "input_sha256": "8f5696c55e0fca710a665ca96049e08c6b13af530919a85ced0a34759333f5df",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 3,
+    "input_sha256": "ac543d467aa0ce745fd03f14e2be5c8de802069af44bce9a094fe2953be12d75",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "signal_relay",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 131,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 4,
+    "input_sha256": "fbc87837deb9de901e3bbfde2269b113762c3fa8eff19ec25e6350078b548d81",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 5,
+    "input_sha256": "4a4748a80a49f8dd7136510353dd0b07ca351716ea4b23245c0988441ecf9557",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 6,
+    "input_sha256": "5fcd2d83d29a3317a44dfaec2dadb018193ab0718f264965ae8bd4612aac5059",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 7,
+    "input_sha256": "200a74c33208affce6fcc3a66c3592c59d1432471a56818be9d63031090122cc",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 8,
+    "input_sha256": "5f6aaeaeecdb5d73b02ebc58b4b13af1d979f61083bf28e49427f3bc25a391bf",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "signal_decoy",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "seen": 1155,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 9,
+    "input_sha256": "0d56055f2c69dedde104119eef618b1a6fa604e579cb423614a6712456d0bb98",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 10,
+    "input_sha256": "a4ce436c8334f0e9a9d7c74442cf3f084fcadc89ba510ea596f48a90026147f2",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 11,
+    "input_sha256": "c6b59475554bd4983673f3e78077c964f980c426d6fe8cf5d0ea17c828e4ba36",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 12,
+    "input_sha256": "0a8cce565a5677ac36782ca86c9122da2f3da2432b9497d4e6e79a678700dd8f",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 13,
+    "input_sha256": "2f7444a85eceb5885601663793e018b1f6810fd3faf3ad6f85da9d1b26a8e72a",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 14,
+    "input_sha256": "873b6be0581f28821d645e4fb1b939aee7050ce23c203777412075a3731cbfe4",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 15,
+    "input_sha256": "002938712886f6bceb7849a24aee61ebdacd7dc122d34459ad3c119678a30945",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 16,
+    "input_sha256": "4e8b7567ef16fb59cc785af630ba1024d5ab67d87c39ceafa80c72b05a0d3bb5",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 17,
+    "input_sha256": "0f7911eae58572d7a2f7f16875f03390e72145da2c2ebb1968880da59b07f4aa",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 18,
+    "input_sha256": "1fd7234bfd2e31fe84a40a4b1bb875289a334610d329e7d40e6450f958cffb27",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "feint",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1679,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 19,
+    "input_sha256": "c192d2819ad1d5a65c0a992c0251a4512012a99dfee0455ff92c5d5a044d31dc",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 20,
+    "input_sha256": "32ce28bdf10d24a931a1705d61b2bff444018fe0bbfee1c2ec6f7b7748ce7885",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 21,
+    "input_sha256": "fd8a894c910900a3ed967a73273afa6a9955c2377b0df359ad05a527f507146a",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 22,
+    "input_sha256": "65124d07228b345387f4f146d75eb07dff7329c1b8be7997024207e7cea0aeb1",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 23,
+    "input_sha256": "4937a3f437a0f7d11e59b6ba4798714135840d369b17d6f27e57a6d3686fa36d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 24,
+    "input_sha256": "41abedc23fbe48a231496408bc70747b52dc109822054c5087cf9dafa8041694",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 25,
+    "input_sha256": "05c81e43d39d654f5d22c06ef5af706ecd570c03fad30b8bebfa9ef8dfc41ecb",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 26,
+    "input_sha256": "ba6b7e22a089a7ba04db69c393c7e59b56b29c0bb3b6bac925fa72699a94afd6",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 27,
+    "input_sha256": "1df626f30af772468560cb4dafb2da31ea89c4a51465e4820eb30033d888ee27",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 28,
+    "input_sha256": "0ef14d516cfa01cb8a81bd4f6ffc2daadceedff4cc9a6b0e1eb5cbfa275157b4",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 29,
+    "input_sha256": "45f9f300e1d2c1669fab484b0142cb126b5f23b6c8bd03e4c7850a034fa4f344",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 30,
+    "input_sha256": "a9838a3d44dfd766366f61e4843885722507f342e3fb8c7b844bbc5d16195eda",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 31,
+    "input_sha256": "8f717672be09d45af5c05f3c6e3515cc18e8ae346a81309833dd0a72b9eee05d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "observe",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1695,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 32,
+    "input_sha256": "eada13fcfeab3edf435175cd6da4218fec8c8a2bbdfacaba8635395a474bfb2f",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 33,
+    "input_sha256": "5c54aadebda6e9770c9f287323ca6b6acc4790a6fe9ca8312d3c8058d141a907",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 34,
+    "input_sha256": "00688359db7468078b9dfa29608426dd3ba3e9e3c1328f19d31bde39b6762428",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 35,
+    "input_sha256": "5b5e8df40418aaf3467f643ce70eab472e8a62dbb8750f7d5fa7c8f800991c8e",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 36,
+    "input_sha256": "09b8c550adb69d6d73820fa0f92c42a5d2e847159c9d0da5bef92076d40a1840",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 37,
+    "input_sha256": "f4fe3f6b6bfd64f528b5d79d933f1ac9954b52009b9250bdc2d53f0e525612d5",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 38,
+    "input_sha256": "010c7bac4485316927e5381d4df1f18dd81b69c0f606d7569737e9bab8870958",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 39,
+    "input_sha256": "a2d33d34e9779b2f5abd6942de47decf06a787855d110965ae6f646b27a8542d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 40,
+    "input_sha256": "2477072316feb5f969d73dadc53f9059428d654916d59702f26c9b74a34dcc81",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 41,
+    "input_sha256": "4f1fa1106b5146fd15630be5201048576dcdac3fa8bafc322a2f83282eeea4ea",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 42,
+    "input_sha256": "764b1cadd96f8baf411b2e3cab95b87be39a7abaf7d1445980144a975eaa0acc",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 43,
+    "input_sha256": "c04ccb90b88e346e7a088eb82b463f95fb83088374afeb08dafb4b97e85250e0",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 44,
+    "input_sha256": "ef30ed5543967fe1fe3878beacbe3114dd56b3da2c48a1847560f865f485c7bf",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 45,
+    "input_sha256": "7f761f1ca73f48c820dca5d1b856253991513b0f6694d569271cbf5c84c9d3b7",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 46,
+    "input_sha256": "6f4eef24d57079a0df1d8765a38b0928e529534fd199cbc75253137b5377ec51",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 47,
+    "input_sha256": "524c63ba3251263363a71fdbb6fddb5d7bfa83c3bea9cf55b91837cc6f11f3e9",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 48,
+    "input_sha256": "5e9c492368d9c54c1a9ffcd4b09550722e3a0933c6d1c5fb753224c0b90d48d4",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 49,
+    "input_sha256": "886c3e8e3bc4240b93bc7a781137b92d97c7fd5b71558813bfbf16439bfae7d8",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 50,
+    "input_sha256": "2b6f48be06d8ad52ce0823ebeaaa94b204d7351ebaf2100f1069a204efcf6461",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 51,
+    "input_sha256": "0dc37dadcae1b94bc906763faf1b25d1145b54db0efaa5ae7e6fc757f1751fa4",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 52,
+    "input_sha256": "c7c908f708f1ae9fe3f3c6b717460710dfd6c1e50c68b2b006845c52a304c1c8",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 53,
+    "input_sha256": "bb806afb4df943c6be4041323637ff15bc8a83fd40de4088ec5f1ded20db6288",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 54,
+    "input_sha256": "b48104935cb4cb168e5c4bebf39384f12e5ba393ad0e9e9ecc64e06a9f2e4b2e",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 55,
+    "input_sha256": "8422178923f8c560181af46b76744a362714e50e0104509abd8be380ec4313aa",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 56,
+    "input_sha256": "326958ec88240d0e63538d227ea41e255913de9062bbb267957586f6024b73df",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 57,
+    "input_sha256": "c976f544af7e9abb3297513075e3ad0910ada7224e3a8a585dd18408a84c2f38",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 58,
+    "input_sha256": "304bb31db6254285d1878735e5284c59fd9ed4bf26a992cb13df487fb6dd5145",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 59,
+    "input_sha256": "9bb70e53764ab6d98ca87fc5d555b146731076f60364eb3909e62ccd881c47be",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 60,
+    "input_sha256": "2cdef6f507f8bb98c29d63934e82af01b8b3b3a70018828a6f7f66df724cf34a",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 61,
+    "input_sha256": "6fc0fcdda6d790e821f3d4156d9d1fffbc55caff07ac73b84073bfc82785732d",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 62,
+    "input_sha256": "7c488925fd6b9aa2fb8b232dc2faa7594583051880a3fa39941638b5f0d8adda",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 63,
+    "input_sha256": "261622701876595e6e7255b66dbd59df786d6117d5db0e190659a60be7378bd9",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 64,
+    "input_sha256": "60d044e3f6aeee1bde106e78cda3925161f816bfcf12c2dd4c56f64931b9d2c2",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 65,
+    "input_sha256": "0309b6701420ab44f1f89647b75c858b96ac7d1d8ea947d261de3dccb008b802",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 66,
+    "input_sha256": "479ad8d88885152c7598c31b5babab48787b338d88670e4816517c072b08b9c7",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 67,
+    "input_sha256": "99abf26f157ea8bb165c9724ac74d2da5bed25b251cf21fceb8ffa87ecd77c88",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 68,
+    "input_sha256": "6c03693ab86350aa09f91fa1c1d73896530eb0fe04eda8c90c81a7b6d14f8c0a",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 69,
+    "input_sha256": "ae70d568ca41881750fcf8f6b3734406835e6c2bcd4a95ca66426b114986fbaf",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 70,
+    "input_sha256": "1be7402300532c882bc0ab218b6beaed2035fd893c66125c85d8ce6d63d71046",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 71,
+    "input_sha256": "99504e99383179774927afe4eefa260dc3e3cd74e1f18760df24f5e67ac8c931",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 72,
+    "input_sha256": "0a394106f310be2ef468233bafc47492c9ea0d4e428082d708ae096372911238",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 73,
+    "input_sha256": "db8af8c8943f83fe2867b29a77d34c271138aee1f02a9c5dc88f2b3829519ead",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 74,
+    "input_sha256": "96dc41e9f980f539dfe71a24bd9425ec9739c5cd69ee36a92d2a529e09cfa566",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 75,
+    "input_sha256": "f5822b6edf4891685ebe150c71bd81b0c7d10c3266ff25cfebbed496e8c9f59c",
+    "consumer_outcome": null,
+    "plan_outcome": null,
+    "active": [
+      "strike",
+      "fail_watch"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "seen": 1727,
+      "outcome": 0
+    }
+  },
+  {
+    "episode": 1,
+    "step": 76,
+    "input_sha256": "08e6039d7b58ee29eac66b535cf70b3807c4ede11a0e7424f80d418f6d1f79a0",
+    "consumer_outcome": 1,
+    "plan_outcome": 1,
+    "active": [
+      "win"
+    ],
+    "state": {
+      "marking": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seen": 1791,
+      "outcome": 1
+    }
+  }
+]
