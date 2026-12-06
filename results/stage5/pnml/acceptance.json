@@ -1,0 +1,14 @@
+{
+  "scope": "NET-01/NET-02 component acceptance, not the whole G5 gate",
+  "status": "accepted",
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "working_commit": "9600d3f75d17197d9b0da364fb2e45bbf12a9566",
+  "patch": "patches/StratagemDSL-RL/0001-pnml-node-identity.patch",
+  "patch_sha256": "7805c5d266f2665af75000a2be87b64827092bcb8d00a7d1905b984fe898c9a7",
+  "same_input_results": "results/stage5/pnml/run01/summary.json",
+  "regressions": {"passed": 69, "skipped": 0, "warnings": "One SNAKES imp deprecation warning", "log": "results/stage5/pnml/run01/tests.stdout.txt"},
+  "independent_review": {"author": "PnmlReview", "stored_verbatim_by": "Main, because reviewer lacks write/edit tools", "path": "research/stage5/review-pnml.md", "verdict": "correct", "blocking_findings": 0},
+  "clean_reconstruction": {"repository": "work/repos/stage5-clean/StratagemDSL-RL", "execution": "results/stage5/pnml/reconstruction/execution.json", "results": "results/stage5/pnml/reconstruction/summary.json", "test_log": "results/stage5/pnml/reconstruction/tests.stdout.txt", "evidence_exit": 0, "tests_exit": 0, "passed": 69, "imports_asserted_from_reconstructed_repo": true},
+  "preservation": "Exact G4 inputs and failed outputs retained; no original map/source or Galaxy scheduling changes.",
+  "limits": ["Structure roundtrip, not full Strategy reconstruction", "SNAKES receives plain IR, not XML", "No third-party PNML importer or new SC2 experiment", "No strict validation claim for the two original minimal cases", "Original untimed/plain abstraction limits unchanged"]
+}

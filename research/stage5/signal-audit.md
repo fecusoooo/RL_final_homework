@@ -72,3 +72,14 @@ PyMARL2 `config/algs/qmix.yaml`与`vdn.yaml`均使用`n_mac/n_rnn/NQLearner`、A
 `sampled_feint_chain_success`要求：该回合success；采样的decoy入feint区≤六名完整守军清空coverage≤real首次受伤；首击当时全部初始守军仍活且coverage内为0、至少一名main活。主力损失另报，不把“四名主力无损”强加为计策理解定义。M04三个旧计划回合共记录9次feint入区，其他图各3；这些是tracker推导事件，非Galaxy原生事件计数。
 
 所有直攻都失败却都有非零奖励，因此后续必须同时报告成功/链条/目标伤害与reward，不能只看曲线回报。这里没有随机策略或RL数据，不据脚本信号频率推断学习一定容易或难。
+
+## 8. 独立审查补充的⑥接入条件
+
+SignalReview已完成源码和存档独立复核，判本切片correct/no blockers；原文由Main代落盘research/stage5/review-signals.md。以下限制必须随训练协议保留：
+
+- 当前nonzero_reward_fraction统计的是最终标量reward；旧数据phase=0可分析基础信号，新增bonus后必须另存battle/phase/terminal分项及缩放因子，不能把总reward频率继续叫基础稀疏性。
+- PlanProgress的entered是更新结束时仍active且未ever_entered的phase，不是本step所有瞬时进入历史；bonus需要记录实际entered，不能用plan_fired条数替代。
+- UnitTracker的region事件按force是否有任一成员在区内产生，PlanProgress是逐unit重建；两者都不是Galaxy原生事件。snapshot还省略初始step0事件，事件分母不能任意换粒度。
+- 现有默认PyMARL2 worker不转发raw/slot/force等诊断字段；⑥新记录器必须留与analyze_run兼容的输入，并额外留obs/state/avail-action mask、奖励分项/entered/优化与checkpoint证据。源码接口可用不等于旧30局已有这些字段。
+- epsilon-greedy评测的实际探索率由test_noise给出；必须显式test_noise=0并禁止优化，不能只看test_greedy名字。
+- 采样指标只在当前fog=false、完整逐步日志约定下使用；不直接外推到迷雾/缺帧或命中瞬间。独立审查对原记录的浮点求和与purpose对象比较曾使用更强判据，已在review正文说明，不把该对账过程笼统写成errors=[]。

@@ -110,3 +110,9 @@ G4总验收：results/stage4/acceptance.json已建立；阶段独立审查全部
 G5主助手切片：奖励/观测信息来源审计及五图物理/信号度量已完成并验证，证据results/stage5/metrics/。两个核心修复由PnmlRepair与ObserverRepair分文件实施；原工作树已独立分支，原图/旧数据不改。G5独立审查、补丁导出/干净重建及⑥训练仍待完成，不把源码审计当学习结果。
 
 G5进展：PNML两问题实现已通过69项窄回归，core commit9600d3f75d与根补丁已生成，并在新固定基线R1检出实际应用/重验成功。PNML与主助手信息/度量切片正在独立review，观察死亡证据修复仍在实施；未通过G5总门禁，未训练。主助手指标检查点9caf2a0fc9已推送。
+
+PNML切片已独立验收：PnmlReview无阻断，原文由Main代落盘research/stage5/review-pnml.md（reviewer无write/edit工具）；clean重建已通过，子门禁results/stage5/pnml/acceptance.json。根补丁/证据提交e328447ce1已普通push成功。整体G5仍待死亡证据修复和其独立审查，不启动⑥。
+
+信息/度量切片也已独立验收（results/stage5/metrics/acceptance.json，review-signals.md）；补充实际entered、奖励分项、test_noise=0及训练记录器需要兼容raw/slot字段的约束。两个反例与修复设计已固定；当前剩余关键依赖为ObserverRepair的修复后窄回归/真机对照、其独立review与R1/R2干净补丁重建。不得因两个子验收完成就进入⑥。
+
+G5干预设计已持久化：random、plan、取消诱敌direct、early_main，M03单信号后继续刺激/有限等待进攻，M04单次佯攻与同物理离区规则控制，以及false_target奖励目标错配探针。均为PLAN，未执行⑥。新增H05只作源码推导，物理可行性/学习影响待实测；不据旧M05工程记录调参。

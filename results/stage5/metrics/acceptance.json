@@ -1,0 +1,16 @@
+{
+  "scope": "Scene-metric and information-audit component; not the overall G5 gate",
+  "status": "accepted",
+  "implementation_commit": "9caf2a0fc9fc6659c70e83935803e6b757cd3177",
+  "independent_review": "research/stage5/review-signals.md",
+  "review_author": "SignalReview; verbatim text persisted by Main due reviewer tool restrictions",
+  "verdict": "correct; no blocking findings",
+  "evidence": "results/stage5/metrics/summary.json",
+  "frozen_episodes": 30,
+  "sampled_frames_including_initial": 1751,
+  "environment_steps_excluding_initial": 1721,
+  "old_plan_field_values_preserved": 180,
+  "new_sc2_runs": 0,
+  "new_rl_runs": 0,
+  "limits_carried_forward": ["sampled first-damage state is not the continuous-time hit instant", "counts are force-level UnitTracker events, not Galaxy events or per-unit crossings", "reward frequency is final scalar reward; later shaping must log components separately", "scope is fixed fog=false complete scene records", "CLI/import equality and elapsed time are recorded author executions, not independently rerun by reviewer", "M05 old engineering records reanalyzed only, not used for model or hyperparameter selection"]
+}

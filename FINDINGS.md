@@ -324,3 +324,7 @@ G4独立审查收齐：Chain/Runtime/Grammar/Net分别由非作者子Agent核对
 ### F27：交换身份修复在同输入和干净基线上成立（RUN-OFFLINE）
 
 PNML文档ordinal ID与统一端点映射消除NET-01；plain辅助名预留所有原节点后分配消除NET-02。reader对重复ID及无法无损表示的同类重复名明确拒绝，未禁用合法halt用户名或改检查规则。原反例同字节，修后普通/plain结构精确读回、用户initial保留，真实SNAKES集合6=6和2=2且到达done；69项窄回归通过无skip。R1工作提交9600d3f75d与根补丁已保存；新固定基线检出应用该补丁后再通过同样窄consumer/69项回归，明确import来自重建src。独立review尚待完成，不提前称G5验收或真实游戏修复。
+
+### H05：错误目标的稠密回报可能高于真实任务完成（SRC推导 / PLAN）
+
+R2奖励覆盖所有敌单位，而五图intent目标仅real。独立SignalReview从原raw/默认参数核对max_reward=3640、缩放除数182；若物理上能在不毁real时单独摧毁2000HP+shield的fake，忽略再生时可得2010/182，而只毁real并赢对应610/182。这只是奖励公式与已观测初值的推导，不是已跑出的可行策略或学习结果。⑥预登记false_target（main只攻fake、其余stop）作为单独反事实，以真实环境检验；不能据此提前改reward或称已经发现RL投机。其他干预固定含义见research/stage5/interventions.md，M05新结果须在配置/checkpoint冻结之后取得。

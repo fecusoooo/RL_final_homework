@@ -419,3 +419,7 @@ results/stage5/protocol.json锁定两切片：PNML/辅助库所身份保真、�
 PnmlRepair在R1工作分支修复文档唯一ID/端点映射、重复ID明确拒绝、plain辅助状态/变体名避让全部原节点；旧合法用户名保留，不改Validator/五图/Galaxy。`python tools/research_pnml_fix.py --repo work/repos/StratagemDSL-RL --output results/stage5/pnml/run01 --pytest`实际消费者证据及pytest退出0，69 passed、SNAKES一条弃用warning无skip；NET-01普通/plain结构保真且6=6，NET-02保留halt.initial=1且2=2/可达done。原G4反例相同字节输入，旧失败未覆盖。
 
 Main选择性提交R1三文件为9600d3f75d，导出patches/StratagemDSL-RL/0001-pnml-node-identity.patch。预登记后已从原始本地对象建立两个新固定基线检出（reconstruction-preparation.log）；对clean R1实际apply --check/apply，再用研究脚本--repo指向clean检出执行同一窄consumer/回归，二子进程均退出0，源路径由脚本断言。证据results/stage5/pnml/reconstruction/。这是patch重建要求的独立检出验证，不重复普通工作树测试；ObserverRepair其他未提交文件未纳入该commit或重建。
+
+PNML切片独立审查完成：PnmlReview基于源码、精确输入/弧/状态集合、69项日志与--repo导入路径证据判correct/no blockers；它未重跑测试。因reviewer没有write/edit，Main按其最终输出原文代存research/stage5/review-pnml.md，独立作者归属不变。子验收results/stage5/pnml/acceptance.json；根检查点e328447ce1已推送，整体G5仍未验收。
+
+SignalReview独立复核原30局/1751帧（1721环境步）和180个旧plan字段、R2→PyMARL真实消费链，判本切片correct/no blockers。reviewer工具无write/edit，Main原文代存research/stage5/review-signals.md。其只读对账的浮点sum末位与完整phase对象purpose差异已经原文解释，不将其说成新bug或笼统errors=[]。训练需另存reward分项/实际entered/obs-state-mask，并显式test_noise=0；当前默认训练worker不包含raw诊断字段，未把可导入分析器冒称训练证据已齐备。
