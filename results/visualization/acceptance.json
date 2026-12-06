@@ -1,0 +1,285 @@
+{
+  "status": "passed",
+  "browser": "omp-managed headless Chromium",
+  "navigation": "file:///home/dyt/RL_hw/report/maps.html",
+  "output": "report/maps.html",
+  "outputSha256": "599ba53610089d20eaca09094537ca07990c93b1e06541bda291203c87023acd",
+  "testedViewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "functionalChecks": {
+    "episodeSwitches": [
+      {
+        "id": "M01",
+        "policy": "plan",
+        "episode": 1,
+        "frame": 109,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M01",
+        "policy": "plan",
+        "episode": 2,
+        "frame": 109,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M01",
+        "policy": "plan",
+        "episode": 3,
+        "frame": 108,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M01",
+        "policy": "direct",
+        "episode": 1,
+        "frame": 38,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M01",
+        "policy": "direct",
+        "episode": 2,
+        "frame": 36,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M01",
+        "policy": "direct",
+        "episode": 3,
+        "frame": 34,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M02",
+        "policy": "plan",
+        "episode": 1,
+        "frame": 99,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M02",
+        "policy": "plan",
+        "episode": 2,
+        "frame": 100,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M02",
+        "policy": "plan",
+        "episode": 3,
+        "frame": 99,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M02",
+        "policy": "direct",
+        "episode": 1,
+        "frame": 38,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M02",
+        "policy": "direct",
+        "episode": 2,
+        "frame": 38,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M02",
+        "policy": "direct",
+        "episode": 3,
+        "frame": 39,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M03",
+        "policy": "plan",
+        "episode": 1,
+        "frame": 75,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M03",
+        "policy": "plan",
+        "episode": 2,
+        "frame": 76,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M03",
+        "policy": "plan",
+        "episode": 3,
+        "frame": 75,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M03",
+        "policy": "direct",
+        "episode": 1,
+        "frame": 27,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M03",
+        "policy": "direct",
+        "episode": 2,
+        "frame": 25,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M03",
+        "policy": "direct",
+        "episode": 3,
+        "frame": 27,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M04",
+        "policy": "plan",
+        "episode": 1,
+        "frame": 64,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M04",
+        "policy": "plan",
+        "episode": 2,
+        "frame": 65,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M04",
+        "policy": "plan",
+        "episode": 3,
+        "frame": 64,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M04",
+        "policy": "direct",
+        "episode": 1,
+        "frame": 24,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M04",
+        "policy": "direct",
+        "episode": 2,
+        "frame": 25,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M04",
+        "policy": "direct",
+        "episode": 3,
+        "frame": 24,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M05",
+        "policy": "plan",
+        "episode": 1,
+        "frame": 76,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M05",
+        "policy": "plan",
+        "episode": 2,
+        "frame": 76,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M05",
+        "policy": "plan",
+        "episode": 3,
+        "frame": 75,
+        "outcome": "记录结束 · 胜利"
+      },
+      {
+        "id": "M05",
+        "policy": "direct",
+        "episode": 1,
+        "frame": 25,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M05",
+        "policy": "direct",
+        "episode": 2,
+        "frame": 26,
+        "outcome": "记录结束 · 失败"
+      },
+      {
+        "id": "M05",
+        "policy": "direct",
+        "episode": 3,
+        "frame": 25,
+        "outcome": "记录结束 · 失败"
+      }
+    ],
+    "budgetAt17": "预算剩余（估计）1 / 3完成信号（估计）2 / 3",
+    "budgetAtEnd": "预算剩余（估计）0 / 3完成信号（估计）3 / 3",
+    "pauseAt": "4",
+    "canvasRedrew": true,
+    "graphNodeInspection": true,
+    "sourceAndWarning": true
+  },
+  "finalDisplayChecks": {
+    "mobile": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "title": "声东击西 · 五图观测台",
+      "loaded": "已载入 M05 · 计划跟随脚本 · 回合 1 · 77 个原始记录帧"
+    },
+    "controls": {
+      "dragFrame": 60,
+      "unitInspection": "部队诱饵 / decoy单位医疗运输机Tag4294967297位置(39.50, 12.50)生命150.0 / 150.0护盾0.0 / 0.0",
+      "regionLayerChanged": true
+    },
+    "canvasUnit": "部队\n真目标 / real\n单位\n水晶塔\nTag\n4298375169\n位置\n(55.00, 47.00)\n生命\n200.0 / 200.0\n护盾\n200.0 / 200.0"
+  },
+  "downloads": {
+    "source": {
+      "name": "m04_bounded_retry.strat",
+      "bytes": 4122,
+      "sha256": "b1e850d86b6bce742b806ccd34e3665b3450c6f96368880db14f82f08917e324",
+      "matchesFrozenSource": true
+    },
+    "data": {
+      "name": "feint-map-viewer-data.json",
+      "bytes": 1692838,
+      "maps": 5,
+      "episodes": 30,
+      "frames": 1751
+    }
+  },
+  "offlineReload": true,
+  "observedHTTPRequests": 0,
+  "consoleErrors": [],
+  "screenshots": [
+    "results/visualization/desktop.png",
+    "results/visualization/mobile.png"
+  ],
+  "checkSequence": "All 30 selections and terminal scrubs plus playback, budget, graph/source/warning checks passed. Only title wrapping and annotation offsets were then polished; final offline/narrow-screen, real mouse drag, layer toggle and unit selection checks passed on this output.",
+  "limitations": [
+    "Chromium desktop and emulated narrow viewport checked, not every browser or physical phone.",
+    "Rendering existing G3 data does not constitute a new SC2/RL run.",
+    "Static graph initial dots and current estimated highlighting are explicitly distinguished."
+  ],
+  "retainedToolFailure": {
+    "stage": "reference page inspection",
+    "error": "Browser selector must be a string; got a function.",
+    "cause": "Direct browser.waitFor was mistakenly called with a predicate; later waits used page.waitForFunction inside tab.run.",
+    "referenceDataUnchanged": true
+  }
+}
