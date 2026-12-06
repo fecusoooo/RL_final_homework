@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-u",
+    "-B",
+    "tools/run_rl.py",
+    "eval",
+    "--config",
+    "configs/stage6/pilot.json",
+    "--checkpoint",
+    "/home/dyt/RL_hw/runs/stage6/pilot/train-attempt01/checkpoint",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization",
+    "--results",
+    "/home/dyt/RL_hw/results/stage6/interruption/finalization"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "status": "passed",
+  "sigint_stage": "artifact_index",
+  "actual_exit_code": 130,
+  "summary_exit_code": 130,
+  "episodes": 4,
+  "environment_steps": 2400,
+  "optimizer_steps": 0,
+  "actual_game_version": "4.10.0.75689",
+  "prior_analysis_input_preserved": true,
+  "artifact_index_complete": false,
+  "checkpoint_unchanged": true,
+  "cleanup": {
+    "initial_live_members": [],
+    "signals": [],
+    "remaining_live_members": []
+  },
+  "wall_seconds": 11.402343489229679
+}

@@ -503,3 +503,17 @@ R2两文件选择性提交b3883656cb290807152bd456a7cdbbf14c284250，根0003补�
 存储校准按storage-protocol执行：原pilot steps131382126 bytes，独立gzip副本6235041 bytes，2.414秒；解压SHA精确等于原始450349a5...，原pilot不删除。先前gzip-only analyzer消费者3局全部指标/输入SHA相等、无新游戏。main-v1据实际吞吐与存储冻结60训练×48000步，四图各QMIX 2×2及VDN、三种子、每模型32独立评测；不是由M05或好成绩挑预算。主矩阵尚待独立正确性审查后运行。
 
 S6-RELEASE-GATES实际5个CLI拒绝探针通过（3.67秒）：M05训练、新M05评测无release、M01时距扰动无release、M05脚本无release、M05 oracle构建无release均在环境/构建前拒绝。NN runner保留真实非零退出与0环境/优化步summary，脚本/oracle未创建输出目录；没有新M05观察或游戏。协议、完整命令/stdout/stderr在results/stage6/release-probes/，不是5场失败对局，也不是M05性能。
+
+S6独立审查：LearningReview原判incorrect并提供四个具体消费者风险；报告research/stage6/review-learning.md。SceneReview实际解码17178条protobuf、核对105局/17073步/102438合法动作，复算59772个random动作及全部69场景+12oracle回放；仅指出文字时序过述，原report在review-scenes.md。Main按其step51首击/step56离岗证据改正文，不改无序aggregate、未重跑SC2。
+
+S6-INTERRUPTION-PROVENANCE原反例已执行：相同实际pilot CLI在打印Mixer Size后收到真实SIGINT，process exit=-2，summary status=running/exit_code=0，已观察环境步/优化步均0，1.066秒。前版源码/输出/命令保留interruption/before*；这是本轮编排器缺陷，不冒称上游新发现。修后及四项review的窄消费者验证按review-fixes/protocol.json进行，不计作新学习实验或M05观察。
+
+S6-REVIEW-FIXES run01：实际`python -B tools/check_stage6_contracts.py --output results/stage6/review-fixes/run01`退出0、2.779秒。真实ReplayBuffer/EpisodeBatch覆盖31–35、63–67插入的十个边界；混合长度[6,2,3,4]、horizon4下真实TD-lambda消费者在受控gamma=.9/Q=5 fixture给非终态末步5.5、真实终态1（主实验gamma=.99未改）。真实OS leader exit7后，其忽略TERM的同组子进程被KILL，无剩余活成员。围绕原pilot真实模型字节的临时纯合同fixture验证9拒绝路径/3正向合法合同；temp已删除、原模型SHA不变，未调用SC2或签发项目M05 release。原始输入、执行源码快照、stdout/stderr、唯一上游Tensor复制warning保留。
+
+SIGINT修后实际同触发点CLI：process=130、summary interrupted/130，0已观察环境/优化步，1.108秒。原before反例不重跑。main-v2在v1未执行时创建，60个job、288万总训练步、种子、超参/因素、评测数量逐项未变；变化仅工程代码/来源约束和seed公式的可执行offset表示。旧v1与独立incorrect报告均保留，非作者跟进尚待回传。
+
+独立LearningReview跟进明确关闭LR1–LR4，但指出finally的分析/哈希阶段仍会漏掉SIGINT；原文保存review-learning-followup.md。Main将整个持久化阶段纳入interrupt-aware边界，失败时保留原摘要/索引字节快照，写入interrupted/非零及显式incomplete索引。
+
+S6-FINALIZATION-INTERRUPTION按协议实际运行一次：原pilot模型/seed11101新进程真实M01 eval4局、2400步、0优化；在artifact_index阶段真实SIGINT，actual process/raw/curated均130/interrupted。先前completed摘要原字节保留且SHA等于已生成analysis的实际输入，模型四文件不变，自有进程组无活成员。完整命令、stdout/stderr、阶段前后摘要和真实回放在interruption/finalization*；外层墙钟11.44秒。该诊断不合并进primary eval，未重训、未碰M05。
+
+S6-GOAL-METRICS实际离线消费者0.074秒通过：既有M01 false_target的2000假目标伤害/零真目标接触被识别，真实成功plan未误标；pilot四回合Wilson上界0.489890836...、成功完成时间null。新指标读取真实HP/slot，外部budget截断不当作失败投机，未新增游戏。main-v3仅更新最终收尾实现SHA，所有60个job与比较预算不变；pre-main-acceptance只放行真实主实验，不是阶段⑥验收。

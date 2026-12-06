@@ -370,7 +370,10 @@ def main():
     maps = args.maps or cfg["maps"]
     release_record = None
     if "M05" in maps:
-        authorize_held_out(args.held_out_release)
+        release = authorize_held_out(args.held_out_release)
+        frozen = json.loads((ROOT / release["frozen_configuration"]).read_text())
+        if maps != ["M05"] or cfg != json.loads((ROOT / frozen["scene_configuration"]).read_text()):
+            raise ValueError("Held-out scripted seeds/counts/configuration differ from the frozen schedule")
         release_record = {"path": str(args.held_out_release.resolve()), "sha256": sha256(args.held_out_release)}
     elif args.held_out_release is not None:
         parser.error("A held-out release is used only for M05")

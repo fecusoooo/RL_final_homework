@@ -35,6 +35,26 @@ def digest(path):
     return h.hexdigest()
 
 
+def _training_sample(buffer, batch_size, include_latest):
+    if include_latest:
+        start = buffer.buffer_index - batch_size
+        if start >= 0:
+            sample = buffer[start:buffer.buffer_index]
+        else:
+            # Upstream sample_latest falls back to uniform sampling here.
+            indices = [(start + offset) % buffer.buffer_size for offset in range(batch_size)]
+            sample = buffer[indices]
+    else:
+        sample = buffer.sample(batch_size)
+    lengths = sample["filled"].sum(dim=1).flatten()
+    horizon = int(lengths.max().item())
+    nonterminal = sample["terminated"].sum(dim=1).flatten() == 0
+    if nonterminal.any():
+        horizon = min(horizon, int(lengths[nonterminal].min().item()))
+    # TD-lambda bootstraps at the final tensor position, never a padded state.
+    return sample[:, :horizon], lengths, horizon
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("train", "eval"))
@@ -71,7 +91,7 @@ def main():
     from smac.env.sc2_tactics.stratagem import StratagemTacticsEnv
     from run_scene import snapshot, save_json, json_value
     from analyze_scene import analyze_run
-    from stage6_release import authorize_held_out
+    from stage6_release import authorize_evaluation, resolve_job_configuration
 
     torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
@@ -156,19 +176,21 @@ def main():
             raise RuntimeError("Technical full_restart occurred; not a normal task outcome")
 
     try:
+        if cli.mode == "train" and "experiment" in config:
+            scope = config["experiment"]
+            frozen_path = ROOT / scope["protocol"]
+            if digest(frozen_path) != scope["protocol_sha256"]:
+                raise ValueError("Training protocol hash differs from the assigned job")
+            frozen = json.loads(frozen_path.read_text())
+            job = next(row for row in frozen["jobs"] if row["id"] == scope["job_id"])
+            if frozen["status"] != "frozen" or config != resolve_job_configuration(frozen, job, frozen_path):
+                raise ValueError("Training configuration differs from its complete frozen job")
         if config["map_id"] == "M05" and cli.mode != "eval":
             raise ValueError("M05 is strictly held out: training is forbidden")
         if config["map_id"] == "M05" or timing_changes:
-            release = authorize_held_out(cli.held_out_release, cli.checkpoint)
+            release = authorize_evaluation(cli.held_out_release, cli.checkpoint, config, timing_changes)
             report["held_out_release"] = {"path": str(cli.held_out_release.resolve()),
                                          "sha256": digest(cli.held_out_release)}
-            if timing_changes:
-                frozen = json.loads((ROOT / release["frozen_configuration"]).read_text())
-                perturbation = frozen["evaluation_perturbation"]
-                if (perturbation["map_id"] != config["map_id"]
-                        or perturbation["environment_overrides"] != timing_changes
-                        or perturbation["episodes"] != config["evaluation_episodes"]):
-                    raise ValueError("Timing evaluation differs from the frozen perturbation protocol")
         if config["map_id"] not in ("M01", "M02", "M03", "M04", "M05"):
             raise ValueError("Unknown frozen map ID")
         if config["environment_steps"] <= 0 or config["wall_seconds_max"] <= 0:
@@ -364,16 +386,7 @@ def main():
                 if cli.mode == "train":
                     buffer.insert_episode_batch(batch)
                     if buffer.can_sample(args.batch_size):
-                        # Include the budget-cut episode in the final update. Other updates use uniform replay.
-                        sample = buffer.sample_latest(args.batch_size) if truncated else buffer.sample(args.batch_size)
-                        lengths = sample["filled"].sum(dim=1).flatten()
-                        horizon = int(lengths.max().item())
-                        # Upstream lambda bootstraps only at tensor's final index. Never pad a nonterminal
-                        # short trajectory to a later fictitious state: crop the entire minibatch to its horizon.
-                        nonterminal = sample["terminated"].sum(dim=1).flatten() == 0
-                        if nonterminal.any():
-                            horizon = min(horizon, int(lengths[nonterminal].min().item()))
-                        sample = sample[:, :horizon]
+                        sample, lengths, horizon = _training_sample(buffer, args.batch_size, truncated)
                         logger.values = {}
                         learner.train(sample, report["environment_steps"], episode + 1)
                         if "loss_td" not in logger.values:
@@ -405,6 +418,11 @@ def main():
                         "optimizer_steps": report["optimizer_steps"], "actor_sha256": actor_hash(),
                         "learner_config": lc, "environment_config": ec,
                         "interface": {"env_info": info, "action_names": names},
+                        "training_provenance": {
+                            "map_id": config["map_id"], "source_sha256": entry["source_sha256"],
+                            "map_sha256": report["map_sha256"], "spec_sha256": report["spec_sha256"],
+                            "manifest_sha256": report["manifest_sha256"], "configuration": config,
+                            "configuration_sha256": report["resolved_config_sha256"]},
                         "file_sha256": {p.name: digest(p) for p in checkpoint.iterdir()},
                         "contract": report["checkpoint_contract"]}
             save_json(checkpoint / "metadata.json", metadata)
@@ -417,50 +435,88 @@ def main():
             if after != checkpoint_hashes or actor_hash() != report["actor_sha256_before"] or report["optimizer_steps"]:
                 raise RuntimeError("Evaluation modified checkpoint/actor or performed an optimizer step")
         report["status"] = "completed"
-    except Exception as exc:
-        code = 1
-        report.update({"status": "failed", "error": f"{type(exc).__name__}: {exc}", "traceback": traceback.format_exc()})
+    except (Exception, KeyboardInterrupt) as exc:
+        code = 130 if isinstance(exc, KeyboardInterrupt) else 1
+        report.update({"status": "interrupted" if code == 130 else "failed",
+                       "error": f"{type(exc).__name__}: {exc}", "traceback": traceback.format_exc()})
         print(report["traceback"], file=sys.stderr, flush=True)
     finally:
-        if env is not None:
-            report["env_stats"] = env.get_stats()
-            try:
-                if env._controller is not None and env._obs is not None:
-                    replay = env._run_config.save_replay(env._controller.save_replay(), replay_dir=str(out / "replays"), prefix=f"{config['map_id']}_{cli.mode}")
-                    report["replay"] = {"path": str(replay), "sha256": digest(replay)}
-            except Exception as exc:
-                report["replay_error"] = repr(exc)
-                report["status"], code = "failed", 1
-            finally:
+        try:
+            if env is not None:
+                report["env_stats"] = env.get_stats()
                 try:
-                    env.close()
+                    if env._controller is not None and env._obs is not None:
+                        replay = env._run_config.save_replay(env._controller.save_replay(), replay_dir=str(out / "replays"), prefix=f"{config['map_id']}_{cli.mode}")
+                        report["replay"] = {"path": str(replay), "sha256": digest(replay)}
                 except Exception as exc:
-                    report["cleanup_error"] = repr(exc)
+                    report["replay_error"] = repr(exc)
                     report["status"], code = "failed", 1
-        curve.close()
-        report["wall_seconds"] = time.perf_counter() - started
-        report["exit_code"] = code
-        report["outcomes"] = dict(Counter(item["outcome"] for item in report["episodes"]))
-        save_json(out / "summary.json", report)
-        if report["status"] == "completed":
+                finally:
+                    try:
+                        env.close()
+                    except Exception as exc:
+                        report["cleanup_error"] = repr(exc)
+                        report["status"], code = "failed", 1
+            curve.close()
+            report["wall_seconds"] = time.perf_counter() - started
+            report["exit_code"] = code
+            report["outcomes"] = dict(Counter(item["outcome"] for item in report["episodes"]))
+            save_json(out / "summary.json", report)
+            if report["status"] == "completed":
+                try:
+                    save_json(curated / "analysis.json", analyze_run(out))
+                except Exception as exc:
+                    report["analysis_error"] = repr(exc)
+                    report["status"], code = "failed", 1
+                    report["exit_code"] = code
+                    save_json(out / "summary.json", report)
+            save_json(curated / "summary.json", report)
+            for name in ("learning.jsonl", "episodes.jsonl", "resolved-learner-args.json"):
+                if (out / name).exists():
+                    (curated / name).write_bytes((out / name).read_bytes())
+            print(json.dumps({"stage": "artifact_index", "environment_steps": report["environment_steps"]}), flush=True)
+            save_json(curated / "artifacts.json", {"raw_directory": str(out), "complete": True, "files": [
+                {"path": str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p),
+                 "bytes": p.stat().st_size, "sha256": digest(p)}
+                for p in sorted(out.rglob("*")) if p.is_file()],
+                "external_stdout_stderr": "The invocation log is outside this directory and separately indexed."})
+            print(json.dumps({"status": report["status"], "exit_code": code, "environment_steps": report["environment_steps"],
+                              "optimizer_steps": report["optimizer_steps"], "wall_seconds": report["wall_seconds"]}), flush=True)
+        except (Exception, KeyboardInterrupt) as exc:
+            code = 130 if isinstance(exc, KeyboardInterrupt) else 1
+            failure_traceback = traceback.format_exc()
+            report.update(status="interrupted" if code == 130 else "failed", exit_code=code,
+                          finalization_error=f"{type(exc).__name__}: {exc}", finalization_traceback=failure_traceback)
+            snapshots = {}
+            for label, source in (("raw_summary", out / "summary.json"),
+                                  ("curated_summary", curated / "summary.json"),
+                                  ("artifact_index", curated / "artifacts.json")):
+                if source.is_file():
+                    retained = source.with_name(source.stem + "-before-finalization-failure.json")
+                    retained.write_bytes(source.read_bytes())
+                    snapshots[label] = {"path": str(retained), "sha256": digest(retained)}
+            report["finalization_failure_snapshots"] = snapshots
+            report["wall_seconds"] = time.perf_counter() - started
+            report["outcomes"] = dict(Counter(item["outcome"] for item in report["episodes"]))
+            curve.close()
+            # Record non-success before a potentially failing second close attempt.
+            save_json(out / "summary.json", report)
+            save_json(curated / "summary.json", report)
             try:
-                save_json(curated / "analysis.json", analyze_run(out))
-            except Exception as exc:
-                report["analysis_error"] = repr(exc)
-                report["status"], code = "failed", 1
-                report["exit_code"] = code
+                if env is not None:
+                    env.close()
+            except (Exception, KeyboardInterrupt) as cleanup_exc:
+                report["cleanup_after_finalization_error"] = repr(cleanup_exc)
                 save_json(out / "summary.json", report)
-        save_json(curated / "summary.json", report)
-        for name in ("learning.jsonl", "episodes.jsonl", "resolved-learner-args.json"):
-            if (out / name).exists():
-                (curated / name).write_bytes((out / name).read_bytes())
-        save_json(curated / "artifacts.json", {"raw_directory": str(out), "files": [
-            {"path": str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p),
-             "bytes": p.stat().st_size, "sha256": digest(p)}
-            for p in sorted(out.rglob("*")) if p.is_file()],
-            "external_stdout_stderr": "The invocation log is outside this directory; indexed in the pilot aggregate manifest."})
-        print(json.dumps({"status": report["status"], "exit_code": code, "environment_steps": report["environment_steps"],
-                          "optimizer_steps": report["optimizer_steps"], "wall_seconds": report["wall_seconds"]}), flush=True)
+                save_json(curated / "summary.json", report)
+            save_json(curated / "artifacts.json", {"raw_directory": str(out), "complete": False,
+                      "files": [], "reason": report["finalization_error"],
+                      "retained_paths_not_fully_hashed": [str(p) for p in sorted(out.rglob("*")) if p.is_file()],
+                      "prior_index_snapshot": snapshots.get("artifact_index")})
+            print(failure_traceback, file=sys.stderr, flush=True)
+            print(json.dumps({"status": report["status"], "exit_code": code,
+                              "environment_steps": report["environment_steps"],
+                              "optimizer_steps": report["optimizer_steps"], "finalization_interrupted": code == 130}), flush=True)
     return code
 
 

@@ -7,7 +7,7 @@
 - **当前状态：G5已验收并推送，⑥真实训练与场景实验进行中。** G4入口research/stage4/README.md，G5入口research/stage5/README.md；原图/30局/查看器不变。
 - **授权边界：每阶段独立审查、修复、验收保存后自动继续，完成G6综合审查后停止。** 允许受控真实训练，不允许付费、凭证变更、无关破坏性操作或阶段⑦正式整理。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：保存已完成pilot/开发图反事实/干净重建，等待独立正确性审查后执行冻结的60-run主矩阵。** pilot实际6000步/22次优化，独立4局均超时；开发图脚本105局及独立oracle12局已完成。main-v1固定每run48000步/三种子/32局末端评测；M05仍无任何新增观察，完整模型集合冻结后才放行。
+- **当前步骤：main-v3已获主实验前门禁，保存后启动60-run真实主矩阵。** LR1–LR4已由独立跟进关闭；其追加的收尾中断路径已在真实4局评测后的artifact_index阶段实测修复，process/raw/curated均interrupted/130且旧输入hash可追。v1/v2均未执行、原样保留，比较选择不变；M05仍未放行。
 
 ## 2. 首次规划已完成
 
@@ -136,3 +136,11 @@ G6实测检查点：真实pilot及fresh-process restore闭环完成，训练18�
 开发图反事实105局已交付：27胜/66败/12超时、17073真实转移、69累计回放，无技术重启；Main原始输入/方法已读，独立SceneReview继续核对。M04一次佯攻可胜、early_main在三图获胜但不满足严格采样链、M01/M04错误目标回报更高等具体反例必须保留，不能继续主张严格物理必要性。
 
 R2诊断core提交b3883656cb及0003补丁保存；clean R1/R2真实M01正phase消费者109步通过，阶段奖励合计20、obs168/state252，非RL。正式main-v1已冻结60×48000=2880000训练步、1920开发评测回合；CPU总并发2、每进程4线程、4小时墙钟上限、磁盘至少留20GiB。M05后续只测试全部15个M01末端模型；预注册M01时距扰动与固定模型复评，不选赢家。
+
+主实验前审查：LearningReview原判incorrect，指出sample_latest在32槽环绕时退回均匀抽样、异常leader退出可能留SC2、release缺实际训练地图/完整job来源、留出种子/回合数未强制。Main已按原意见修正对应生产路径，真实ReplayBuffer/TD-lambda、OS进程组及临时元数据消费者回归进行中。另Main实际SIGINT复现process=-2而summary仍running/exit0，0已观察环境/优化步；修后明确interrupted/130，验证待结果。原review存review-learning.md，不因修复改写原判定。
+
+SceneReview独立解码/核对17178帧、全部69+12回放、所有原始哈希与随机动作，发现一处文字把无序条件共现3/12误写成先后关系；已改为M04真正离岗后首击2/12，原aggregate不重定义。原incorrect报告存review-scenes.md，修正不需要新游戏。
+
+G6修正验证已闭合到指定消费者：review-fixes/run01 exit0/2.779秒；真实SIGINT修后process与summary同为interrupted/130、0已观察环境/优化步。临时fixture已删除，旧pilot全部SHA不变。独立LearningReview已恢复原任务做非作者跟进；Main已建立main-v2来源修订与真实完整模型集评测编排，不把这些代码当已完成主实验。已完成pilot/场景检查点16afe199e7eca3272099861dcc190bbb993d3f8e普通SSH push成功，后续修正另存，不覆盖它。
+
+最终收尾边界修正：finalization-protocol的一次真实M01诊断eval完成4局/2400步后，在分析已生成、摘要已写入的artifact_index处收到SIGINT；实际process130、raw/curated interrupted130、模型未变、无活的自有进程。此前completed摘要原字节另存，精确匹配analysis输入SHA，artifact index显式incomplete。该4局只验证生命周期，不加进pilot或主比较分母。Main门禁results/stage6/pre-main-acceptance.json允许执行v3，不是G6验收。

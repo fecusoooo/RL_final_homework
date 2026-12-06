@@ -95,7 +95,7 @@ All episode-rate denominators below are twelve completed episodes per map. Rewar
 | M03 | 0/12 | 0/12 | 12/12 | 0/12 / 0/12 | 183/961 (19.043%) |
 | M04 | 12/12 | 12/12 | 3/12 | 0/12 / 0/12 | 98/2174 (4.508%) |
 
-M03 random produced the decoy rally signal in 2/12 and relay escape signal in 5/12 episodes, but **both in 0/12**. Random M01 clearance conditional on feint entry was 8/8 and subsequent first-hit conditional on clearance 0/8. M04 corresponding rates were 12/12 and 3/12; strict chain conditional on real hit was 0/3. Undefined 0/0 conditions remain null, not zero success estimates.
+M03 random produced the decoy rally signal in 2/12 and relay escape signal in 5/12 episodes, but **both in 0/12**. The saved conditional rates count episode-level co-occurrence, not temporal order: M01 clearance given feint entry is 8/8 and real first contact given clearance is 0/8; M04 gives 12/12 and 3/12. For M04, first contact actually at or after clearance is **2/12**, not 3/12: `M04-random-419`, episode1 hits at step51 with six guards inside, then clears at step56. The existing unordered aggregate remains unchanged. Strict-chain conditional on real hit is 0/3. Undefined 0/0 conditions remain null, not zero success estimates.
 
 Across all random records, battle and scalar reward were nonzero in **433/9962 transitions (4.3465%)**, while phase bonus and terminal reward were nonzero in **0/9962** each. The phase component is zero by design (`reward_phase=0`), not evidence that phases never entered. A dense reward formula therefore coexists with sparse experienced reward here; the rates vary strongly across maps. M03's 12/12 first-hit rate despite 0/12 clearance illustrates that first target contact is not a mechanism-success proxy.
 

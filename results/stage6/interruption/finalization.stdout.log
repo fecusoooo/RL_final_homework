@@ -1,0 +1,9 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+No module named 'gfootball'
+{"episode": 0, "steps": 600, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 6.34640940092504}
+{"episode": 1, "steps": 1200, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 7.55783473700285}
+{"episode": 2, "steps": 1800, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 8.708873935043812}
+{"episode": 3, "steps": 2400, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 9.857648616656661}
+{"stage": "artifact_index", "environment_steps": 2400}
+{"status": "interrupted", "exit_code": 130, "environment_steps": 2400, "optimizer_steps": 0, "finalization_interrupted": true}

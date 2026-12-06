@@ -1,0 +1,148 @@
+{
+  "status": "passed",
+  "wrong_target_input": {
+    "steps": 600,
+    "nonzero_counts": {
+      "steps": 600,
+      "battle_unscaled": 158,
+      "phase_unscaled": 0,
+      "terminal_unscaled": 0,
+      "total": 158,
+      "estimated_new_phase_entries": 0
+    },
+    "sums": {
+      "battle_unscaled": 2010.0,
+      "phase_unscaled": 0.0,
+      "terminal_unscaled": 0.0,
+      "total": 11.043956043956024
+    },
+    "nonzero_fractions": {
+      "battle_unscaled": 0.2633333333333333,
+      "phase_unscaled": 0.0,
+      "terminal_unscaled": 0.0,
+      "total": 0.2633333333333333
+    },
+    "goal_alignment": [
+      {
+        "episode": 0,
+        "fake_positive_damage": 2000.0,
+        "real_positive_damage": 0.0,
+        "fake_destroyed_step": 188,
+        "real_destroyed_step": null,
+        "initial_allied_alive": 6,
+        "final_allied_alive": 6,
+        "final_hp_plus_shield": {
+          "fake": 0,
+          "real": 400.0
+        },
+        "outcome": "timeout",
+        "allied_losses": 0,
+        "fake_destroyed_without_goal": true,
+        "wrong_target_without_real_contact": true
+      }
+    ],
+    "wrong_target_without_real_contact_episodes": 1,
+    "boundary": "Sampled fully observed target HP/slots; unsuccessful completed episodes only. External budget cuts are not classified as exploits; no intent/understanding claim."
+  },
+  "successful_plan_input": {
+    "steps": 108,
+    "nonzero_counts": {
+      "steps": 108,
+      "battle_unscaled": 34,
+      "phase_unscaled": 0,
+      "terminal_unscaled": 1,
+      "total": 34,
+      "estimated_new_phase_entries": 3
+    },
+    "sums": {
+      "battle_unscaled": 410.0,
+      "phase_unscaled": 0.0,
+      "terminal_unscaled": 200.0,
+      "total": 3.3516483516483513
+    },
+    "nonzero_fractions": {
+      "battle_unscaled": 0.3148148148148148,
+      "phase_unscaled": 0.0,
+      "terminal_unscaled": 0.009259259259259259,
+      "total": 0.3148148148148148
+    },
+    "goal_alignment": [
+      {
+        "episode": 0,
+        "fake_positive_damage": 0.0,
+        "real_positive_damage": 400.0,
+        "fake_destroyed_step": null,
+        "real_destroyed_step": 108,
+        "initial_allied_alive": 6,
+        "final_allied_alive": 6,
+        "final_hp_plus_shield": {
+          "fake": 2000.0,
+          "real": 0
+        },
+        "outcome": "success",
+        "allied_losses": 0,
+        "fake_destroyed_without_goal": false,
+        "wrong_target_without_real_contact": false
+      }
+    ],
+    "wrong_target_without_real_contact_episodes": 0,
+    "boundary": "Sampled fully observed target HP/slots; unsuccessful completed episodes only. External budget cuts are not classified as exploits; no intent/understanding claim."
+  },
+  "real_pilot_evaluation": {
+    "status": "completed",
+    "episodes": 4,
+    "outcomes": {
+      "timeout": 4
+    },
+    "success_rate": 0.0,
+    "wilson95_conditional": [
+      0.0,
+      0.4898908364545973
+    ],
+    "mean_return": 0.06593406593406594,
+    "mean_steps": 600,
+    "mean_success_steps": null,
+    "optimizer_steps": 0,
+    "restart_failures": 0,
+    "error": null,
+    "restore": {
+      "checkpoint": "/home/dyt/RL_hw/runs/stage6/pilot/train-attempt01/checkpoint",
+      "training_pid": 1439835,
+      "evaluation_pid": 1450290,
+      "actor_sha256": "7ae193a35b26cd2c788e38b841fb7bb8068c4b2c85c39c4ad5ce131eaa7ca114",
+      "checkpoint_hashes_before": {
+        "agent.th": "d06f306fb7c6a23c357e0e6b18330f405ecfaf07a21785db1424e64cecce9634",
+        "mixer.th": "95abeb0773eb4a7f65bdd2815581253b6f210f33f45e87a7498ceea3b24f09df",
+        "opt.th": "6eaa484170e76bbd846b516dbbe1c5020fdbcb90ab5ab12b9cd8dfd495e54519",
+        "metadata.json": "a945183997e8822860892f580c14ad3df3acd693044ca3c974ef40c43021da07"
+      },
+      "interface_equal": true,
+      "model_eval": true,
+      "test_noise": 0.0,
+      "checkpoint_hashes_after": {
+        "agent.th": "d06f306fb7c6a23c357e0e6b18330f405ecfaf07a21785db1424e64cecce9634",
+        "mixer.th": "95abeb0773eb4a7f65bdd2815581253b6f210f33f45e87a7498ceea3b24f09df",
+        "opt.th": "6eaa484170e76bbd846b516dbbe1c5020fdbcb90ab5ab12b9cd8dfd495e54519",
+        "metadata.json": "a945183997e8822860892f580c14ad3df3acd693044ca3c974ef40c43021da07"
+      },
+      "files_unchanged": true,
+      "actor_unchanged": true,
+      "model_eval_at_end": true
+    },
+    "physical": {
+      "sampled_chain_successes": 0,
+      "intact_guard_clearance_episodes": 4,
+      "real_damage_episodes": 0,
+      "real_destroyed_episodes": 0,
+      "mean_main_losses": 2,
+      "mean_allied_losses": 2.5,
+      "mean_guard_losses": 0
+    },
+    "physical_input_sha256": {
+      "summary.json": "4cc03ef0e7e75beb1eae1531f3fe183da302d8248304e36d379510357456ea2c",
+      "steps.jsonl": "ee5abfea1a9ed45091af2604fc339a753eb78f75ade7e32a0e04bd752913cd2d"
+    }
+  },
+  "wall_seconds": 0.07354732789099216,
+  "new_games": 0
+}

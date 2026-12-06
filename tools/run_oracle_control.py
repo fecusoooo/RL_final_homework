@@ -26,9 +26,13 @@ from stage6_release import authorize_held_out
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def map_entry(map_id: str, release: Path | None) -> dict:
+def map_entry(map_id: str, release: Path | None, *, seed: int | None = None) -> dict:
     if map_id == "M05":
-        authorize_held_out(release)
+        authorization = authorize_held_out(release)
+        if seed is not None:
+            frozen = json.loads((ROOT / authorization["frozen_configuration"]).read_text())
+            if seed not in frozen["held_out"]["oracle"]["engine_seeds"]:
+                raise ValueError("Held-out oracle seed differs from the frozen schedule")
     manifest = json.loads((ROOT / "maps/manifest.json").read_text())
     entry = next(row for row in manifest["map_entries"] if row["id"] == map_id)
     for key in ("source", "base_map"):
@@ -83,7 +87,7 @@ def build(args) -> None:
 def run(args) -> None:
     from pysc2.lib import remote_controller
 
-    entry = map_entry(args.map, args.held_out_release)
+    entry = map_entry(args.map, args.held_out_release, seed=args.seed)
     built = json.loads((args.build / "build.json").read_text())
     if built["status"] != "completed" or built["map_id"] != args.map or not built["oracle"]:
         raise ValueError("An accepted oracle build for this map is required")

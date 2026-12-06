@@ -1,0 +1,18 @@
+{
+  "raw_directory": "/home/dyt/RL_hw/runs/stage6/interruption/finalization",
+  "complete": false,
+  "files": [],
+  "reason": "KeyboardInterrupt: ",
+  "retained_paths_not_fully_hashed": [
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/episodes.jsonl",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/learning.jsonl",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/replays/M01_eval_2026-12-06-22-17-50.SC2Replay",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/resolved-config.json",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/resolved-learner-args.json",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/runner-source.py",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/steps.jsonl",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/summary-before-finalization-failure.json",
+    "/home/dyt/RL_hw/runs/stage6/interruption/finalization/summary.json"
+  ],
+  "prior_index_snapshot": null
+}

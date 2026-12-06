@@ -23,6 +23,8 @@ import sys
 import threading
 import time
 
+from stage6_release import resolve_job_configuration
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -66,6 +68,43 @@ def archive_trace(run: Path, results: Path) -> None:
     source.unlink()  # Exact decoded bytes remain in the just-verified archive.
 
 
+def _owned_group_members(group: int) -> list[int]:
+    """Live members of the new Linux session/group created for this child only."""
+    members = []
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            pid = int(entry.name)
+            if os.getpgid(pid) != group or os.getsid(pid) != group:
+                continue
+            fields = (entry / "stat").read_text().rsplit(")", 1)[1].split()
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+        if int(fields[2]) == group and int(fields[3]) == group and fields[0] not in ("Z", "X"):
+            members.append(int(entry.name))
+    return sorted(members)
+
+
+def _cleanup_owned_group(group: int) -> dict:
+    remaining = _owned_group_members(group)
+    record = {"initial_live_members": remaining, "signals": []}
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        if not remaining:
+            break
+        try:
+            os.killpg(group, sig)
+            record["signals"].append(sig.name)
+        except ProcessLookupError:
+            pass
+        deadline = time.monotonic() + 2.0
+        while remaining and time.monotonic() < deadline:
+            time.sleep(0.05)
+            remaining = _owned_group_members(group)
+    record["remaining_live_members"] = remaining
+    return record
+
+
 def execute(argv: list[str], logs: Path, timeout: float, stop: threading.Event) -> dict:
     logs.mkdir(parents=True, exist_ok=False)
     record = {"command": argv, "cwd": str(ROOT), "started_at": datetime.now(timezone.utc).isoformat(),
@@ -75,23 +114,36 @@ def execute(argv: list[str], logs: Path, timeout: float, stop: threading.Event) 
     with (logs / "stdout.log").open("w") as stdout, (logs / "stderr.log").open("w") as stderr:
         process = subprocess.Popen(argv, cwd=ROOT, stdout=stdout, stderr=stderr, start_new_session=True)
         record["pid"] = process.pid
+        code = None
         try:
             code = process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             record["timed_out"] = True
-            # Let Python execute its finally/SC2 close before owned-process-group escalation.
-            process.send_signal(signal.SIGINT)
+            # Let Python execute its finally/SC2 close before group escalation.
+            try:
+                process.send_signal(signal.SIGINT)
+            except ProcessLookupError:
+                pass
             try:
                 code = process.wait(timeout=30)
             except subprocess.TimeoutExpired:
-                stop.set()  # Do not create more engines after an unclean shutdown.
                 record["hard_stop"] = True
-                os.killpg(process.pid, signal.SIGTERM)
-                try:
-                    code = process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    os.killpg(process.pid, signal.SIGKILL)
-                    code = process.wait()
+        try:
+            cleanup = _cleanup_owned_group(process.pid)
+            record["owned_group_cleanup"] = cleanup
+            if cleanup["remaining_live_members"]:
+                stop.set()
+        except Exception as exc:
+            stop.set()
+            cleanup = None
+            record["cleanup_error"] = f"{type(exc).__name__}: {exc}"
+        if code is None:
+            try:
+                code = process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                stop.set()
+                record["leader_still_running"] = True
+        record["success"] = code == 0 and cleanup is not None and not cleanup["remaining_live_members"]
     record.update(exit_code=code, wall_seconds=time.perf_counter() - started,
                   stdout_sha256=digest(logs / "stdout.log"), stderr_sha256=digest(logs / "stderr.log"))
     save(logs / "execution.json", record)
@@ -112,7 +164,6 @@ def main() -> int:
     output, runs = args.output.resolve(), args.runs.resolve()
     output.mkdir(parents=True, exist_ok=False)
     runs.mkdir(parents=True, exist_ok=False)
-    template = json.loads((ROOT / protocol["template"]).read_text())
     stop = threading.Event()
     started = time.perf_counter()
     deadline = started + protocol["matrix_wall_seconds_max"]
@@ -143,14 +194,7 @@ def main() -> int:
             folder.mkdir()
             raw = runs / job["id"]
             raw.mkdir()
-            config = json.loads(json.dumps(template))
-            config.update(map_id=job["map_id"], seed=job["seed"], evaluation_seed=job["evaluation_seed"],
-                          environment_steps=protocol["environment_steps_per_run"],
-                          evaluation_episodes=protocol["evaluation_episodes"],
-                          wall_seconds_max=protocol["training_wall_seconds_max"])
-            config["environment"].update(obs_plan_phase=job["obs_plan_phase"], reward_phase=job["reward_phase"])
-            config["learner"].update(mixer=job["mixer"], t_max=protocol["environment_steps_per_run"],
-                                    epsilon_anneal_time=protocol["epsilon_anneal_steps"])
+            config = resolve_job_configuration(protocol, job, args.protocol)
             path = folder / "config.json"
             save(path, config)
             record.update(config=str(path.relative_to(ROOT)), config_sha256=digest(path))
@@ -162,7 +206,7 @@ def main() -> int:
             train_result = folder / "train"
             if train_result.is_dir():
                 archive_trace(raw / "train", train_result)
-            if record["training"]["exit_code"] != 0:
+            if not record["training"]["success"]:
                 record["status"] = "training_failed"
                 return record
             allowed()
@@ -177,7 +221,7 @@ def main() -> int:
             eval_result = folder / "evaluation"
             if eval_result.is_dir():
                 archive_trace(raw / "evaluation", eval_result)
-            record["status"] = "completed" if record["evaluation"]["exit_code"] == 0 else "evaluation_failed"
+            record["status"] = "completed" if record["evaluation"]["success"] else "evaluation_failed"
         except Exception as exc:
             record.update(status="error", error=f"{type(exc).__name__}: {exc}")
         finally:

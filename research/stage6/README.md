@@ -6,7 +6,7 @@
 
 - 真实SC2 4.10/Base75689、非oracle学习、既有CPU版Torch；每任务最多4 CPU线程/一个SC2实例，总并发最多两个。未安装CUDA或购买资源。
 - M01真实QMIX pilot已完成：6000步/22次实际优化、参数改变；新进程seed11101四局greedy均超时，0更新且权重不变。首轮接口序列化比较失败保留，仅重做eval。证据`pilot.md`与`results/stage6/pilot/manifest.json`；不代表收敛。
-- `configs/stage6/main-v1.json`已按实测288.64步/秒和RL压缩成本冻结：M01–M04、QMIX的obs×reward(0/10)四单元及VDN基线、种子11/23/37，共60×48000训练步和每模型32局末端独立评测。基础state/动作/终止固定，完整因素及方法差异均报告；不按胜率挑预算。
+- 当前执行协议为`configs/stage6/main-v3.json`：M01–M04、QMIX的obs×reward(0/10)四单元及VDN基线、种子11/23/37，共60×48000训练步和每模型32局末端独立评测。v1/v2未执行并保留，版本变化只修工程合同；不按胜率挑预算。
 - M05仍封存；配置和所有待测checkpoint冻结前，不得新增M05随机、脚本、oracle或学习评测。
 
 ## 2. 实现与证据合同
@@ -37,4 +37,4 @@ R2 `last_detail`新增实际`plan_entered`和`reward_components`，定义见`res
 
 R2诊断补丁独立提交`b3883656cb`并锁入`env/upstreams.json`，从固定基线补丁链重建后，clean R1/R2在真实M01/seed501正phase配置完成109步：obs168/state252、实际返回info分项109次重组通过、一次性非终态bonus合计20。源码/模块hash/回放在`results/stage6/reconstruction/`；不是额外学习结果。
 
-LearningReview与SceneReview正在独立审查当前实现及已执行证据。主矩阵尚未启动，G6仍未验收。M05只测试全部15个M01末端模型，32局/模型；同模型M01另做预注册12-loop/400-step扰动16局，以及固定baseline seed11的32局复评。三种子不足以支持普遍显著性或收敛声明；源码锁与完整模型集合通过共享门禁后才允许新M05观察。
+独立审查原报告与跟进全部保留，LR1–LR4已独立关闭；后续finally中断在真实诊断eval后实测修复。`results/stage6/pre-main-acceptance.json`仅放行v3主矩阵，G6仍未验收。M05只测试全部15个M01末端模型，32局/模型；同模型M01另做12-loop/400-step扰动16局，以及固定baseline seed11的32局复评。真实完整模型集合通过共享门禁后才允许新M05观察；三种子不支持普遍显著性或收敛声明。

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-c",
+    "import os,subprocess,sys,time; from pathlib import Path\nsubprocess.Popen([sys.executable,'-c',\"import os,signal,time; from pathlib import Path; signal.signal(signal.SIGTERM,signal.SIG_IGN); Path('/home/dyt/RL_hw/results/stage6/review-fixes/run01/owned-descendant.pid').write_text(str(os.getpid())); time.sleep(30)\"])\np=Path('/home/dyt/RL_hw/results/stage6/review-fixes/run01/owned-descendant.pid')\nwhile not p.exists(): time.sleep(.01)\nos._exit(7)\n"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "started_at": "2026-12-06T21:20:03.846979+00:00",
+  "timeout_seconds": 10,
+  "pid": 1540045,
+  "owned_group_cleanup": {
+    "initial_live_members": [
+      1540046
+    ],
+    "signals": [
+      "SIGTERM",
+      "SIGKILL"
+    ],
+    "remaining_live_members": []
+  },
+  "success": false,
+  "exit_code": 7,
+  "wall_seconds": 2.127334685996175,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

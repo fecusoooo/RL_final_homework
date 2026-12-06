@@ -1,0 +1,9 @@
+{
+  "id":"S6-REVIEW-FIXES",
+  "scope":"Four independent review findings plus actual SIGINT-summary mismatch; original reports and pilot data stay immutable",
+  "engine":"RUN-OFFLINE consumer regressions; SIGINT uses actual CLI before observed game transitions",
+  "checks":["Real pinned ReplayBuffer/EpisodeBatch at indices31/0/1/2/3 and second wrap; actual latest trajectory included","Actual pinned TD-lambda targets retain real nonterminal bootstrap and true terminal masking in a mixed-length batch","Real OS child process exits7 leaving a same-group descendant that ignoresSIGTERM; supervisor must kill remaining owned live process without touching other groups","Temporary, explicitly synthetic metadata/protocol/matrix fixtures around copied real pilot checkpoint bytes: reject wrong-map identity, wrong completed-job checkpoint, source/spec mismatch, and altered full configuration","Positive metadata-consumer fixture permits only frozen M05/timing seeds and counts; wrong development seed or one-episode shortcut rejected before any environment"],
+  "fixture_boundary":"Temporary validation-only fixtures are deleted, never issued as a project M05 release, never passed to an SC2 runner, and never presented as new training. The real results/stage6/heldout-release.json remains absent. Inputs/mutations and original model hashes are recorded for deterministic reproduction.",
+  "budgets":{"consumer_regression_seconds_max":120,"owned_test_processes_max":2,"new_games":0,"new_m05_observations":0},
+  "protocol_amendment":"Keep main-v1 immutable and unexecuted; v2 will change only source/provenance/enforcement representation, not maps, 48000-step budgets, 60 jobs, seeds, factors, or evaluation counts."
+}

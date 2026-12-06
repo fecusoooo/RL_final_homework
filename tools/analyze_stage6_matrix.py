@@ -48,9 +48,31 @@ def reward_frequencies(run: Path) -> dict:
         path, opener = run / "steps.jsonl.gz", gzip.open
     counts = Counter()
     sums = Counter()
+    summary = json.loads((run / "summary.json").read_text())
+    episode_details = {}
     with opener(path, "rb") as stream:
         for line in stream:
             frame = json.loads(line)
+            index, step = frame["episode"], frame["step"]
+            by_tag = {unit["tag"]: unit for unit in frame["raw_units"]}
+            hp = {force: sum(by_tag[slot["tag"]]["health"] + by_tag[slot["tag"]]["shield"]
+                             for slot in frame["slots"]["enemy"]
+                             if slot["force"] == force and slot["tag"] in by_tag)
+                  for force in ("fake", "real")}
+            allied_alive = sum(slot["alive"] for slot in frame["slots"]["agent"])
+            if step == 0:
+                episode_details[index] = {"episode": index, "previous_hp": hp,
+                                          "fake_positive_damage": 0.0, "real_positive_damage": 0.0,
+                                          "fake_destroyed_step": None, "real_destroyed_step": None,
+                                          "initial_allied_alive": allied_alive}
+            evidence = episode_details[index]
+            if step:
+                for force in ("fake", "real"):
+                    evidence[f"{force}_positive_damage"] += max(0.0, evidence["previous_hp"][force] - hp[force])
+                    if frame["forces"][force]["alive"] == 0 and evidence[f"{force}_destroyed_step"] is None:
+                        evidence[f"{force}_destroyed_step"] = step
+            evidence["previous_hp"] = hp
+            evidence["final_allied_alive"] = allied_alive
             if frame["step"] == 0:
                 continue
             counts["steps"] += 1
@@ -62,10 +84,58 @@ def reward_frequencies(run: Path) -> dict:
                 counts[field] += int(abs(value) > 1e-12)
                 sums[field] += value
             counts["estimated_new_phase_entries"] += len(frame["plan_entered"])
+    outcomes = {episode["episode"]: episode["outcome"] for episode in summary["episodes"]}
+    for index, evidence in episode_details.items():
+        evidence["final_hp_plus_shield"] = evidence.pop("previous_hp")
+        evidence["outcome"] = outcomes.get(index, "unfinalized_technical_fragment")
+        evidence["allied_losses"] = evidence["initial_allied_alive"] - evidence["final_allied_alive"]
+        ended_unsuccessfully = evidence["outcome"] in ("failure", "timeout", "draw")
+        evidence["fake_destroyed_without_goal"] = bool(ended_unsuccessfully and evidence["fake_destroyed_step"] is not None
+                                                       and evidence["real_destroyed_step"] is None)
+        evidence["wrong_target_without_real_contact"] = bool(evidence["fake_destroyed_without_goal"]
+                                                              and evidence["real_positive_damage"] <= 1e-6)
+    if summary["status"] == "completed" and counts["steps"] != sum(episode["steps"] for episode in summary["episodes"]):
+        raise ValueError("Raw transition count differs from completed episode records")
     n = counts["steps"]
     return {"steps": n, "nonzero_counts": dict(counts), "sums": dict(sums),
             "nonzero_fractions": {key: counts[key] / n if n else None for key in
-                                  ("battle_unscaled", "phase_unscaled", "terminal_unscaled", "total")}}
+                                  ("battle_unscaled", "phase_unscaled", "terminal_unscaled", "total")},
+            "goal_alignment": list(episode_details.values()),
+            "wrong_target_without_real_contact_episodes": sum(e["wrong_target_without_real_contact"] for e in episode_details.values()),
+            "boundary": "Sampled fully observed target HP/slots; unsuccessful completed episodes only. External budget cuts are not classified as exploits; no intent/understanding claim."}
+
+
+def evaluation_summary(report: dict, analysis: dict | None) -> dict:
+    episodes = report["episodes"]
+    outcomes = Counter(episode["outcome"] for episode in episodes)
+    n = len(episodes)
+    successful_steps = [episode["steps"] for episode in episodes if episode["outcome"] == "success"]
+    result = {"status": report["status"], "episodes": n, "outcomes": dict(outcomes),
+              "success_rate": outcomes["success"] / n if n else None,
+              "wilson95_conditional": wilson(outcomes["success"], n),
+              "mean_return": statistics.mean(e["reward"] for e in episodes) if n else None,
+              "mean_steps": statistics.mean(e["steps"] for e in episodes) if n else None,
+              "mean_success_steps": statistics.mean(successful_steps) if successful_steps else None,
+              "optimizer_steps": report["optimizer_steps"], "restart_failures": report["restart_failures"],
+              "error": report.get("error"), "restore": report.get("restore")}
+    if analysis is not None:
+        physical = analysis["episodes"]
+        if len(physical) != n:
+            raise ValueError("Physical/evaluation episode denominator mismatch")
+        spec = json.loads(Path(report["scenario"]).read_text())
+        controlled = [force["name"] for force in spec["forces"] if force["controlled"]]
+        allied_losses = [sum(e["initial_forces"][name]["alive"] - e["final_forces"][name]["alive"]
+                             for name in controlled) for e in episodes]
+        result["physical"] = {
+            "sampled_chain_successes": sum(e["sampled_feint_chain_success"] for e in physical),
+            "intact_guard_clearance_episodes": sum(e["first_intact_guard_clearance_step"] is not None for e in physical),
+            "real_damage_episodes": sum(e["first_real_damage_step"] is not None for e in physical),
+            "real_destroyed_episodes": sum(e["real_destroyed_step"] is not None for e in physical),
+            "mean_main_losses": statistics.mean(e["main_losses"] for e in physical) if n else None,
+            "mean_allied_losses": statistics.mean(allied_losses) if n else None,
+            "mean_guard_losses": statistics.mean(e["guard_losses"] for e in physical) if n else None}
+        result["physical_input_sha256"] = analysis["input_sha256"]
+    return result
 
 
 def main() -> None:
@@ -106,29 +176,10 @@ def main() -> None:
                                            "success": int(item["outcome"] == "success"), "outcome": item["outcome"],
                                            "episode_steps": item["steps"], "epsilon": item["epsilon"]})
         if evaluate is not None:
-            episodes = evaluate["episodes"]
-            outcomes = Counter(episode["outcome"] for episode in episodes)
-            n = len(episodes)
-            row["evaluation"] = {"status": evaluate["status"], "episodes": n, "outcomes": dict(outcomes),
-                                 "success_rate": outcomes["success"] / n if n else None,
-                                 "wilson95_conditional": wilson(outcomes["success"], n),
-                                 "mean_return": statistics.mean(e["reward"] for e in episodes) if n else None,
-                                 "mean_steps": statistics.mean(e["steps"] for e in episodes) if n else None,
-                                 "optimizer_steps": evaluate["optimizer_steps"],
-                                 "restart_failures": evaluate["restart_failures"], "error": evaluate.get("error"),
-                                 "restore": evaluate.get("restore")}
-            if analysis is not None:
-                physical = analysis["episodes"]
-                if len(physical) != n:
-                    raise ValueError(f"Physical/episode denominator mismatch: {job['id']}")
-                row["evaluation"]["physical"] = {
-                    "sampled_chain_successes": sum(e["sampled_feint_chain_success"] for e in physical),
-                    "intact_guard_clearance_episodes": sum(e["first_intact_guard_clearance_step"] is not None for e in physical),
-                    "real_damage_episodes": sum(e["first_real_damage_step"] is not None for e in physical),
-                    "real_destroyed_episodes": sum(e["real_destroyed_step"] is not None for e in physical),
-                    "mean_main_losses": statistics.mean(e["main_losses"] for e in physical) if n else None,
-                    "mean_guard_losses": statistics.mean(e["guard_losses"] for e in physical) if n else None}
-                row["evaluation"]["physical_input_sha256"] = analysis["input_sha256"]
+            row["evaluation"] = evaluation_summary(evaluate, analysis)
+            archive = read_json(folder / "evaluation/artifacts.json")
+            if archive and evaluate["environment_steps"]:
+                row["evaluation"]["reward_frequencies"] = reward_frequencies(Path(archive["raw_directory"]))
         rows.append(row)
     groups = defaultdict(list)
     for row in rows:
@@ -174,7 +225,7 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(curves)
     with (output / "per-seed.csv").open("w") as stream:
-        fields = ["map", "variant", "train_seed", "status", "eval_episodes", "successes", "failures", "timeouts", "success_rate", "wilson95_low", "wilson95_high", "mean_return", "mean_steps", "sampled_chain_successes", "mean_main_losses"]
+        fields = ["map", "variant", "train_seed", "status", "eval_episodes", "successes", "failures", "timeouts", "success_rate", "wilson95_low", "wilson95_high", "mean_return", "mean_steps", "mean_success_steps", "sampled_chain_successes", "mean_main_losses", "mean_allied_losses", "wrong_target_episodes"]
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for row in rows:
@@ -188,8 +239,11 @@ def main() -> None:
                              "timeouts": outcomes.get("timeout", 0), "success_rate": evaluation.get("success_rate"),
                              "wilson95_low": interval[0], "wilson95_high": interval[1],
                              "mean_return": evaluation.get("mean_return"), "mean_steps": evaluation.get("mean_steps"),
+                             "mean_success_steps": evaluation.get("mean_success_steps"),
                              "sampled_chain_successes": physical.get("sampled_chain_successes"),
-                             "mean_main_losses": physical.get("mean_main_losses")})
+                             "mean_main_losses": physical.get("mean_main_losses"),
+                             "mean_allied_losses": physical.get("mean_allied_losses"),
+                             "wrong_target_episodes": evaluation.get("reward_frequencies", {}).get("wrong_target_without_real_contact_episodes")})
     print(json.dumps({"matrix_status": matrix["status"], "runs": len(rows), "groups": len(aggregate),
                       "paired_factor_rows": len(paired), "learning_curve_rows": len(curves), "output": str(output)}))
 

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-u",
+    "-B",
+    "tools/run_rl.py",
+    "train",
+    "--config",
+    "configs/stage6/pilot.json",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/interruption/before",
+    "--results",
+    "/home/dyt/RL_hw/results/stage6/interruption/before"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "actual_exit_code": -2,
+  "sigint_sent": true,
+  "summary_status": "running",
+  "summary_exit_code": 0,
+  "observed_environment_steps": 0,
+  "optimizer_steps": 0,
+  "actual_game_version": null,
+  "wall_seconds": 1.0656165275722742,
+  "reproduced": true
+}

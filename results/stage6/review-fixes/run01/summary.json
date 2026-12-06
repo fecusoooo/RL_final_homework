@@ -1,0 +1,366 @@
+{
+  "label": "RUN-OFFLINE",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/check_stage6_contracts.py",
+    "--output",
+    "results/stage6/review-fixes/run01"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "source_sha256": {
+    "tools/check_stage6_contracts.py": "177c91ebb054a188e6d2a08374422dda3cdd28bf4917c1002c764b7aefc08828",
+    "tools/run_rl.py": "027cac020dc7c554b15b4cf0a0d64d8a20b4bc4b35e3262f2d2cd2d8e38d9d1f",
+    "tools/stage6_release.py": "04ae7f2c1c891af0b4a0063e615939c60c655160869e4f7cec88e6b9516c0031",
+    "tools/run_stage6_matrix.py": "598f99dd9d75205a23a497bd75d4f43eaac1c13a90c1d21d877677a063526f39"
+  },
+  "dependency_sha256": {
+    "work/repos/pymarl2/src/components/episode_buffer.py": "e5fb4d3fdbed9c88172c973184ae1f2d8e1dd3a9869c20b323c6ae72ccc9a98f",
+    "work/repos/pymarl2/src/utils/rl_utils.py": "70537033fb1ed6c99cadaf4413d9d5bf530d0ff5deacc3c66524cf1aa6fd88ba"
+  },
+  "replay": {
+    "wraparound": [
+      {
+        "insertion": 31,
+        "next_buffer_index": 31,
+        "selected_episode_ids": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "original_filled_lengths": [
+          5,
+          5,
+          5,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 32,
+        "next_buffer_index": 0,
+        "selected_episode_ids": [
+          29,
+          30,
+          31,
+          32
+        ],
+        "original_filled_lengths": [
+          5,
+          5,
+          3,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 33,
+        "next_buffer_index": 1,
+        "selected_episode_ids": [
+          30,
+          31,
+          32,
+          33
+        ],
+        "original_filled_lengths": [
+          5,
+          3,
+          3,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 34,
+        "next_buffer_index": 2,
+        "selected_episode_ids": [
+          31,
+          32,
+          33,
+          34
+        ],
+        "original_filled_lengths": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 35,
+        "next_buffer_index": 3,
+        "selected_episode_ids": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "original_filled_lengths": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 63,
+        "next_buffer_index": 31,
+        "selected_episode_ids": [
+          60,
+          61,
+          62,
+          63
+        ],
+        "original_filled_lengths": [
+          5,
+          5,
+          5,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 64,
+        "next_buffer_index": 0,
+        "selected_episode_ids": [
+          61,
+          62,
+          63,
+          64
+        ],
+        "original_filled_lengths": [
+          5,
+          5,
+          3,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 65,
+        "next_buffer_index": 1,
+        "selected_episode_ids": [
+          62,
+          63,
+          64,
+          65
+        ],
+        "original_filled_lengths": [
+          5,
+          3,
+          3,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 66,
+        "next_buffer_index": 2,
+        "selected_episode_ids": [
+          63,
+          64,
+          65,
+          66
+        ],
+        "original_filled_lengths": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "horizon": 3
+      },
+      {
+        "insertion": 67,
+        "next_buffer_index": 3,
+        "selected_episode_ids": [
+          64,
+          65,
+          66,
+          67
+        ],
+        "original_filled_lengths": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "horizon": 3
+      }
+    ],
+    "mixed_lengths": [
+      6,
+      2,
+      3,
+      4
+    ],
+    "mixed_horizon": 4,
+    "actual_td_lambda_targets": [
+      [
+        [
+          5.91580057144165
+        ],
+        [
+          5.770000457763672
+        ],
+        [
+          5.5
+        ]
+      ],
+      [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      [
+        [
+          3.3400001525878906
+        ],
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      [
+        [
+          5.91580057144165
+        ],
+        [
+          5.770000457763672
+        ],
+        [
+          5.5
+        ]
+      ]
+    ],
+    "transition_mask": [
+      [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ],
+      [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ]
+    ]
+  },
+  "process": {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-c",
+      "import os,subprocess,sys,time; from pathlib import Path\nsubprocess.Popen([sys.executable,'-c',\"import os,signal,time; from pathlib import Path; signal.signal(signal.SIGTERM,signal.SIG_IGN); Path('/home/dyt/RL_hw/results/stage6/review-fixes/run01/owned-descendant.pid').write_text(str(os.getpid())); time.sleep(30)\"])\np=Path('/home/dyt/RL_hw/results/stage6/review-fixes/run01/owned-descendant.pid')\nwhile not p.exists(): time.sleep(.01)\nos._exit(7)\n"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "started_at": "2026-12-06T21:20:03.846979+00:00",
+    "timeout_seconds": 10,
+    "pid": 1540045,
+    "owned_group_cleanup": {
+      "initial_live_members": [
+        1540046
+      ],
+      "signals": [
+        "SIGTERM",
+        "SIGKILL"
+      ],
+      "remaining_live_members": []
+    },
+    "success": false,
+    "exit_code": 7,
+    "wall_seconds": 2.127334685996175,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "release": {
+    "negative_cases": [
+      {
+        "case": "wrong_actual_training_map",
+        "rejected": "Checkpoint actual training-map provenance mismatch"
+      },
+      {
+        "case": "wrong_training_spec",
+        "rejected": "Checkpoint training-map/source/spec identity mismatch"
+      },
+      {
+        "case": "altered_complete_configuration",
+        "rejected": "Checkpoint complete training provenance differs from the frozen job"
+      },
+      {
+        "case": "wrong_completed_job_checkpoint",
+        "rejected": "Released checkpoint differs from its actual completed matrix job"
+      },
+      {
+        "case": "heldout_wrong_evaluation_seed",
+        "rejected": "Evaluation seed/count/configuration differs from the complete frozen schedule"
+      },
+      {
+        "case": "heldout_wrong_evaluation_episodes",
+        "rejected": "Evaluation seed/count/configuration differs from the complete frozen schedule"
+      },
+      {
+        "case": "timing_wrong_evaluation_seed",
+        "rejected": "Evaluation seed/count/configuration differs from the complete frozen schedule"
+      },
+      {
+        "case": "timing_wrong_evaluation_episodes",
+        "rejected": "Evaluation seed/count/configuration differs from the complete frozen schedule"
+      },
+      {
+        "case": "incomplete_model_set",
+        "rejected": "Release must include every predeclared M01 model, not selected winners"
+      }
+    ],
+    "positive_contract_fixtures": 3,
+    "fixture_removed": true,
+    "original_checkpoint_unchanged": true,
+    "new_games": 0,
+    "new_M05_observations": 0
+  },
+  "status": "passed",
+  "wall_seconds": 2.7789273373782635
+}

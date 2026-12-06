@@ -1,0 +1,20 @@
+{
+  "label": "RUN-OFFLINE",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/check_stage6_contracts.py",
+    "--output",
+    "results/stage6/review-fixes/run01"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "source_sha256": {
+    "tools/check_stage6_contracts.py": "177c91ebb054a188e6d2a08374422dda3cdd28bf4917c1002c764b7aefc08828",
+    "tools/run_rl.py": "027cac020dc7c554b15b4cf0a0d64d8a20b4bc4b35e3262f2d2cd2d8e38d9d1f",
+    "tools/stage6_release.py": "04ae7f2c1c891af0b4a0063e615939c60c655160869e4f7cec88e6b9516c0031",
+    "tools/run_stage6_matrix.py": "598f99dd9d75205a23a497bd75d4f43eaac1c13a90c1d21d877677a063526f39"
+  },
+  "dependency_sha256": {
+    "work/repos/pymarl2/src/components/episode_buffer.py": "e5fb4d3fdbed9c88172c973184ae1f2d8e1dd3a9869c20b323c6ae72ccc9a98f",
+    "work/repos/pymarl2/src/utils/rl_utils.py": "70537033fb1ed6c99cadaf4413d9d5bf530d0ff5deacc3c66524cf1aa6fd88ba"
+  }
+}
