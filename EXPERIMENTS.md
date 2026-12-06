@@ -399,3 +399,7 @@ runtime独立审查已完成，无核心阻断；按RUNTIME-R1仅修改研究解
 run03的旧summary漏计已写2行，保留原值与failure_classification；最后采集器修订后，主助手预登记并只执行run04相同单例验证改动过的记账路径（非重确认上游缺陷）：0.265秒，研究exit1符合预期，summary/文件都2行，本方plain集合已保存，上游异常仍1，wrapper验收exit0/passed=true。未重跑20例或原始SC2。原研究配对行97，记账复核另2行。
 
 GrammarReview发现属性/绑定溢出未存重解析完整AST，已收窄文句为原AST+unparse+重解析指纹/primary，并具体注明参考FF/CR归属；不补造旧快照、不重跑差分。原审查incorrect结论作为历史保留，G4接受须依据修正后的证据声明。
+
+### G4验收保存
+
+全部十一问已交付；独立ChainReview、RuntimeReview、GrammarReview、NetReview及Main语义复核完成。文法保存范围、时基/原始摘录说明已修，net采集器记账仅作单例窄验证，未额外重跑成功实验。results/stage4/acceptance.json记录每问入口、审查处理、实际计数、失败和限制；G4通过后按连续授权进入⑤，正式RL仍0。

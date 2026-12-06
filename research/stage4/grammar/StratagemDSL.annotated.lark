@@ -1,0 +1,278 @@
+// StratagemDSL v0.6, Lark (LALR) grammar. Mirrors StratagemDSL.g4 rule for rule.
+//
+// Naming contract with the .g4 (checked by tests/l1_frontend/test_grammar_names.py):
+//   * every rule has the .g4 rule's name in snake_case (strategyDecl -> strategy_decl,
+//     worldSection -> world_section, sumExpr -> sum_expr), and vice versa;
+//     `start` is Lark's entry point only and collapses to `document`;
+//   * where alternatives build different kinds of value, every alternative is
+//     named, and the names match the .g4 labels (`-> force_decl` = `# ForceDecl`);
+//   * the expression chain (expr ... atom) is unnamed on both sides and keeps its
+//     operator tokens, so both parse trees have the same nodes there.
+
+// 中文注释 [原L12]：Lark专用入口，问号内联使根节点直接成为document；完整输入消费由Lark负责。
+?start: document
+
+// 中文注释 [原L14]：一个完整策略文档；ANTLR显式要求EOF，禁止策略后残留非注释输入。
+document: strategy_decl
+
+// 中文注释 [原L16]：策略根：名称后依次为必需world、可选initial、必需intent、可选semantics、必需plan、可选binding；顺序固定，构造Strategy。
+strategy_decl: "strategy" ID "{" world_section initial_section? intent_section semantics_section? plan_section binding_section? "}"
+
+// ----------------------------------------------------------------- world
+// 中文注释 [原L19]：世界声明表，可以为空；收集EntityDecl列表，语法层不解析单位/地区实际存在性。
+world_section: "world" "{" entity_decl* "}"
+// 中文注释 [原L20]：四分支force/asset/region/route分别声明部队/资产/区域/路线；共用可选属性体和可选分号，区别存入EntityDecl.kind。
+entity_decl: "force" ID entity_body? ";"?   -> force_decl
+           | "asset" ID entity_body? ";"?   -> asset_decl
+           | "region" ID entity_body? ";"?  -> region_decl
+           | "route" ID entity_body? ";"?   -> route_decl
+// 中文注释 [原L24]：零或多条属性赋值组成属性字典；重复键会被构造器后值覆盖，不在语法层拒绝。
+entity_body: "{" property_stmt* "}"
+// 中文注释 [原L25]：软标识符属性名=属性值;；soft_id允许结构关键字作字段名。
+property_stmt: soft_id "=" property_value ";"
+
+// 中文注释 [原L27]：属性数据而非计算表达式：字符串、正负十进制数、布尔、软名称、递归列表；裸名称与引号字符串最终同为Python str。ANTLR负号邻接谓词与Lark PROP_NUMBER对应。
+property_value: ESCAPED_STRING              -> str_lit
+              | NUMBER                      -> num_lit
+              | PROP_NUMBER                 -> num_lit
+              | "true"                      -> true_lit
+              | "false"                     -> false_lit
+              | soft_id                     -> name_lit
+              | list_value                  -> list_lit
+// 中文注释 [原L34]：可为空的属性列表；非空时逗号分隔，不接受尾逗号；元素仍为property_value。
+list_value: "[" [property_value ("," property_value)*] "]"
+
+// ------------------------------------------------- initial state, intent
+// 中文注释 [原L37]：初始事实表达式列表，可以为空；转换为Strategy.initial，不等价于运行时动作脚本。
+initial_section: "initial" "{" expr_stmt* "}"
+// 中文注释 [原L38]：一条表达式加分号，返回表达式节点。
+expr_stmt: expr ";"
+
+// 中文注释 [原L40]：战略意图：可选pattern，必需primary，可选secondary，必需success/failure；固定顺序，合成Intent。
+intent_section: "intent" "{" pattern_stmt? primary_stmt secondary_stmt? success_stmt failure_stmt "}"
+// 中文注释 [原L41]：pattern名称加分号，或名称加角色绑定块；后者可为空；得到模式名和角色到实体名的字典。
+pattern_stmt: "pattern" ID ";"                         -> pattern_simple
+            | "pattern" ID "{" pattern_role_binding* "}" -> pattern_bound
+// 中文注释 [原L43]：模式角色ID=实体ID;；两个ID均为严格名称，类型/角色有效性留给语义层。
+pattern_role_binding: ID "=" ID ";"
+// 中文注释 [原L44]：首要目标表达式；语法不强制布尔类型，后续静态语义负责。
+primary_stmt: "primary" expr ";"
+// 中文注释 [原L45]：可选次要目标表达式，缺省为None。
+secondary_stmt: "secondary" expr ";"
+// 中文注释 [原L46]：成功条件表达式，保存在Intent.success。
+success_stmt: "success" expr ";"
+// 中文注释 [原L47]：失败条件表达式，保存在Intent.failure。
+failure_stmt: "failure" expr ";"
+
+// 中文注释 [原L49]：零或多个派生事实定义，保存Strategy.derived。
+semantics_section: "semantics" "{" derived_decl* "}"
+// 中文注释 [原L50]：derive名称=表达式;，生成DerivedFact；名称引用、类型、循环由后续检查。
+derived_decl: "derive" ID "=" expr ";"
+
+// ------------------------------------------------------------------ plan
+// 中文注释 [原L53]：计划网：必需start语句，至少一个phase/join/place，再接零或多条transition；节点与边不能任意交错。
+plan_section: "plan" "{" start_stmt plan_node+ transition_decl* "}"
+// 中文注释 [原L54]：start名称列表;，允许空列表的语法不代表空启动满足执行要求。
+start_stmt: "start" name_list ";"
+// 中文注释 [原L55]：计划节点联合类型Phase/Join/Place；仅选择分支，转换器直接转交子节点。
+plan_node: phase_decl | join_decl | place_decl
+
+// 中文注释 [原L57]：带动作的阶段库所：必需purpose；repeatable、actors、focus、entry、do、invariant、exit、terminal均可选且固定顺序；构造Phase。
+phase_decl: "phase" ID "{" purpose_stmt repeatable_stmt? actors_stmt? focus_stmt? entry_stmt? do_stmt? invariant_stmt? exit_stmt? terminal_stmt? "}"
+// 中文注释 [原L58]：说明字符串加分号；phase必需、place可选；不是可执行条件。
+purpose_stmt: "purpose" ESCAPED_STRING ";"
+// 中文注释 [原L59]：repeatable;设置Phase.repeatable=true；缺省false，表达可再次进入的阶段。
+repeatable_stmt: "repeatable" ";"
+// 中文注释 [原L60]：阶段参与者的严格名称列表；保存actors，不在此检查实体种类。
+actors_stmt: "actors" name_list ";"
+// 中文注释 [原L61]：阶段关注对象的严格名称列表；保存focus。
+focus_stmt: "focus" name_list ";"
+// 中文注释 [原L62]：阶段入口条件表达式；语法仅保存，不保证后端落实合约。
+entry_stmt: "entry" expr ";"
+// 中文注释 [原L63]：do后接动作块；块自身不要求尾分号。
+do_stmt: "do" action_block
+// 中文注释 [原L64]：阶段不变式表达式；语法支持不意味着所有后端执行。
+invariant_stmt: "invariant" expr ";"
+// 中文注释 [原L65]：阶段出口条件表达式；保存为Phase.exit。
+exit_stmt: "exit" expr ";"
+// 中文注释 [原L66]：terminal终态种类;，将阶段标记为success或failure。
+terminal_stmt: "terminal" terminal_kind ";"
+// 中文注释 [原L67]：仅success/failure两个分支，转换为相应字符串，不是任意ID。
+terminal_kind: "success"                    -> terminal_success
+             | "failure"                    -> terminal_failure
+
+// 中文注释 [原L70]：join名称汇合策略;，生成Join(id, policy, quorum)。
+join_decl: "join" ID join_policy ";"
+// 中文注释 [原L71]：all/any/atleast(INT)三个分支；INT非负但允许0，阈值语义合法性不在文法检查。
+join_policy: "all"                          -> join_all
+           | "any"                          -> join_any
+           | "atleast" "(" INT ")"          -> join_atleast
+
+// v0.6 Petri-net places: a token store with no actions.
+// 中文注释 [原L76]：纯token库所：purpose/initial/capacity均可选且按顺序；无动作；默认tokens=0、capacity=None。
+place_decl: "place" ID "{" purpose_stmt? place_tokens_stmt? capacity_stmt? "}"
+// 中文注释 [原L77]：initial非负整数;指定库所初始token数，与策略initial事实块是不同概念。
+place_tokens_stmt: "initial" INT ";"
+// 中文注释 [原L78]：capacity非负整数;指定库所容量；0的合法性由语义层判定。
+capacity_stmt: "capacity" INT ";"
+
+// v0.6 arcs: `a -> b` is the single-arc case of `a, b*2, ?c, !d -> e, f`.
+// 中文注释 [原L81]：transition名称:输入弧列表->输出弧列表{可选on、when、do，必需priority INT;}；顺序固定，构造Transition。
+transition_decl: "transition" ID ":" arc_list "->" arc_list "{" on_stmt? when_stmt? do_stmt? "priority" INT ";" "}"
+// 中文注释 [原L82]：至少一条弧，逗号连接；输入/输出都复用此产生式，读弧/抑制弧输出是否合法留给语义层。
+arc_list: arc ("," arc)*
+// 中文注释 [原L83]：六分支：普通ID、加权ID*INT、读?ID、加权读?ID*INT、抑制!ID、加权抑制!ID*INT；生成Arc(place,weight,kind)。
+arc: ID                                     -> arc_normal
+   | ID "*" INT                             -> arc_weighted
+   | "?" ID                                 -> arc_read
+   | "?" ID "*" INT                         -> arc_read_weighted
+   | "!" ID                                 -> arc_inhibit
+   | "!" ID "*" INT                         -> arc_inhibit_weighted
+// 中文注释 [原L89]：on函数调用;，只能call_expr，不能任意布尔表达式；调用名称是否事件由registry检查。
+on_stmt: "on" call_expr ";"
+// 中文注释 [原L90]：when条件表达式;，转换为Transition.guard。
+when_stmt: "when" expr ";"
+
+// 中文注释 [原L92]：裸花括号和sequence花括号都生成sequence块；parallel生成parallel块；各块可空，只允许扁平调用列表而非嵌套块。
+action_block: "{" action_stmt* "}"            -> sequential_block
+            | "sequence" "{" action_stmt* "}" -> sequential_block
+            | "parallel" "{" action_stmt* "}" -> parallel_block
+// 中文注释 [原L95]：函数调用加分号；语法不区分动作API与普通函数，后续检查契约。
+action_stmt: call_expr ";"
+
+// 中文注释 [原L97]：方括号中的零或多个严格ID，逗号分隔，无尾逗号。
+name_list: "[" [ID ("," ID)*] "]"
+
+// --------------------------------------------------------------- binding
+// 中文注释 [原L100]：binding后端ID{绑定列表}，可为空；得到Strategy.backend及Binding列表。
+binding_section: "binding" ID "{" binding_stmt* "}"
+// 中文注释 [原L101]：严格ID=绑定表达式;，生成Binding(name,value)。
+binding_stmt: ID "=" binding_expr ";"
+// 中文注释 [原L102]：后端构造调用/字符串/正负十进制数/布尔/软名称/递归列表；这不是算术表达式，负数必须与负号相连。
+binding_expr: binding_ctor "(" [binding_arg_list] ")"     -> binding_call
+            | ESCAPED_STRING                             -> binding_string
+            | NUMBER                                     -> binding_number
+            | PROP_NUMBER                                -> binding_number
+            | "true"                                     -> binding_true
+            | "false"                                    -> binding_false
+            | soft_id                                    -> binding_name
+            | "[" [binding_expr ("," binding_expr)*] "]" -> binding_list
+// 中文注释 [原L110]：一或多个绑定参数，逗号分隔；语法不禁止位置参数出现在命名参数之后。
+binding_arg_list: binding_arg ("," binding_arg)*
+// 中文注释 [原L111]：soft_id=值生成命名BindingArg；单独值生成name=None的位置参数。
+binding_arg: soft_id "=" binding_expr                    -> named_binding_arg
+           | binding_expr                                -> positional_binding_arg
+// 中文注释 [原L113]：普通ID或特许route关键字作为绑定构造器；Lark感叹号保留关键字token。
+!binding_ctor: ID | "route"
+
+// Same list as the .g4 softId. true/false/not/and/or/implies stay operators
+// and value literals, so `role = true` is a boolean and `not = true` fails.
+// `!` keeps the keyword token. Lark otherwise drops string literals from the tree.
+// 中文注释 [原L118]：严格ID加结构关键字白名单，用于属性名/裸值/命名参数；true/false/not/and/or/implies不在白名单；Lark感叹号保留字面量token。
+!soft_id: ID
+        | "strategy" | "world" | "initial" | "intent" | "semantics" | "derive" | "pattern"
+        | "primary" | "secondary" | "success" | "failure"
+        | "force" | "asset" | "region" | "route"
+        | "plan" | "start" | "phase" | "join" | "purpose" | "actors" | "focus" | "entry" | "do"
+        | "invariant" | "exit" | "terminal" | "transition" | "on" | "when" | "priority"
+        | "all" | "any" | "atleast" | "sequence" | "parallel"
+        | "binding" | "place" | "capacity" | "repeatable"
+
+// ----------------------------------------------------------- expressions
+// The chain is written without `?` so Lark keeps one node per rule, as ANTLR
+// does; operators are named terminals (the .g4 token names) so they stay in the tree.
+// 中文注释 [原L130]：表达式入口转交implication；单子节点层会在AST构造时折叠。
+expr: implication
+// 中文注释 [原L131]：最低优先级implies；右递归使a implies b implies c结合为a implies (b implies c)。
+implication: or_expr
+           | or_expr IMPLIES implication
+// 中文注释 [原L133]：or层，优先级高于implies、低于and；左递归形成左结合BinaryExpr。
+or_expr: and_expr
+       | or_expr OR and_expr
+// 中文注释 [原L135]：and层，优先级高于or、低于比较；左递归形成左结合BinaryExpr。
+and_expr: comparison
+        | and_expr AND comparison
+// 中文注释 [原L137]：可选一次< <= > >= == !=比较；两侧均为sum_expr，禁止未加括号的链式比较。
+comparison: sum_expr
+          | sum_expr (LT | LE | GT | GE | EQ | NEQ) sum_expr
+// 中文注释 [原L139]：加减层，低于乘除；左递归，使a-b-c成为(a-b)-c。
+sum_expr: product_expr
+        | sum_expr (PLUS | MINUS) product_expr
+// 中文注释 [原L141]：乘除层，高于加减；左递归，使a/b/c成为(a/b)/c。
+product_expr: unary_expr
+            | product_expr (MUL | DIV) unary_expr
+// 中文注释 [原L143]：递归前缀not和负号，优先于乘除与比较；not a == b实际为(not a)==b，不能误按Python理解。
+unary_expr: NOT unary_expr
+          | MINUS unary_expr
+          | atom
+// 中文注释 [原L146]：括号完整表达式/调用/字面量/严格ID；括号不保留节点，ID转NameExpr。
+atom: "(" expr ")"
+    | call_expr
+    | literal
+    | ID
+
+// 中文注释 [原L151]：严格ID(可选实参表)，生成CallExpr；支持零实参，不接受关键字参数和尾逗号。
+call_expr: ID "(" [argument_list] ")"
+// 中文注释 [原L152]：一或多条完整表达式作实参，可嵌套函数调用。
+argument_list: expr ("," expr)*
+
+// 中文注释 [原L154]：表达式叶子：字符串、非负数字、true、false；负数在表达式中是UnaryExpr，不是负数字面量。
+literal: ESCAPED_STRING                     -> string_literal
+       | NUMBER                             -> number_literal
+       | "true"                             -> true_literal
+       | "false"                            -> false_literal
+
+// ------------------------------------------------------------- terminals
+// 中文注释 [原L160]：精确字面量token 'implies'；供结构产生式或表达式使用，名称与含义见引用规则。
+IMPLIES: "implies"
+// 中文注释 [原L161]：精确字面量token 'or'；供结构产生式或表达式使用，名称与含义见引用规则。
+OR: "or"
+// 中文注释 [原L162]：精确字面量token 'and'；供结构产生式或表达式使用，名称与含义见引用规则。
+AND: "and"
+// 中文注释 [原L163]：精确字面量token 'not'；供结构产生式或表达式使用，名称与含义见引用规则。
+NOT: "not"
+// 中文注释 [原L164]：精确字面量token '=='；供结构产生式或表达式使用，名称与含义见引用规则。
+EQ: "=="
+// 中文注释 [原L165]：精确字面量token '!='；供结构产生式或表达式使用，名称与含义见引用规则。
+NEQ: "!="
+// 中文注释 [原L166]：精确字面量token '<='；供结构产生式或表达式使用，名称与含义见引用规则。
+LE: "<="
+// 中文注释 [原L167]：精确字面量token '>='；供结构产生式或表达式使用，名称与含义见引用规则。
+GE: ">="
+// 中文注释 [原L168]：精确字面量token '<'；供结构产生式或表达式使用，名称与含义见引用规则。
+LT: "<"
+// 中文注释 [原L169]：精确字面量token '>'；供结构产生式或表达式使用，名称与含义见引用规则。
+GT: ">"
+// 中文注释 [原L170]：精确字面量token '+'；供结构产生式或表达式使用，名称与含义见引用规则。
+PLUS: "+"
+// 中文注释 [原L171]：精确字面量token '-'；供结构产生式或表达式使用，名称与含义见引用规则。
+MINUS: "-"
+// 中文注释 [原L172]：精确字面量token '*'；供结构产生式或表达式使用，名称与含义见引用规则。
+MUL: "*"
+// 中文注释 [原L173]：精确字面量token '/'；供结构产生式或表达式使用，名称与含义见引用规则。
+DIV: "/"
+
+// Strict names exclude every ANTLR keyword. `\b` lets phase_1 and only through.
+// soft_id re-accepts structural keywords at softId sites.
+// 中文注释 [原L177]：严格标识符：ASCII字母或下划线开头，后接字母数字下划线；g4靠关键字优先匹配，Lark靠负向前瞻排除关键字。
+ID: /(?!(?:strategy|world|initial|intent|semantics|derive|pattern|primary|secondary|success|failure|force|asset|region|route|plan|start|phase|join|purpose|actors|focus|entry|do|invariant|exit|terminal|transition|on|when|priority|all|any|atleast|sequence|parallel|binding|place|capacity|repeatable|true|false|not|and|or|implies)\b)[A-Za-z_][A-Za-z0-9_]*/
+
+// ANTLR NUMBER: digits, and a dot only when digits follow it.
+// 中文注释 [原L180]：无符号十进制整数或带小数部分数字；不支持科学记数、前导小数点、尾小数点；ANTLR整数优先成为INT。
+NUMBER: /[0-9]+(\.[0-9]+)?/
+// Property and binding values only. The minus is part of the token, so `- 3` fails.
+// 中文注释 [原L182]：仅属性/绑定位置使用的负十进制token，负号必须紧邻数字；不是表达式减号。
+PROP_NUMBER: /-[0-9]+(\.[0-9]+)?/
+
+// 中文注释 [原L184]：导入Lark通用引号字符串；其词法比JSON宽，非法转义/原始控制字符可能留到json.loads才失败。
+%import common.ESCAPED_STRING
+// 中文注释 [原L185]：一个或多个ASCII数字，非负整数；允许前导零与0，不自行检查上下限。
+%import common.INT
+// 中文注释 [原L186]：ANTLR跳过空格/TAB/CR/LF；Lark导入的common.WS还接受换页符FF，存在词法边界差异。
+%import common.WS
+// 中文注释 [原L187]：忽略导入的WS空白token。
+%ignore WS
+// 中文注释 [原L188]：忽略注释；//只排除LF，块注释非贪婪且允许换行，不做嵌套。
+%ignore /\/\/[^\n]*/
+// 中文注释 [原L189]：忽略注释；//只排除LF，块注释非贪婪且允许换行，不做嵌套。
+%ignore /(?s:\/\*.*?\*\/)/

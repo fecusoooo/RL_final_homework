@@ -1,6 +1,6 @@
 # 研究发现、来源与证据索引
 
-最后维护：2026-12-06。阶段①–③与查看器证据冻结保留；④⑤⑥已连续授权，当前开展④。新发现另编号，不把SRC/REF升级成未经执行的运行事实；标记规则见AGENTS.md。
+最后维护：2026-12-06。G1–G4已验收，原五图/数据/查看器冻结；④⑤⑥连续授权，G4保存后进入⑤。新发现按SRC/REF/OBS/RUN分级，失败与未验证范围保留，不升级未经执行的事实。
 
 ## 1. 固定来源
 
@@ -154,7 +154,7 @@ H1 标题为《调虎离山：从一段程序到一张非用计不可的地图�
 
 ## 5. 老师十一问的原文与源码入口
 
-原始问题来自 Q:6–17。下面逐条保留问题含义，所有回答状态均为**未开始正式深挖**。相对源码路径中 `src/` 默认属于 R1；未列完整调用图不代表已经回答。
+原始问题来自Q:6–17。下表保留最初源码入口；本轮Q01–Q11完整答案与证据索引见research/stage4/README.md，G4验收见results/stage4/acceptance.json。相对源码src/仍指固定R1，后续修改版必须另标。
 
 | 编号 / 原文位置 | 问题原文 | 当前定位 / 待取证 |
 | --- | --- | --- |
@@ -314,3 +314,5 @@ H01本轮增证：四个visibility/pathing谓词在真实MARL求值器上无条�
 NET-01：合法用户j_in_ta与join辅助j.in.ta经_sid都成p_j_in_ta，真实PNML读回将资源read弧改接辅助节点；direct-IR SNAKES6=6并不能检查这条XML路径。NET-02：合法用户halt被plain辅助halt覆盖，初始1变0，同一transition同时normal/inhibit引用它，SNAKES真实ConstraintError退出1。原网/VM仍可成功。普通Validator零诊断不冒称strict真机通过；未执行第三方PNML工具。证据results/stage4/net/run02、run03，分析research/stage4/net/Q05_Q11.md；已查参考和相关测试未见对应覆盖，不宣称全球首次。
 
 M03/M04及小网原研究97行完整State/fired配对无VM差异；上游差分另覆盖M03 143步、M04 145步与12次reset。M04spent耗尽后既可finish也可lose，P016不是全局死锁；any/atleast按到达token而非不同来源计数，是已实跑的现有语义，不擅自称bug。run03采集器漏计2行已单独纠正，run04仅验证记账修订不增加独立机制覆盖。
+
+G4独立审查收齐：Chain/Runtime/Grammar/Net分别由非作者子Agent核对；语义包由Main非作者复核。GrammarReview的完整后AST保存范围过述、RuntimeReview的时基/原始字段范围已纠正，旧review保留原判定不改写。G4结论是调查证据合格，不是上述上游缺陷已修；下一阶段才实施修复。

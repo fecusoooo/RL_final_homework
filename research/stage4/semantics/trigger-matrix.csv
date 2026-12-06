@@ -1,0 +1,475 @@
+case,profile,api_status,pattern_status,codes,raw_input,status
+minimal_valid,loose,0,NONE,,results/stage4/semantics/run01/cases/minimal_valid/input.strat,recorded
+minimal_valid,strict,0,NONE,,results/stage4/semantics/run01/cases/minimal_valid/input.strat,recorded
+minimal_valid,pipeline,0,NONE,,results/stage4/semantics/run01/cases/minimal_valid/input.strat,recorded
+unknown_name,loose,1,NONE,T001_UNKNOWN_NAME;T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/unknown_name/input.strat,recorded
+unknown_name,strict,1,NONE,T001_UNKNOWN_NAME;T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/unknown_name/input.strat,recorded
+unknown_name,pipeline,1,NONE,T001_UNKNOWN_NAME;T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/unknown_name/input.strat,recorded
+not_number,loose,1,NONE,T010_EXPECT_BOOL,results/stage4/semantics/run01/cases/not_number/input.strat,recorded
+not_number,strict,1,NONE,T010_EXPECT_BOOL,results/stage4/semantics/run01/cases/not_number/input.strat,recorded
+not_number,pipeline,1,NONE,T010_EXPECT_BOOL,results/stage4/semantics/run01/cases/not_number/input.strat,recorded
+minus_bool,loose,1,NONE,T011_EXPECT_NUMBER;T021_COMPARE_TYPES,results/stage4/semantics/run01/cases/minus_bool/input.strat,recorded
+minus_bool,strict,1,NONE,T011_EXPECT_NUMBER;T021_COMPARE_TYPES,results/stage4/semantics/run01/cases/minus_bool/input.strat,recorded
+minus_bool,pipeline,1,NONE,T011_EXPECT_NUMBER;T021_COMPARE_TYPES,results/stage4/semantics/run01/cases/minus_bool/input.strat,recorded
+arithmetic_type,loose,1,NONE,T020_ARITH_TYPES,results/stage4/semantics/run01/cases/arithmetic_type/input.strat,recorded
+arithmetic_type,strict,1,NONE,T020_ARITH_TYPES,results/stage4/semantics/run01/cases/arithmetic_type/input.strat,recorded
+arithmetic_type,pipeline,1,NONE,T020_ARITH_TYPES,results/stage4/semantics/run01/cases/arithmetic_type/input.strat,recorded
+comparison_type,loose,1,NONE,T021_COMPARE_TYPES,results/stage4/semantics/run01/cases/comparison_type/input.strat,recorded
+comparison_type,strict,1,NONE,T021_COMPARE_TYPES,results/stage4/semantics/run01/cases/comparison_type/input.strat,recorded
+comparison_type,pipeline,1,NONE,T021_COMPARE_TYPES,results/stage4/semantics/run01/cases/comparison_type/input.strat,recorded
+equality_type,loose,1,NONE,T022_EQUALITY_TYPES,results/stage4/semantics/run01/cases/equality_type/input.strat,recorded
+equality_type,strict,1,NONE,T022_EQUALITY_TYPES,results/stage4/semantics/run01/cases/equality_type/input.strat,recorded
+equality_type,pipeline,1,NONE,T022_EQUALITY_TYPES,results/stage4/semantics/run01/cases/equality_type/input.strat,recorded
+bool_type,loose,1,NONE,T023_BOOL_TYPES,results/stage4/semantics/run01/cases/bool_type/input.strat,recorded
+bool_type,strict,1,NONE,T023_BOOL_TYPES,results/stage4/semantics/run01/cases/bool_type/input.strat,recorded
+bool_type,pipeline,1,NONE,T023_BOOL_TYPES,results/stage4/semantics/run01/cases/bool_type/input.strat,recorded
+unknown_function,loose,1,NONE,T030_UNKNOWN_FUNCTION;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/unknown_function/input.strat,recorded
+unknown_function,strict,1,NONE,T030_UNKNOWN_FUNCTION;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/unknown_function/input.strat,recorded
+unknown_function,pipeline,1,NONE,T030_UNKNOWN_FUNCTION;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/unknown_function/input.strat,recorded
+negative_time,loose,1,NONE,T080_NEGATIVE_TIME,results/stage4/semantics/run01/cases/negative_time/input.strat,recorded
+negative_time,strict,1,NONE,T080_NEGATIVE_TIME,results/stage4/semantics/run01/cases/negative_time/input.strat,recorded
+negative_time,pipeline,1,NONE,T080_NEGATIVE_TIME,results/stage4/semantics/run01/cases/negative_time/input.strat,recorded
+phase_reference,loose,1,NONE,T081_PHASE_REFERENCE;N011_NEVER_MARKED;N011_NEVER_MARKED;N010_DEAD_TRANSITION;N050_NO_SUCCESS_PATH,results/stage4/semantics/run01/cases/phase_reference/input.strat,recorded
+phase_reference,strict,1,NONE,T081_PHASE_REFERENCE;N011_NEVER_MARKED;N011_NEVER_MARKED;N010_DEAD_TRANSITION;N050_NO_SUCCESS_PATH,results/stage4/semantics/run01/cases/phase_reference/input.strat,recorded
+phase_reference,pipeline,1,NONE,T081_PHASE_REFERENCE;N011_NEVER_MARKED;N011_NEVER_MARKED;N010_DEAD_TRANSITION;N050_NO_SUCCESS_PATH,results/stage4/semantics/run01/cases/phase_reference/input.strat,recorded
+visibility_side,loose,1,NONE,T091_VISIBILITY_SIDE,results/stage4/semantics/run01/cases/visibility_side/input.strat,recorded
+visibility_side,strict,1,NONE,T091_VISIBILITY_SIDE,results/stage4/semantics/run01/cases/visibility_side/input.strat,recorded
+visibility_side,pipeline,1,NONE,T091_VISIBILITY_SIDE,results/stage4/semantics/run01/cases/visibility_side/input.strat,recorded
+bad_filter,loose,1,NONE,T090_FILTER_SPEC,results/stage4/semantics/run01/cases/bad_filter/input.strat,recorded
+bad_filter,strict,1,NONE,T090_FILTER_SPEC,results/stage4/semantics/run01/cases/bad_filter/input.strat,recorded
+bad_filter,pipeline,1,NONE,T090_FILTER_SPEC,results/stage4/semantics/run01/cases/bad_filter/input.strat,recorded
+bad_vocabulary,loose,1,NONE,T101_VOCAB,results/stage4/semantics/run01/cases/bad_vocabulary/input.strat,recorded
+bad_vocabulary,strict,1,NONE,T101_VOCAB,results/stage4/semantics/run01/cases/bad_vocabulary/input.strat,recorded
+bad_vocabulary,pipeline,1,NONE,T101_VOCAB,results/stage4/semantics/run01/cases/bad_vocabulary/input.strat,recorded
+empty_memory_key,loose,1,NONE,T110_MEMORY_KEY;W111_MEMORY_UNWRITTEN,results/stage4/semantics/run01/cases/empty_memory_key/input.strat,recorded
+empty_memory_key,strict,1,NONE,T110_MEMORY_KEY;W111_MEMORY_UNWRITTEN,results/stage4/semantics/run01/cases/empty_memory_key/input.strat,recorded
+empty_memory_key,pipeline,1,NONE,T110_MEMORY_KEY;W111_MEMORY_UNWRITTEN,results/stage4/semantics/run01/cases/empty_memory_key/input.strat,recorded
+unwritten_memory,loose,0,NONE,W111_MEMORY_UNWRITTEN,results/stage4/semantics/run01/cases/unwritten_memory/input.strat,recorded
+unwritten_memory,strict,0,NONE,W111_MEMORY_UNWRITTEN,results/stage4/semantics/run01/cases/unwritten_memory/input.strat,recorded
+unwritten_memory,pipeline,0,NONE,W111_MEMORY_UNWRITTEN,results/stage4/semantics/run01/cases/unwritten_memory/input.strat,recorded
+arity,loose,1,NONE,T060_ARITY;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/arity/input.strat,recorded
+arity,strict,1,NONE,T060_ARITY;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/arity/input.strat,recorded
+arity,pipeline,1,NONE,T060_ARITY;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/arity/input.strat,recorded
+argument_type,loose,1,NONE,T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/argument_type/input.strat,recorded
+argument_type,strict,1,NONE,T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/argument_type/input.strat,recorded
+argument_type,pipeline,1,NONE,T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/argument_type/input.strat,recorded
+boolean_context,loose,1,NONE,T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/boolean_context/input.strat,recorded
+boolean_context,strict,1,NONE,T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/boolean_context/input.strat,recorded
+boolean_context,pipeline,1,NONE,T070_BOOL_CONTEXT,results/stage4/semantics/run01/cases/boolean_context/input.strat,recorded
+legacy_alias,loose,0,NONE,W110_LEGACY_API,results/stage4/semantics/run01/cases/legacy_alias/input.strat,recorded
+legacy_alias,strict,0,NONE,W110_LEGACY_API,results/stage4/semantics/run01/cases/legacy_alias/input.strat,recorded
+legacy_alias,pipeline,0,NONE,W110_LEGACY_API,results/stage4/semantics/run01/cases/legacy_alias/input.strat,recorded
+impossible_guard,loose,0,NONE,,results/stage4/semantics/run01/cases/impossible_guard/input.strat,recorded
+impossible_guard,strict,1,NONE,E004_IMPOSSIBLE_GUARD,results/stage4/semantics/run01/cases/impossible_guard/input.strat,recorded
+impossible_guard,pipeline,1,NONE,E004_IMPOSSIBLE_GUARD,results/stage4/semantics/run01/cases/impossible_guard/input.strat,recorded
+empty_distance,loose,0,NONE,,results/stage4/semantics/run01/cases/empty_distance/input.strat,recorded
+empty_distance,strict,1,NONE,E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE,results/stage4/semantics/run01/cases/empty_distance/input.strat,recorded
+empty_distance,pipeline,1,NONE,E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE,results/stage4/semantics/run01/cases/empty_distance/input.strat,recorded
+elapsed_scope,loose,0,NONE,,results/stage4/semantics/run01/cases/elapsed_scope/input.strat,recorded
+elapsed_scope,strict,1,NONE,E011_ELAPSED_SCOPE,results/stage4/semantics/run01/cases/elapsed_scope/input.strat,recorded
+elapsed_scope,pipeline,1,NONE,E011_ELAPSED_SCOPE,results/stage4/semantics/run01/cases/elapsed_scope/input.strat,recorded
+visibility_without_fog,loose,0,NONE,,results/stage4/semantics/run01/cases/visibility_without_fog/input.strat,recorded
+visibility_without_fog,strict,0,NONE,W103_VISIBILITY_WITHOUT_FOG,results/stage4/semantics/run01/cases/visibility_without_fog/input.strat,recorded
+visibility_without_fog,pipeline,0,NONE,W103_VISIBILITY_WITHOUT_FOG,results/stage4/semantics/run01/cases/visibility_without_fog/input.strat,recorded
+unsupported_guard,loose,0,NONE,,results/stage4/semantics/run01/cases/unsupported_guard/input.strat,recorded
+unsupported_guard,strict,1,NONE,E010_BACKEND_CAPABILITY,results/stage4/semantics/run01/cases/unsupported_guard/input.strat,recorded
+unsupported_guard,pipeline,1,NONE,E010_BACKEND_CAPABILITY,results/stage4/semantics/run01/cases/unsupported_guard/input.strat,recorded
+window_without_timer,loose,0,NONE,,results/stage4/semantics/run01/cases/window_without_timer/input.strat,recorded
+window_without_timer,strict,1,NONE,E120_WINDOW_TIMER,results/stage4/semantics/run01/cases/window_without_timer/input.strat,recorded
+window_without_timer,pipeline,1,NONE,E120_WINDOW_TIMER,results/stage4/semantics/run01/cases/window_without_timer/input.strat,recorded
+event_context,loose,1,NONE,T080_EVENT_CONTEXT,results/stage4/semantics/run01/cases/event_context/input.strat,recorded
+event_context,strict,1,NONE,T080_EVENT_CONTEXT,results/stage4/semantics/run01/cases/event_context/input.strat,recorded
+event_context,pipeline,1,NONE,T080_EVENT_CONTEXT,results/stage4/semantics/run01/cases/event_context/input.strat,recorded
+unknown_event,loose,1,NONE,T040_UNKNOWN_EVENT,results/stage4/semantics/run01/cases/unknown_event/input.strat,recorded
+unknown_event,strict,1,NONE,T040_UNKNOWN_EVENT,results/stage4/semantics/run01/cases/unknown_event/input.strat,recorded
+unknown_event,pipeline,1,NONE,T040_UNKNOWN_EVENT,results/stage4/semantics/run01/cases/unknown_event/input.strat,recorded
+timer_duration,loose,1,NONE,T082_TIMER_DURATION,results/stage4/semantics/run01/cases/timer_duration/input.strat,recorded
+timer_duration,strict,1,NONE,T082_TIMER_DURATION,results/stage4/semantics/run01/cases/timer_duration/input.strat,recorded
+timer_duration,pipeline,1,NONE,T082_TIMER_DURATION,results/stage4/semantics/run01/cases/timer_duration/input.strat,recorded
+unknown_action,loose,1,NONE,T050_UNKNOWN_ACTION,results/stage4/semantics/run01/cases/unknown_action/input.strat,recorded
+unknown_action,strict,1,NONE,T050_UNKNOWN_ACTION,results/stage4/semantics/run01/cases/unknown_action/input.strat,recorded
+unknown_action,pipeline,1,NONE,T050_UNKNOWN_ACTION,results/stage4/semantics/run01/cases/unknown_action/input.strat,recorded
+memory_kind,loose,1,NONE,T111_MEMORY_KIND,results/stage4/semantics/run01/cases/memory_kind/input.strat,recorded
+memory_kind,strict,1,NONE,T111_MEMORY_KIND,results/stage4/semantics/run01/cases/memory_kind/input.strat,recorded
+memory_kind,pipeline,1,NONE,T111_MEMORY_KIND,results/stage4/semantics/run01/cases/memory_kind/input.strat,recorded
+tag_slots,loose,1,NONE,T112_TAG_SLOTS,results/stage4/semantics/run01/cases/tag_slots/input.strat,recorded
+tag_slots,strict,1,NONE,T112_TAG_SLOTS,results/stage4/semantics/run01/cases/tag_slots/input.strat,recorded
+tag_slots,pipeline,1,NONE,T112_TAG_SLOTS,results/stage4/semantics/run01/cases/tag_slots/input.strat,recorded
+duplicate_entity,loose,1,NONE,S001_DUP_ENTITY,results/stage4/semantics/run01/cases/duplicate_entity/input.strat,recorded
+duplicate_entity,strict,1,NONE,S001_DUP_ENTITY,results/stage4/semantics/run01/cases/duplicate_entity/input.strat,recorded
+duplicate_entity,pipeline,1,NONE,S001_DUP_ENTITY,results/stage4/semantics/run01/cases/duplicate_entity/input.strat,recorded
+unknown_side,loose,0,NONE,S010_UNKNOWN_SIDE,results/stage4/semantics/run01/cases/unknown_side/input.strat,recorded
+unknown_side,strict,0,NONE,S010_UNKNOWN_SIDE,results/stage4/semantics/run01/cases/unknown_side/input.strat,recorded
+unknown_side,pipeline,0,NONE,S010_UNKNOWN_SIDE,results/stage4/semantics/run01/cases/unknown_side/input.strat,recorded
+derived_shadow,loose,1,NONE,D001_DERIVED_SHADOWS_SYMBOL;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;T061_ARGUMENT_TYPES;T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;P013_ACTOR_NOT_FORCE;T061_ARGUMENT_TYPES,results/stage4/semantics/run01/cases/derived_shadow/input.strat,recorded
+derived_shadow,strict,1,NONE,D001_DERIVED_SHADOWS_SYMBOL;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;T061_ARGUMENT_TYPES;T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;P013_ACTOR_NOT_FORCE;T061_ARGUMENT_TYPES,results/stage4/semantics/run01/cases/derived_shadow/input.strat,recorded
+derived_shadow,pipeline,1,NONE,D001_DERIVED_SHADOWS_SYMBOL;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;T061_ARGUMENT_TYPES;T061_ARGUMENT_TYPES;T070_BOOL_CONTEXT;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;T061_ARGUMENT_TYPES;T010_EXPECT_BOOL;P013_ACTOR_NOT_FORCE;T061_ARGUMENT_TYPES,results/stage4/semantics/run01/cases/derived_shadow/input.strat,recorded
+derived_cycle,loose,1,NONE,D002_DERIVED_CYCLE,results/stage4/semantics/run01/cases/derived_cycle/input.strat,recorded
+derived_cycle,strict,1,NONE,D002_DERIVED_CYCLE,results/stage4/semantics/run01/cases/derived_cycle/input.strat,recorded
+derived_cycle,pipeline,1,NONE,D002_DERIVED_CYCLE,results/stage4/semantics/run01/cases/derived_cycle/input.strat,recorded
+derived_type,loose,1,NONE,D003_DERIVED_TYPE,results/stage4/semantics/run01/cases/derived_type/input.strat,recorded
+derived_type,strict,1,NONE,D003_DERIVED_TYPE,results/stage4/semantics/run01/cases/derived_type/input.strat,recorded
+derived_type,pipeline,1,NONE,D003_DERIVED_TYPE,results/stage4/semantics/run01/cases/derived_type/input.strat,recorded
+duplicate_node,loose,1,NONE,P002_DUP_NODE,results/stage4/semantics/run01/cases/duplicate_node/input.strat,recorded
+duplicate_node,strict,1,NONE,P002_DUP_NODE,results/stage4/semantics/run01/cases/duplicate_node/input.strat,recorded
+duplicate_node,pipeline,1,NONE,P002_DUP_NODE,results/stage4/semantics/run01/cases/duplicate_node/input.strat,recorded
+start_unknown,loose,1,NONE,P003_START_NOT_FOUND;P030_UNREACHABLE;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/start_unknown/input.strat,recorded
+start_unknown,strict,1,NONE,P003_START_NOT_FOUND;P030_UNREACHABLE;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/start_unknown/input.strat,recorded
+start_unknown,pipeline,1,NONE,P003_START_NOT_FOUND;P030_UNREACHABLE;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/start_unknown/input.strat,recorded
+start_duplicate,loose,1,NONE,P006_DUP_START,results/stage4/semantics/run01/cases/start_duplicate/input.strat,recorded
+start_duplicate,strict,1,NONE,P006_DUP_START,results/stage4/semantics/run01/cases/start_duplicate/input.strat,recorded
+start_duplicate,pipeline,1,NONE,P006_DUP_START,results/stage4/semantics/run01/cases/start_duplicate/input.strat,recorded
+start_not_phase,loose,1,NONE,P004_START_NOT_PHASE;P030_UNREACHABLE;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/start_not_phase/input.strat,recorded
+start_not_phase,strict,1,NONE,P004_START_NOT_PHASE;P030_UNREACHABLE;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/start_not_phase/input.strat,recorded
+start_not_phase,pipeline,1,NONE,P004_START_NOT_PHASE;P030_UNREACHABLE;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/start_not_phase/input.strat,recorded
+duplicate_transition,loose,1,NONE,P005_DUP_TRANSITION,results/stage4/semantics/run01/cases/duplicate_transition/input.strat,recorded
+duplicate_transition,strict,1,NONE,P005_DUP_TRANSITION,results/stage4/semantics/run01/cases/duplicate_transition/input.strat,recorded
+duplicate_transition,pipeline,1,NONE,P005_DUP_TRANSITION,results/stage4/semantics/run01/cases/duplicate_transition/input.strat,recorded
+bad_source,loose,1,NONE,P006_BAD_SOURCE;P016_NONTERMINAL_DEAD_END;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/bad_source/input.strat,recorded
+bad_source,strict,1,NONE,P006_BAD_SOURCE;P016_NONTERMINAL_DEAD_END;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/bad_source/input.strat,recorded
+bad_source,pipeline,1,NONE,P006_BAD_SOURCE;P016_NONTERMINAL_DEAD_END;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/bad_source/input.strat,recorded
+bad_target,loose,1,NONE,P007_BAD_TARGET;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/bad_target/input.strat,recorded
+bad_target,strict,1,NONE,P007_BAD_TARGET;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/bad_target/input.strat,recorded
+bad_target,pipeline,1,NONE,P007_BAD_TARGET;P030_UNREACHABLE;P030_UNREACHABLE,results/stage4/semantics/run01/cases/bad_target/input.strat,recorded
+duplicate_priority,loose,1,NONE,P009_DUP_PRIORITY,results/stage4/semantics/run01/cases/duplicate_priority/input.strat,recorded
+duplicate_priority,strict,1,NONE,P009_DUP_PRIORITY,results/stage4/semantics/run01/cases/duplicate_priority/input.strat,recorded
+duplicate_priority,pipeline,1,NONE,P009_DUP_PRIORITY,results/stage4/semantics/run01/cases/duplicate_priority/input.strat,recorded
+no_trigger,loose,1,NONE,P010_NO_TRIGGER,results/stage4/semantics/run01/cases/no_trigger/input.strat,recorded
+no_trigger,strict,1,NONE,P010_NO_TRIGGER,results/stage4/semantics/run01/cases/no_trigger/input.strat,recorded
+no_trigger,pipeline,1,NONE,P010_NO_TRIGGER,results/stage4/semantics/run01/cases/no_trigger/input.strat,recorded
+empty_purpose,loose,1,NONE,P011_EMPTY_PURPOSE,results/stage4/semantics/run01/cases/empty_purpose/input.strat,recorded
+empty_purpose,strict,1,NONE,P011_EMPTY_PURPOSE,results/stage4/semantics/run01/cases/empty_purpose/input.strat,recorded
+empty_purpose,pipeline,1,NONE,P011_EMPTY_PURPOSE,results/stage4/semantics/run01/cases/empty_purpose/input.strat,recorded
+unknown_actor,loose,1,NONE,P012_UNKNOWN_ACTOR,results/stage4/semantics/run01/cases/unknown_actor/input.strat,recorded
+unknown_actor,strict,1,NONE,P012_UNKNOWN_ACTOR,results/stage4/semantics/run01/cases/unknown_actor/input.strat,recorded
+unknown_actor,pipeline,1,NONE,P012_UNKNOWN_ACTOR,results/stage4/semantics/run01/cases/unknown_actor/input.strat,recorded
+actor_not_force,loose,1,NONE,P013_ACTOR_NOT_FORCE,results/stage4/semantics/run01/cases/actor_not_force/input.strat,recorded
+actor_not_force,strict,1,NONE,P013_ACTOR_NOT_FORCE,results/stage4/semantics/run01/cases/actor_not_force/input.strat,recorded
+actor_not_force,pipeline,1,NONE,P013_ACTOR_NOT_FORCE,results/stage4/semantics/run01/cases/actor_not_force/input.strat,recorded
+unknown_focus,loose,1,NONE,P014_UNKNOWN_FOCUS,results/stage4/semantics/run01/cases/unknown_focus/input.strat,recorded
+unknown_focus,strict,1,NONE,P014_UNKNOWN_FOCUS,results/stage4/semantics/run01/cases/unknown_focus/input.strat,recorded
+unknown_focus,pipeline,1,NONE,P014_UNKNOWN_FOCUS,results/stage4/semantics/run01/cases/unknown_focus/input.strat,recorded
+terminal_outgoing,loose,1,NONE,P015_TERMINAL_OUTGOING,results/stage4/semantics/run01/cases/terminal_outgoing/input.strat,recorded
+terminal_outgoing,strict,1,NONE,P015_TERMINAL_OUTGOING,results/stage4/semantics/run01/cases/terminal_outgoing/input.strat,recorded
+terminal_outgoing,pipeline,1,NONE,P015_TERMINAL_OUTGOING,results/stage4/semantics/run01/cases/terminal_outgoing/input.strat,recorded
+local_dead_end,loose,1,NONE,P016_NONTERMINAL_DEAD_END;P030_UNREACHABLE,results/stage4/semantics/run01/cases/local_dead_end/input.strat,recorded
+local_dead_end,strict,1,NONE,P016_NONTERMINAL_DEAD_END;P030_UNREACHABLE,results/stage4/semantics/run01/cases/local_dead_end/input.strat,recorded
+local_dead_end,pipeline,1,NONE,P016_NONTERMINAL_DEAD_END;P030_UNREACHABLE,results/stage4/semantics/run01/cases/local_dead_end/input.strat,recorded
+unreachable,loose,1,NONE,P030_UNREACHABLE,results/stage4/semantics/run01/cases/unreachable/input.strat,recorded
+unreachable,strict,1,NONE,P030_UNREACHABLE,results/stage4/semantics/run01/cases/unreachable/input.strat,recorded
+unreachable,pipeline,1,NONE,P030_UNREACHABLE,results/stage4/semantics/run01/cases/unreachable/input.strat,recorded
+place_capacity,loose,1,NONE,P050_PLACE_CAPACITY,results/stage4/semantics/run01/cases/place_capacity/input.strat,recorded
+place_capacity,strict,1,NONE,P050_PLACE_CAPACITY,results/stage4/semantics/run01/cases/place_capacity/input.strat,recorded
+place_capacity,pipeline,1,NONE,P050_PLACE_CAPACITY,results/stage4/semantics/run01/cases/place_capacity/input.strat,recorded
+repeatable_terminal,loose,1,NONE,P052_REPEATABLE_TERMINAL,results/stage4/semantics/run01/cases/repeatable_terminal/input.strat,recorded
+repeatable_terminal,strict,1,NONE,P052_REPEATABLE_TERMINAL,results/stage4/semantics/run01/cases/repeatable_terminal/input.strat,recorded
+repeatable_terminal,pipeline,1,NONE,P052_REPEATABLE_TERMINAL,results/stage4/semantics/run01/cases/repeatable_terminal/input.strat,recorded
+missing_binding,loose,1,NONE,B003_MISSING_BINDING,results/stage4/semantics/run01/cases/missing_binding/input.strat,recorded
+missing_binding,strict,1,NONE,B003_MISSING_BINDING,results/stage4/semantics/run01/cases/missing_binding/input.strat,recorded
+missing_binding,pipeline,1,NONE,B003_MISSING_BINDING,results/stage4/semantics/run01/cases/missing_binding/input.strat,recorded
+duplicate_binding,loose,1,NONE,B002_DUP_BINDING,results/stage4/semantics/run01/cases/duplicate_binding/input.strat,recorded
+duplicate_binding,strict,1,NONE,B002_DUP_BINDING,results/stage4/semantics/run01/cases/duplicate_binding/input.strat,recorded
+duplicate_binding,pipeline,1,NONE,B002_DUP_BINDING,results/stage4/semantics/run01/cases/duplicate_binding/input.strat,recorded
+binding_literal,loose,1,NONE,B004_BINDING_CALL_EXPECTED,results/stage4/semantics/run01/cases/binding_literal/input.strat,recorded
+binding_literal,strict,1,NONE,B004_BINDING_CALL_EXPECTED,results/stage4/semantics/run01/cases/binding_literal/input.strat,recorded
+binding_literal,pipeline,1,NONE,B004_BINDING_CALL_EXPECTED,results/stage4/semantics/run01/cases/binding_literal/input.strat,recorded
+binding_kind,loose,1,NONE,B005_BINDING_KIND,results/stage4/semantics/run01/cases/binding_kind/input.strat,recorded
+binding_kind,strict,1,NONE,B005_BINDING_KIND,results/stage4/semantics/run01/cases/binding_kind/input.strat,recorded
+binding_kind,pipeline,1,NONE,B005_BINDING_KIND,results/stage4/semantics/run01/cases/binding_kind/input.strat,recorded
+unknown_binding,loose,1,NONE,B006_UNKNOWN_BINDING_TARGET,results/stage4/semantics/run01/cases/unknown_binding/input.strat,recorded
+unknown_binding,strict,1,NONE,B006_UNKNOWN_BINDING_TARGET,results/stage4/semantics/run01/cases/unknown_binding/input.strat,recorded
+unknown_binding,pipeline,1,NONE,B006_UNKNOWN_BINDING_TARGET,results/stage4/semantics/run01/cases/unknown_binding/input.strat,recorded
+bad_setup,loose,1,NONE,B008_BAD_SETUP,results/stage4/semantics/run01/cases/bad_setup/input.strat,recorded
+bad_setup,strict,1,NONE,B008_BAD_SETUP,results/stage4/semantics/run01/cases/bad_setup/input.strat,recorded
+bad_setup,pipeline,1,NONE,B008_BAD_SETUP,results/stage4/semantics/run01/cases/bad_setup/input.strat,recorded
+bad_sides,loose,1,NONE,B110_BAD_SIDES,results/stage4/semantics/run01/cases/bad_sides/input.strat,recorded
+bad_sides,strict,1,NONE,B110_BAD_SIDES,results/stage4/semantics/run01/cases/bad_sides/input.strat,recorded
+bad_sides,pipeline,1,NONE,B110_BAD_SIDES,results/stage4/semantics/run01/cases/bad_sides/input.strat,recorded
+unsupported_sides,loose,1,NONE,B112_UNSUPPORTED_SIDES,results/stage4/semantics/run01/cases/unsupported_sides/input.strat,recorded
+unsupported_sides,strict,1,NONE,B112_UNSUPPORTED_SIDES,results/stage4/semantics/run01/cases/unsupported_sides/input.strat,recorded
+unsupported_sides,pipeline,1,NONE,B112_UNSUPPORTED_SIDES,results/stage4/semantics/run01/cases/unsupported_sides/input.strat,recorded
+strict_owner,loose,0,NONE,,results/stage4/semantics/run01/cases/strict_owner/input.strat,recorded
+strict_owner,strict,1,NONE,E014_OWNER_SIDE_MISMATCH,results/stage4/semantics/run01/cases/strict_owner/input.strat,recorded
+strict_owner,pipeline,1,NONE,E014_OWNER_SIDE_MISMATCH,results/stage4/semantics/run01/cases/strict_owner/input.strat,recorded
+terminal_policy,loose,0,NONE,,results/stage4/semantics/run01/cases/terminal_policy/input.strat,recorded
+terminal_policy,strict,1,NONE,E001_TERMINAL_POLICY,results/stage4/semantics/run01/cases/terminal_policy/input.strat,recorded
+terminal_policy,pipeline,1,NONE,E001_TERMINAL_POLICY,results/stage4/semantics/run01/cases/terminal_policy/input.strat,recorded
+phase_contract,loose,0,NONE,,results/stage4/semantics/run01/cases/phase_contract/input.strat,recorded
+phase_contract,strict,1,NONE,E002_PHASE_CONTRACT,results/stage4/semantics/run01/cases/phase_contract/input.strat,recorded
+phase_contract,pipeline,1,NONE,E002_PHASE_CONTRACT,results/stage4/semantics/run01/cases/phase_contract/input.strat,recorded
+terminal_start,loose,0,NONE,,results/stage4/semantics/run01/cases/terminal_start/input.strat,recorded
+terminal_start,strict,1,NONE,E003_TERMINAL_START,results/stage4/semantics/run01/cases/terminal_start/input.strat,recorded
+terminal_start,pipeline,1,NONE,E003_TERMINAL_START,results/stage4/semantics/run01/cases/terminal_start/input.strat,recorded
+unconfirmed_success,loose,0,NONE,,results/stage4/semantics/run01/cases/unconfirmed_success/input.strat,recorded
+unconfirmed_success,strict,1,NONE,E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/unconfirmed_success/input.strat,recorded
+unconfirmed_success,pipeline,1,NONE,E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/unconfirmed_success/input.strat,recorded
+success_race,loose,0,NONE,,results/stage4/semantics/run01/cases/success_race/input.strat,recorded
+success_race,strict,1,NONE,E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/success_race/input.strat,recorded
+success_race,pipeline,1,NONE,E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/success_race/input.strat,recorded
+parallel_orders,loose,0,NONE,,results/stage4/semantics/run01/cases/parallel_orders/input.strat,recorded
+parallel_orders,strict,0,NONE,W102_REPLACED_ORDER,results/stage4/semantics/run01/cases/parallel_orders/input.strat,recorded
+parallel_orders,pipeline,0,NONE,W102_REPLACED_ORDER,results/stage4/semantics/run01/cases/parallel_orders/input.strat,recorded
+rewrite_warning,loose,0,NONE,,results/stage4/semantics/run01/cases/rewrite_warning/input.strat,recorded
+rewrite_warning,strict,0,NONE,W110_REWRITE,results/stage4/semantics/run01/cases/rewrite_warning/input.strat,recorded
+rewrite_warning,pipeline,0,NONE,W110_REWRITE,results/stage4/semantics/run01/cases/rewrite_warning/input.strat,recorded
+rewrite_success,loose,0,NONE,,results/stage4/semantics/run01/cases/rewrite_success/input.strat,recorded
+rewrite_success,strict,1,NONE,W110_REWRITE;E122_REWRITE_SUCCESS,results/stage4/semantics/run01/cases/rewrite_success/input.strat,recorded
+rewrite_success,pipeline,1,NONE,W110_REWRITE;E122_REWRITE_SUCCESS,results/stage4/semantics/run01/cases/rewrite_success/input.strat,recorded
+reveal_scope,loose,0,NONE,,results/stage4/semantics/run01/cases/reveal_scope/input.strat,recorded
+reveal_scope,strict,1,NONE,W103_VISIBILITY_WITHOUT_FOG;E123_REVEAL_SCOPE,results/stage4/semantics/run01/cases/reveal_scope/input.strat,recorded
+reveal_scope,pipeline,1,NONE,W103_VISIBILITY_WITHOUT_FOG;E123_REVEAL_SCOPE,results/stage4/semantics/run01/cases/reveal_scope/input.strat,recorded
+no_fly_warning,loose,0,NONE,,results/stage4/semantics/run01/cases/no_fly_warning/input.strat,recorded
+no_fly_warning,strict,0,NONE,W112_NO_FLY,results/stage4/semantics/run01/cases/no_fly_warning/input.strat,recorded
+no_fly_warning,pipeline,0,NONE,W112_NO_FLY,results/stage4/semantics/run01/cases/no_fly_warning/input.strat,recorded
+scripted_build,loose,0,NONE,,results/stage4/semantics/run01/cases/scripted_build/input.strat,recorded
+scripted_build,strict,0,NONE,W113_SCRIPTED_BUILD,results/stage4/semantics/run01/cases/scripted_build/input.strat,recorded
+scripted_build,pipeline,0,NONE,W113_SCRIPTED_BUILD,results/stage4/semantics/run01/cases/scripted_build/input.strat,recorded
+no_backend,loose,0,NONE,B001_NO_BACKEND,results/stage4/semantics/run01/cases/no_backend/input.strat,recorded
+no_backend,strict,1,NONE,B001_NO_BACKEND;E001_TERMINAL_POLICY,results/stage4/semantics/run01/cases/no_backend/input.strat,recorded
+no_backend,pipeline,1,NONE,B001_NO_BACKEND;E001_TERMINAL_POLICY,results/stage4/semantics/run01/cases/no_backend/input.strat,recorded
+focus_type,loose,1,NONE,P014_FOCUS_TYPE,results/stage4/semantics/run01/cases/focus_type/input.strat,recorded
+focus_type,strict,1,NONE,P014_FOCUS_TYPE,results/stage4/semantics/run01/cases/focus_type/input.strat,recorded
+focus_type,pipeline,1,NONE,P014_FOCUS_TYPE,results/stage4/semantics/run01/cases/focus_type/input.strat,recorded
+owner_side_table,loose,1,NONE,B111_OWNER_SIDE,results/stage4/semantics/run01/cases/owner_side_table/input.strat,recorded
+owner_side_table,strict,1,NONE,B111_OWNER_SIDE,results/stage4/semantics/run01/cases/owner_side_table/input.strat,recorded
+owner_side_table,pipeline,1,NONE,B111_OWNER_SIDE,results/stage4/semantics/run01/cases/owner_side_table/input.strat,recorded
+dynamic_death,loose,0,NONE,,results/stage4/semantics/run01/cases/dynamic_death/input.strat,recorded
+dynamic_death,strict,1,NONE,E006_DYNAMIC_DEATH,results/stage4/semantics/run01/cases/dynamic_death/input.strat,recorded
+dynamic_death,pipeline,1,NONE,E006_DYNAMIC_DEATH,results/stage4/semantics/run01/cases/dynamic_death/input.strat,recorded
+shadowed_branch,loose,0,NONE,N010_DEAD_TRANSITION,results/stage4/semantics/run01/cases/shadowed_branch/input.strat,recorded
+shadowed_branch,strict,1,NONE,N010_DEAD_TRANSITION;E009_SHADOWED_BRANCH,results/stage4/semantics/run01/cases/shadowed_branch/input.strat,recorded
+shadowed_branch,pipeline,1,NONE,N010_DEAD_TRANSITION;E009_SHADOWED_BRANCH,results/stage4/semantics/run01/cases/shadowed_branch/input.strat,recorded
+proof_limit,loose,0,NONE,,results/stage4/semantics/run01/cases/proof_limit/input.strat,recorded
+proof_limit,strict,0,NONE,W101_PROOF_LIMIT,results/stage4/semantics/run01/cases/proof_limit/input.strat,recorded
+proof_limit,pipeline,0,NONE,W101_PROOF_LIMIT,results/stage4/semantics/run01/cases/proof_limit/input.strat,recorded
+capability_probe_only,loose,0,NONE,,results/stage4/semantics/run01/cases/capability_probe_only/input.strat,recorded
+capability_probe_only,strict,0,NONE,,results/stage4/semantics/run01/cases/capability_probe_only/input.strat,recorded
+capability_probe_only,pipeline,1,NONE,E010_BACKEND_CAPABILITY,results/stage4/semantics/run01/cases/capability_probe_only/input.strat,recorded
+unknown_arc,loose,1,NONE,P040_BAD_ARC,results/stage4/semantics/run01/cases/unknown_arc/input.strat,recorded
+unknown_arc,strict,1,NONE,P040_BAD_ARC,results/stage4/semantics/run01/cases/unknown_arc/input.strat,recorded
+unknown_arc,pipeline,1,NONE,P040_BAD_ARC,results/stage4/semantics/run01/cases/unknown_arc/input.strat,recorded
+duplicate_arc,loose,1,NONE,P043_DUP_ARC;P009_DUP_PRIORITY,results/stage4/semantics/run01/cases/duplicate_arc/input.strat,recorded
+duplicate_arc,strict,1,NONE,P043_DUP_ARC;P009_DUP_PRIORITY,results/stage4/semantics/run01/cases/duplicate_arc/input.strat,recorded
+duplicate_arc,pipeline,1,NONE,P043_DUP_ARC;P009_DUP_PRIORITY,results/stage4/semantics/run01/cases/duplicate_arc/input.strat,recorded
+weighted_phase,loose,1,NONE,P042_ARC_WEIGHT,results/stage4/semantics/run01/cases/weighted_phase/input.strat,recorded
+weighted_phase,strict,1,NONE,P042_ARC_WEIGHT,results/stage4/semantics/run01/cases/weighted_phase/input.strat,recorded
+weighted_phase,pipeline,1,NONE,P042_ARC_WEIGHT,results/stage4/semantics/run01/cases/weighted_phase/input.strat,recorded
+read_output,loose,1,NONE,P041_ARC_KIND,results/stage4/semantics/run01/cases/read_output/input.strat,recorded
+read_output,strict,1,NONE,P041_ARC_KIND,results/stage4/semantics/run01/cases/read_output/input.strat,recorded
+read_output,pipeline,1,NONE,P041_ARC_KIND,results/stage4/semantics/run01/cases/read_output/input.strat,recorded
+no_consume,loose,1,NONE,P044_NO_CONSUME;P016_NONTERMINAL_DEAD_END,results/stage4/semantics/run01/cases/no_consume/input.strat,recorded
+no_consume,strict,1,NONE,P044_NO_CONSUME;P016_NONTERMINAL_DEAD_END,results/stage4/semantics/run01/cases/no_consume/input.strat,recorded
+no_consume,pipeline,1,NONE,P044_NO_CONSUME;P016_NONTERMINAL_DEAD_END,results/stage4/semantics/run01/cases/no_consume/input.strat,recorded
+pattern_legal,loose,0,PASS,,results/stage4/semantics/run01/cases/pattern_legal/input.strat,recorded
+pattern_legal,strict,0,PASS,,results/stage4/semantics/run01/cases/pattern_legal/input.strat,recorded
+pattern_legal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/pattern_legal/input.strat,recorded
+pattern_missing_role,loose,1,FAIL,C091_PATTERN_ROLE_MISSING,results/stage4/semantics/run01/cases/pattern_missing_role/input.strat,recorded
+pattern_missing_role,strict,1,FAIL,C091_PATTERN_ROLE_MISSING,results/stage4/semantics/run01/cases/pattern_missing_role/input.strat,recorded
+pattern_missing_role,pipeline,1,FAIL,C091_PATTERN_ROLE_MISSING,results/stage4/semantics/run01/cases/pattern_missing_role/input.strat,recorded
+pattern_unknown_entity,loose,1,FAIL,C092_PATTERN_ENTITY_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown_entity/input.strat,recorded
+pattern_unknown_entity,strict,1,FAIL,C092_PATTERN_ENTITY_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown_entity/input.strat,recorded
+pattern_unknown_entity,pipeline,1,FAIL,C092_PATTERN_ENTITY_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown_entity/input.strat,recorded
+pattern_role_type,loose,1,FAIL,C093_PATTERN_ROLE_TYPE,results/stage4/semantics/run01/cases/pattern_role_type/input.strat,recorded
+pattern_role_type,strict,1,FAIL,C093_PATTERN_ROLE_TYPE,results/stage4/semantics/run01/cases/pattern_role_type/input.strat,recorded
+pattern_role_type,pipeline,1,FAIL,C093_PATTERN_ROLE_TYPE,results/stage4/semantics/run01/cases/pattern_role_type/input.strat,recorded
+pattern_unknown_role,loose,1,FAIL,C091_PATTERN_ROLE_MISSING;C094_PATTERN_ROLE_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown_role/input.strat,recorded
+pattern_unknown_role,strict,1,FAIL,C091_PATTERN_ROLE_MISSING;C094_PATTERN_ROLE_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown_role/input.strat,recorded
+pattern_unknown_role,pipeline,1,FAIL,C091_PATTERN_ROLE_MISSING;C094_PATTERN_ROLE_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown_role/input.strat,recorded
+pattern_distinct,loose,1,FAIL,C095_PATTERN_DISTINCT,results/stage4/semantics/run01/cases/pattern_distinct/input.strat,recorded
+pattern_distinct,strict,1,FAIL,C095_PATTERN_DISTINCT,results/stage4/semantics/run01/cases/pattern_distinct/input.strat,recorded
+pattern_distinct,pipeline,1,FAIL,C095_PATTERN_DISTINCT,results/stage4/semantics/run01/cases/pattern_distinct/input.strat,recorded
+pattern_unbound,loose,0,NOT CHECKED,C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/pattern_unbound/input.strat,recorded
+pattern_unbound,strict,0,NOT CHECKED,C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/pattern_unbound/input.strat,recorded
+pattern_unbound,pipeline,0,NOT CHECKED,C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/pattern_unbound/input.strat,recorded
+pattern_undefined,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/pattern_undefined/input.strat,recorded
+pattern_undefined,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/pattern_undefined/input.strat,recorded
+pattern_undefined,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/pattern_undefined/input.strat,recorded
+pattern_unknown,loose,0,NOT CHECKED,C096_PATTERN_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown/input.strat,recorded
+pattern_unknown,strict,0,NOT CHECKED,C096_PATTERN_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown/input.strat,recorded
+pattern_unknown,pipeline,0,NOT CHECKED,C096_PATTERN_UNKNOWN,results/stage4/semantics/run01/cases/pattern_unknown/input.strat,recorded
+legacy_lint_Feint,loose,0,NOT CHECKED,C001_FEINT_NO_REDEPLOY;C002_FEINT_NO_EXPLOIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_Feint/input.strat,recorded
+legacy_lint_Feint,strict,0,NOT CHECKED,C001_FEINT_NO_REDEPLOY;C002_FEINT_NO_EXPLOIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_Feint/input.strat,recorded
+legacy_lint_Feint,pipeline,0,NOT CHECKED,C001_FEINT_NO_REDEPLOY;C002_FEINT_NO_EXPLOIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_Feint/input.strat,recorded
+legacy_lint_Trap,loose,0,NOT CHECKED,C010_TRAP_NO_CLOSURE;C011_TRAP_NO_COMMIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_Trap/input.strat,recorded
+legacy_lint_Trap,strict,0,NOT CHECKED,C010_TRAP_NO_CLOSURE;C011_TRAP_NO_COMMIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_Trap/input.strat,recorded
+legacy_lint_Trap,pipeline,0,NOT CHECKED,C010_TRAP_NO_CLOSURE;C011_TRAP_NO_COMMIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_Trap/input.strat,recorded
+legacy_lint_IndirectRelief,loose,0,NOT CHECKED,C020_RELIEF_NO_RETARGET;C021_RELIEF_NO_EXPLOIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_IndirectRelief/input.strat,recorded
+legacy_lint_IndirectRelief,strict,0,NOT CHECKED,C020_RELIEF_NO_RETARGET;C021_RELIEF_NO_EXPLOIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_IndirectRelief/input.strat,recorded
+legacy_lint_IndirectRelief,pipeline,0,NOT CHECKED,C020_RELIEF_NO_RETARGET;C021_RELIEF_NO_EXPLOIT;C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/legacy_lint_IndirectRelief/input.strat,recorded
+legacy_lint_SacrificeBait,loose,0,NOT CHECKED,C030_SACRIFICE_NO_LOSS_TRIGGER;C031_SACRIFICE_NO_COMPENSATION,results/stage4/semantics/run01/cases/legacy_lint_SacrificeBait/input.strat,recorded
+legacy_lint_SacrificeBait,strict,0,NOT CHECKED,C030_SACRIFICE_NO_LOSS_TRIGGER;C031_SACRIFICE_NO_COMPENSATION,results/stage4/semantics/run01/cases/legacy_lint_SacrificeBait/input.strat,recorded
+legacy_lint_SacrificeBait,pipeline,0,NOT CHECKED,C030_SACRIFICE_NO_LOSS_TRIGGER;C031_SACRIFICE_NO_COMPENSATION,results/stage4/semantics/run01/cases/legacy_lint_SacrificeBait/input.strat,recorded
+legacy_lint_BorrowedWeapon,loose,0,NOT CHECKED,C040_BORROW_NO_CONTROL;C041_BORROW_NO_REDIRECT,results/stage4/semantics/run01/cases/legacy_lint_BorrowedWeapon/input.strat,recorded
+legacy_lint_BorrowedWeapon,strict,0,NOT CHECKED,C040_BORROW_NO_CONTROL;C041_BORROW_NO_REDIRECT,results/stage4/semantics/run01/cases/legacy_lint_BorrowedWeapon/input.strat,recorded
+legacy_lint_BorrowedWeapon,pipeline,0,NOT CHECKED,C040_BORROW_NO_CONTROL;C041_BORROW_NO_REDIRECT,results/stage4/semantics/run01/cases/legacy_lint_BorrowedWeapon/input.strat,recorded
+fixture_000_cerulean_hellbat_raid,loose,0,NONE,,results/stage4/semantics/run01/cases/fixture_000_cerulean_hellbat_raid/input.strat,recorded
+fixture_000_cerulean_hellbat_raid,strict,0,NONE,,results/stage4/semantics/run01/cases/fixture_000_cerulean_hellbat_raid/input.strat,recorded
+fixture_000_cerulean_hellbat_raid,pipeline,0,NONE,,results/stage4/semantics/run01/cases/fixture_000_cerulean_hellbat_raid/input.strat,recorded
+fixture_001_cerulean_lure_zerg_vs_protoss,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_001_cerulean_lure_zerg_vs_protoss/input.strat,recorded
+fixture_001_cerulean_lure_zerg_vs_protoss,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_001_cerulean_lure_zerg_vs_protoss/input.strat,recorded
+fixture_001_cerulean_lure_zerg_vs_protoss,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_001_cerulean_lure_zerg_vs_protoss/input.strat,recorded
+fixture_002_01_event_redeploy,loose,0,NONE,,results/stage4/semantics/run01/cases/fixture_002_01_event_redeploy/input.strat,recorded
+fixture_002_01_event_redeploy,strict,0,NONE,,results/stage4/semantics/run01/cases/fixture_002_01_event_redeploy/input.strat,recorded
+fixture_002_01_event_redeploy,pipeline,0,NONE,,results/stage4/semantics/run01/cases/fixture_002_01_event_redeploy/input.strat,recorded
+fixture_003_02_join_and_counter,loose,0,NONE,,results/stage4/semantics/run01/cases/fixture_003_02_join_and_counter/input.strat,recorded
+fixture_003_02_join_and_counter,strict,0,NONE,,results/stage4/semantics/run01/cases/fixture_003_02_join_and_counter/input.strat,recorded
+fixture_003_02_join_and_counter,pipeline,0,NONE,,results/stage4/semantics/run01/cases/fixture_003_02_join_and_counter/input.strat,recorded
+fixture_004_03_typed_feint,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_004_03_typed_feint/input.strat,recorded
+fixture_004_03_typed_feint,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_004_03_typed_feint/input.strat,recorded
+fixture_004_03_typed_feint,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_004_03_typed_feint/input.strat,recorded
+fixture_005_04_petri_sync_counter,loose,0,NONE,,results/stage4/semantics/run01/cases/fixture_005_04_petri_sync_counter/input.strat,recorded
+fixture_005_04_petri_sync_counter,strict,0,NONE,,results/stage4/semantics/run01/cases/fixture_005_04_petri_sync_counter/input.strat,recorded
+fixture_005_04_petri_sync_counter,pipeline,0,NONE,,results/stage4/semantics/run01/cases/fixture_005_04_petri_sync_counter/input.strat,recorded
+fixture_006_05_petri_feint_budget,loose,0,NONE,,results/stage4/semantics/run01/cases/fixture_006_05_petri_feint_budget/input.strat,recorded
+fixture_006_05_petri_feint_budget,strict,0,NONE,,results/stage4/semantics/run01/cases/fixture_006_05_petri_feint_budget/input.strat,recorded
+fixture_006_05_petri_feint_budget,pipeline,0,NONE,,results/stage4/semantics/run01/cases/fixture_006_05_petri_feint_budget/input.strat,recorded
+fixture_007_arid_besiege_wei,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_007_arid_besiege_wei/input.strat,recorded
+fixture_007_arid_besiege_wei,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_007_arid_besiege_wei/input.strat,recorded
+fixture_007_arid_besiege_wei,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_007_arid_besiege_wei/input.strat,recorded
+fixture_008_cerulean_feint_cycle,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_008_cerulean_feint_cycle/input.strat,recorded
+fixture_008_cerulean_feint_cycle,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_008_cerulean_feint_cycle/input.strat,recorded
+fixture_008_cerulean_feint_cycle,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_008_cerulean_feint_cycle/input.strat,recorded
+fixture_009_sdjx_feint_cycle,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_009_sdjx_feint_cycle/input.strat,recorded
+fixture_009_sdjx_feint_cycle,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_009_sdjx_feint_cycle/input.strat,recorded
+fixture_009_sdjx_feint_cycle,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_009_sdjx_feint_cycle/input.strat,recorded
+fixture_010_swct_fork_trap,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_010_swct_fork_trap/input.strat,recorded
+fixture_010_swct_fork_trap,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_010_swct_fork_trap/input.strat,recorded
+fixture_010_swct_fork_trap,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_010_swct_fork_trap/input.strat,recorded
+fixture_011_adcc_18_enter_signal,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_011_adcc_18_enter_signal/input.strat,recorded
+fixture_011_adcc_18_enter_signal,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_011_adcc_18_enter_signal/input.strat,recorded
+fixture_011_adcc_18_enter_signal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_011_adcc_18_enter_signal/input.strat,recorded
+fixture_012_dhls_18_enter_signal,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_012_dhls_18_enter_signal/input.strat,recorded
+fixture_012_dhls_18_enter_signal,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_012_dhls_18_enter_signal/input.strat,recorded
+fixture_012_dhls_18_enter_signal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_012_dhls_18_enter_signal/input.strat,recorded
+fixture_013_fkwz_18_enter_signal,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_013_fkwz_18_enter_signal/input.strat,recorded
+fixture_013_fkwz_18_enter_signal,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_013_fkwz_18_enter_signal/input.strat,recorded
+fixture_013_fkwz_18_enter_signal,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_013_fkwz_18_enter_signal/input.strat,recorded
+fixture_014_gmzz_18_enter_signal,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_014_gmzz_18_enter_signal/input.strat,recorded
+fixture_014_gmzz_18_enter_signal,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_014_gmzz_18_enter_signal/input.strat,recorded
+fixture_014_gmzz_18_enter_signal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_014_gmzz_18_enter_signal/input.strat,recorded
+fixture_015_jctq_18_enter_signal,loose,0,NOT CHECKED,W110_LEGACY_API,results/stage4/semantics/run01/cases/fixture_015_jctq_18_enter_signal/input.strat,recorded
+fixture_015_jctq_18_enter_signal,strict,0,NOT CHECKED,W110_LEGACY_API,results/stage4/semantics/run01/cases/fixture_015_jctq_18_enter_signal/input.strat,recorded
+fixture_015_jctq_18_enter_signal,pipeline,0,NOT CHECKED,W110_LEGACY_API,results/stage4/semantics/run01/cases/fixture_015_jctq_18_enter_signal/input.strat,recorded
+fixture_016_jdsr_18_enter_signal,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_016_jdsr_18_enter_signal/input.strat,recorded
+fixture_016_jdsr_18_enter_signal,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_016_jdsr_18_enter_signal/input.strat,recorded
+fixture_016_jdsr_18_enter_signal,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_016_jdsr_18_enter_signal/input.strat,recorded
+fixture_017_sdjx_18_enter_signal,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_017_sdjx_18_enter_signal/input.strat,recorded
+fixture_017_sdjx_18_enter_signal,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_017_sdjx_18_enter_signal/input.strat,recorded
+fixture_017_sdjx_18_enter_signal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_017_sdjx_18_enter_signal/input.strat,recorded
+fixture_018_swct_18_enter_signal,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_018_swct_18_enter_signal/input.strat,recorded
+fixture_018_swct_18_enter_signal,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_018_swct_18_enter_signal/input.strat,recorded
+fixture_018_swct_18_enter_signal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_018_swct_18_enter_signal/input.strat,recorded
+fixture_019_tlhz_18_enter_signal,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_019_tlhz_18_enter_signal/input.strat,recorded
+fixture_019_tlhz_18_enter_signal,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_019_tlhz_18_enter_signal/input.strat,recorded
+fixture_019_tlhz_18_enter_signal,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_019_tlhz_18_enter_signal/input.strat,recorded
+fixture_020_wwjz_18_enter_signal,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_020_wwjz_18_enter_signal/input.strat,recorded
+fixture_020_wwjz_18_enter_signal,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_020_wwjz_18_enter_signal/input.strat,recorded
+fixture_020_wwjz_18_enter_signal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_020_wwjz_18_enter_signal/input.strat,recorded
+fixture_021_wzsy_18_enter_signal,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_021_wzsy_18_enter_signal/input.strat,recorded
+fixture_021_wzsy_18_enter_signal,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_021_wzsy_18_enter_signal/input.strat,recorded
+fixture_021_wzsy_18_enter_signal,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_021_wzsy_18_enter_signal/input.strat,recorded
+fixture_022_yqgz_18_enter_signal,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_022_yqgz_18_enter_signal/input.strat,recorded
+fixture_022_yqgz_18_enter_signal,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_022_yqgz_18_enter_signal/input.strat,recorded
+fixture_022_yqgz_18_enter_signal,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_022_yqgz_18_enter_signal/input.strat,recorded
+fixture_023_fkwz_11_ready_pair,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_023_fkwz_11_ready_pair/input.strat,recorded
+fixture_023_fkwz_11_ready_pair,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_023_fkwz_11_ready_pair/input.strat,recorded
+fixture_023_fkwz_11_ready_pair,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_023_fkwz_11_ready_pair/input.strat,recorded
+fixture_024_gmzz_20_enemy_loss_signal,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_024_gmzz_20_enemy_loss_signal/input.strat,recorded
+fixture_024_gmzz_20_enemy_loss_signal,strict,0,PASS,,results/stage4/semantics/run01/cases/fixture_024_gmzz_20_enemy_loss_signal/input.strat,recorded
+fixture_024_gmzz_20_enemy_loss_signal,pipeline,0,PASS,,results/stage4/semantics/run01/cases/fixture_024_gmzz_20_enemy_loss_signal/input.strat,recorded
+fixture_025_jctq_api_contract_demo,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_025_jctq_api_contract_demo/input.strat,recorded
+fixture_025_jctq_api_contract_demo,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_025_jctq_api_contract_demo/input.strat,recorded
+fixture_025_jctq_api_contract_demo,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_025_jctq_api_contract_demo/input.strat,recorded
+fixture_026_jctq_talv_queue_timeout,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_026_jctq_talv_queue_timeout/input.strat,recorded
+fixture_026_jctq_talv_queue_timeout,strict,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_026_jctq_talv_queue_timeout/input.strat,recorded
+fixture_026_jctq_talv_queue_timeout,pipeline,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_026_jctq_talv_queue_timeout/input.strat,recorded
+fixture_027_gmzz_closed_before_commit,loose,1,FAIL,C141_TRAP_COMMIT_TO_CLOSURE,results/stage4/semantics/run01/cases/fixture_027_gmzz_closed_before_commit/input.strat,recorded
+fixture_027_gmzz_closed_before_commit,strict,1,FAIL,C141_TRAP_COMMIT_TO_CLOSURE,results/stage4/semantics/run01/cases/fixture_027_gmzz_closed_before_commit/input.strat,recorded
+fixture_027_gmzz_closed_before_commit,pipeline,1,FAIL,C141_TRAP_COMMIT_TO_CLOSURE,results/stage4/semantics/run01/cases/fixture_027_gmzz_closed_before_commit/input.strat,recorded
+fixture_028_sdjx_wrong_relocation,loose,1,FAIL,C101_FEINT_THREAT_TO_RELOCATION;C102_FEINT_RELOCATION_TO_WEAKENING;C103_FEINT_WEAKENING_TO_EXPLOIT,results/stage4/semantics/run01/cases/fixture_028_sdjx_wrong_relocation/input.strat,recorded
+fixture_028_sdjx_wrong_relocation,strict,1,FAIL,C101_FEINT_THREAT_TO_RELOCATION;C102_FEINT_RELOCATION_TO_WEAKENING;C103_FEINT_WEAKENING_TO_EXPLOIT,results/stage4/semantics/run01/cases/fixture_028_sdjx_wrong_relocation/input.strat,recorded
+fixture_028_sdjx_wrong_relocation,pipeline,1,FAIL,C101_FEINT_THREAT_TO_RELOCATION;C102_FEINT_RELOCATION_TO_WEAKENING;C103_FEINT_WEAKENING_TO_EXPLOIT,results/stage4/semantics/run01/cases/fixture_028_sdjx_wrong_relocation/input.strat,recorded
+fixture_029_swct_wrong_way_out,loose,1,FAIL,C141_TRAP_COMMIT_TO_CLOSURE;C142_TRAP_CLOSURE_TO_EXPLOIT,results/stage4/semantics/run01/cases/fixture_029_swct_wrong_way_out/input.strat,recorded
+fixture_029_swct_wrong_way_out,strict,1,FAIL,C141_TRAP_COMMIT_TO_CLOSURE;C142_TRAP_CLOSURE_TO_EXPLOIT,results/stage4/semantics/run01/cases/fixture_029_swct_wrong_way_out/input.strat,recorded
+fixture_029_swct_wrong_way_out,pipeline,1,FAIL,C141_TRAP_COMMIT_TO_CLOSURE;C142_TRAP_CLOSURE_TO_EXPLOIT,results/stage4/semantics/run01/cases/fixture_029_swct_wrong_way_out/input.strat,recorded
+fixture_030_competing_sync,loose,0,NONE,N011_NEVER_MARKED;N011_NEVER_MARKED;N010_DEAD_TRANSITION;N050_NO_SUCCESS_PATH,results/stage4/semantics/run01/cases/fixture_030_competing_sync/input.strat,recorded
+fixture_030_competing_sync,strict,0,NONE,N011_NEVER_MARKED;N011_NEVER_MARKED;N010_DEAD_TRANSITION;N050_NO_SUCCESS_PATH,results/stage4/semantics/run01/cases/fixture_030_competing_sync/input.strat,recorded
+fixture_030_competing_sync,pipeline,0,NONE,N011_NEVER_MARKED;N011_NEVER_MARKED;N010_DEAD_TRANSITION;N050_NO_SUCCESS_PATH,results/stage4/semantics/run01/cases/fixture_030_competing_sync/input.strat,recorded
+fixture_031_once_cycle,loose,1,NONE,P031_CYCLE,results/stage4/semantics/run01/cases/fixture_031_once_cycle/input.strat,recorded
+fixture_031_once_cycle,strict,1,NONE,P031_CYCLE,results/stage4/semantics/run01/cases/fixture_031_once_cycle/input.strat,recorded
+fixture_031_once_cycle,pipeline,1,NONE,P031_CYCLE,results/stage4/semantics/run01/cases/fixture_031_once_cycle/input.strat,recorded
+fixture_032_unbounded_counter,loose,1,NONE,N001_UNBOUNDED_PLACE,results/stage4/semantics/run01/cases/fixture_032_unbounded_counter/input.strat,recorded
+fixture_032_unbounded_counter,strict,1,NONE,N001_UNBOUNDED_PLACE,results/stage4/semantics/run01/cases/fixture_032_unbounded_counter/input.strat,recorded
+fixture_032_unbounded_counter,pipeline,1,NONE,N001_UNBOUNDED_PLACE,results/stage4/semantics/run01/cases/fixture_032_unbounded_counter/input.strat,recorded
+fixture_033_zeno_cycle,loose,1,NONE,N030_IMMEDIATE_CYCLE,results/stage4/semantics/run01/cases/fixture_033_zeno_cycle/input.strat,recorded
+fixture_033_zeno_cycle,strict,1,NONE,N030_IMMEDIATE_CYCLE,results/stage4/semantics/run01/cases/fixture_033_zeno_cycle/input.strat,recorded
+fixture_033_zeno_cycle,pipeline,1,NONE,N030_IMMEDIATE_CYCLE,results/stage4/semantics/run01/cases/fixture_033_zeno_cycle/input.strat,recorded
+fixture_034_adcc,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_034_adcc/input.strat,recorded
+fixture_034_adcc,strict,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_034_adcc/input.strat,recorded
+fixture_034_adcc,pipeline,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_034_adcc/input.strat,recorded
+fixture_035_dhls,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_035_dhls/input.strat,recorded
+fixture_035_dhls,strict,1,PASS,E001_TERMINAL_POLICY;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_035_dhls/input.strat,recorded
+fixture_035_dhls,pipeline,1,PASS,E001_TERMINAL_POLICY;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_035_dhls/input.strat,recorded
+fixture_036_fkwz,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_036_fkwz/input.strat,recorded
+fixture_036_fkwz,strict,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_036_fkwz/input.strat,recorded
+fixture_036_fkwz,pipeline,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_036_fkwz/input.strat,recorded
+fixture_037_gmzz,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_037_gmzz/input.strat,recorded
+fixture_037_gmzz,strict,1,PASS,E001_TERMINAL_POLICY;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_037_gmzz/input.strat,recorded
+fixture_037_gmzz,pipeline,1,PASS,E001_TERMINAL_POLICY;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_037_gmzz/input.strat,recorded
+fixture_038_jctq,loose,0,NOT CHECKED,W110_LEGACY_API,results/stage4/semantics/run01/cases/fixture_038_jctq/input.strat,recorded
+fixture_038_jctq,strict,1,NOT CHECKED,W110_LEGACY_API;E001_TERMINAL_POLICY;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_038_jctq/input.strat,recorded
+fixture_038_jctq,pipeline,1,NOT CHECKED,W110_LEGACY_API;E001_TERMINAL_POLICY;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_038_jctq/input.strat,recorded
+fixture_039_jdsr,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_039_jdsr/input.strat,recorded
+fixture_039_jdsr,strict,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_039_jdsr/input.strat,recorded
+fixture_039_jdsr,pipeline,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_039_jdsr/input.strat,recorded
+fixture_040_sdjx,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_040_sdjx/input.strat,recorded
+fixture_040_sdjx,strict,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_040_sdjx/input.strat,recorded
+fixture_040_sdjx,pipeline,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_040_sdjx/input.strat,recorded
+fixture_041_swct,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_041_swct/input.strat,recorded
+fixture_041_swct,strict,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_041_swct/input.strat,recorded
+fixture_041_swct,pipeline,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_041_swct/input.strat,recorded
+fixture_042_tlhz,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_042_tlhz/input.strat,recorded
+fixture_042_tlhz,strict,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_042_tlhz/input.strat,recorded
+fixture_042_tlhz,pipeline,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_042_tlhz/input.strat,recorded
+fixture_043_wwjz,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_043_wwjz/input.strat,recorded
+fixture_043_wwjz,strict,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_043_wwjz/input.strat,recorded
+fixture_043_wwjz,pipeline,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_043_wwjz/input.strat,recorded
+fixture_044_wzsy,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_044_wzsy/input.strat,recorded
+fixture_044_wzsy,strict,1,NOT CHECKED,E001_TERMINAL_POLICY;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E006_DYNAMIC_DEATH;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_044_wzsy/input.strat,recorded
+fixture_044_wzsy,pipeline,1,NOT CHECKED,E001_TERMINAL_POLICY;E005_EMPTY_DISTANCE;E005_EMPTY_DISTANCE;E006_DYNAMIC_DEATH;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_044_wzsy/input.strat,recorded
+fixture_045_yqgz,loose,0,NOT CHECKED,,results/stage4/semantics/run01/cases/fixture_045_yqgz/input.strat,recorded
+fixture_045_yqgz,strict,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_045_yqgz/input.strat,recorded
+fixture_045_yqgz,pipeline,1,NOT CHECKED,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_045_yqgz/input.strat,recorded
+fixture_046_adcc_decoy_retarget,loose,0,NOT CHECKED,C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/fixture_046_adcc_decoy_retarget/input.strat,recorded
+fixture_046_adcc_decoy_retarget,strict,1,NOT CHECKED,C090_PATTERN_UNBOUND;E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_046_adcc_decoy_retarget/input.strat,recorded
+fixture_046_adcc_decoy_retarget,pipeline,1,NOT CHECKED,C090_PATTERN_UNBOUND;E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_046_adcc_decoy_retarget/input.strat,recorded
+fixture_047_dhls_deep_pull,loose,0,NOT CHECKED,C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/fixture_047_dhls_deep_pull/input.strat,recorded
+fixture_047_dhls_deep_pull,strict,1,NOT CHECKED,C090_PATTERN_UNBOUND;E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_047_dhls_deep_pull/input.strat,recorded
+fixture_047_dhls_deep_pull,pipeline,1,NOT CHECKED,C090_PATTERN_UNBOUND;E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_047_dhls_deep_pull/input.strat,recorded
+fixture_048_dhls_dual_corridor,loose,0,NOT CHECKED,C090_PATTERN_UNBOUND,results/stage4/semantics/run01/cases/fixture_048_dhls_dual_corridor/input.strat,recorded
+fixture_048_dhls_dual_corridor,strict,1,NOT CHECKED,C090_PATTERN_UNBOUND;E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_048_dhls_dual_corridor/input.strat,recorded
+fixture_048_dhls_dual_corridor,pipeline,1,NOT CHECKED,C090_PATTERN_UNBOUND;E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_048_dhls_dual_corridor/input.strat,recorded
+fixture_049_gmzz_two_stage_gate,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_049_gmzz_two_stage_gate/input.strat,recorded
+fixture_049_gmzz_two_stage_gate,strict,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_049_gmzz_two_stage_gate/input.strat,recorded
+fixture_049_gmzz_two_stage_gate,pipeline,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_049_gmzz_two_stage_gate/input.strat,recorded
+fixture_050_swct_counted_return,loose,0,PASS,,results/stage4/semantics/run01/cases/fixture_050_swct_counted_return/input.strat,recorded
+fixture_050_swct_counted_return,strict,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_050_swct_counted_return/input.strat,recorded
+fixture_050_swct_counted_return,pipeline,1,PASS,E001_TERMINAL_POLICY;E007_UNCONFIRMED_SUCCESS;E008_SUCCESS_FAILURE_RACE,results/stage4/semantics/run01/cases/fixture_050_swct_counted_return/input.strat,recorded
+m01_dual_lane,loose,0,PASS,,results/stage4/semantics/run01/cases/m01_dual_lane/input.strat,recorded
+m01_dual_lane,strict,0,PASS,,results/stage4/semantics/run01/cases/m01_dual_lane/input.strat,recorded
+m01_dual_lane,pipeline,0,PASS,,results/stage4/semantics/run01/cases/m01_dual_lane/input.strat,recorded
+m02_choke_bypass,loose,0,PASS,,results/stage4/semantics/run01/cases/m02_choke_bypass/input.strat,recorded
+m02_choke_bypass,strict,0,PASS,,results/stage4/semantics/run01/cases/m02_choke_bypass/input.strat,recorded
+m02_choke_bypass,pipeline,0,PASS,,results/stage4/semantics/run01/cases/m02_choke_bypass/input.strat,recorded
+m03_two_signals,loose,0,PASS,,results/stage4/semantics/run01/cases/m03_two_signals/input.strat,recorded
+m03_two_signals,strict,0,PASS,,results/stage4/semantics/run01/cases/m03_two_signals/input.strat,recorded
+m03_two_signals,pipeline,0,PASS,,results/stage4/semantics/run01/cases/m03_two_signals/input.strat,recorded
+m04_bounded_retry,loose,0,PASS,P016_NONTERMINAL_DEAD_END,results/stage4/semantics/run01/cases/m04_bounded_retry/input.strat,recorded
+m04_bounded_retry,strict,0,PASS,P016_NONTERMINAL_DEAD_END,results/stage4/semantics/run01/cases/m04_bounded_retry/input.strat,recorded
+m04_bounded_retry,pipeline,0,PASS,P016_NONTERMINAL_DEAD_END,results/stage4/semantics/run01/cases/m04_bounded_retry/input.strat,recorded
+m05_heldout_turn,loose,0,PASS,,results/stage4/semantics/run01/cases/m05_heldout_turn/input.strat,recorded
+m05_heldout_turn,strict,0,PASS,,results/stage4/semantics/run01/cases/m05_heldout_turn/input.strat,recorded
+m05_heldout_turn,pipeline,0,PASS,,results/stage4/semantics/run01/cases/m05_heldout_turn/input.strat,recorded
+g3_bad_candidate,loose,0,PASS,,results/stage4/semantics/run01/cases/g3_bad_candidate/input.strat,recorded
+g3_bad_candidate,strict,0,PASS,,results/stage4/semantics/run01/cases/g3_bad_candidate/input.strat,recorded
+g3_bad_candidate,pipeline,0,PASS,,results/stage4/semantics/run01/cases/g3_bad_candidate/input.strat,recorded

@@ -1,0 +1,1419 @@
+{
+  "g4": {
+    "annotated_sha256": "046591ed500060a11ffff2e511a3af348f0631fb13cc726138aa33ea075dac59",
+    "comment_removal_exact": true,
+    "counts": {
+      "lexer_rule": 78,
+      "parser_rule": 65
+    },
+    "entries": [
+      {
+        "kind": "parser_rule",
+        "line": 27,
+        "name": "document",
+        "note": "\u4e00\u4e2a\u5b8c\u6574\u7b56\u7565\u6587\u6863\uff1bANTLR\u663e\u5f0f\u8981\u6c42EOF\uff0c\u7981\u6b62\u7b56\u7565\u540e\u6b8b\u7559\u975e\u6ce8\u91ca\u8f93\u5165\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 31,
+        "name": "strategyDecl",
+        "note": "\u7b56\u7565\u6839\uff1a\u540d\u79f0\u540e\u4f9d\u6b21\u4e3a\u5fc5\u9700world\u3001\u53ef\u9009initial\u3001\u5fc5\u9700intent\u3001\u53ef\u9009semantics\u3001\u5fc5\u9700plan\u3001\u53ef\u9009binding\uff1b\u987a\u5e8f\u56fa\u5b9a\uff0c\u6784\u9020Strategy\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 46,
+        "name": "worldSection",
+        "note": "\u4e16\u754c\u58f0\u660e\u8868\uff0c\u53ef\u4ee5\u4e3a\u7a7a\uff1b\u6536\u96c6EntityDecl\u5217\u8868\uff0c\u8bed\u6cd5\u5c42\u4e0d\u89e3\u6790\u5355\u4f4d/\u5730\u533a\u5b9e\u9645\u5b58\u5728\u6027\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 50,
+        "name": "entityDecl",
+        "note": "\u56db\u5206\u652fforce/asset/region/route\u5206\u522b\u58f0\u660e\u90e8\u961f/\u8d44\u4ea7/\u533a\u57df/\u8def\u7ebf\uff1b\u5171\u7528\u53ef\u9009\u5c5e\u6027\u4f53\u548c\u53ef\u9009\u5206\u53f7\uff0c\u533a\u522b\u5b58\u5165EntityDecl.kind\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 57,
+        "name": "entityBody",
+        "note": "\u96f6\u6216\u591a\u6761\u5c5e\u6027\u8d4b\u503c\u7ec4\u6210\u5c5e\u6027\u5b57\u5178\uff1b\u91cd\u590d\u952e\u4f1a\u88ab\u6784\u9020\u5668\u540e\u503c\u8986\u76d6\uff0c\u4e0d\u5728\u8bed\u6cd5\u5c42\u62d2\u7edd\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 61,
+        "name": "propertyStmt",
+        "note": "\u8f6f\u6807\u8bc6\u7b26\u5c5e\u6027\u540d=\u5c5e\u6027\u503c;\uff1bsoft_id\u5141\u8bb8\u7ed3\u6784\u5173\u952e\u5b57\u4f5c\u5b57\u6bb5\u540d\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 67,
+        "name": "propertyValue",
+        "note": "\u5c5e\u6027\u6570\u636e\u800c\u975e\u8ba1\u7b97\u8868\u8fbe\u5f0f\uff1a\u5b57\u7b26\u4e32\u3001\u6b63\u8d1f\u5341\u8fdb\u5236\u6570\u3001\u5e03\u5c14\u3001\u8f6f\u540d\u79f0\u3001\u9012\u5f52\u5217\u8868\uff1b\u88f8\u540d\u79f0\u4e0e\u5f15\u53f7\u5b57\u7b26\u4e32\u6700\u7ec8\u540c\u4e3aPython str\u3002ANTLR\u8d1f\u53f7\u90bb\u63a5\u8c13\u8bcd\u4e0eLark PROP_NUMBER\u5bf9\u5e94\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 84,
+        "name": "softId",
+        "note": "\u4e25\u683cID\u52a0\u7ed3\u6784\u5173\u952e\u5b57\u767d\u540d\u5355\uff0c\u7528\u4e8e\u5c5e\u6027\u540d/\u88f8\u503c/\u547d\u540d\u53c2\u6570\uff1btrue/false/not/and/or/implies\u4e0d\u5728\u767d\u540d\u5355\uff1bLark\u611f\u53f9\u53f7\u4fdd\u7559\u5b57\u9762\u91cftoken\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 95,
+        "name": "listValue",
+        "note": "\u53ef\u4e3a\u7a7a\u7684\u5c5e\u6027\u5217\u8868\uff1b\u975e\u7a7a\u65f6\u9017\u53f7\u5206\u9694\uff0c\u4e0d\u63a5\u53d7\u5c3e\u9017\u53f7\uff1b\u5143\u7d20\u4ecd\u4e3aproperty_value\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 103,
+        "name": "initialSection",
+        "note": "\u521d\u59cb\u4e8b\u5b9e\u8868\u8fbe\u5f0f\u5217\u8868\uff0c\u53ef\u4ee5\u4e3a\u7a7a\uff1b\u8f6c\u6362\u4e3aStrategy.initial\uff0c\u4e0d\u7b49\u4ef7\u4e8e\u8fd0\u884c\u65f6\u52a8\u4f5c\u811a\u672c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 107,
+        "name": "exprStmt",
+        "note": "\u4e00\u6761\u8868\u8fbe\u5f0f\u52a0\u5206\u53f7\uff0c\u8fd4\u56de\u8868\u8fbe\u5f0f\u8282\u70b9\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 111,
+        "name": "intentSection",
+        "note": "\u6218\u7565\u610f\u56fe\uff1a\u53ef\u9009pattern\uff0c\u5fc5\u9700primary\uff0c\u53ef\u9009secondary\uff0c\u5fc5\u9700success/failure\uff1b\u56fa\u5b9a\u987a\u5e8f\uff0c\u5408\u6210Intent\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 121,
+        "name": "patternStmt",
+        "note": "pattern\u540d\u79f0\u52a0\u5206\u53f7\uff0c\u6216\u540d\u79f0\u52a0\u89d2\u8272\u7ed1\u5b9a\u5757\uff1b\u540e\u8005\u53ef\u4e3a\u7a7a\uff1b\u5f97\u5230\u6a21\u5f0f\u540d\u548c\u89d2\u8272\u5230\u5b9e\u4f53\u540d\u7684\u5b57\u5178\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 126,
+        "name": "patternRoleBinding",
+        "note": "\u6a21\u5f0f\u89d2\u8272ID=\u5b9e\u4f53ID;\uff1b\u4e24\u4e2aID\u5747\u4e3a\u4e25\u683c\u540d\u79f0\uff0c\u7c7b\u578b/\u89d2\u8272\u6709\u6548\u6027\u7559\u7ed9\u8bed\u4e49\u5c42\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 130,
+        "name": "primaryStmt",
+        "note": "\u9996\u8981\u76ee\u6807\u8868\u8fbe\u5f0f\uff1b\u8bed\u6cd5\u4e0d\u5f3a\u5236\u5e03\u5c14\u7c7b\u578b\uff0c\u540e\u7eed\u9759\u6001\u8bed\u4e49\u8d1f\u8d23\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 134,
+        "name": "secondaryStmt",
+        "note": "\u53ef\u9009\u6b21\u8981\u76ee\u6807\u8868\u8fbe\u5f0f\uff0c\u7f3a\u7701\u4e3aNone\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 138,
+        "name": "successStmt",
+        "note": "\u6210\u529f\u6761\u4ef6\u8868\u8fbe\u5f0f\uff0c\u4fdd\u5b58\u5728Intent.success\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 142,
+        "name": "failureStmt",
+        "note": "\u5931\u8d25\u6761\u4ef6\u8868\u8fbe\u5f0f\uff0c\u4fdd\u5b58\u5728Intent.failure\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 147,
+        "name": "semanticsSection",
+        "note": "\u96f6\u6216\u591a\u4e2a\u6d3e\u751f\u4e8b\u5b9e\u5b9a\u4e49\uff0c\u4fdd\u5b58Strategy.derived\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 151,
+        "name": "derivedDecl",
+        "note": "derive\u540d\u79f0=\u8868\u8fbe\u5f0f;\uff0c\u751f\u6210DerivedFact\uff1b\u540d\u79f0\u5f15\u7528\u3001\u7c7b\u578b\u3001\u5faa\u73af\u7531\u540e\u7eed\u68c0\u67e5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 159,
+        "name": "planSection",
+        "note": "\u8ba1\u5212\u7f51\uff1a\u5fc5\u9700start\u8bed\u53e5\uff0c\u81f3\u5c11\u4e00\u4e2aphase/join/place\uff0c\u518d\u63a5\u96f6\u6216\u591a\u6761transition\uff1b\u8282\u70b9\u4e0e\u8fb9\u4e0d\u80fd\u4efb\u610f\u4ea4\u9519\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 167,
+        "name": "startStmt",
+        "note": "start\u540d\u79f0\u5217\u8868;\uff0c\u5141\u8bb8\u7a7a\u5217\u8868\u7684\u8bed\u6cd5\u4e0d\u4ee3\u8868\u7a7a\u542f\u52a8\u6ee1\u8db3\u6267\u884c\u8981\u6c42\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 171,
+        "name": "planNode",
+        "note": "\u8ba1\u5212\u8282\u70b9\u8054\u5408\u7c7b\u578bPhase/Join/Place\uff1b\u4ec5\u9009\u62e9\u5206\u652f\uff0c\u8f6c\u6362\u5668\u76f4\u63a5\u8f6c\u4ea4\u5b50\u8282\u70b9\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 177,
+        "name": "phaseDecl",
+        "note": "\u5e26\u52a8\u4f5c\u7684\u9636\u6bb5\u5e93\u6240\uff1a\u5fc5\u9700purpose\uff1brepeatable\u3001actors\u3001focus\u3001entry\u3001do\u3001invariant\u3001exit\u3001terminal\u5747\u53ef\u9009\u4e14\u56fa\u5b9a\u987a\u5e8f\uff1b\u6784\u9020Phase\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 191,
+        "name": "purposeStmt",
+        "note": "\u8bf4\u660e\u5b57\u7b26\u4e32\u52a0\u5206\u53f7\uff1bphase\u5fc5\u9700\u3001place\u53ef\u9009\uff1b\u4e0d\u662f\u53ef\u6267\u884c\u6761\u4ef6\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 195,
+        "name": "repeatableStmt",
+        "note": "repeatable;\u8bbe\u7f6ePhase.repeatable=true\uff1b\u7f3a\u7701false\uff0c\u8868\u8fbe\u53ef\u518d\u6b21\u8fdb\u5165\u7684\u9636\u6bb5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 199,
+        "name": "actorsStmt",
+        "note": "\u9636\u6bb5\u53c2\u4e0e\u8005\u7684\u4e25\u683c\u540d\u79f0\u5217\u8868\uff1b\u4fdd\u5b58actors\uff0c\u4e0d\u5728\u6b64\u68c0\u67e5\u5b9e\u4f53\u79cd\u7c7b\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 203,
+        "name": "focusStmt",
+        "note": "\u9636\u6bb5\u5173\u6ce8\u5bf9\u8c61\u7684\u4e25\u683c\u540d\u79f0\u5217\u8868\uff1b\u4fdd\u5b58focus\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 207,
+        "name": "entryStmt",
+        "note": "\u9636\u6bb5\u5165\u53e3\u6761\u4ef6\u8868\u8fbe\u5f0f\uff1b\u8bed\u6cd5\u4ec5\u4fdd\u5b58\uff0c\u4e0d\u4fdd\u8bc1\u540e\u7aef\u843d\u5b9e\u5408\u7ea6\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 211,
+        "name": "doStmt",
+        "note": "do\u540e\u63a5\u52a8\u4f5c\u5757\uff1b\u5757\u81ea\u8eab\u4e0d\u8981\u6c42\u5c3e\u5206\u53f7\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 215,
+        "name": "invariantStmt",
+        "note": "\u9636\u6bb5\u4e0d\u53d8\u5f0f\u8868\u8fbe\u5f0f\uff1b\u8bed\u6cd5\u652f\u6301\u4e0d\u610f\u5473\u7740\u6240\u6709\u540e\u7aef\u6267\u884c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 219,
+        "name": "exitStmt",
+        "note": "\u9636\u6bb5\u51fa\u53e3\u6761\u4ef6\u8868\u8fbe\u5f0f\uff1b\u4fdd\u5b58\u4e3aPhase.exit\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 223,
+        "name": "terminalStmt",
+        "note": "terminal\u7ec8\u6001\u79cd\u7c7b;\uff0c\u5c06\u9636\u6bb5\u6807\u8bb0\u4e3asuccess\u6216failure\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 227,
+        "name": "terminalKind",
+        "note": "\u4ec5success/failure\u4e24\u4e2a\u5206\u652f\uff0c\u8f6c\u6362\u4e3a\u76f8\u5e94\u5b57\u7b26\u4e32\uff0c\u4e0d\u662f\u4efb\u610fID\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 232,
+        "name": "joinDecl",
+        "note": "join\u540d\u79f0\u6c47\u5408\u7b56\u7565;\uff0c\u751f\u6210Join(id, policy, quorum)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 236,
+        "name": "joinPolicy",
+        "note": "all/any/atleast(INT)\u4e09\u4e2a\u5206\u652f\uff1bINT\u975e\u8d1f\u4f46\u5141\u8bb80\uff0c\u9608\u503c\u8bed\u4e49\u5408\u6cd5\u6027\u4e0d\u5728\u6587\u6cd5\u68c0\u67e5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 243,
+        "name": "placeDecl",
+        "note": "\u7eaftoken\u5e93\u6240\uff1apurpose/initial/capacity\u5747\u53ef\u9009\u4e14\u6309\u987a\u5e8f\uff1b\u65e0\u52a8\u4f5c\uff1b\u9ed8\u8ba4tokens=0\u3001capacity=None\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 251,
+        "name": "placeTokensStmt",
+        "note": "initial\u975e\u8d1f\u6574\u6570;\u6307\u5b9a\u5e93\u6240\u521d\u59cbtoken\u6570\uff0c\u4e0e\u7b56\u7565initial\u4e8b\u5b9e\u5757\u662f\u4e0d\u540c\u6982\u5ff5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 255,
+        "name": "capacityStmt",
+        "note": "capacity\u975e\u8d1f\u6574\u6570;\u6307\u5b9a\u5e93\u6240\u5bb9\u91cf\uff1b0\u7684\u5408\u6cd5\u6027\u7531\u8bed\u4e49\u5c42\u5224\u5b9a\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 259,
+        "name": "transitionDecl",
+        "note": "transition\u540d\u79f0:\u8f93\u5165\u5f27\u5217\u8868->\u8f93\u51fa\u5f27\u5217\u8868{\u53ef\u9009on\u3001when\u3001do\uff0c\u5fc5\u9700priority INT;}\uff1b\u987a\u5e8f\u56fa\u5b9a\uff0c\u6784\u9020Transition\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 268,
+        "name": "arcList",
+        "note": "\u81f3\u5c11\u4e00\u6761\u5f27\uff0c\u9017\u53f7\u8fde\u63a5\uff1b\u8f93\u5165/\u8f93\u51fa\u90fd\u590d\u7528\u6b64\u4ea7\u751f\u5f0f\uff0c\u8bfb\u5f27/\u6291\u5236\u5f27\u8f93\u51fa\u662f\u5426\u5408\u6cd5\u7559\u7ed9\u8bed\u4e49\u5c42\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 272,
+        "name": "arc",
+        "note": "\u516d\u5206\u652f\uff1a\u666e\u901aID\u3001\u52a0\u6743ID*INT\u3001\u8bfb?ID\u3001\u52a0\u6743\u8bfb?ID*INT\u3001\u6291\u5236!ID\u3001\u52a0\u6743\u6291\u5236!ID*INT\uff1b\u751f\u6210Arc(place,weight,kind)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 281,
+        "name": "onStmt",
+        "note": "on\u51fd\u6570\u8c03\u7528;\uff0c\u53ea\u80fdcall_expr\uff0c\u4e0d\u80fd\u4efb\u610f\u5e03\u5c14\u8868\u8fbe\u5f0f\uff1b\u8c03\u7528\u540d\u79f0\u662f\u5426\u4e8b\u4ef6\u7531registry\u68c0\u67e5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 285,
+        "name": "whenStmt",
+        "note": "when\u6761\u4ef6\u8868\u8fbe\u5f0f;\uff0c\u8f6c\u6362\u4e3aTransition.guard\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 289,
+        "name": "actionBlock",
+        "note": "\u88f8\u82b1\u62ec\u53f7\u548csequence\u82b1\u62ec\u53f7\u90fd\u751f\u6210sequence\u5757\uff1bparallel\u751f\u6210parallel\u5757\uff1b\u5404\u5757\u53ef\u7a7a\uff0c\u53ea\u5141\u8bb8\u6241\u5e73\u8c03\u7528\u5217\u8868\u800c\u975e\u5d4c\u5957\u5757\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 295,
+        "name": "actionStmt",
+        "note": "\u51fd\u6570\u8c03\u7528\u52a0\u5206\u53f7\uff1b\u8bed\u6cd5\u4e0d\u533a\u5206\u52a8\u4f5cAPI\u4e0e\u666e\u901a\u51fd\u6570\uff0c\u540e\u7eed\u68c0\u67e5\u5951\u7ea6\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 299,
+        "name": "nameList",
+        "note": "\u65b9\u62ec\u53f7\u4e2d\u7684\u96f6\u6216\u591a\u4e2a\u4e25\u683cID\uff0c\u9017\u53f7\u5206\u9694\uff0c\u65e0\u5c3e\u9017\u53f7\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 307,
+        "name": "bindingSection",
+        "note": "binding\u540e\u7aefID{\u7ed1\u5b9a\u5217\u8868}\uff0c\u53ef\u4e3a\u7a7a\uff1b\u5f97\u5230Strategy.backend\u53caBinding\u5217\u8868\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 311,
+        "name": "bindingStmt",
+        "note": "\u4e25\u683cID=\u7ed1\u5b9a\u8868\u8fbe\u5f0f;\uff0c\u751f\u6210Binding(name,value)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 315,
+        "name": "bindingExpr",
+        "note": "\u540e\u7aef\u6784\u9020\u8c03\u7528/\u5b57\u7b26\u4e32/\u6b63\u8d1f\u5341\u8fdb\u5236\u6570/\u5e03\u5c14/\u8f6f\u540d\u79f0/\u9012\u5f52\u5217\u8868\uff1b\u8fd9\u4e0d\u662f\u7b97\u672f\u8868\u8fbe\u5f0f\uff0c\u8d1f\u6570\u5fc5\u987b\u4e0e\u8d1f\u53f7\u76f8\u8fde\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 328,
+        "name": "bindingArgList",
+        "note": "\u4e00\u6216\u591a\u4e2a\u7ed1\u5b9a\u53c2\u6570\uff0c\u9017\u53f7\u5206\u9694\uff1b\u8bed\u6cd5\u4e0d\u7981\u6b62\u4f4d\u7f6e\u53c2\u6570\u51fa\u73b0\u5728\u547d\u540d\u53c2\u6570\u4e4b\u540e\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 332,
+        "name": "bindingArg",
+        "note": "soft_id=\u503c\u751f\u6210\u547d\u540dBindingArg\uff1b\u5355\u72ec\u503c\u751f\u6210name=None\u7684\u4f4d\u7f6e\u53c2\u6570\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 337,
+        "name": "bindingCtor",
+        "note": "\u666e\u901aID\u6216\u7279\u8bb8route\u5173\u952e\u5b57\u4f5c\u4e3a\u7ed1\u5b9a\u6784\u9020\u5668\uff1bLark\u611f\u53f9\u53f7\u4fdd\u7559\u5173\u952e\u5b57token\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 349,
+        "name": "expr",
+        "note": "\u8868\u8fbe\u5f0f\u5165\u53e3\u8f6c\u4ea4implication\uff1b\u5355\u5b50\u8282\u70b9\u5c42\u4f1a\u5728AST\u6784\u9020\u65f6\u6298\u53e0\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 353,
+        "name": "implication",
+        "note": "\u6700\u4f4e\u4f18\u5148\u7ea7implies\uff1b\u53f3\u9012\u5f52\u4f7fa implies b implies c\u7ed3\u5408\u4e3aa implies (b implies c)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 358,
+        "name": "orExpr",
+        "note": "or\u5c42\uff0c\u4f18\u5148\u7ea7\u9ad8\u4e8eimplies\u3001\u4f4e\u4e8eand\uff1b\u5de6\u9012\u5f52\u5f62\u6210\u5de6\u7ed3\u5408BinaryExpr\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 363,
+        "name": "andExpr",
+        "note": "and\u5c42\uff0c\u4f18\u5148\u7ea7\u9ad8\u4e8eor\u3001\u4f4e\u4e8e\u6bd4\u8f83\uff1b\u5de6\u9012\u5f52\u5f62\u6210\u5de6\u7ed3\u5408BinaryExpr\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 368,
+        "name": "comparison",
+        "note": "\u53ef\u9009\u4e00\u6b21< <= > >= == !=\u6bd4\u8f83\uff1b\u4e24\u4fa7\u5747\u4e3asum_expr\uff0c\u7981\u6b62\u672a\u52a0\u62ec\u53f7\u7684\u94fe\u5f0f\u6bd4\u8f83\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 373,
+        "name": "sumExpr",
+        "note": "\u52a0\u51cf\u5c42\uff0c\u4f4e\u4e8e\u4e58\u9664\uff1b\u5de6\u9012\u5f52\uff0c\u4f7fa-b-c\u6210\u4e3a(a-b)-c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 378,
+        "name": "productExpr",
+        "note": "\u4e58\u9664\u5c42\uff0c\u9ad8\u4e8e\u52a0\u51cf\uff1b\u5de6\u9012\u5f52\uff0c\u4f7fa/b/c\u6210\u4e3a(a/b)/c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 383,
+        "name": "unaryExpr",
+        "note": "\u9012\u5f52\u524d\u7f00not\u548c\u8d1f\u53f7\uff0c\u4f18\u5148\u4e8e\u4e58\u9664\u4e0e\u6bd4\u8f83\uff1bnot a == b\u5b9e\u9645\u4e3a(not a)==b\uff0c\u4e0d\u80fd\u8bef\u6309Python\u7406\u89e3\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 389,
+        "name": "atom",
+        "note": "\u62ec\u53f7\u5b8c\u6574\u8868\u8fbe\u5f0f/\u8c03\u7528/\u5b57\u9762\u91cf/\u4e25\u683cID\uff1b\u62ec\u53f7\u4e0d\u4fdd\u7559\u8282\u70b9\uff0cID\u8f6cNameExpr\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 396,
+        "name": "callExpr",
+        "note": "\u4e25\u683cID(\u53ef\u9009\u5b9e\u53c2\u8868)\uff0c\u751f\u6210CallExpr\uff1b\u652f\u6301\u96f6\u5b9e\u53c2\uff0c\u4e0d\u63a5\u53d7\u5173\u952e\u5b57\u53c2\u6570\u548c\u5c3e\u9017\u53f7\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 400,
+        "name": "argumentList",
+        "note": "\u4e00\u6216\u591a\u6761\u5b8c\u6574\u8868\u8fbe\u5f0f\u4f5c\u5b9e\u53c2\uff0c\u53ef\u5d4c\u5957\u51fd\u6570\u8c03\u7528\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 404,
+        "name": "literal",
+        "note": "\u8868\u8fbe\u5f0f\u53f6\u5b50\uff1a\u5b57\u7b26\u4e32\u3001\u975e\u8d1f\u6570\u5b57\u3001true\u3001false\uff1b\u8d1f\u6570\u5728\u8868\u8fbe\u5f0f\u4e2d\u662fUnaryExpr\uff0c\u4e0d\u662f\u8d1f\u6570\u5b57\u9762\u91cf\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 416,
+        "name": "STRATEGY",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'strategy'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 417,
+        "name": "WORLD",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'world'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 418,
+        "name": "INITIAL",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'initial'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 419,
+        "name": "INTENT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'intent'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 420,
+        "name": "SEMANTICS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'semantics'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 421,
+        "name": "DERIVE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'derive'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 422,
+        "name": "PATTERN",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'pattern'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 423,
+        "name": "PRIMARY",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'primary'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 424,
+        "name": "SECONDARY",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'secondary'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 425,
+        "name": "SUCCESS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'success'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 426,
+        "name": "FAILURE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'failure'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 428,
+        "name": "FORCE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'force'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 429,
+        "name": "ASSET",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'asset'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 430,
+        "name": "REGION",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'region'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 431,
+        "name": "ROUTE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'route'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 433,
+        "name": "PLAN",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'plan'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 434,
+        "name": "START",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'start'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 435,
+        "name": "PHASE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'phase'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 436,
+        "name": "JOIN",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'join'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 437,
+        "name": "PURPOSE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'purpose'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 438,
+        "name": "ACTORS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'actors'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 439,
+        "name": "FOCUS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'focus'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 440,
+        "name": "ENTRY",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'entry'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 441,
+        "name": "DO",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'do'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 442,
+        "name": "INVARIANT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'invariant'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 443,
+        "name": "EXIT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'exit'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 444,
+        "name": "TERMINAL",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'terminal'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 445,
+        "name": "TRANSITION",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'transition'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 446,
+        "name": "ON",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'on'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 447,
+        "name": "WHEN",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'when'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 448,
+        "name": "PRIORITY",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'priority'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 450,
+        "name": "ALL",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'all'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 451,
+        "name": "ANY",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'any'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 452,
+        "name": "ATLEAST",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'atleast'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 453,
+        "name": "SEQUENCE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'sequence'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 454,
+        "name": "PARALLEL",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'parallel'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 456,
+        "name": "BINDING",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'binding'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 457,
+        "name": "PLACE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'place'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 458,
+        "name": "CAPACITY",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'capacity'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 459,
+        "name": "REPEATABLE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'repeatable'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 461,
+        "name": "TRUE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'true'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 462,
+        "name": "FALSE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'false'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 463,
+        "name": "NOT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'not'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 464,
+        "name": "AND",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'and'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 465,
+        "name": "OR",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'or'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 466,
+        "name": "IMPLIES",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'implies'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 468,
+        "name": "ARROW",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '->'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 469,
+        "name": "QMARK",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '?'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 470,
+        "name": "COLON",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken ':'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 471,
+        "name": "SEMI",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken ';'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 472,
+        "name": "COMMA",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken ','\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 473,
+        "name": "ASSIGN",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 475,
+        "name": "EQ",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '=='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 476,
+        "name": "NEQ",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '!='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 477,
+        "name": "BANG",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '!'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 478,
+        "name": "LE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '<='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 479,
+        "name": "GE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '>='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 480,
+        "name": "LT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '<'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 481,
+        "name": "GT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '>'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 482,
+        "name": "PLUS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '+'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 483,
+        "name": "MINUS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '-'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 484,
+        "name": "MUL",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '*'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 485,
+        "name": "DIV",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '/'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 487,
+        "name": "LBRACE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '{'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 488,
+        "name": "RBRACE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '}'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 489,
+        "name": "LBRACK",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '['\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 490,
+        "name": "RBRACK",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken ']'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 491,
+        "name": "LPAREN",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '('\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 492,
+        "name": "RPAREN",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken ')'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 494,
+        "name": "INT",
+        "note": "\u4e00\u4e2a\u6216\u591a\u4e2aASCII\u6570\u5b57\uff0c\u975e\u8d1f\u6574\u6570\uff1b\u5141\u8bb8\u524d\u5bfc\u96f6\u4e0e0\uff0c\u4e0d\u81ea\u884c\u68c0\u67e5\u4e0a\u4e0b\u9650\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 498,
+        "name": "NUMBER",
+        "note": "\u65e0\u7b26\u53f7\u5341\u8fdb\u5236\u6574\u6570\u6216\u5e26\u5c0f\u6570\u90e8\u5206\u6570\u5b57\uff1b\u4e0d\u652f\u6301\u79d1\u5b66\u8bb0\u6570\u3001\u524d\u5bfc\u5c0f\u6570\u70b9\u3001\u5c3e\u5c0f\u6570\u70b9\uff1bANTLR\u6574\u6570\u4f18\u5148\u6210\u4e3aINT\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 502,
+        "name": "STRING",
+        "note": "\u53cc\u5f15\u53f7\u5b57\u7b26\u4e32\uff0c\u8f6c\u4e49\u5fc5\u987b\u4e3aJSON\u5141\u8bb8\u7684\u96c6\u5408\uff0c\u6392\u9664\u539f\u59cbCR/LF\uff1b\u6784\u9020\u5668\u518d\u7528json.loads\u89e3\u7801\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 506,
+        "name": "STRING_ESC",
+        "note": "\u5b57\u7b26\u4e32\u8f6c\u4e49\u7247\u6bb5\uff1a\u53cd\u659c\u6760\u540e\u662f\u5f15\u53f7/\u53cd\u659c\u6760/\u659c\u6760/b/f/n/r/t\u6216u\u52a0\u56db\u4e2a\u5341\u516d\u8fdb\u5236\u5b57\u7b26\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 510,
+        "name": "HEX",
+        "note": "\u5355\u4e2a\u5341\u516d\u8fdb\u5236\u5b57\u7b26\uff0c\u4ec5\u4f9bUnicode\u8f6c\u4e49\u7247\u6bb5\u590d\u7528\uff0c\u4e0d\u72ec\u7acb\u53d1token\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 514,
+        "name": "ID",
+        "note": "\u4e25\u683c\u6807\u8bc6\u7b26\uff1aASCII\u5b57\u6bcd\u6216\u4e0b\u5212\u7ebf\u5f00\u5934\uff0c\u540e\u63a5\u5b57\u6bcd\u6570\u5b57\u4e0b\u5212\u7ebf\uff1bg4\u9760\u5173\u952e\u5b57\u4f18\u5148\u5339\u914d\uff0cLark\u9760\u8d1f\u5411\u524d\u77bb\u6392\u9664\u5173\u952e\u5b57\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 518,
+        "name": "COMMENT",
+        "note": "\u53cc\u659c\u6760\u5355\u884c\u6ce8\u91ca\uff0c\u9047CR\u6216LF\u7ed3\u675f\u5e76\u8df3\u8fc7\uff1b\u6ce8\u610fLark\u5ffd\u7565\u89c4\u5219\u4ec5\u4ee5LF\u7ed3\u675f\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 522,
+        "name": "BLOCK_COMMENT",
+        "note": "\u975e\u8d2a\u5a6a\u591a\u884c\u5757\u6ce8\u91ca\uff0c\u5230\u9996\u4e2a*/\u7ed3\u675f\uff1b\u4e0d\u652f\u6301\u5d4c\u5957\uff0c\u8df3\u8fc7\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 526,
+        "name": "WS",
+        "note": "ANTLR\u8df3\u8fc7\u7a7a\u683c/TAB/CR/LF\uff1bLark\u5bfc\u5165\u7684common.WS\u8fd8\u63a5\u53d7\u6362\u9875\u7b26FF\uff0c\u5b58\u5728\u8bcd\u6cd5\u8fb9\u754c\u5dee\u5f02\u3002"
+      }
+    ],
+    "source": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/grammar/StratagemDSL.g4",
+    "source_sha256": "f06df902afbdffbf48de012d985d840df10172ef9ac089c8c9052f31528994b1"
+  },
+  "lark": {
+    "annotated_sha256": "18ed9d3af0812b437d0251559cfd64e335b93c6fa7f8c8a7cf35dc888eddd0be",
+    "comment_removal_exact": true,
+    "counts": {
+      "lexer_directive": 6,
+      "lexer_rule": 17,
+      "parser_rule": 66
+    },
+    "entries": [
+      {
+        "kind": "parser_rule",
+        "line": 12,
+        "name": "start",
+        "note": "Lark\u4e13\u7528\u5165\u53e3\uff0c\u95ee\u53f7\u5185\u8054\u4f7f\u6839\u8282\u70b9\u76f4\u63a5\u6210\u4e3adocument\uff1b\u5b8c\u6574\u8f93\u5165\u6d88\u8d39\u7531Lark\u8d1f\u8d23\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 14,
+        "name": "document",
+        "note": "\u4e00\u4e2a\u5b8c\u6574\u7b56\u7565\u6587\u6863\uff1bANTLR\u663e\u5f0f\u8981\u6c42EOF\uff0c\u7981\u6b62\u7b56\u7565\u540e\u6b8b\u7559\u975e\u6ce8\u91ca\u8f93\u5165\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 16,
+        "name": "strategy_decl",
+        "note": "\u7b56\u7565\u6839\uff1a\u540d\u79f0\u540e\u4f9d\u6b21\u4e3a\u5fc5\u9700world\u3001\u53ef\u9009initial\u3001\u5fc5\u9700intent\u3001\u53ef\u9009semantics\u3001\u5fc5\u9700plan\u3001\u53ef\u9009binding\uff1b\u987a\u5e8f\u56fa\u5b9a\uff0c\u6784\u9020Strategy\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 19,
+        "name": "world_section",
+        "note": "\u4e16\u754c\u58f0\u660e\u8868\uff0c\u53ef\u4ee5\u4e3a\u7a7a\uff1b\u6536\u96c6EntityDecl\u5217\u8868\uff0c\u8bed\u6cd5\u5c42\u4e0d\u89e3\u6790\u5355\u4f4d/\u5730\u533a\u5b9e\u9645\u5b58\u5728\u6027\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 20,
+        "name": "entity_decl",
+        "note": "\u56db\u5206\u652fforce/asset/region/route\u5206\u522b\u58f0\u660e\u90e8\u961f/\u8d44\u4ea7/\u533a\u57df/\u8def\u7ebf\uff1b\u5171\u7528\u53ef\u9009\u5c5e\u6027\u4f53\u548c\u53ef\u9009\u5206\u53f7\uff0c\u533a\u522b\u5b58\u5165EntityDecl.kind\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 24,
+        "name": "entity_body",
+        "note": "\u96f6\u6216\u591a\u6761\u5c5e\u6027\u8d4b\u503c\u7ec4\u6210\u5c5e\u6027\u5b57\u5178\uff1b\u91cd\u590d\u952e\u4f1a\u88ab\u6784\u9020\u5668\u540e\u503c\u8986\u76d6\uff0c\u4e0d\u5728\u8bed\u6cd5\u5c42\u62d2\u7edd\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 25,
+        "name": "property_stmt",
+        "note": "\u8f6f\u6807\u8bc6\u7b26\u5c5e\u6027\u540d=\u5c5e\u6027\u503c;\uff1bsoft_id\u5141\u8bb8\u7ed3\u6784\u5173\u952e\u5b57\u4f5c\u5b57\u6bb5\u540d\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 27,
+        "name": "property_value",
+        "note": "\u5c5e\u6027\u6570\u636e\u800c\u975e\u8ba1\u7b97\u8868\u8fbe\u5f0f\uff1a\u5b57\u7b26\u4e32\u3001\u6b63\u8d1f\u5341\u8fdb\u5236\u6570\u3001\u5e03\u5c14\u3001\u8f6f\u540d\u79f0\u3001\u9012\u5f52\u5217\u8868\uff1b\u88f8\u540d\u79f0\u4e0e\u5f15\u53f7\u5b57\u7b26\u4e32\u6700\u7ec8\u540c\u4e3aPython str\u3002ANTLR\u8d1f\u53f7\u90bb\u63a5\u8c13\u8bcd\u4e0eLark PROP_NUMBER\u5bf9\u5e94\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 34,
+        "name": "list_value",
+        "note": "\u53ef\u4e3a\u7a7a\u7684\u5c5e\u6027\u5217\u8868\uff1b\u975e\u7a7a\u65f6\u9017\u53f7\u5206\u9694\uff0c\u4e0d\u63a5\u53d7\u5c3e\u9017\u53f7\uff1b\u5143\u7d20\u4ecd\u4e3aproperty_value\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 37,
+        "name": "initial_section",
+        "note": "\u521d\u59cb\u4e8b\u5b9e\u8868\u8fbe\u5f0f\u5217\u8868\uff0c\u53ef\u4ee5\u4e3a\u7a7a\uff1b\u8f6c\u6362\u4e3aStrategy.initial\uff0c\u4e0d\u7b49\u4ef7\u4e8e\u8fd0\u884c\u65f6\u52a8\u4f5c\u811a\u672c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 38,
+        "name": "expr_stmt",
+        "note": "\u4e00\u6761\u8868\u8fbe\u5f0f\u52a0\u5206\u53f7\uff0c\u8fd4\u56de\u8868\u8fbe\u5f0f\u8282\u70b9\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 40,
+        "name": "intent_section",
+        "note": "\u6218\u7565\u610f\u56fe\uff1a\u53ef\u9009pattern\uff0c\u5fc5\u9700primary\uff0c\u53ef\u9009secondary\uff0c\u5fc5\u9700success/failure\uff1b\u56fa\u5b9a\u987a\u5e8f\uff0c\u5408\u6210Intent\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 41,
+        "name": "pattern_stmt",
+        "note": "pattern\u540d\u79f0\u52a0\u5206\u53f7\uff0c\u6216\u540d\u79f0\u52a0\u89d2\u8272\u7ed1\u5b9a\u5757\uff1b\u540e\u8005\u53ef\u4e3a\u7a7a\uff1b\u5f97\u5230\u6a21\u5f0f\u540d\u548c\u89d2\u8272\u5230\u5b9e\u4f53\u540d\u7684\u5b57\u5178\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 43,
+        "name": "pattern_role_binding",
+        "note": "\u6a21\u5f0f\u89d2\u8272ID=\u5b9e\u4f53ID;\uff1b\u4e24\u4e2aID\u5747\u4e3a\u4e25\u683c\u540d\u79f0\uff0c\u7c7b\u578b/\u89d2\u8272\u6709\u6548\u6027\u7559\u7ed9\u8bed\u4e49\u5c42\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 44,
+        "name": "primary_stmt",
+        "note": "\u9996\u8981\u76ee\u6807\u8868\u8fbe\u5f0f\uff1b\u8bed\u6cd5\u4e0d\u5f3a\u5236\u5e03\u5c14\u7c7b\u578b\uff0c\u540e\u7eed\u9759\u6001\u8bed\u4e49\u8d1f\u8d23\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 45,
+        "name": "secondary_stmt",
+        "note": "\u53ef\u9009\u6b21\u8981\u76ee\u6807\u8868\u8fbe\u5f0f\uff0c\u7f3a\u7701\u4e3aNone\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 46,
+        "name": "success_stmt",
+        "note": "\u6210\u529f\u6761\u4ef6\u8868\u8fbe\u5f0f\uff0c\u4fdd\u5b58\u5728Intent.success\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 47,
+        "name": "failure_stmt",
+        "note": "\u5931\u8d25\u6761\u4ef6\u8868\u8fbe\u5f0f\uff0c\u4fdd\u5b58\u5728Intent.failure\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 49,
+        "name": "semantics_section",
+        "note": "\u96f6\u6216\u591a\u4e2a\u6d3e\u751f\u4e8b\u5b9e\u5b9a\u4e49\uff0c\u4fdd\u5b58Strategy.derived\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 50,
+        "name": "derived_decl",
+        "note": "derive\u540d\u79f0=\u8868\u8fbe\u5f0f;\uff0c\u751f\u6210DerivedFact\uff1b\u540d\u79f0\u5f15\u7528\u3001\u7c7b\u578b\u3001\u5faa\u73af\u7531\u540e\u7eed\u68c0\u67e5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 53,
+        "name": "plan_section",
+        "note": "\u8ba1\u5212\u7f51\uff1a\u5fc5\u9700start\u8bed\u53e5\uff0c\u81f3\u5c11\u4e00\u4e2aphase/join/place\uff0c\u518d\u63a5\u96f6\u6216\u591a\u6761transition\uff1b\u8282\u70b9\u4e0e\u8fb9\u4e0d\u80fd\u4efb\u610f\u4ea4\u9519\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 54,
+        "name": "start_stmt",
+        "note": "start\u540d\u79f0\u5217\u8868;\uff0c\u5141\u8bb8\u7a7a\u5217\u8868\u7684\u8bed\u6cd5\u4e0d\u4ee3\u8868\u7a7a\u542f\u52a8\u6ee1\u8db3\u6267\u884c\u8981\u6c42\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 55,
+        "name": "plan_node",
+        "note": "\u8ba1\u5212\u8282\u70b9\u8054\u5408\u7c7b\u578bPhase/Join/Place\uff1b\u4ec5\u9009\u62e9\u5206\u652f\uff0c\u8f6c\u6362\u5668\u76f4\u63a5\u8f6c\u4ea4\u5b50\u8282\u70b9\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 57,
+        "name": "phase_decl",
+        "note": "\u5e26\u52a8\u4f5c\u7684\u9636\u6bb5\u5e93\u6240\uff1a\u5fc5\u9700purpose\uff1brepeatable\u3001actors\u3001focus\u3001entry\u3001do\u3001invariant\u3001exit\u3001terminal\u5747\u53ef\u9009\u4e14\u56fa\u5b9a\u987a\u5e8f\uff1b\u6784\u9020Phase\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 58,
+        "name": "purpose_stmt",
+        "note": "\u8bf4\u660e\u5b57\u7b26\u4e32\u52a0\u5206\u53f7\uff1bphase\u5fc5\u9700\u3001place\u53ef\u9009\uff1b\u4e0d\u662f\u53ef\u6267\u884c\u6761\u4ef6\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 59,
+        "name": "repeatable_stmt",
+        "note": "repeatable;\u8bbe\u7f6ePhase.repeatable=true\uff1b\u7f3a\u7701false\uff0c\u8868\u8fbe\u53ef\u518d\u6b21\u8fdb\u5165\u7684\u9636\u6bb5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 60,
+        "name": "actors_stmt",
+        "note": "\u9636\u6bb5\u53c2\u4e0e\u8005\u7684\u4e25\u683c\u540d\u79f0\u5217\u8868\uff1b\u4fdd\u5b58actors\uff0c\u4e0d\u5728\u6b64\u68c0\u67e5\u5b9e\u4f53\u79cd\u7c7b\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 61,
+        "name": "focus_stmt",
+        "note": "\u9636\u6bb5\u5173\u6ce8\u5bf9\u8c61\u7684\u4e25\u683c\u540d\u79f0\u5217\u8868\uff1b\u4fdd\u5b58focus\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 62,
+        "name": "entry_stmt",
+        "note": "\u9636\u6bb5\u5165\u53e3\u6761\u4ef6\u8868\u8fbe\u5f0f\uff1b\u8bed\u6cd5\u4ec5\u4fdd\u5b58\uff0c\u4e0d\u4fdd\u8bc1\u540e\u7aef\u843d\u5b9e\u5408\u7ea6\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 63,
+        "name": "do_stmt",
+        "note": "do\u540e\u63a5\u52a8\u4f5c\u5757\uff1b\u5757\u81ea\u8eab\u4e0d\u8981\u6c42\u5c3e\u5206\u53f7\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 64,
+        "name": "invariant_stmt",
+        "note": "\u9636\u6bb5\u4e0d\u53d8\u5f0f\u8868\u8fbe\u5f0f\uff1b\u8bed\u6cd5\u652f\u6301\u4e0d\u610f\u5473\u7740\u6240\u6709\u540e\u7aef\u6267\u884c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 65,
+        "name": "exit_stmt",
+        "note": "\u9636\u6bb5\u51fa\u53e3\u6761\u4ef6\u8868\u8fbe\u5f0f\uff1b\u4fdd\u5b58\u4e3aPhase.exit\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 66,
+        "name": "terminal_stmt",
+        "note": "terminal\u7ec8\u6001\u79cd\u7c7b;\uff0c\u5c06\u9636\u6bb5\u6807\u8bb0\u4e3asuccess\u6216failure\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 67,
+        "name": "terminal_kind",
+        "note": "\u4ec5success/failure\u4e24\u4e2a\u5206\u652f\uff0c\u8f6c\u6362\u4e3a\u76f8\u5e94\u5b57\u7b26\u4e32\uff0c\u4e0d\u662f\u4efb\u610fID\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 70,
+        "name": "join_decl",
+        "note": "join\u540d\u79f0\u6c47\u5408\u7b56\u7565;\uff0c\u751f\u6210Join(id, policy, quorum)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 71,
+        "name": "join_policy",
+        "note": "all/any/atleast(INT)\u4e09\u4e2a\u5206\u652f\uff1bINT\u975e\u8d1f\u4f46\u5141\u8bb80\uff0c\u9608\u503c\u8bed\u4e49\u5408\u6cd5\u6027\u4e0d\u5728\u6587\u6cd5\u68c0\u67e5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 76,
+        "name": "place_decl",
+        "note": "\u7eaftoken\u5e93\u6240\uff1apurpose/initial/capacity\u5747\u53ef\u9009\u4e14\u6309\u987a\u5e8f\uff1b\u65e0\u52a8\u4f5c\uff1b\u9ed8\u8ba4tokens=0\u3001capacity=None\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 77,
+        "name": "place_tokens_stmt",
+        "note": "initial\u975e\u8d1f\u6574\u6570;\u6307\u5b9a\u5e93\u6240\u521d\u59cbtoken\u6570\uff0c\u4e0e\u7b56\u7565initial\u4e8b\u5b9e\u5757\u662f\u4e0d\u540c\u6982\u5ff5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 78,
+        "name": "capacity_stmt",
+        "note": "capacity\u975e\u8d1f\u6574\u6570;\u6307\u5b9a\u5e93\u6240\u5bb9\u91cf\uff1b0\u7684\u5408\u6cd5\u6027\u7531\u8bed\u4e49\u5c42\u5224\u5b9a\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 81,
+        "name": "transition_decl",
+        "note": "transition\u540d\u79f0:\u8f93\u5165\u5f27\u5217\u8868->\u8f93\u51fa\u5f27\u5217\u8868{\u53ef\u9009on\u3001when\u3001do\uff0c\u5fc5\u9700priority INT;}\uff1b\u987a\u5e8f\u56fa\u5b9a\uff0c\u6784\u9020Transition\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 82,
+        "name": "arc_list",
+        "note": "\u81f3\u5c11\u4e00\u6761\u5f27\uff0c\u9017\u53f7\u8fde\u63a5\uff1b\u8f93\u5165/\u8f93\u51fa\u90fd\u590d\u7528\u6b64\u4ea7\u751f\u5f0f\uff0c\u8bfb\u5f27/\u6291\u5236\u5f27\u8f93\u51fa\u662f\u5426\u5408\u6cd5\u7559\u7ed9\u8bed\u4e49\u5c42\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 83,
+        "name": "arc",
+        "note": "\u516d\u5206\u652f\uff1a\u666e\u901aID\u3001\u52a0\u6743ID*INT\u3001\u8bfb?ID\u3001\u52a0\u6743\u8bfb?ID*INT\u3001\u6291\u5236!ID\u3001\u52a0\u6743\u6291\u5236!ID*INT\uff1b\u751f\u6210Arc(place,weight,kind)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 89,
+        "name": "on_stmt",
+        "note": "on\u51fd\u6570\u8c03\u7528;\uff0c\u53ea\u80fdcall_expr\uff0c\u4e0d\u80fd\u4efb\u610f\u5e03\u5c14\u8868\u8fbe\u5f0f\uff1b\u8c03\u7528\u540d\u79f0\u662f\u5426\u4e8b\u4ef6\u7531registry\u68c0\u67e5\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 90,
+        "name": "when_stmt",
+        "note": "when\u6761\u4ef6\u8868\u8fbe\u5f0f;\uff0c\u8f6c\u6362\u4e3aTransition.guard\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 92,
+        "name": "action_block",
+        "note": "\u88f8\u82b1\u62ec\u53f7\u548csequence\u82b1\u62ec\u53f7\u90fd\u751f\u6210sequence\u5757\uff1bparallel\u751f\u6210parallel\u5757\uff1b\u5404\u5757\u53ef\u7a7a\uff0c\u53ea\u5141\u8bb8\u6241\u5e73\u8c03\u7528\u5217\u8868\u800c\u975e\u5d4c\u5957\u5757\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 95,
+        "name": "action_stmt",
+        "note": "\u51fd\u6570\u8c03\u7528\u52a0\u5206\u53f7\uff1b\u8bed\u6cd5\u4e0d\u533a\u5206\u52a8\u4f5cAPI\u4e0e\u666e\u901a\u51fd\u6570\uff0c\u540e\u7eed\u68c0\u67e5\u5951\u7ea6\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 97,
+        "name": "name_list",
+        "note": "\u65b9\u62ec\u53f7\u4e2d\u7684\u96f6\u6216\u591a\u4e2a\u4e25\u683cID\uff0c\u9017\u53f7\u5206\u9694\uff0c\u65e0\u5c3e\u9017\u53f7\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 100,
+        "name": "binding_section",
+        "note": "binding\u540e\u7aefID{\u7ed1\u5b9a\u5217\u8868}\uff0c\u53ef\u4e3a\u7a7a\uff1b\u5f97\u5230Strategy.backend\u53caBinding\u5217\u8868\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 101,
+        "name": "binding_stmt",
+        "note": "\u4e25\u683cID=\u7ed1\u5b9a\u8868\u8fbe\u5f0f;\uff0c\u751f\u6210Binding(name,value)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 102,
+        "name": "binding_expr",
+        "note": "\u540e\u7aef\u6784\u9020\u8c03\u7528/\u5b57\u7b26\u4e32/\u6b63\u8d1f\u5341\u8fdb\u5236\u6570/\u5e03\u5c14/\u8f6f\u540d\u79f0/\u9012\u5f52\u5217\u8868\uff1b\u8fd9\u4e0d\u662f\u7b97\u672f\u8868\u8fbe\u5f0f\uff0c\u8d1f\u6570\u5fc5\u987b\u4e0e\u8d1f\u53f7\u76f8\u8fde\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 110,
+        "name": "binding_arg_list",
+        "note": "\u4e00\u6216\u591a\u4e2a\u7ed1\u5b9a\u53c2\u6570\uff0c\u9017\u53f7\u5206\u9694\uff1b\u8bed\u6cd5\u4e0d\u7981\u6b62\u4f4d\u7f6e\u53c2\u6570\u51fa\u73b0\u5728\u547d\u540d\u53c2\u6570\u4e4b\u540e\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 111,
+        "name": "binding_arg",
+        "note": "soft_id=\u503c\u751f\u6210\u547d\u540dBindingArg\uff1b\u5355\u72ec\u503c\u751f\u6210name=None\u7684\u4f4d\u7f6e\u53c2\u6570\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 113,
+        "name": "binding_ctor",
+        "note": "\u666e\u901aID\u6216\u7279\u8bb8route\u5173\u952e\u5b57\u4f5c\u4e3a\u7ed1\u5b9a\u6784\u9020\u5668\uff1bLark\u611f\u53f9\u53f7\u4fdd\u7559\u5173\u952e\u5b57token\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 118,
+        "name": "soft_id",
+        "note": "\u4e25\u683cID\u52a0\u7ed3\u6784\u5173\u952e\u5b57\u767d\u540d\u5355\uff0c\u7528\u4e8e\u5c5e\u6027\u540d/\u88f8\u503c/\u547d\u540d\u53c2\u6570\uff1btrue/false/not/and/or/implies\u4e0d\u5728\u767d\u540d\u5355\uff1bLark\u611f\u53f9\u53f7\u4fdd\u7559\u5b57\u9762\u91cftoken\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 130,
+        "name": "expr",
+        "note": "\u8868\u8fbe\u5f0f\u5165\u53e3\u8f6c\u4ea4implication\uff1b\u5355\u5b50\u8282\u70b9\u5c42\u4f1a\u5728AST\u6784\u9020\u65f6\u6298\u53e0\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 131,
+        "name": "implication",
+        "note": "\u6700\u4f4e\u4f18\u5148\u7ea7implies\uff1b\u53f3\u9012\u5f52\u4f7fa implies b implies c\u7ed3\u5408\u4e3aa implies (b implies c)\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 133,
+        "name": "or_expr",
+        "note": "or\u5c42\uff0c\u4f18\u5148\u7ea7\u9ad8\u4e8eimplies\u3001\u4f4e\u4e8eand\uff1b\u5de6\u9012\u5f52\u5f62\u6210\u5de6\u7ed3\u5408BinaryExpr\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 135,
+        "name": "and_expr",
+        "note": "and\u5c42\uff0c\u4f18\u5148\u7ea7\u9ad8\u4e8eor\u3001\u4f4e\u4e8e\u6bd4\u8f83\uff1b\u5de6\u9012\u5f52\u5f62\u6210\u5de6\u7ed3\u5408BinaryExpr\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 137,
+        "name": "comparison",
+        "note": "\u53ef\u9009\u4e00\u6b21< <= > >= == !=\u6bd4\u8f83\uff1b\u4e24\u4fa7\u5747\u4e3asum_expr\uff0c\u7981\u6b62\u672a\u52a0\u62ec\u53f7\u7684\u94fe\u5f0f\u6bd4\u8f83\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 139,
+        "name": "sum_expr",
+        "note": "\u52a0\u51cf\u5c42\uff0c\u4f4e\u4e8e\u4e58\u9664\uff1b\u5de6\u9012\u5f52\uff0c\u4f7fa-b-c\u6210\u4e3a(a-b)-c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 141,
+        "name": "product_expr",
+        "note": "\u4e58\u9664\u5c42\uff0c\u9ad8\u4e8e\u52a0\u51cf\uff1b\u5de6\u9012\u5f52\uff0c\u4f7fa/b/c\u6210\u4e3a(a/b)/c\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 143,
+        "name": "unary_expr",
+        "note": "\u9012\u5f52\u524d\u7f00not\u548c\u8d1f\u53f7\uff0c\u4f18\u5148\u4e8e\u4e58\u9664\u4e0e\u6bd4\u8f83\uff1bnot a == b\u5b9e\u9645\u4e3a(not a)==b\uff0c\u4e0d\u80fd\u8bef\u6309Python\u7406\u89e3\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 146,
+        "name": "atom",
+        "note": "\u62ec\u53f7\u5b8c\u6574\u8868\u8fbe\u5f0f/\u8c03\u7528/\u5b57\u9762\u91cf/\u4e25\u683cID\uff1b\u62ec\u53f7\u4e0d\u4fdd\u7559\u8282\u70b9\uff0cID\u8f6cNameExpr\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 151,
+        "name": "call_expr",
+        "note": "\u4e25\u683cID(\u53ef\u9009\u5b9e\u53c2\u8868)\uff0c\u751f\u6210CallExpr\uff1b\u652f\u6301\u96f6\u5b9e\u53c2\uff0c\u4e0d\u63a5\u53d7\u5173\u952e\u5b57\u53c2\u6570\u548c\u5c3e\u9017\u53f7\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 152,
+        "name": "argument_list",
+        "note": "\u4e00\u6216\u591a\u6761\u5b8c\u6574\u8868\u8fbe\u5f0f\u4f5c\u5b9e\u53c2\uff0c\u53ef\u5d4c\u5957\u51fd\u6570\u8c03\u7528\u3002"
+      },
+      {
+        "kind": "parser_rule",
+        "line": 154,
+        "name": "literal",
+        "note": "\u8868\u8fbe\u5f0f\u53f6\u5b50\uff1a\u5b57\u7b26\u4e32\u3001\u975e\u8d1f\u6570\u5b57\u3001true\u3001false\uff1b\u8d1f\u6570\u5728\u8868\u8fbe\u5f0f\u4e2d\u662fUnaryExpr\uff0c\u4e0d\u662f\u8d1f\u6570\u5b57\u9762\u91cf\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 160,
+        "name": "IMPLIES",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'implies'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 161,
+        "name": "OR",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'or'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 162,
+        "name": "AND",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'and'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 163,
+        "name": "NOT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken 'not'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 164,
+        "name": "EQ",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '=='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 165,
+        "name": "NEQ",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '!='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 166,
+        "name": "LE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '<='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 167,
+        "name": "GE",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '>='\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 168,
+        "name": "LT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '<'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 169,
+        "name": "GT",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '>'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 170,
+        "name": "PLUS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '+'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 171,
+        "name": "MINUS",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '-'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 172,
+        "name": "MUL",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '*'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 173,
+        "name": "DIV",
+        "note": "\u7cbe\u786e\u5b57\u9762\u91cftoken '/'\uff1b\u4f9b\u7ed3\u6784\u4ea7\u751f\u5f0f\u6216\u8868\u8fbe\u5f0f\u4f7f\u7528\uff0c\u540d\u79f0\u4e0e\u542b\u4e49\u89c1\u5f15\u7528\u89c4\u5219\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 177,
+        "name": "ID",
+        "note": "\u4e25\u683c\u6807\u8bc6\u7b26\uff1aASCII\u5b57\u6bcd\u6216\u4e0b\u5212\u7ebf\u5f00\u5934\uff0c\u540e\u63a5\u5b57\u6bcd\u6570\u5b57\u4e0b\u5212\u7ebf\uff1bg4\u9760\u5173\u952e\u5b57\u4f18\u5148\u5339\u914d\uff0cLark\u9760\u8d1f\u5411\u524d\u77bb\u6392\u9664\u5173\u952e\u5b57\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 180,
+        "name": "NUMBER",
+        "note": "\u65e0\u7b26\u53f7\u5341\u8fdb\u5236\u6574\u6570\u6216\u5e26\u5c0f\u6570\u90e8\u5206\u6570\u5b57\uff1b\u4e0d\u652f\u6301\u79d1\u5b66\u8bb0\u6570\u3001\u524d\u5bfc\u5c0f\u6570\u70b9\u3001\u5c3e\u5c0f\u6570\u70b9\uff1bANTLR\u6574\u6570\u4f18\u5148\u6210\u4e3aINT\u3002"
+      },
+      {
+        "kind": "lexer_rule",
+        "line": 182,
+        "name": "PROP_NUMBER",
+        "note": "\u4ec5\u5c5e\u6027/\u7ed1\u5b9a\u4f4d\u7f6e\u4f7f\u7528\u7684\u8d1f\u5341\u8fdb\u5236token\uff0c\u8d1f\u53f7\u5fc5\u987b\u7d27\u90bb\u6570\u5b57\uff1b\u4e0d\u662f\u8868\u8fbe\u5f0f\u51cf\u53f7\u3002"
+      },
+      {
+        "kind": "lexer_directive",
+        "line": 184,
+        "name": "%import common.ESCAPED_STRING",
+        "note": "\u5bfc\u5165Lark\u901a\u7528\u5f15\u53f7\u5b57\u7b26\u4e32\uff1b\u5176\u8bcd\u6cd5\u6bd4JSON\u5bbd\uff0c\u975e\u6cd5\u8f6c\u4e49/\u539f\u59cb\u63a7\u5236\u5b57\u7b26\u53ef\u80fd\u7559\u5230json.loads\u624d\u5931\u8d25\u3002"
+      },
+      {
+        "kind": "lexer_directive",
+        "line": 185,
+        "name": "%import common.INT",
+        "note": "\u4e00\u4e2a\u6216\u591a\u4e2aASCII\u6570\u5b57\uff0c\u975e\u8d1f\u6574\u6570\uff1b\u5141\u8bb8\u524d\u5bfc\u96f6\u4e0e0\uff0c\u4e0d\u81ea\u884c\u68c0\u67e5\u4e0a\u4e0b\u9650\u3002"
+      },
+      {
+        "kind": "lexer_directive",
+        "line": 186,
+        "name": "%import common.WS",
+        "note": "ANTLR\u8df3\u8fc7\u7a7a\u683c/TAB/CR/LF\uff1bLark\u5bfc\u5165\u7684common.WS\u8fd8\u63a5\u53d7\u6362\u9875\u7b26FF\uff0c\u5b58\u5728\u8bcd\u6cd5\u8fb9\u754c\u5dee\u5f02\u3002"
+      },
+      {
+        "kind": "lexer_directive",
+        "line": 187,
+        "name": "%ignore WS",
+        "note": "\u5ffd\u7565\u5bfc\u5165\u7684WS\u7a7a\u767dtoken\u3002"
+      },
+      {
+        "kind": "lexer_directive",
+        "line": 188,
+        "name": "%ignore /\\/\\/[^\\n]*/",
+        "note": "\u5ffd\u7565\u6ce8\u91ca\uff1b//\u53ea\u6392\u9664LF\uff0c\u5757\u6ce8\u91ca\u975e\u8d2a\u5a6a\u4e14\u5141\u8bb8\u6362\u884c\uff0c\u4e0d\u505a\u5d4c\u5957\u3002"
+      },
+      {
+        "kind": "lexer_directive",
+        "line": 189,
+        "name": "%ignore /(?s:\\/\\*.*?\\*\\/)/",
+        "note": "\u5ffd\u7565\u6ce8\u91ca\uff1b//\u53ea\u6392\u9664LF\uff0c\u5757\u6ce8\u91ca\u975e\u8d2a\u5a6a\u4e14\u5141\u8bb8\u6362\u884c\uff0c\u4e0d\u505a\u5d4c\u5957\u3002"
+      }
+    ],
+    "source": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/grammar/StratagemDSL.lark",
+    "source_sha256": "02f67c9b6c98cfb92c13b2102b7fff0304e97f496431d407a5dca7d0724fb804"
+  }
+}
