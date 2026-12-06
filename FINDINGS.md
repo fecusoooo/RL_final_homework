@@ -194,7 +194,7 @@ R2 env 的 `obs_plan_phase`、`reward_phase` 和 `plan_tracking` 已存在；R2 
 
 依据 F01/F03/P2/H1，计划分别保存 pattern witnesses、真实关键事件及首击状态、直接进攻/去诱敌反事实。反事实失败只针对所测试策略和预算，不证明不存在任何捷径。五图设计来自 TASKS.md 的本项目方案，未创建源程序或生成地图。
 
-### 当前反例登记
+### G3时点的反例登记（历史；当前发现见F21以后及阶段门禁）
 
 | 状态 | 数量/内容 |
 | --- | --- |
@@ -334,3 +334,7 @@ R2奖励覆盖所有敌单位，而五图intent目标仅real。独立SignalRevie
 R1/R2新证据通道让同响应death tags进入观察器，封闭且完整已见roster全员明确死亡时给空enemy确知0，count_in同源；不把失踪/未见/overflow/动态成员当全灭，并保留隐藏期间region记忆。新6局真实termination=plan成功；同503完整protobuf真实consumer在六终帧原None、新1。原版是同输入重放而非它自己控制的新游戏。新内部/估计仍11帧不等，四个终帧估计先于内部poll；不能声称一般等价或RL收益。当前19回归、六参数fixture强化、干净补丁重建/503逐行重放均有证据，独立review待收齐。
 
 知识保证有前提：force归属仍估计，原optimistic UNKNOWN事件处理保留；完整death条件只为新增空enemy全灭推断，不让所有部分可见count/count_in变成真实全局计数。其他H01/H02和时序问题未因此解决。
+
+### F29：过滤部分隐藏成员可能制造假区域事件，已构造并修复（RUN-OFFLINE）
+
+独立逻辑review F1随后由真实Frame→ForceTracker→PlanTracker最小输入确认：A在zone内/B在外，A隐藏后同位置重见，原observer补丁错误产生leave/enter并提前win。Main保留每tag最后region知识用于事件差分，但公共regions仍表示当前可见成员；不把隐身旧位置当当前事实。同一输入SHA48b49342...修后phase轨迹seen/seen/seen/seen/win，旧版seen/seen/win/win/win；真实离开再进入未被禁用。6项窄consumer回归通过。证据observer-followup/regions-before、regions-after、regions-tests与research/stage5/region-memory.md；这不是新真机或一般事件等价证明，F2/provider修复仍待完成。

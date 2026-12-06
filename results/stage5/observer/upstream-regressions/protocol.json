@@ -1,0 +1,10 @@
+{
+  "id": "S5-EXISTING-OBSERVER-CONSUMERS",
+  "goal": "Exercise five existing R1 consumer regressions touching ForceTracker, Frame serialization/episode reset, orders and PlanTracker after the observer patch. These paths were not part of the new nineteen-case file.",
+  "source": "work/repos/stage5-clean/StratagemDSL-RL with both ordered R1 patches",
+  "tests": ["tests/play/test_play.py::test_tracker_matches_units_to_forces", "tests/play/test_play.py::test_calibration_flags_a_flipped_frame", "tests/play/test_play.py::test_orders_target_regions_structures_and_forces", "tests/play/test_play.py::test_episode_loop_logs_and_scores", "tests/play/test_llm_pysc2.py::test_tracker_follows_the_script_from_one_side"],
+  "engine": "Existing deterministic toy/plan simulator tests only, not SC2 or LLM inference",
+  "budget_seconds": 120,
+  "criterion": "Selected existing consumers retain their behavior; report every failure or skip. No full test suite, map build, formatter, paid call or game run.",
+  "preservation": "Do not rerun the already verified nineteen new tests or prior real games."
+}

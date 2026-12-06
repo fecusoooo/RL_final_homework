@@ -1,0 +1,323 @@
+{
+  "source": "strategy PartialRegionKnowledge {\n world { force main { side = ally; } force target { side = enemy; }\n         region zone { role = \"observed region\"; } }\n intent { primary in_region(target, zone); success in_region(target, zone); failure not alive(main); }\n plan {\n  start [watch];\n  phase watch { purpose \"Wait for first entry\"; }\n  phase seen { purpose \"Require a second real entry\"; }\n  phase win { purpose \"Second entry observed\"; terminal success; }\n  transition first: watch -> seen { on enter(target, zone); when alive(main); priority 10; }\n  transition second: seen -> win { on enter(target, zone);\n      when in_region(target, zone) and not (not alive(main)); priority 10; }\n }\n binding sc2 {\n  main = unit_group(owner=1, unit_type=\"Marine\", count=1, spawn=point_xy(0, 0));\n  target = unit_group(owner=2, unit_type=\"Marine\", count=2, spawn=point_xy(15, 10));\n  zone = circle(center=point_xy(10, 10), radius=3);\n  __setup__ = setup(terminal_policy=\"first_wins\", fog=true);\n }\n}",
+  "inputs": [
+    {
+      "game_loop": 0,
+      "units": [
+        {
+          "tag": 1,
+          "unit_type": "Marine",
+          "owner": 1,
+          "x": 0,
+          "y": 0,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 10,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 10,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 11,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 20,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        }
+      ],
+      "player_id": 1,
+      "done": false,
+      "result": null,
+      "dead_tags": []
+    },
+    {
+      "game_loop": 8,
+      "units": [
+        {
+          "tag": 1,
+          "unit_type": "Marine",
+          "owner": 1,
+          "x": 0,
+          "y": 0,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 11,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 20,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        }
+      ],
+      "player_id": 1,
+      "done": false,
+      "result": null,
+      "dead_tags": []
+    },
+    {
+      "game_loop": 16,
+      "units": [
+        {
+          "tag": 1,
+          "unit_type": "Marine",
+          "owner": 1,
+          "x": 0,
+          "y": 0,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 10,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 10,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 11,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 20,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        }
+      ],
+      "player_id": 1,
+      "done": false,
+      "result": null,
+      "dead_tags": []
+    },
+    {
+      "game_loop": 24,
+      "units": [
+        {
+          "tag": 1,
+          "unit_type": "Marine",
+          "owner": 1,
+          "x": 0,
+          "y": 0,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 10,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 20,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 11,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 20,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        }
+      ],
+      "player_id": 1,
+      "done": false,
+      "result": null,
+      "dead_tags": []
+    },
+    {
+      "game_loop": 32,
+      "units": [
+        {
+          "tag": 1,
+          "unit_type": "Marine",
+          "owner": 1,
+          "x": 0,
+          "y": 0,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 10,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 10,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        },
+        {
+          "tag": 11,
+          "unit_type": "Marine",
+          "owner": 2,
+          "x": 20,
+          "y": 10,
+          "health": 45,
+          "shield": 0.0,
+          "health_ratio": 1.0,
+          "structure": false
+        }
+      ],
+      "player_id": 1,
+      "done": false,
+      "result": null,
+      "dead_tags": []
+    }
+  ],
+  "rows": [
+    {
+      "loop": 0,
+      "active": [
+        "seen"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 0,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "target_summary": {
+        "alive": 2,
+        "initial": 2,
+        "hp": 1.0,
+        "at": [
+          15.0,
+          10.0
+        ],
+        "regions": [
+          "zone"
+        ]
+      }
+    },
+    {
+      "loop": 8,
+      "active": [
+        "seen"
+      ],
+      "outcome": 0,
+      "events": [],
+      "target_summary": {
+        "alive": 1,
+        "initial": 2,
+        "hp": 0.5,
+        "at": [
+          20.0,
+          10.0
+        ],
+        "regions": []
+      }
+    },
+    {
+      "loop": 16,
+      "active": [
+        "seen"
+      ],
+      "outcome": 0,
+      "events": [],
+      "target_summary": {
+        "alive": 2,
+        "initial": 2,
+        "hp": 1.0,
+        "at": [
+          15.0,
+          10.0
+        ],
+        "regions": [
+          "zone"
+        ]
+      }
+    },
+    {
+      "loop": 24,
+      "active": [
+        "seen"
+      ],
+      "outcome": 0,
+      "events": [
+        {
+          "loop": 24,
+          "event": "leave",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "target_summary": {
+        "alive": 2,
+        "initial": 2,
+        "hp": 1.0,
+        "at": [
+          20.0,
+          10.0
+        ],
+        "regions": []
+      }
+    },
+    {
+      "loop": 32,
+      "active": [
+        "win"
+      ],
+      "outcome": 1,
+      "events": [
+        {
+          "loop": 32,
+          "event": "enter",
+          "force": "target",
+          "region": "zone"
+        }
+      ],
+      "target_summary": {
+        "alive": 2,
+        "initial": 2,
+        "hp": 1.0,
+        "at": [
+          15.0,
+          10.0
+        ],
+        "regions": [
+          "zone"
+        ]
+      }
+    }
+  ]
+}

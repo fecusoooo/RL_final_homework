@@ -1,0 +1,16 @@
+{
+  "id": "S5-OBSERVER-REVIEW-REMEDIATION",
+  "gate": "G5 remains blocked; no training until fixes and verification are complete",
+  "basis": "research/stage5/review-observer-code.md F1/F2 plus the same changed consumer's remaining LLM bridge provider",
+  "baseline_commits": {"R1_initial_observer": "248b69888b76726b6ae0adbf23da4d926771adc7", "R2_initial_observer": "19c48063fc735824d7021e95a8c2cad94ed02098", "R3_original": "20a8f4debb2cf7b977f0f9340db97da9abce56f1"},
+  "ownership": {
+    "Main": "R1 ForceTracker partial-hidden region evidence and its consumer regression; integration, source commits, patches and clean replay",
+    "SimulatorEvidence": "R1 PlanSim explicit observed death production and R2 FakeController transport/lifecycle; corresponding tests/docs",
+    "BridgeEvidence": "R3 standard bridge runner-agent-runtime same-response transport and fake bridge provider; corresponding tests/docs"
+  },
+  "shared_contract": "Frame.dead_tags remains tuple[int,...]. PlanSim will expose observed_deaths as an append-only list of simulator-internal integer tags observed by its player, cleared at reset. Only actual simulator death processing appends. Controllers keep their own observation cursor and map tags to their existing external namespace. PlanSim Frames also carry the actual current advance's observed deaths. Missing evidence never comes from consumer disappearance.",
+  "criteria": ["R1 A-inside/B-outside, partial Snapshot then same-position resighting does not create leave/enter or a second plan transition; genuine movement still does", "Simulator death is delivered through real Frame/protobuf and drives unit_died consumers across multiple advances and reset without stale tags", "R3 standard runner passes same-response deaths to Runtime/PlanTracker, filters snapshots/hallucinations, and does not query an extra observation", "All genuine providers of the changed API are migrated; no restoring disappearance-as-death fallback", "Original failed review and prior logs remain immutable; new tests exercise real consumers, not only copied fields"],
+  "validation": "Focused deterministic offline consumer experiments/tests and replay of already recorded real input; no new SC2 required, no training, no model/API call. Never label fake results RUN-SC2.",
+  "budgets": {"offline_seconds_per_slice": 300, "new_paid_calls": 0, "new_rl_runs": 0},
+  "unchanged_limits": "No general force-identity or optimistic-guard correctness guarantee, no global time synchronization, no changes to original maps/archives or conda base."
+}

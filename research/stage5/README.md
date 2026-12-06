@@ -1,6 +1,6 @@
 # 阶段⑤：跨层消费者修复与实验契约
 
-状态：实现、同输入对照和干净补丁重建已完成；PNML及信息/度量切片已独立验收，观察器最后两份独立审查尚待收齐。**整体G5未验收，尚未启动⑥训练。** 本目录是内部研究，不是阶段⑦正式交付。
+状态：PNML及信息/度量切片已独立验收；观察器真机/同输入证据通过独立复核，但逻辑review发现F1/F2集成回归。F1已完成同输入修正、6项窄检查及clean重建，模拟器和桥接provider继续迁移。**整体G5未验收，尚未启动⑥训练。** 本目录是内部研究，不是阶段⑦正式交付。
 
 ## 1. 选择了什么，没有声称什么
 
@@ -46,3 +46,7 @@ Main额外将count=0/1测试fixture的DSL绑定与metadata对齐，六个受影�
 未选择/未闭合的方向包括：文法词法与非有限/空binding往返问题、H01实际可见性/寻路False世界及消费者实现、H02完整时钟校准、任意原生事件同步、通用force身份精确识别。H05错误目标回报优势目前只是源码/初始HP推导，必须在⑥真实验证，不提前写成RL投机结果。
 
 后续⑥使用现有phase观测/bonus时，明确共享信息优势、估计属性、一次性非终态entered、奖励分项、test_noise=0和独立评测。所有地图/动作/终止/预算按比较协议固定；M05的新数据只能在配置和checkpoint集合冻结后取得。
+
+## 6. 独立审查后的阻断处理
+
+原文审查保留在review-observer-code.md（incorrect，两个P2）与review-observer-evidence.md（限定证据切片可接受）。两者并不矛盾：六局真机不能覆盖部分隐藏和其他provider。F1修正/原反例/clean证据见region-memory.md及results/stage5/observer-followup/regions-*；F2与同类R3 provider按observer-followup/protocol.json继续处理。G5须在这些实际修正和必要验证完整后才关闭，不以已有成功样本提前进入训练。

@@ -7,7 +7,7 @@
 - **当前状态：G5进行中；G4完整验收已提交并推送34ce87b702。** 十一问入口research/stage4/README.md；原图/30局/查看器不变。
 - **授权边界：每阶段独立审查、修复、验收保存后自动继续，完成G6综合审查后停止。** 允许受控真实训练，不允许付费、凭证变更、无关破坏性操作或阶段⑦正式整理。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：G5实现和clean重建已完成，等待观察器两份独立审查收齐。** R1最新commit248b69888b、R2 19c48063fc；新6局plan终止真实成功，原版/新版同503输入consumer为0/6对6/6，仍有11内部状态采样差异。G5未验收前不训练。
+- **当前步骤：F1已修复、窄回归与clean重建通过；继续闭合F2模拟器和R3桥接提供者，G5仍不验收/训练。** Main的R1修正commit c647cdb3ca已保存，SimulatorEvidence/BridgeEvidence已恢复原任务。既有六局/503输入证据不被当作未覆盖提供者的证明。
 
 ## 2. 首次规划已完成
 
@@ -118,3 +118,7 @@ PNML切片已独立验收：PnmlReview无阻断，原文由Main代落盘research
 G5干预设计已持久化：random、plan、取消诱敌direct、early_main，M03单信号后继续刺激/有限等待进攻，M04单次佯攻与同物理离区规则控制，以及false_target奖励目标错配探针。均为PLAN，未执行⑥。新增H05只作源码推导，物理可行性/学习影响待实测；不据旧M05工程记录调参。
 
 观察器切片已交付并由Main集成：原版/修改版分别独立进程加载，完整protobuf留存，三个fixture失败与jq编排失败均保留。Main加强count fixture后六参数通过，R1/R2 core均选择性commit并导出根补丁；新固定基线检出应用后当前19项通过、三图503行重放逐行相等，未新增SC2。新增replay-only --source-root已实测，旧执行脚本快照保存；Code/Evidence两个独立review正在进行，整体G5仍未批准。
+
+独立ObserverEvidenceReview接受六局/503完整输入证据；ObserverCodeReview判incorrect并指出两个P2集成回归：R1部分隐藏成员造成假leave/enter，FakeController漏传已知模拟death。报告均原文保存。按相同API的全caller迁移要求，也处理LLM桥接provider；R3工作分支已切course/stages-4-6，原20a8f4de只读基线不动。跟进协议results/stage5/observer-followup/protocol.json；不通过降级或改写旧数据越过G5。
+
+F1当前已实际复现并修正：同输入下重见不再导致虚假第二次进入/提前win，真实移动仍可推进；6项新旧消费者检查通过，core commit c647cdb3ca及根0003补丁已保存。SimulatorEvidence与BridgeEvidence在会话恢复后从parked状态恢复原任务，继续补齐模拟与桥接provider；仍不验收G5或启动⑥。

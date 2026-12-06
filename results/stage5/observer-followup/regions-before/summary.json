@@ -1,0 +1,27 @@
+{
+  "expectation_met": true,
+  "premature_terminal_on_resighting": true,
+  "genuine_movement_still_reaches_terminal": true,
+  "input_sha256": "48b49342f3dcb1299045a94716d72345d2ae40e6fb2571d2584e22b3b7dd5ef9",
+  "source_module": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py",
+  "wall_seconds": 0.16535247303545475,
+  "exit_code": 0,
+  "active_trace": [
+    [
+      "seen"
+    ],
+    [
+      "seen"
+    ],
+    [
+      "win"
+    ],
+    [
+      "win"
+    ],
+    [
+      "win"
+    ]
+  ],
+  "boundary": "Synthetic visible-only frames model adapter Snapshot filtering; this is not a new game or full visibility proof."
+}

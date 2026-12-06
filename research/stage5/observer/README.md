@@ -1,6 +1,6 @@
 # ⑤ 证据感知的计划死亡判定
 
-实现、实验和本文由 AI 助手完成；这是对既有观察器的证据契约修复，不是新算法。切片完成，仍需父助手独立审查、core commit、根补丁及干净基线重建；不自行批准 G5 或进入训练。
+实现、实验和本文由AI助手完成；这是既有观察器的证据契约修复，不是新算法。以下保留初版实现/验证记录；后续独立逻辑review发现F1/F2集成回归，当前修正状态见文末及../region-memory.md。六局真机证据仍有效，但不自行批准G5或进入训练。
 
 ## 原反例与修复边界
 
@@ -73,3 +73,7 @@
 R1四文件已选择性提交`248b69888b76726b6ae0adbf23da4d926771adc7`，R2四文件提交`19c48063fc735824d7021e95a8c2cad94ed02098`，根补丁及顺序见env/upstreams.json。Main发现count=0/1 fixture只改metadata却仍保留DSL count=2，已将二者对齐、不改断言或生产代码；tests05只跑六个受影响参数，6 passed/13 deselected，旧tests01–04不改。
 
 随后在新固定基线R1/R2检出按顺序apply，实际当前19项通过；以replay-only `--source-root work/repos/stage5-clean`重放三图503个已归档完整protobuf，consumer/state逐行等于先前modified结果，模块路径确认来自clean。证据results/stage5/observer/reconstruction/；没有新增SC2。新增入口前执行工具快照保留在executed-runner.py（af55fd44a93f0992c829ef6b3df56df16348e5317e69c40f26ea36d9c193d396），不可拿当前工具hash冒充旧执行版本。独立审查仍待收齐，整体G5未验收。
+
+## 独立审查后的当前状态
+
+ObserverEvidenceReview接受本目录真实输入/consumer证据；ObserverCodeReview要求补齐R1部分隐藏区域历史和模拟provider明确死亡。Main已按F1构造并确认旧实现会提前win的最小consumer反例，完成每成员历史修复、6项窄检查和clean重建（c647cdb3ca，根0003补丁）；F2及R3同类provider迁移仍进行中。旧review、此前测试与原六局不改写，整体G5继续等待完整闭合。

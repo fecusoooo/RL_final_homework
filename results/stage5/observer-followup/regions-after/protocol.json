@@ -1,0 +1,25 @@
+{
+  "id": "S5-R1-PARTIAL-REGION",
+  "parent": "results/stage5/observer-followup/protocol.json",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/research_region_memory.py",
+    "--repo",
+    "work/repos/StratagemDSL-RL",
+    "--output",
+    "results/stage5/observer-followup/regions-after",
+    "--expect",
+    "fixed"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "created_at": "2026-12-06T15:06:28.819866+00:00",
+  "repo": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL",
+  "expect": "fixed",
+  "source_hashes": {
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/tests/play/test_observed_regions.py": "aa1036cacb297a04c68225844edd302753bd800157370fbf7a4f2ea5ab464361",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py": "ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py": "0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca"
+  },
+  "engine": "RUN-OFFLINE actual Frame/ForceTracker/PlanTracker, no SC2",
+  "budget_seconds": 30
+}

@@ -1,0 +1,165 @@
+From c647cdb3cae3bef61cc0775eb828319f094d7ef6 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Sun, 6 Dec 2026 23:14:44 +0800
+Subject: [PATCH] fix: retain hidden-member region history for observation
+ events
+
+- Preserve per-tag enemy region knowledge when only part of a force remains visible.
+- Keep public region summaries tied to visible members instead of inventing current hidden positions.
+- Reproduce the premature second-entry terminal on fixed frames, then verify the same inputs stay nonterminal until real movement.
+- Pass the new consumer regression and five existing observation/order/episode consumers.
+---
+ src/stratagemdsl/play/observe.py    | 36 +++++++++++----
+ tests/play/test_observed_regions.py | 68 +++++++++++++++++++++++++++++
+ 2 files changed, 95 insertions(+), 9 deletions(-)
+ create mode 100644 tests/play/test_observed_regions.py
+
+diff --git a/src/stratagemdsl/play/observe.py b/src/stratagemdsl/play/observe.py
+index b2da3ca..fe901b6 100644
+--- a/src/stratagemdsl/play/observe.py
++++ b/src/stratagemdsl/play/observe.py
+@@ -29,6 +29,8 @@ class ForceState:
+     regions: set[str] = field(default_factory=set)
+     known_tags: set[int] = field(default_factory=set)
+     dead_tags: set[int] = field(default_factory=set)
++    _regions_by_tag: dict[int, frozenset[str]] = field(default_factory=dict, repr=False)
++    _event_regions: set[str] = field(default_factory=set, repr=False)
+ 
+     @property
+     def centroid(self) -> Optional[tuple[float, float]]:
+@@ -98,6 +100,7 @@ class ForceTracker:
+             name = self.force_of.get(tag)
+             if name in self.states:
+                 st = self.states[name]
++                st._regions_by_tag.pop(tag, None)
+                 if tag not in st.dead_tags:
+                     st.dead_tags.add(tag)
+                     self.events.append({"loop": frame.game_loop, "event": "unit_died", "force": name})
+@@ -111,6 +114,8 @@ class ForceTracker:
+                 if u.tag not in st.dead_tags:
+                     st.alive.append(u)
+         for name, st in self.states.items():
++            if self.sc.forces[name].kind != "asset":
++                self._update_regions(name, st, frame.game_loop)
+             c = st.centroid
+             if c is not None:
+                 if not st.seen:
+@@ -121,19 +126,32 @@ class ForceTracker:
+                 # units may appear over several frames; enemies are seen in parts
+                 st.initial_units, st.initial_hp = max(st.initial_units, len(st.alive)), max(st.initial_hp, st.hp)
+                 st.last_seen, st.last_seen_loop = c, frame.game_loop
+-                if self.sc.forces[name].kind == "asset":
+-                    continue          # structures do not move: no enter/leave events
+-                inside = {r for r, loc in self.sc.regions.items()
+-                          if any(math.hypot(u.x - loc.x, u.y - loc.y) <= loc.radius for u in st.alive)}
+-                for r in sorted(inside - st.regions):
+-                    self.events.append({"loop": frame.game_loop, "event": "enter", "force": name, "region": r})
+-                for r in sorted(st.regions - inside):
+-                    self.events.append({"loop": frame.game_loop, "event": "leave", "force": name, "region": r})
+-                st.regions = inside
+             elif st.seen and name not in self._destroyed and (self._is_own(name) or self.confirmed_destroyed(name)):
+                 self._destroyed.add(name)
+                 self.events.append({"loop": frame.game_loop, "event": "destroyed", "force": name})
+ 
++    def _update_regions(self, name: str, st: ForceState, loop: int) -> None:
++        # Enemy absence is unknown: retain each hidden member's last membership
++        # for event comparison, not as a claimed current position in the summary.
++        if self._is_own(name):
++            visible_tags = {u.tag for u in st.alive}
++            for tag in st._regions_by_tag.keys() - visible_tags:
++                del st._regions_by_tag[tag]
++        visible_regions: set[str] = set()
++        for u in st.alive:
++            inside = frozenset(r for r, loc in self.sc.regions.items()
++                               if math.hypot(u.x - loc.x, u.y - loc.y) <= loc.radius)
++            st._regions_by_tag[u.tag] = inside
++            visible_regions.update(inside)
++        remembered = set().union(*st._regions_by_tag.values())
++        if st.alive:
++            for r in sorted(remembered - st._event_regions):
++                self.events.append({"loop": loop, "event": "enter", "force": name, "region": r})
++            for r in sorted(st._event_regions - remembered):
++                self.events.append({"loop": loop, "event": "leave", "force": name, "region": r})
++            st.regions = visible_regions
++        st._event_regions = remembered
++
+     def _is_own(self, name: str) -> bool:
+         return self.sc.forces[name].owner == self.player_id
+ 
+diff --git a/tests/play/test_observed_regions.py b/tests/play/test_observed_regions.py
+new file mode 100644
+index 0000000..5920a93
+--- /dev/null
++++ b/tests/play/test_observed_regions.py
+@@ -0,0 +1,68 @@
++"""Partial visibility must not manufacture a second observed entry."""
++from dataclasses import asdict
++
++from stratagemdsl.frontend import parse_source
++from stratagemdsl.play.game import Frame, Unit
++from stratagemdsl.play.plantracker import PlanTracker
++from stratagemdsl.play.scenario import Force, Scenario
++from stratagemdsl.views.routes import Location
++
++SOURCE = '''strategy PartialRegionKnowledge {
++ world { force main { side = ally; } force target { side = enemy; }
++         region zone { role = "observed region"; } }
++ intent { primary in_region(target, zone); success in_region(target, zone); failure not alive(main); }
++ plan {
++  start [watch];
++  phase watch { purpose "Wait for first entry"; }
++  phase seen { purpose "Require a second real entry"; }
++  phase win { purpose "Second entry observed"; terminal success; }
++  transition first: watch -> seen { on enter(target, zone); when alive(main); priority 10; }
++  transition second: seen -> win { on enter(target, zone);
++      when in_region(target, zone) and not (not alive(main)); priority 10; }
++ }
++ binding sc2 {
++  main = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(0, 0));
++  target = unit_group(owner=2, unit_type="Marine", count=2, spawn=point_xy(15, 10));
++  zone = circle(center=point_xy(10, 10), radius=3);
++  __setup__ = setup(terminal_policy="first_wins", fog=true);
++ }
++}'''
++
++
++def partial_visibility_trace():
++    strategy = parse_source(SOURCE, "lark")
++    forces = {
++        "main": Force("main", "force", "ally", 1, ["Marine"], 1, (0, 0)),
++        "target": Force("target", "force", "enemy", 2, ["Marine"], 2, (15, 10)),
++    }
++    scenario = Scenario(strategy, None, forces, {"zone": Location("zone", 10, 10, 3, kind="region")}, {})
++    plan = PlanTracker(strategy, scenario)
++    main = Unit(1, "Marine", 1, 0, 0, 45)
++    inside = Unit(10, "Marine", 2, 10, 10, 45)
++    outside = Unit(11, "Marine", 2, 20, 10, 45)
++    moved = Unit(10, "Marine", 2, 20, 10, 45)
++    # An adapter-filtered Snapshot is absent from the visible-only Frame, not dead.
++    frames = [Frame(0, [main, inside, outside]), Frame(8, [main, outside]),
++              Frame(16, [main, inside, outside]), Frame(24, [main, moved, outside]),
++              Frame(32, [main, inside, outside])]
++    rows = []
++    for frame in frames:
++        before = len(plan.tracker.events)
++        plan.update(frame, update_tracker=True)
++        rows.append({"loop": frame.game_loop, "active": plan.active_phases(),
++                     "outcome": plan.state.outcome,
++                     "events": plan.tracker.events[before:],
++                     "target_summary": plan.tracker.summary()["target"]})
++    return {"source": SOURCE, "inputs": [asdict(f) for f in frames], "rows": rows}
++
++
++def test_partial_hidden_member_does_not_reenter_plan():
++    rows = partial_visibility_trace()["rows"]
++    assert rows[0]["active"] == ["seen"]
++    assert rows[1]["events"] == []
++    assert rows[1]["target_summary"]["regions"] == []  # visible member remains outside
++    assert rows[2]["events"] == []
++    assert rows[2]["active"] == ["seen"] and rows[2]["outcome"] == 0
++    assert [e["event"] for e in rows[3]["events"]] == ["leave"]
++    assert [e["event"] for e in rows[4]["events"]] == ["enter"]
++    assert rows[4]["active"] == ["win"] and rows[4]["outcome"] == 1
+-- 
+2.34.1
+

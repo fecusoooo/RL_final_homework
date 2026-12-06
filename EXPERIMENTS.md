@@ -435,3 +435,19 @@ M01/M03/M04各2回合真实SC2、seed406、termination=plan、上限600，串行
 Main发现tests的count=0/1参数与DSL count=2不一致，使overflow路径可能被更早的mismatch挡住；对齐fixture source、不改production/断言。预登记后仅执行`python -B -m pytest -q work/repos/StratagemDSL-MARL/tests/test_observed_death.py -k unknown_rosters`：6 passed、13 deselected、0.15秒，tests05保留。R1四文件提交248b69888b，R2四文件提交19c48063fc，根补丁顺序及SHA见env/upstreams.json与patches各README。
 
 新固定基线两检出实际apply后，PYTHONPATH指向clean R1、测试文件指向clean R2，完整当前19项通过（0.25秒）；existing verifier新增replay-only --source-root与导入断言，三图503输入逐行等于已验证修改版，七模块路径均在clean下。总检查墙钟1.20秒，四子命令exit0，无新游戏/训练；记录reconstruction/{execution,summary}.json。旧实际工具快照af55fd44...保存在executed-runner.py，不用当前hash冒充旧脚本。两份观察器独立review未收齐，G5未验收。
+
+### G5独立review与后续修正预登记
+
+ObserverEvidenceReview完成独立protobuf/源码/回放解析，接受当前六局及503同输入consumer证据；ObserverCodeReview静态指出F1 R1部分隐藏区域假事件、F2 fake provider未迁移死亡通道，判incorrect。两报告原文落盘，既有真机成功不抵消集成问题。Main另选五个既有R1实际consumer回归在clean源码执行，5 passed/0.58秒（upstream-regressions/），说明这五条通过但没有覆盖F1/F2，未将其用于否认review。
+
+results/stage5/observer-followup/protocol.json预登记F1/F2及相关R3 producer迁移，全部限定离线consumer验证/真实旧输入重放，不新增游戏或训练。新增共享PlanSim observed_deaths账本由实际模拟死亡/可观察性产生并于reset清空；各controller独立游标，不恢复消失推断。原始版本/失败/六局均保留。持久化EvidenceReview时曾有一次Python字符串引号SyntaxError，发生于cell解析阶段、未执行任何项目代码或写文件；已修正后原文保存。
+
+### S5-F1：部分隐藏区域事件修复（已执行）
+
+预登记在observer-followup/protocol.json。`python -B tools/research_region_memory.py --repo work/repos/StratagemDSL-RL --output results/stage5/observer-followup/regions-before --expect regression`实际确认初始observer补丁会因A隐藏/B仍可见而产生假leave，再因A同位置重见产生假enter并提前win；诊断exit0表示捕捉到已预期回归，不是旧实现正确。
+
+Main将R1每成员最后region知识与当前可见regions摘要分离，明确死亡移除历史，未知敌军暂时缺失不当移动。相同输入SHA48b49342...的修后probe（regions-after）不再提前终止，真实移出/再次进入仍到win；0.171秒、exit0。新consumer回归加五个相关既有consumer共6项通过（0.68秒），日志regions-tests/；没有新SC2或训练。R1选择性提交c647cdb3cae3bef61cc0775eb828319f094d7ef6，根补丁0003-hidden-member-region-history.patch已导出。
+
+会话恢复后依次重读五文件；eval kernel不存在，未假定旧变量保留。SimulatorEvidence/BridgeEvidence原任务为parked，history确认仅完成读取、无实现或验证；已通过agent消息恢复原任务，未重复创建新任务或覆盖其内容。
+
+F1 clean重建：对已有固定基线R1+0001/0002实际apply --check/apply根0003，再执行research_region_memory.py --repo work/repos/stage5-clean/StratagemDSL-RL --output results/stage5/observer-followup/regions-clean --expect fixed，exit0、0.193秒、同输入SHA48b49342...，无提前win且真实移动仍完成计划。补丁SHA为27bd15122c774c39c34c1f7db1481d72e4d5ad70306ec036613bb6e4a60ac620，未重跑旧失败或真机。
