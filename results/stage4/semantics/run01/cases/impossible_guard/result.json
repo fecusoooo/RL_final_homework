@@ -1,0 +1,80 @@
+{
+  "id": "impossible_guard",
+  "expected": [
+    "E004_IMPOSSIBLE_GUARD"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/impossible_guard/input.strat",
+  "sha256": "0705b1006715a79048a45195cc438d22b8fab881adbcf55933a668cb23f6a5f6",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "E004_IMPOSSIBLE_GUARD",
+          "message": "go: guard is contradictory or outside the statically bound roster capacity",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "E004_IMPOSSIBLE_GUARD",
+          "message": "go: guard is contradictory or outside the statically bound roster capacity",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0027838125824928284
+}

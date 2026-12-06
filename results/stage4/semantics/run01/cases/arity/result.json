@@ -1,0 +1,101 @@
+{
+  "id": "arity",
+  "expected": [
+    "T060_ARITY"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/arity/input.strat",
+  "sha256": "54895e572ef69a4c1f9e0a4165b7bcd5f346b3dcdd707fb70a7198b0e9d002de",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T060_ARITY",
+          "message": "function 'alive' expects arity [1], got 2",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T060_ARITY",
+          "message": "function 'alive' expects arity [1], got 2",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T060_ARITY",
+          "message": "function 'alive' expects arity [1], got 2",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0024196021258831024
+}

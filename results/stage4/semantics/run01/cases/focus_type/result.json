@@ -1,0 +1,86 @@
+{
+  "id": "focus_type",
+  "expected": [
+    "P014_FOCUS_TYPE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/focus_type/input.strat",
+  "sha256": "4ab78e77f0d6fa1a150ba47b7c0eb69ace3139e3f1f5a41af3c66f475c965679",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P014_FOCUS_TYPE",
+          "message": "phase 's' focus 'x' has type Bool, expected Entity or Location",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P014_FOCUS_TYPE",
+          "message": "phase 's' focus 'x' has type Bool, expected Entity or Location",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P014_FOCUS_TYPE",
+          "message": "phase 's' focus 'x' has type Bool, expected Entity or Location",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002444101497530937
+}

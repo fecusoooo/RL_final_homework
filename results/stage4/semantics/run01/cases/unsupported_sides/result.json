@@ -1,0 +1,86 @@
+{
+  "id": "unsupported_sides",
+  "expected": [
+    "B112_UNSUPPORTED_SIDES"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unsupported_sides/input.strat",
+  "sha256": "dc2b0a2a3412148c36f9b0241cef1023575b68d8fd4b68360f65fec6a884fcce",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "B112_UNSUPPORTED_SIDES",
+          "message": "this backend supports only side(\"ally\", players=[1]) and side(\"enemy\", players=[2]); custom or aggregate sides need a broader reset/ownership implementation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "B112_UNSUPPORTED_SIDES",
+          "message": "this backend supports only side(\"ally\", players=[1]) and side(\"enemy\", players=[2]); custom or aggregate sides need a broader reset/ownership implementation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "B112_UNSUPPORTED_SIDES",
+          "message": "this backend supports only side(\"ally\", players=[1]) and side(\"enemy\", players=[2]); custom or aggregate sides need a broader reset/ownership implementation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.003438064828515053
+}

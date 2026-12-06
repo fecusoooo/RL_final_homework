@@ -1,0 +1,90 @@
+{
+  "id": "reveal_scope",
+  "expected": [
+    "E123_REVEAL_SCOPE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/reveal_scope/input.strat",
+  "sha256": "e5b664d4cc7f9f6ed9ba104cc88b619374ab2b96c638909365dd882abf1e3281",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W103_VISIBILITY_WITHOUT_FOG",
+          "message": "go: reveal_while(...) has no effect while fog of war is disabled; add setup(fog=true)",
+          "severity": "warning"
+        },
+        {
+          "code": "E123_REVEAL_SCOPE",
+          "message": "go: reveal_while(...) belongs in a phase do-block (it is withdrawn when the phase ends)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W103_VISIBILITY_WITHOUT_FOG",
+          "message": "go: reveal_while(...) has no effect while fog of war is disabled; add setup(fog=true)",
+          "severity": "warning"
+        },
+        {
+          "code": "E123_REVEAL_SCOPE",
+          "message": "go: reveal_while(...) belongs in a phase do-block (it is withdrawn when the phase ends)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0027230866253376007
+}

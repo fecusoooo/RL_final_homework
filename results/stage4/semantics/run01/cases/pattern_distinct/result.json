@@ -1,0 +1,104 @@
+{
+  "id": "pattern_distinct",
+  "expected": [
+    "C095_PATTERN_DISTINCT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/pattern_distinct/input.strat",
+  "sha256": "d9332df8b930cd758756e943013e52066ec867e5ae36883597f4e00dda40430d",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C095_PATTERN_DISTINCT",
+          "message": "pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C095_PATTERN_DISTINCT",
+            "message": "pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C095_PATTERN_DISTINCT",
+          "message": "pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C095_PATTERN_DISTINCT",
+            "message": "pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C095_PATTERN_DISTINCT",
+          "message": "pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C095_PATTERN_DISTINCT",
+            "message": "pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004072174429893494
+}

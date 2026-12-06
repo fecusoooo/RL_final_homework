@@ -1,0 +1,327 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.in.ta": 0,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": false,
+        "done": false,
+        "j.in.ta": false,
+        "j.in.tb": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "a",
+        "b"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.in.ta": 0,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": false,
+        "done": false,
+        "j.in.ta": false,
+        "j.in.tb": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.in.ta": 1,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": false,
+        "done": false,
+        "j.in.ta": true,
+        "j.in.tb": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ],
+      "entered": [
+        "a",
+        "j.in.ta"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.in.ta": 1,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": false,
+        "done": false,
+        "j.in.ta": true,
+        "j.in.tb": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 2,
+    "input": {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.in.ta": 1,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": false,
+        "done": false,
+        "j.in.ta": true,
+        "j.in.tb": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ],
+      "entered": [
+        "a"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": [
+        "j.in.ta"
+      ]
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.in.ta": 1,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": false,
+        "done": false,
+        "j.in.ta": true,
+        "j.in.tb": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 3,
+    "input": {
+      "transition_trigger": "tb",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "tb",
+        "j.sync",
+        "release"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.in.ta": 0,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true,
+        "j.in.ta": true,
+        "j.in.tb": true
+      },
+      "outcome": 0,
+      "fired": [
+        "tb",
+        "j.sync",
+        "release"
+      ],
+      "entered": [
+        "b",
+        "j.in.tb",
+        "j",
+        "done"
+      ],
+      "left": [
+        "b",
+        "j.in.ta",
+        "j.in.tb",
+        "j"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.in.ta": 0,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true,
+        "j.in.ta": true,
+        "j.in.tb": true
+      },
+      "outcome": 0,
+      "fired": [
+        "tb",
+        "j.sync",
+        "release"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 4,
+    "input": {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.in.ta": 0,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true,
+        "j.in.ta": true,
+        "j.in.tb": true
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ],
+      "entered": [
+        "a"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": [
+        "j.in.ta"
+      ]
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.in.ta": 0,
+        "j.in.tb": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true,
+        "j.in.ta": true,
+        "j.in.tb": true
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  }
+]

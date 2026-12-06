@@ -1,0 +1,61 @@
+{
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "source_root": "work/repos/StratagemDSL-RL/src/stratagemdsl/",
+  "compiler_modified": false,
+  "findings": [
+    {
+      "id": "NET-01",
+      "status": "confirmed_RUN_OFFLINE",
+      "consumer": "PNML export/readback and external PNML tools; not Galaxy or direct-IR SNAKES",
+      "priority_within_net_module": 1,
+      "cause": "pnml.py:37-38 noninjective _sid mapping; :49/:70/:77 reuse it without a registry; :97 overwrites duplicate XML-id entries during readback",
+      "input": "results/stage4/net/run02/pnml_identifier_collision/input.strat",
+      "validation": "diagnostics.json is empty for Validator(strategy).validate(); strict_sc2 was not invoked by this collector",
+      "collision_objects": [
+        {"raw_id": "j_in_ta", "kind": "resource", "initial": 1, "xml_id": "p_j_in_ta"},
+        {"raw_id": "j.in.ta", "kind": "join_input", "initial": 0, "xml_id": "p_j_in_ta"}
+      ],
+      "all_ordinary_pnml_arcs_touching_alias": [
+        {"arc_id": "a2", "original": ["j_in_ta", "ta", 1, "read"], "actual_readback": ["j.in.ta", "ta", 1, "read"], "changed": true},
+        {"arc_id": "a3", "original": ["ta", "j.in.ta", 1, "normal"], "actual_readback": ["ta", "j.in.ta", 1, "normal"], "changed": false},
+        {"arc_id": "a8", "original": ["j.in.ta", "j.sync", 1, "normal"], "actual_readback": ["j.in.ta", "j.sync", 1, "normal"], "changed": false}
+      ],
+      "plain_additional_collision_objects": [
+        {"raw_id": "j_in_ta~", "kind": "capacity_complement", "xml_id": "p_j_in_ta_"},
+        {"raw_id": "j.in.ta^", "kind": "once_complement", "xml_id": "p_j_in_ta_"}
+      ],
+      "all_plain_pnml_arcs_touching_aliases": ["a2", "a3", "a5", "a7", "a8", "a25", "a30"],
+      "raw_artifacts": ["results/stage4/net/run02/pnml_identifier_collision/net.pnml", "results/stage4/net/run02/pnml_identifier_collision/plain.pnml", "results/stage4/net/run02/pnml_identifier_collision/pnml_readback.json"],
+      "cross_layer_control": "TokenGame/GalaxyVM 3 paired states agree; direct-IR plain/SNAKES both 6 states. Those checks bypass the XML mapping and do not detect its defect.",
+      "first_probe_boundary": "run01 detected duplicate XML IDs but unused resource had no misrouted arc. run02 adds the read arc and preserves the original run01 evidence."
+    },
+    {
+      "id": "NET-02",
+      "status": "confirmed_RUN_OFFLINE",
+      "consumer": "expand_plain, strat net --plain/--cross-check, downstream external plain-net analyses",
+      "priority_within_net_module": 2,
+      "cause": "pnml.py:125-126 overwrites an existing legal user place halt; :161 adds an inhibitor on the same overwritten name",
+      "input": "results/stage4/net/run03/plain_halt_collision/input.strat",
+      "validation": "diagnostics.json empty under non-strict Validator",
+      "collision_objects": [
+        {"raw_id": "halt", "kind": "user_phase", "initial": 1},
+        {"raw_id": "halt", "kind": "generated_control", "initial": 0}
+      ],
+      "affected_arcs": "go#f and go#s each require halt>=1 and halt<1; go#f also produces halt as terminal latch. The original user halt token is gone.",
+      "observed": "TokenGame and GalaxyVM reach done/outcome=1 after go. Plain IR has halt.initial=0. SNAKES raises ConstraintError already connected to halt while adding the conflated normal/inhibitor inputs.",
+      "artifacts": ["results/stage4/net/run03/plain_halt_collision/steps.tsv", "results/stage4/net/run03/plain_halt_collision/plain_net.json", "results/stage4/net/run03/plain_halt_collision/exception.txt", "results/stage4/net/run03/execution.json"],
+      "boundary": "No SNAKES state set was produced for this case; do not count it as an equality or skipped success. Original run03 exit_code=1 remains preserved."
+    }
+  ],
+  "novelty_search": {
+    "reference": "reference/探索分享(2).html",
+    "reference_sha256": "679c560777eb621c9ef0737cf0607124a9cf743a51e3e997368bdcf513438070",
+    "reference_query": "pnml|碰撞|collision|标识符|snake (case insensitive)",
+    "reference_result": "PNML only at lines 1804-1805 as command/output; snake_case and generic identifier discussion at 1928-1929,2040. No matched collision explanation.",
+    "tests_query": "pnml|expand_plain|_sid\\(|j_in_ta|quoted halt across tests/",
+    "tests_result": "test_interchange.py contains corpus structure roundtrip and direct-IR SNAKES comparison, once expansion and capacity self-loop cases; test_pipeline.py only checks artifact suffixes. No explicit same-kind identifier collision case found.",
+    "fixtures_query": "(phase|place) halt|j_in_ta|j_in_|.in. in examples/**/*.strat and tests/fixtures/corpus/*.strat",
+    "fixtures_result": "No matches",
+    "claim": "Independently reproduced in this fixed checkout. No claim of worldwide novelty; unsearched upstream history/issues and external material remain unknown. Existing tests were read, not executed."
+  }
+}

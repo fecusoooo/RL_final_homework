@@ -1,0 +1,36 @@
+{
+  "purpose": "Consume/output weights two, output capacity blocks atomically, read weight does not consume",
+  "steps": [
+    {
+      "transition_trigger": "put",
+      "guards": {},
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 2
+      },
+      "expected_fired": [
+        "put"
+      ]
+    },
+    {
+      "transition_trigger": "put",
+      "guards": {},
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 2
+      },
+      "expected_fired": []
+    },
+    {
+      "transition_trigger": "readgate",
+      "guards": {},
+      "expected_marking_subset": {
+        "signals": 2,
+        "readout": 1
+      },
+      "expected_fired": [
+        "readgate"
+      ]
+    }
+  ]
+}

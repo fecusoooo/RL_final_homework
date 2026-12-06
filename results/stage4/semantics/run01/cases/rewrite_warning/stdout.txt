@@ -1,0 +1,5 @@
+loose no-error NONE
+strict no-error NONE
+[WARNING] W110_REWRITE: s: force_kill(...) rewrites game state outside causal attribution; add setup(allow_rewrite=true) to acknowledge
+pipeline no-error NONE
+[WARNING] W110_REWRITE: s: force_kill(...) rewrites game state outside causal attribution; add setup(allow_rewrite=true) to acknowledge

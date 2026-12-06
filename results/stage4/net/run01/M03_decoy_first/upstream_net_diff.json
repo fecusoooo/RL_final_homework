@@ -1,0 +1,18 @@
+{
+  "strategy": "TwoSignalPowerRaid",
+  "steps": 143,
+  "fired": 19,
+  "resets": 6,
+  "mismatches": [],
+  "triggers": 4,
+  "covered": [
+    "exploit",
+    "finish",
+    "first_signal",
+    "induce",
+    "joined",
+    "lose",
+    "rendezvous.sync",
+    "second_signal"
+  ]
+}

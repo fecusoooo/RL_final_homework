@@ -1,0 +1,2480 @@
+[
+  {
+    "code": "B001_NO_BACKEND",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 833,
+        "end_line": 833,
+        "trigger_source": [
+          "function _bindings",
+          "self.s.backend is None"
+        ],
+        "message_template": "\"no binding section; strategy is analyzable but not executable\""
+      }
+    ]
+  },
+  {
+    "code": "B002_DUP_BINDING",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 839,
+        "end_line": 839,
+        "trigger_source": [
+          "function _bindings",
+          "b.name in by_name"
+        ],
+        "message_template": "f\"duplicate binding for '{b.name}'\""
+      }
+    ]
+  },
+  {
+    "code": "B003_MISSING_BINDING",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 844,
+        "end_line": 847,
+        "trigger_source": [
+          "function _bindings",
+          "e.name not in by_name"
+        ],
+        "message_template": "f\"executable world entity '{e.name}' ({e.kind}) has no {self.s.backend} binding\""
+      }
+    ]
+  },
+  {
+    "code": "B004_BINDING_CALL_EXPECTED",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 852,
+        "end_line": 855,
+        "trigger_source": [
+          "function _bindings",
+          "not isinstance(value, BindingCall)"
+        ],
+        "message_template": "f\"binding for '{e.name}' must be a constructor call\""
+      }
+    ]
+  },
+  {
+    "code": "B005_BINDING_KIND",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 865,
+        "end_line": 868,
+        "trigger_source": [
+          "function _bindings",
+          "value.name not in allowed"
+        ],
+        "message_template": "f\"{e.kind} '{e.name}' must bind with one of {sorted(allowed)}, got '{value.name}'\""
+      }
+    ]
+  },
+  {
+    "code": "B006_UNKNOWN_BINDING_TARGET",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 895,
+        "end_line": 895,
+        "trigger_source": [
+          "function _bindings",
+          "name not in self.symbol_types"
+        ],
+        "message_template": "f\"binding target '{name}' is not a world entity\""
+      }
+    ]
+  },
+  {
+    "code": "B008_BAD_SETUP",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 873,
+        "end_line": 873,
+        "trigger_source": [
+          "function _bindings",
+          "setup is not None",
+          "not isinstance(setup.value, BindingCall) or setup.value.name != \"setup\""
+        ],
+        "message_template": "\"__setup__ must bind with setup(...)\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 878,
+        "end_line": 878,
+        "trigger_source": [
+          "function _bindings",
+          "setup is not None",
+          "not isinstance(setup.value, BindingCall) or setup.value.name != \"setup\"",
+          "arg.name is None or arg.name in seen_keys"
+        ],
+        "message_template": "\"setup options must be named and occur once\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 881,
+        "end_line": 881,
+        "trigger_source": [
+          "function _bindings",
+          "setup is not None",
+          "not isinstance(setup.value, BindingCall) or setup.value.name != \"setup\"",
+          "arg.name == \"terminal_policy\" and (not isinstance(arg.value, str) or arg.value not in {\"first_wins\", \"legacy\"})"
+        ],
+        "message_template": "'setup terminal_policy must be \"first_wins\" or \"legacy\"'"
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 885,
+        "end_line": 885,
+        "trigger_source": [
+          "function _bindings",
+          "setup is not None",
+          "not isinstance(setup.value, BindingCall) or setup.value.name != \"setup\"",
+          "arg.name == \"terminal_policy\" and (not isinstance(arg.value, str) or arg.value not in {\"first_wins\", \"legacy\"})",
+          "arg.name == \"poll_period\"",
+          "isinstance(value, bool) or not isinstance(value, (int, float)) or not (0.0625 <= float(value) <= 60)"
+        ],
+        "message_template": "\"setup poll_period must be a number of seconds in [0.0625, 60]\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 887,
+        "end_line": 887,
+        "trigger_source": [
+          "function _bindings",
+          "setup is not None",
+          "not isinstance(setup.value, BindingCall) or setup.value.name != \"setup\"",
+          "arg.name == \"terminal_policy\" and (not isinstance(arg.value, str) or arg.value not in {\"first_wins\", \"legacy\"})",
+          "arg.name == \"poll_period\"",
+          "arg.name in (\"fog\", \"allow_rewrite\") and not isinstance(arg.value, bool)"
+        ],
+        "message_template": "f\"setup {arg.name} must be true or false\""
+      }
+    ]
+  },
+  {
+    "code": "B110_BAD_SIDES",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 903,
+        "end_line": 903,
+        "trigger_source": [
+          "function _sides_rules",
+          "not isinstance(sides, list)"
+        ],
+        "message_template": "\"setup sides must be a list of side constructors\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 909,
+        "end_line": 909,
+        "trigger_source": [
+          "function _sides_rules",
+          "not isinstance(it, BindingCall) or it.name != \"side\""
+        ],
+        "message_template": "\"setup sides=[side(\\\"name\\\", players=[...]), ...] expected\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 914,
+        "end_line": 914,
+        "trigger_source": [
+          "function _sides_rules",
+          "not isinstance(name, str) or not name or not isinstance(players, list) or not players or \\\n                    not all(isinstance(x, (int, float)) and not isinstance(x, bool) and float(x).is_integer() and 0 <= x <= 15 for x in players)"
+        ],
+        "message_template": "\"side(\\\"name\\\", players=[1, 3]) needs a name and player numbers\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 917,
+        "end_line": 917,
+        "trigger_source": [
+          "function _sides_rules",
+          "name in players_of or len(set(players)) != len(players)"
+        ],
+        "message_template": "f\"side '{name}' and its players must occur once\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 923,
+        "end_line": 923,
+        "trigger_source": [
+          "function _sides_rules",
+          "pl in owner_of and owner_of[pl] != name"
+        ],
+        "message_template": "f\"player {pl} is in both sides '{owner_of[pl]}' and '{name}'\""
+      }
+    ]
+  },
+  {
+    "code": "B111_OWNER_SIDE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 932,
+        "end_line": 932,
+        "trigger_source": [
+          "function _sides_rules",
+          "isinstance(owner, (int, float)) and not isinstance(owner, bool) and int(owner) not in players_of[side]"
+        ],
+        "message_template": "f\"'{e.name}' is side '{side}' but owner {int(owner)} is not in that side's players\""
+      }
+    ]
+  },
+  {
+    "code": "B112_UNSUPPORTED_SIDES",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 919,
+        "end_line": 919,
+        "trigger_source": [
+          "function _sides_rules",
+          "name not in api.SIDES or players != [api.SIDES.get(name)]"
+        ],
+        "message_template": "\"this backend supports only side(\\\"ally\\\", players=[1]) and side(\\\"enemy\\\", players=[2]); custom or aggregate sides need a broader reset/ownership implementation\""
+      }
+    ]
+  },
+  {
+    "code": "C001_FEINT_NO_REDEPLOY",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 961,
+        "end_line": 964,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "\"retarget\" not in actions and \"move\" not in actions"
+        ],
+        "message_template": "\"Feint should include an induced enemy relocation/retarget response\""
+      }
+    ]
+  },
+  {
+    "code": "C002_FEINT_NO_EXPLOIT",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 966,
+        "end_line": 969,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "actions.count(\"attack\") < 1"
+        ],
+        "message_template": "\"Feint should culminate in an attack/exploit against the real objective\""
+      }
+    ]
+  },
+  {
+    "code": "C010_TRAP_NO_CLOSURE",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 973,
+        "end_line": 976,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "not any(a in actions for a in {\"block\", \"set_mode\"})"
+        ],
+        "message_template": "\"Trap should contain an explicit closure/mobility-denial action\""
+      }
+    ]
+  },
+  {
+    "code": "C011_TRAP_NO_COMMIT",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 978,
+        "end_line": 981,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "not any(e in events for e in {\"enter\", \"unit_attacked\"})"
+        ],
+        "message_template": "\"Trap should observe enemy commitment before closure\""
+      }
+    ]
+  },
+  {
+    "code": "C020_RELIEF_NO_RETARGET",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 985,
+        "end_line": 988,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "pattern == \"IndirectRelief\"",
+          "\"retarget\" not in actions"
+        ],
+        "message_template": "\"IndirectRelief should causally force enemy retargeting/relocation\""
+      }
+    ]
+  },
+  {
+    "code": "C021_RELIEF_NO_EXPLOIT",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 990,
+        "end_line": 993,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "pattern == \"IndirectRelief\"",
+          "\"attack\" not in actions"
+        ],
+        "message_template": "\"IndirectRelief should include interception or exploitation after relief\""
+      }
+    ]
+  },
+  {
+    "code": "C030_SACRIFICE_NO_LOSS_TRIGGER",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 997,
+        "end_line": 1000,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "pattern == \"IndirectRelief\"",
+          "pattern == \"SacrificeBait\"",
+          "\"unit_died\" not in events and \"killed_in\" not in self._collect_call_names(self.s.intent.primary)"
+        ],
+        "message_template": "\"SacrificeBait should explicitly observe bounded bait losses\""
+      }
+    ]
+  },
+  {
+    "code": "C031_SACRIFICE_NO_COMPENSATION",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 1002,
+        "end_line": 1005,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "pattern == \"IndirectRelief\"",
+          "pattern == \"SacrificeBait\"",
+          "not any(a in actions for a in {\"set_mode\", \"retarget\", \"retreat\", \"attack\"})"
+        ],
+        "message_template": "\"SacrificeBait needs a compensating enemy mode/position change or exploit\""
+      }
+    ]
+  },
+  {
+    "code": "C040_BORROW_NO_CONTROL",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 1009,
+        "end_line": 1012,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "pattern == \"IndirectRelief\"",
+          "pattern == \"SacrificeBait\"",
+          "pattern == \"BorrowedWeapon\"",
+          "\"control\" not in actions"
+        ],
+        "message_template": "\"BorrowedWeapon requires a control/capability-capture action\""
+      }
+    ]
+  },
+  {
+    "code": "C041_BORROW_NO_REDIRECT",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 1014,
+        "end_line": 1017,
+        "trigger_source": [
+          "function _strategic_rules",
+          "pattern == \"Feint\"",
+          "pattern == \"Trap\"",
+          "pattern == \"IndirectRelief\"",
+          "pattern == \"SacrificeBait\"",
+          "pattern == \"BorrowedWeapon\"",
+          "\"attack\" not in actions"
+        ],
+        "message_template": "\"BorrowedWeapon should redirect captured power against another target\""
+      }
+    ]
+  },
+  {
+    "code": "C090_PATTERN_UNBOUND",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+        "line": 71,
+        "end_line": 74,
+        "trigger_source": [
+          "function check",
+          "not bindings"
+        ],
+        "message_template": "f\"pattern '{name}' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.\""
+      }
+    ]
+  },
+  {
+    "code": "C091_PATTERN_ROLE_MISSING",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+        "line": 114,
+        "end_line": 114,
+        "trigger_source": [
+          "function _check_bindings",
+          "role not in bindings"
+        ],
+        "message_template": "f\"pattern '{p.name}' missing role binding '{role}'\""
+      }
+    ]
+  },
+  {
+    "code": "C092_PATTERN_ENTITY_UNKNOWN",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+        "line": 119,
+        "end_line": 119,
+        "trigger_source": [
+          "function _check_bindings",
+          "actual is None"
+        ],
+        "message_template": "f\"pattern role '{role}' binds unknown entity '{entity}'\""
+      }
+    ]
+  },
+  {
+    "code": "C093_PATTERN_ROLE_TYPE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+        "line": 121,
+        "end_line": 124,
+        "trigger_source": [
+          "function _check_bindings",
+          "actual is None",
+          "not is_subtype(actual, spec.type_name)"
+        ],
+        "message_template": "f\"pattern role '{role}' expects {spec.type_name}, got {actual} from '{entity}'\""
+      }
+    ]
+  },
+  {
+    "code": "C094_PATTERN_ROLE_UNKNOWN",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+        "line": 127,
+        "end_line": 127,
+        "trigger_source": [
+          "function _check_bindings",
+          "role not in expected"
+        ],
+        "message_template": "f\"pattern '{p.name}' has no role '{role}'\""
+      }
+    ]
+  },
+  {
+    "code": "C095_PATTERN_DISTINCT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+        "line": 130,
+        "end_line": 130,
+        "trigger_source": [
+          "function _check_bindings",
+          "bindings.get(a) is not None and bindings.get(a) == bindings.get(b)"
+        ],
+        "message_template": "f\"pattern '{p.name}' requires roles '{a}' and '{b}' to bind distinct entities\""
+      }
+    ]
+  },
+  {
+    "code": "C096_PATTERN_UNKNOWN",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py",
+        "line": 62,
+        "end_line": 66,
+        "trigger_source": [
+          "function check",
+          "p is None"
+        ],
+        "message_template": "f\"unknown pattern '{name}'; no pattern check runs.{hint} \"\n                f\"Known patterns: {', '.join(sorted(known_pattern_names()))}\""
+      }
+    ]
+  },
+  {
+    "code": "C101_FEINT_THREAT_TO_RELOCATION",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 96,
+        "end_line": 101,
+        "trigger_source": [],
+        "message_template": "Feint requires the fake threat to causally induce defender relocation."
+      }
+    ]
+  },
+  {
+    "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 102,
+        "end_line": 107,
+        "trigger_source": [],
+        "message_template": "Feint requires defender relocation to create a weakened real objective."
+      }
+    ]
+  },
+  {
+    "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 108,
+        "end_line": 113,
+        "trigger_source": [],
+        "message_template": "Feint requires the weakened real objective to be exploited by the main force."
+      }
+    ]
+  },
+  {
+    "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 153,
+        "end_line": 153,
+        "trigger_source": [],
+        "message_template": "Lure requires the bait stimulus to induce enemy relocation."
+      }
+    ]
+  },
+  {
+    "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 154,
+        "end_line": 154,
+        "trigger_source": [],
+        "message_template": "Lure requires relocation to expose the defended stronghold."
+      }
+    ]
+  },
+  {
+    "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 155,
+        "end_line": 155,
+        "trigger_source": [],
+        "message_template": "Lure requires exploitation of the exposed stronghold."
+      }
+    ]
+  },
+  {
+    "code": "C121_RELIEF_THREAT_TO_REDIRECT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 187,
+        "end_line": 187,
+        "trigger_source": [],
+        "message_template": "IndirectRelief requires the rear threat to redirect the pressure force."
+      }
+    ]
+  },
+  {
+    "code": "C122_RELIEF_REDIRECT_TO_RELIEF",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 188,
+        "end_line": 188,
+        "trigger_source": [],
+        "message_template": "IndirectRelief requires redirection to reduce pressure on the protected target."
+      }
+    ]
+  },
+  {
+    "code": "C123_RELIEF_TO_INTERCEPT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 189,
+        "end_line": 189,
+        "trigger_source": [],
+        "message_template": "IndirectRelief requires exploitation through interception of the redirected force."
+      }
+    ]
+  },
+  {
+    "code": "C131_BYPASS_CONCEAL_TO_REAR",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 221,
+        "end_line": 221,
+        "trigger_source": [],
+        "message_template": "CovertBypass requires concealment to enable a route around the blocker."
+      }
+    ]
+  },
+  {
+    "code": "C132_BYPASS_REAR_TO_EXPLOIT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 222,
+        "end_line": 222,
+        "trigger_source": [],
+        "message_template": "CovertBypass requires the bypassed force to exploit the rear objective."
+      }
+    ]
+  },
+  {
+    "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 252,
+        "end_line": 254,
+        "trigger_source": [],
+        "message_template": "Trap requires the way out to be closed after the enemy commits."
+      }
+    ]
+  },
+  {
+    "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py",
+        "line": 255,
+        "end_line": 257,
+        "trigger_source": [],
+        "message_template": "Trap requires the cut-off enemy to be exploited."
+      }
+    ]
+  },
+  {
+    "code": "D001_DERIVED_SHADOWS_SYMBOL",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 395,
+        "end_line": 398,
+        "trigger_source": [
+          "function _derived_semantics",
+          "d.name in self.symbol_types"
+        ],
+        "message_template": "f\"derived fact '{d.name}' shadows an existing symbol\""
+      }
+    ]
+  },
+  {
+    "code": "D002_DERIVED_CYCLE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 423,
+        "end_line": 426,
+        "trigger_source": [
+          "function _derived_semantics",
+          "color[n] == 0 and dfs(n)"
+        ],
+        "message_template": "\"derived expressions must be acyclic\""
+      }
+    ]
+  },
+  {
+    "code": "D003_DERIVED_TYPE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 433,
+        "end_line": 433,
+        "trigger_source": [
+          "function _derived_semantics",
+          "inferred not in {\"Bool\", \"Int\", \"Float\", \"Any\"}"
+        ],
+        "message_template": "f\"derive {name} must yield Bool/Int/Float, got {inferred}\""
+      }
+    ]
+  },
+  {
+    "code": "E001_TERMINAL_POLICY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 190,
+        "end_line": 190,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "named(bindings.get('__setup__'),'terminal_policy')!='first_wins'"
+        ],
+        "message_template": "'strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result'"
+      }
+    ]
+  },
+  {
+    "code": "E002_PHASE_CONTRACT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 195,
+        "end_line": 195,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "isinstance(n,Phase)",
+          "getattr(n,attr) is not None"
+        ],
+        "message_template": "f'{n.id}.{attr} is an annotation in this backend; encode an explicit transition/monitor instead'"
+      }
+    ]
+  },
+  {
+    "code": "E003_TERMINAL_START",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 196,
+        "end_line": 196,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "isinstance(n,Phase)",
+          "n.terminal and n.id in s.plan.start"
+        ],
+        "message_template": "f'{n.id}: strict plans need an observable transition before a terminal result'"
+      }
+    ]
+  },
+  {
+    "code": "E004_IMPOSSIBLE_GUARD",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 203,
+        "end_line": 203,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "e is not None",
+          "not branches or all(branch_impossible(b,caps) for b in branches)"
+        ],
+        "message_template": "f'{t.id}: guard is contradictory or outside the statically bound roster capacity'"
+      }
+    ]
+  },
+  {
+    "code": "E005_EMPTY_DISTANCE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 213,
+        "end_line": 213,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "e is not None",
+          "isinstance(expr,CallExpr) and expr.name in {'distance','nearest_distance','bearing','flank_angle'}",
+          "isinstance(arg,NameExpr) and not has_conjunct(e,CallExpr('alive',[arg]))"
+        ],
+        "message_template": "f'{t.id}: {expr.name}({arg.name}, ...) requires an explicit alive({arg.name}) conjunct'"
+      }
+    ]
+  },
+  {
+    "code": "E006_DYNAMIC_DEATH",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 218,
+        "end_line": 218,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "t.event and t.event.name=='unit_died' and t.event.args",
+          "isinstance(b,BindingCall) and b.name.startswith('dynamic_')"
+        ],
+        "message_template": "f'{t.id}: dynamic live-group queries exclude the dead EventUnit; use a stable roster or observed-live then count polling'"
+      }
+    ]
+  },
+  {
+    "code": "E007_UNCONFIRMED_SUCCESS",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 221,
+        "end_line": 221,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "any(isinstance(nodes.get(a.place),Phase) and nodes[a.place].terminal=='success' for a in t.outputs)",
+          "not has_conjunct(e,goal)"
+        ],
+        "message_template": "f'{t.id}: terminal success must explicitly require intent.success'"
+      }
+    ]
+  },
+  {
+    "code": "E008_SUCCESS_FAILURE_RACE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 222,
+        "end_line": 222,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "any(isinstance(nodes.get(a.place),Phase) and nodes[a.place].terminal=='success' for a in t.outputs)",
+          "not has_conjunct(e,failure)"
+        ],
+        "message_template": "f'{t.id}: success must exclude intent.failure in the same observation'"
+      }
+    ]
+  },
+  {
+    "code": "E009_SHADOWED_BRANCH",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 237,
+        "end_line": 237,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "previous"
+        ],
+        "message_template": "f'{t.id} is shadowed by unconditional same-dispatch branch {previous}'"
+      }
+    ]
+  },
+  {
+    "code": "E010_BACKEND_CAPABILITY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 287,
+        "end_line": 287,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "backend_probe is not None and not bag.has_errors",
+          "problem"
+        ],
+        "message_template": "problem"
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 265,
+        "end_line": 265,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "spec and spec.backend in {'unsupported','strategic_only'}"
+        ],
+        "message_template": "f'{t.id}: {expr.name} cannot lower into a Galaxy guard; {spec.prerequisites}'"
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 268,
+        "end_line": 268,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "t.event",
+          "spec and spec.backend=='unsupported'"
+        ],
+        "message_template": "f'{t.id}: {t.event.name} has no event lowering; {spec.prerequisites}'"
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 279,
+        "end_line": 279,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "spec and spec.backend=='unsupported'"
+        ],
+        "message_template": "f'{n.id}: enemy action {action.name} cannot lower; {spec.prerequisites}'"
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 282,
+        "end_line": 282,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "action.name in {'move','retreat'} and len(action.args)>1 and isinstance(action.args[1],NameExpr)",
+          "target and target.kind=='route'"
+        ],
+        "message_template": "f'{n.id}: {action.name}(force, Route) has no concrete point lowering; bind a Region target instead'"
+      }
+    ]
+  },
+  {
+    "code": "E011_ELAPSED_SCOPE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 207,
+        "end_line": 207,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "e is not None",
+          "isinstance(expr,CallExpr) and expr.name=='elapsed' and expr.args and isinstance(expr.args[0],NameExpr) and expr.args[0].name not in [a.place for a in t.inputs if a.kind!='inhibit']"
+        ],
+        "message_template": "f'{t.id}: elapsed({expr.args[0].name}) is only defined while that node is active; use elapsed({t.source}) in transitions leaving {t.source}'"
+      }
+    ]
+  },
+  {
+    "code": "E014_OWNER_SIDE_MISMATCH",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 259,
+        "end_line": 259,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "side in {'ally','enemy'} and isinstance(owner,(int,float)) and not isinstance(owner,bool)",
+          "owner!=expected"
+        ],
+        "message_template": "f'{b.name}: side={side} declares player {expected} but binding owner={owner}; align side (controller policy) with the actual owner'"
+      }
+    ]
+  },
+  {
+    "code": "E120_WINDOW_TIMER",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 145,
+        "end_line": 145,
+        "trigger_source": [
+          "function window_check",
+          "c.name in window and len(c.args)==2 and isinstance(c.args[0],NameExpr) and isinstance(c.args[1],NumberExpr)",
+          "(c.args[0].name,float(c.args[1].value)) not in timers"
+        ],
+        "message_template": "f'{where}: {c.name}({c.args[0].name}, {c.args[1].value:g}) needs a transition on timer({c.args[0].name}, {c.args[1].value:g})'"
+      }
+    ]
+  },
+  {
+    "code": "E122_REWRITE_SUCCESS",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 168,
+        "end_line": 168,
+        "trigger_source": [
+          "function _interaction_rules",
+          "a.name in api.REWRITE_ACTIONS or scripted_control",
+          "to_success"
+        ],
+        "message_template": "f'{n.id}: {a.name}(...) on a direct path into terminal success would manufacture the result'"
+      }
+    ]
+  },
+  {
+    "code": "E123_REVEAL_SCOPE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 172,
+        "end_line": 172,
+        "trigger_source": [
+          "function _interaction_rules",
+          "a.name=='reveal_while' and not is_phase"
+        ],
+        "message_template": "f'{n.id}: reveal_while(...) belongs in a phase do-block (it is withdrawn when the phase ends)'"
+      }
+    ]
+  },
+  {
+    "code": "I001_MISSING_INTENT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 464,
+        "end_line": 464,
+        "trigger_source": [
+          "function _initial_and_intent",
+          "self.s.intent is None"
+        ],
+        "message_template": "\"strategy has no intent section\""
+      }
+    ]
+  },
+  {
+    "code": "N001_UNBOUNDED_PLACE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 766,
+        "end_line": 768,
+        "trigger_source": [
+          "function _net_rules"
+        ],
+        "message_template": "f\"place '{pid}' can exceed {UNBOUNDED_CUTOFF} tokens; declare `capacity` \"\n                             f\"(witness: {', '.join(c.unbounded[pid][-6:]) or 'start'})\""
+      }
+    ]
+  },
+  {
+    "code": "N002_STATE_LIMIT",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 772,
+        "end_line": 773,
+        "trigger_source": [
+          "function _net_rules",
+          "not report.complete"
+        ],
+        "message_template": "\"the plan net's state space exceeds the analysis limit; net proofs below are partial\""
+      }
+    ]
+  },
+  {
+    "code": "N010_DEAD_TRANSITION",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 812,
+        "end_line": 812,
+        "trigger_source": [
+          "function _net_rules",
+          "all(pl in marked for pl in t.consumed)"
+        ],
+        "message_template": "f\"transition '{t.id}' can never fire: {why}\""
+      }
+    ]
+  },
+  {
+    "code": "N011_NEVER_MARKED",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 799,
+        "end_line": 801,
+        "trigger_source": [
+          "function _net_rules"
+        ],
+        "message_template": "f\"plan node '{n.id}' is structurally reachable but no run of the plan net marks it\"\n                        + (f\" (join '{n.id}' never completes)\" if n.id in dead_joins else \"\")"
+      }
+    ]
+  },
+  {
+    "code": "N020_CAPACITY_BLOCKED",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 815,
+        "end_line": 817,
+        "trigger_source": [
+          "function _net_rules"
+        ],
+        "message_template": "f\"transition '{tid}' can be blocked because an output place is full \"\n                            f\"(witness: {', '.join(c.blocked[tid][-6:]) or 'start'})\""
+      }
+    ]
+  },
+  {
+    "code": "N030_IMMEDIATE_CYCLE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 759,
+        "end_line": 761,
+        "trigger_source": [
+          "function _net_rules"
+        ],
+        "message_template": "f\"immediate transitions form a cycle through {' -> '.join(cycle)}; the token game \"\n                         f\"would never settle -- give one transition an event or a live guard\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 770,
+        "end_line": 770,
+        "trigger_source": [
+          "function _net_rules",
+          "c.zeno"
+        ],
+        "message_template": "f\"settling the marking did not terminate: {c.zeno}\""
+      }
+    ]
+  },
+  {
+    "code": "N040_DEADLOCK",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 821,
+        "end_line": 822,
+        "trigger_source": [
+          "function _net_rules",
+          "stuck"
+        ],
+        "message_template": "f\"the plan can stop with no terminal result: tokens on [{where}] enable no transition\""
+      }
+    ]
+  },
+  {
+    "code": "N050_NO_SUCCESS_PATH",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 825,
+        "end_line": 825,
+        "trigger_source": [
+          "function _net_rules",
+          "success and not any(pid in report.terminal_reached() for pid in success)"
+        ],
+        "message_template": "\"no run of the plan net reaches a success terminal\""
+      }
+    ]
+  },
+  {
+    "code": "P001_MISSING_PLAN",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 482,
+        "end_line": 482,
+        "trigger_source": [
+          "function _plan",
+          "p is None"
+        ],
+        "message_template": "\"strategy has no plan section\""
+      }
+    ]
+  },
+  {
+    "code": "P002_DUP_NODE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 488,
+        "end_line": 488,
+        "trigger_source": [
+          "function _plan",
+          "n.id in nodes"
+        ],
+        "message_template": "f\"duplicate plan node '{n.id}'\""
+      }
+    ]
+  },
+  {
+    "code": "P003_NO_START",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 493,
+        "end_line": 493,
+        "trigger_source": [
+          "function _plan",
+          "not p.start"
+        ],
+        "message_template": "\"plan must declare at least one start phase\""
+      }
+    ]
+  },
+  {
+    "code": "P003_START_NOT_FOUND",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 503,
+        "end_line": 503,
+        "trigger_source": [
+          "function _plan",
+          "start_id not in nodes"
+        ],
+        "message_template": "f\"start node '{start_id}' does not exist\""
+      }
+    ]
+  },
+  {
+    "code": "P004_START_NOT_PHASE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 506,
+        "end_line": 506,
+        "trigger_source": [
+          "function _plan",
+          "start_id not in nodes",
+          "not isinstance(nodes[start_id], Phase)"
+        ],
+        "message_template": "f\"start node '{start_id}' must be a phase{hint}\""
+      }
+    ]
+  },
+  {
+    "code": "P005_DUP_TRANSITION",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 528,
+        "end_line": 528,
+        "trigger_source": [
+          "function _plan",
+          "t.id in trans_ids"
+        ],
+        "message_template": "f\"duplicate transition '{t.id}'\""
+      }
+    ]
+  },
+  {
+    "code": "P006_BAD_SOURCE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 532,
+        "end_line": 532,
+        "trigger_source": [
+          "function _plan",
+          "t.source not in nodes"
+        ],
+        "message_template": "f\"transition '{t.id}' source '{t.source}' not found\""
+      }
+    ]
+  },
+  {
+    "code": "P006_DUP_START",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 500,
+        "end_line": 500,
+        "trigger_source": [
+          "function _plan",
+          "start_id in seen_starts"
+        ],
+        "message_template": "f\"duplicate start phase '{start_id}'\""
+      }
+    ]
+  },
+  {
+    "code": "P007_BAD_TARGET",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 534,
+        "end_line": 534,
+        "trigger_source": [
+          "function _plan",
+          "t.target not in nodes"
+        ],
+        "message_template": "f\"transition '{t.id}' target '{t.target}' not found\""
+      }
+    ]
+  },
+  {
+    "code": "P008_NEG_PRIORITY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 546,
+        "end_line": 546,
+        "trigger_source": [
+          "function _plan",
+          "t.priority < 0"
+        ],
+        "message_template": "f\"transition '{t.id}' has negative priority\""
+      }
+    ]
+  },
+  {
+    "code": "P009_DUP_PRIORITY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 574,
+        "end_line": 574,
+        "trigger_source": [
+          "function _plan",
+          "len(ids) > 1"
+        ],
+        "message_template": "f\"source '{place}' has duplicate priority {prio}\""
+      }
+    ]
+  },
+  {
+    "code": "P010_NO_TRIGGER",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 549,
+        "end_line": 552,
+        "trigger_source": [
+          "function _plan",
+          "t.event is None and t.guard is None"
+        ],
+        "message_template": "f\"transition '{t.id}' needs at least 'on' or 'when'\""
+      }
+    ]
+  },
+  {
+    "code": "P011_EMPTY_PURPOSE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 580,
+        "end_line": 580,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase)",
+          "not n.purpose.strip()"
+        ],
+        "message_template": "f\"phase '{n.id}' has empty purpose\""
+      }
+    ]
+  },
+  {
+    "code": "P012_UNKNOWN_ACTOR",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 584,
+        "end_line": 584,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase)",
+          "ty is None"
+        ],
+        "message_template": "f\"phase '{n.id}' actor '{a}' not found\""
+      }
+    ]
+  },
+  {
+    "code": "P013_ACTOR_NOT_FORCE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 586,
+        "end_line": 589,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase)",
+          "ty is None",
+          "not is_subtype(ty, \"Force\")"
+        ],
+        "message_template": "f\"phase '{n.id}' actor '{a}' is {ty}, expected Force\""
+      }
+    ]
+  },
+  {
+    "code": "P014_FOCUS_TYPE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 595,
+        "end_line": 598,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase)",
+          "ty is None",
+          "not (is_subtype(ty, \"Entity\") or is_subtype(ty, \"Location\"))"
+        ],
+        "message_template": "f\"phase '{n.id}' focus '{f}' has type {ty}, expected Entity or Location\""
+      }
+    ]
+  },
+  {
+    "code": "P014_UNKNOWN_FOCUS",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 593,
+        "end_line": 593,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase)",
+          "ty is None"
+        ],
+        "message_template": "f\"phase '{n.id}' focus '{f}' not found\""
+      }
+    ]
+  },
+  {
+    "code": "P015_TERMINAL_OUTGOING",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 615,
+        "end_line": 618,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase)",
+          "n.terminal is not None and (outgoing.get(n.id) or readers.get(n.id))"
+        ],
+        "message_template": "f\"terminal phase '{n.id}' must not have outgoing transitions\""
+      }
+    ]
+  },
+  {
+    "code": "P016_NONTERMINAL_DEAD_END",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 620,
+        "end_line": 623,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase)",
+          "n.terminal is None and not outgoing.get(n.id)"
+        ],
+        "message_template": "f\"non-terminal phase '{n.id}' has no outgoing transition\""
+      }
+    ]
+  },
+  {
+    "code": "P020_JOIN_NO_INPUT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 632,
+        "end_line": 632,
+        "trigger_source": [
+          "function _plan",
+          "indeg == 0"
+        ],
+        "message_template": "f\"join '{n.id}' has no incoming transitions\""
+      }
+    ]
+  },
+  {
+    "code": "P021_JOIN_OUTDEGREE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 634,
+        "end_line": 637,
+        "trigger_source": [
+          "function _plan",
+          "outdeg != 1"
+        ],
+        "message_template": "f\"join '{n.id}' must have exactly one outgoing transition in v0.2, got {outdeg}\""
+      }
+    ]
+  },
+  {
+    "code": "P022_BAD_QUORUM",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 640,
+        "end_line": 643,
+        "trigger_source": [
+          "function _plan",
+          "n.policy == \"atleast\"",
+          "n.quorum is None or not (1 <= n.quorum <= indeg)"
+        ],
+        "message_template": "f\"join '{n.id}' quorum must satisfy 1 <= q <= indegree({indeg}), got {n.quorum}\""
+      }
+    ]
+  },
+  {
+    "code": "P023_JOIN_DEADLOCK",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 785,
+        "end_line": 792,
+        "trigger_source": [
+          "function _net_rules",
+          "f\"{n.id}.sync\" not in fired and report.complete"
+        ],
+        "message_template": "f\"join '{n.id}' (policy {n.policy}, needs {threshold} distinct arrivals) can never \"\n                    f\"complete: no reachable marking of the plan net supplies enough of its incoming \"\n                    f\"edges ({sorted(jt.id for jt in join_incoming)}) -- the branches compete for one \"\n                    f\"token; give them genuinely independent starting points (e.g. separate entries in \"\n                    f\"`plan.start`) or a fork transition with several outputs\""
+      }
+    ]
+  },
+  {
+    "code": "P030_UNREACHABLE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 706,
+        "end_line": 706,
+        "trigger_source": [
+          "function _reachability",
+          "n not in seen"
+        ],
+        "message_template": "f\"plan node '{n}' is unreachable from start\""
+      }
+    ]
+  },
+  {
+    "code": "P031_CYCLE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 739,
+        "end_line": 743,
+        "trigger_source": [
+          "function _acyclic",
+          "not reentrant"
+        ],
+        "message_template": "f\"plan cycle {' -> '.join(cycle)} only passes once-per-round phases, so it can never \"\n                    f\"repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase\""
+      }
+    ]
+  },
+  {
+    "code": "P040_BAD_ARC",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 660,
+        "end_line": 660,
+        "trigger_source": [
+          "function _arc_rules",
+          "a.place not in nodes and a.place not in (t.source, t.target)"
+        ],
+        "message_template": "f\"transition '{t.id}' {side} arc '{a.place}' not found\""
+      }
+    ]
+  },
+  {
+    "code": "P041_ARC_KIND",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 667,
+        "end_line": 668,
+        "trigger_source": [
+          "function _arc_rules",
+          "side == \"output\" and a.kind != \"normal\""
+        ],
+        "message_template": "f\"transition '{t.id}' output '{a.place}' cannot be a read/inhibitor arc\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 674,
+        "end_line": 675,
+        "trigger_source": [
+          "function _arc_rules",
+          "isinstance(node, Join) and a.kind != \"normal\""
+        ],
+        "message_template": "f\"transition '{t.id}' cannot read or inhibit join '{a.place}'; test the phase after it\""
+      }
+    ]
+  },
+  {
+    "code": "P042_ARC_WEIGHT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 665,
+        "end_line": 665,
+        "trigger_source": [
+          "function _arc_rules",
+          "a.weight < 1"
+        ],
+        "message_template": "f\"transition '{t.id}' arc '{a.place}' needs weight >= 1\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 671,
+        "end_line": 672,
+        "trigger_source": [
+          "function _arc_rules",
+          "isinstance(node, (Phase, Join)) and a.weight != 1 and a.kind != \"inhibit\""
+        ],
+        "message_template": "f\"transition '{t.id}' arc '{a.place}': phases and joins hold one token, use weight 1\""
+      }
+    ]
+  },
+  {
+    "code": "P043_DUP_ARC",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 662,
+        "end_line": 662,
+        "trigger_source": [
+          "function _arc_rules",
+          "(a.place, a.kind) in seen"
+        ],
+        "message_template": "f\"transition '{t.id}' lists {side} '{a.place}' twice\""
+      }
+    ]
+  },
+  {
+    "code": "P044_NO_CONSUME",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 654,
+        "end_line": 655,
+        "trigger_source": [
+          "function _arc_rules",
+          "not any(a.kind == \"normal\" for a in t.inputs)"
+        ],
+        "message_template": "f\"transition '{t.id}' must consume a token from at least one input place\""
+      }
+    ]
+  },
+  {
+    "code": "P050_PLACE_CAPACITY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 513,
+        "end_line": 513,
+        "trigger_source": [
+          "function _plan",
+          "n.capacity is not None and n.capacity < 1"
+        ],
+        "message_template": "f\"place '{n.id}' capacity must be at least 1\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 515,
+        "end_line": 516,
+        "trigger_source": [
+          "function _plan",
+          "n.tokens < 0 or (n.capacity is not None and n.tokens > n.capacity)"
+        ],
+        "message_template": "f\"place '{n.id}' starts with {n.tokens} tokens but its capacity is {n.capacity}\""
+      }
+    ]
+  },
+  {
+    "code": "P052_REPEATABLE_TERMINAL",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 519,
+        "end_line": 519,
+        "trigger_source": [
+          "function _plan",
+          "isinstance(n, Phase) and n.repeatable and n.terminal"
+        ],
+        "message_template": "f\"terminal phase '{n.id}' cannot be repeatable\""
+      }
+    ]
+  },
+  {
+    "code": "S001_DUP_ENTITY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 62,
+        "end_line": 62,
+        "trigger_source": [
+          "function _world_symbols",
+          "e.name in self.symbol_types"
+        ],
+        "message_template": "f\"duplicate world entity '{e.name}'\""
+      }
+    ]
+  },
+  {
+    "code": "S010_UNKNOWN_SIDE",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 69,
+        "end_line": 72,
+        "trigger_source": [
+          "function _world_symbols",
+          "\"side\" in e.properties",
+          "side not in {\"ally\", \"enemy\", \"neutral\"}"
+        ],
+        "message_template": "f\"{e.name}.side is '{side}', expected ally/enemy/neutral\""
+      }
+    ]
+  },
+  {
+    "code": "T001_UNKNOWN_NAME",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 88,
+        "end_line": 88,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, NameExpr)",
+          "t is None"
+        ],
+        "message_template": "f\"unknown name '{e.name}' in {context}\""
+      }
+    ]
+  },
+  {
+    "code": "T010_EXPECT_BOOL",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 99,
+        "end_line": 99,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, UnaryExpr)",
+          "e.op == \"not\"",
+          "not is_subtype(t, \"Bool\")"
+        ],
+        "message_template": "f\"'not' expects Bool, got {t}\""
+      }
+    ]
+  },
+  {
+    "code": "T011_EXPECT_NUMBER",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 103,
+        "end_line": 103,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, UnaryExpr)",
+          "e.op == \"-\"",
+          "t not in NUMERIC"
+        ],
+        "message_template": "f\"unary '-' expects numeric, got {t}\""
+      }
+    ]
+  },
+  {
+    "code": "T020_ARITH_TYPES",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 114,
+        "end_line": 117,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, BinaryExpr)",
+          "e.op in {\"+\", \"-\", \"*\", \"/\"}",
+          "lt not in NUMERIC or rt not in NUMERIC"
+        ],
+        "message_template": "f\"operator '{e.op}' expects numeric operands, got {lt} and {rt}\""
+      }
+    ]
+  },
+  {
+    "code": "T021_COMPARE_TYPES",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 122,
+        "end_line": 125,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, BinaryExpr)",
+          "e.op in {\"<\", \"<=\", \">\", \">=\"}",
+          "lt not in NUMERIC or rt not in NUMERIC"
+        ],
+        "message_template": "f\"operator '{e.op}' expects numeric operands, got {lt} and {rt}\""
+      }
+    ]
+  },
+  {
+    "code": "T022_EQUALITY_TYPES",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 130,
+        "end_line": 133,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, BinaryExpr)",
+          "e.op in {\"==\", \"!=\"}",
+          "not (is_subtype(lt, rt) or is_subtype(rt, lt) or lt == \"Any\" or rt == \"Any\")"
+        ],
+        "message_template": "f\"cannot compare {lt} and {rt} with '{e.op}'\""
+      }
+    ]
+  },
+  {
+    "code": "T023_BOOL_TYPES",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 138,
+        "end_line": 141,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, BinaryExpr)",
+          "e.op in {\"and\", \"or\", \"implies\"}",
+          "not is_subtype(lt, \"Bool\") or not is_subtype(rt, \"Bool\")"
+        ],
+        "message_template": "f\"operator '{e.op}' expects Bool operands, got {lt} and {rt}\""
+      }
+    ]
+  },
+  {
+    "code": "T030_UNKNOWN_FUNCTION",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 153,
+        "end_line": 153,
+        "trigger_source": [
+          "function _type_function_call",
+          "sigs is None"
+        ],
+        "message_template": "f\"unknown predicate/metric '{call.name}' in {context}\""
+      }
+    ]
+  },
+  {
+    "code": "T040_UNKNOWN_EVENT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 235,
+        "end_line": 235,
+        "trigger_source": [
+          "function _check_event_call",
+          "sigs is None"
+        ],
+        "message_template": "f\"unknown event '{call.name}'\""
+      }
+    ]
+  },
+  {
+    "code": "T050_UNKNOWN_ACTION",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 245,
+        "end_line": 245,
+        "trigger_source": [
+          "function _check_action_call",
+          "sigs is None"
+        ],
+        "message_template": "f\"unknown action '{call.name}'\""
+      }
+    ]
+  },
+  {
+    "code": "T060_ARITY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 349,
+        "end_line": 352,
+        "trigger_source": [
+          "function _select_signature",
+          "not arity_matches"
+        ],
+        "message_template": "f\"{namespace} '{name}' expects arity {expected}, got {len(actual)}\""
+      }
+    ]
+  },
+  {
+    "code": "T061_ARGUMENT_TYPES",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 360,
+        "end_line": 363,
+        "trigger_source": [
+          "function _select_signature"
+        ],
+        "message_template": "f\"{namespace} '{name}' got ({', '.join(actual)}), expected {options}\""
+      }
+    ]
+  },
+  {
+    "code": "T070_BOOL_CONTEXT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 383,
+        "end_line": 383,
+        "trigger_source": [
+          "function _require_bool",
+          "not is_subtype(t, \"Bool\")"
+        ],
+        "message_template": "f\"{label} must be Bool, got {t}\""
+      }
+    ]
+  },
+  {
+    "code": "T080_EVENT_CONTEXT",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 229,
+        "end_line": 229,
+        "trigger_source": [
+          "function _check_event_context",
+          "allowed is not None and (event is None or event.name not in allowed)"
+        ],
+        "message_template": "f\"{call.name}(...) in {label} has {observed}; use one of {sorted(allowed)}\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 374,
+        "end_line": 374,
+        "trigger_source": [
+          "function _check_action_event_context",
+          "a.name == \"remember_event_unit\"",
+          "event is None"
+        ],
+        "message_template": "f\"remember_event_unit(...) in {label} needs a transition with an 'on' event\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 376,
+        "end_line": 376,
+        "trigger_source": [
+          "function _check_action_event_context",
+          "a.name == \"remember_event_unit\"",
+          "event is None",
+          "event.name not in api.UNIT_EVENTS"
+        ],
+        "message_template": "f\"remember_event_unit(...) in {label}: event '{event.name}' has no event unit\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 378,
+        "end_line": 378,
+        "trigger_source": [
+          "function _check_action_event_context",
+          "a.name == \"remember_event_unit\"",
+          "event is None",
+          "event.name not in api.UNIT_EVENTS",
+          "role == \"source\" and event.name not in {\"unit_died\", \"unit_damaged\", \"effect_used\", \"unit_healed\"}"
+        ],
+        "message_template": "f\"remember_event_unit(..., \\\"source\\\") in {label}: event '{event.name}' has no source unit\""
+      }
+    ]
+  },
+  {
+    "code": "T080_NEGATIVE_TIME",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 168,
+        "end_line": 168,
+        "trigger_source": [
+          "function _type_function_call",
+          "literal_time is not None and literal_time < 0"
+        ],
+        "message_template": "\"after(seconds) requires a nonnegative mission-time threshold\""
+      }
+    ]
+  },
+  {
+    "code": "T081_PHASE_REFERENCE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 182,
+        "end_line": 182,
+        "trigger_source": [
+          "function _type_call_args",
+          "i in phase_positions",
+          "not isinstance(arg, NameExpr) or arg.name not in nodes"
+        ],
+        "message_template": "f\"{call.name}(...) argument {i + 1} must name an existing plan node\""
+      }
+    ]
+  },
+  {
+    "code": "T082_TIMER_DURATION",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 206,
+        "end_line": 206,
+        "trigger_source": [
+          "function _check_literal_args",
+          "call.name in {\"timer\", \"window_held\", \"hold_window\", \"resume_window\", \"restart_window\"} and len(call.args) > 1",
+          "not isinstance(duration, NumberExpr) or duration.value <= 0"
+        ],
+        "message_template": "f\"{call.name}(...) needs a positive number literal in seconds\""
+      }
+    ]
+  },
+  {
+    "code": "T090_FILTER_SPEC",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 199,
+        "end_line": 199,
+        "trigger_source": [
+          "function _check_literal_args",
+          "call.name == \"count_matching\" and len(call.args) == 2",
+          "not isinstance(spec, StringExpr)"
+        ],
+        "message_template": "\"count_matching(...) filter must be a string literal\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 279,
+        "end_line": 279,
+        "trigger_source": [
+          "function _check_extension_literals",
+          "call.name == \"count_matching_vs\" and len(call.args) == 3",
+          "not isinstance(spec, StringExpr)"
+        ],
+        "message_template": "\"count_matching_vs(...) filter must be a string literal\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 202,
+        "end_line": 202,
+        "trigger_source": [
+          "function _check_literal_args",
+          "call.name == \"count_matching\" and len(call.args) == 2",
+          "not isinstance(spec, StringExpr)"
+        ],
+        "message_template": "f\"count_matching filter: {error}\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 282,
+        "end_line": 282,
+        "trigger_source": [
+          "function _check_extension_literals",
+          "call.name == \"count_matching_vs\" and len(call.args) == 3",
+          "not isinstance(spec, StringExpr)"
+        ],
+        "message_template": "f\"count_matching_vs filter \\\"{spec.value}\\\": {err}\""
+      }
+    ]
+  },
+  {
+    "code": "T091_VISIBILITY_SIDE",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 195,
+        "end_line": 195,
+        "trigger_source": [
+          "function _check_literal_args",
+          "call.name == \"visible_to\" and call.args",
+          "not isinstance(side, StringExpr) or side.value not in VISIBILITY_SIDES"
+        ],
+        "message_template": "\"visible_to(...) needs a literal side: ally or enemy\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 272,
+        "end_line": 273,
+        "trigger_source": [
+          "function _check_extension_literals",
+          "table == \"side\"",
+          "a.value not in self._side_names()"
+        ],
+        "message_template": "f\"{call.name}(...) argument {i + 1}: unknown side \\\"{a.value}\\\"; use one of {sorted(self._side_names())}\""
+      }
+    ]
+  },
+  {
+    "code": "T098_UNKNOWN_BINARY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 144,
+        "end_line": 144,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, BinaryExpr)"
+        ],
+        "message_template": "f\"unknown binary operator {e.op}\""
+      }
+    ]
+  },
+  {
+    "code": "T099_UNKNOWN_UNARY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 105,
+        "end_line": 105,
+        "trigger_source": [
+          "function _type_expr",
+          "isinstance(e, UnaryExpr)"
+        ],
+        "message_template": "f\"unknown unary operator {e.op}\""
+      }
+    ]
+  },
+  {
+    "code": "T101_VOCAB",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 268,
+        "end_line": 268,
+        "trigger_source": [
+          "function _check_extension_literals",
+          "not isinstance(a, StringExpr)"
+        ],
+        "message_template": "f\"{call.name}(...) argument {i + 1} must be a string literal\""
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 275,
+        "end_line": 275,
+        "trigger_source": [
+          "function _check_extension_literals",
+          "table == \"side\"",
+          "a.value not in table"
+        ],
+        "message_template": "f\"{call.name}(...) argument {i + 1}: \\\"{a.value}\\\" is not one of {sorted(table)}\""
+      }
+    ]
+  },
+  {
+    "code": "T110_MEMORY_KEY",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 287,
+        "end_line": 287,
+        "trigger_source": [
+          "function _check_extension_literals",
+          "call.name in api.MEMORY or call.name in (\"tag\", \"count_tagged\")",
+          "not isinstance(k, StringExpr) or not k.value"
+        ],
+        "message_template": "f\"{call.name}(...) key must be a non-empty string literal\""
+      }
+    ]
+  },
+  {
+    "code": "T111_MEMORY_KIND",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 336,
+        "end_line": 336,
+        "trigger_source": [
+          "function _memory_rules",
+          "len(ks) > 1"
+        ],
+        "message_template": "f\"memory key \\\"{k}\\\" is used as {sorted(ks)}; one key holds one kind\""
+      }
+    ]
+  },
+  {
+    "code": "T112_TAG_SLOTS",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 341,
+        "end_line": 341,
+        "trigger_source": [
+          "function _memory_rules",
+          "len(slots) > 64"
+        ],
+        "message_template": "f\"{len(slots)} tag slots used; at most 64\""
+      }
+    ]
+  },
+  {
+    "code": "T999_UNKNOWN_EXPR",
+    "severity": "error",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 147,
+        "end_line": 147,
+        "trigger_source": [
+          "function _type_expr"
+        ],
+        "message_template": "f\"unknown expression node {type(e).__name__}\""
+      }
+    ]
+  },
+  {
+    "code": "W101_PROOF_LIMIT",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 204,
+        "end_line": 204,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "e is not None"
+        ],
+        "message_template": "f'{t.id}: Boolean expansion exceeds 64 branches; satisfiability was not proven'"
+      }
+    ]
+  },
+  {
+    "code": "W102_REPLACED_ORDER",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 247,
+        "end_line": 247,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "action.name in {'move','retreat','attack','hold','retarget','cast','set_mode','block'} and action.args and isinstance(action.args[0],NameExpr)",
+          "actor in actors and block.mode=='parallel' and world.get(actor) and world[actor].properties.get('side')=='enemy'"
+        ],
+        "message_template": "f'{n.id}: parallel orders to {actor} each replace the preceding order'"
+      }
+    ]
+  },
+  {
+    "code": "W103_VISIBILITY_WITHOUT_FOG",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 170,
+        "end_line": 170,
+        "trigger_source": [
+          "function _interaction_rules",
+          "a.name in ('reveal','reveal_while') and not fog_on"
+        ],
+        "message_template": "f'{n.id}: {a.name}(...) has no effect while fog of war is disabled; add setup(fog=true)'"
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 227,
+        "end_line": 227,
+        "trigger_source": [
+          "function check_execution_semantics",
+          "not fog_on",
+          "any(isinstance(x,CallExpr) and x.name=='visible_to' for x in walk(expand(t.guard,derived)))"
+        ],
+        "message_template": "f'{t.id}: visible_to(...) is always true while fog of war is disabled; add setup(fog=true)'"
+      }
+    ]
+  },
+  {
+    "code": "W110_LEGACY_API",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 171,
+        "end_line": 171,
+        "trigger_source": [
+          "function _type_function_call",
+          "spec is not None and spec.alias_of and sig"
+        ],
+        "message_template": "f\"{call.name} is a compatibility alias for {spec.alias_of}; {spec.effect_evidence}\""
+      }
+    ]
+  },
+  {
+    "code": "W110_REWRITE",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 181,
+        "end_line": 181,
+        "trigger_source": [
+          "function _interaction_rules",
+          "setup is not None and not allow_rewrite"
+        ],
+        "message_template": "f'setup {k}=... rewrites initial game state; add setup(allow_rewrite=true) to acknowledge'"
+      },
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 166,
+        "end_line": 166,
+        "trigger_source": [
+          "function _interaction_rules",
+          "a.name in api.REWRITE_ACTIONS or scripted_control",
+          "not allow_rewrite"
+        ],
+        "message_template": "f'{n.id}: {a.name}(...) rewrites game state outside causal attribution; add setup(allow_rewrite=true) to acknowledge'"
+      }
+    ]
+  },
+  {
+    "code": "W111_MEMORY_UNWRITTEN",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+        "line": 339,
+        "end_line": 339,
+        "trigger_source": [
+          "function _memory_rules",
+          "k not in written"
+        ],
+        "message_template": "f\"{name}(\\\"{k}\\\") reads a key nothing writes; it always sees the default\""
+      }
+    ]
+  },
+  {
+    "code": "W112_NO_FLY",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 174,
+        "end_line": 174,
+        "trigger_source": [
+          "function _interaction_rules",
+          "a.name=='no_fly'"
+        ],
+        "message_template": "f'{n.id}: no_fly(...) only biases air pathing; units can still be ordered into the zone'"
+      }
+    ]
+  },
+  {
+    "code": "W113_SCRIPTED_BUILD",
+    "severity": "warning",
+    "sites": [
+      {
+        "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py",
+        "line": 176,
+        "end_line": 176,
+        "trigger_source": [
+          "function _interaction_rules",
+          "a.name=='build' and a.args and isinstance(a.args[0],NameExpr) and sides.get(a.args[0].name) is not None and sides[a.args[0].name].properties.get('side')=='enemy'"
+        ],
+        "message_template": "f'{n.id}: enemy build(...) spawns a construction-stage structure; no worker or build ability is involved'"
+      }
+    ]
+  }
+]

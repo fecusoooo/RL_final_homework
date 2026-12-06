@@ -1,0 +1,86 @@
+{
+  "id": "owner_side_table",
+  "expected": [
+    "B111_OWNER_SIDE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/owner_side_table/input.strat",
+  "sha256": "cd1c112288b01777cbfc35d0386968d48975cf08d4026b8b7b5e3e237d7c8889",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "B111_OWNER_SIDE",
+          "message": "'f' is side 'ally' but owner 2 is not in that side's players",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "B111_OWNER_SIDE",
+          "message": "'f' is side 'ally' but owner 2 is not in that side's players",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "B111_OWNER_SIDE",
+          "message": "'f' is side 'ally' but owner 2 is not in that side's players",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0024727284908294678
+}

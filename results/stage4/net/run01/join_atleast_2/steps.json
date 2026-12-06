@@ -1,0 +1,301 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.arrivals": 0,
+        "j.armed": 1
+      },
+      "seen": {
+        "j": false,
+        "done": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "a",
+        "b",
+        "j.armed"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.arrivals": 0,
+        "j.armed": 1
+      },
+      "seen": {
+        "j": false,
+        "done": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.arrivals": 1,
+        "j.armed": 1
+      },
+      "seen": {
+        "j": false,
+        "done": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ],
+      "entered": [
+        "a",
+        "j.arrivals"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 0,
+        "j.arrivals": 1,
+        "j.armed": 1
+      },
+      "seen": {
+        "j": false,
+        "done": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 2,
+    "input": {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta",
+        "j.sync",
+        "release"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.arrivals": 0,
+        "j.armed": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true
+      },
+      "outcome": 0,
+      "fired": [
+        "ta",
+        "j.sync",
+        "release"
+      ],
+      "entered": [
+        "a",
+        "j",
+        "done"
+      ],
+      "left": [
+        "a",
+        "j.arrivals",
+        "j.armed",
+        "j"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.arrivals": 0,
+        "j.armed": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true
+      },
+      "outcome": 0,
+      "fired": [
+        "ta",
+        "j.sync",
+        "release"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 3,
+    "input": {
+      "transition_trigger": "tb",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "tb"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.arrivals": 1,
+        "j.armed": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true
+      },
+      "outcome": 0,
+      "fired": [
+        "tb"
+      ],
+      "entered": [
+        "b",
+        "j.arrivals"
+      ],
+      "left": [
+        "b"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.arrivals": 1,
+        "j.armed": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true
+      },
+      "outcome": 0,
+      "fired": [
+        "tb"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ta",
+      "tb"
+    ],
+    "equal": true
+  },
+  {
+    "step": 4,
+    "input": {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.arrivals": 2,
+        "j.armed": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ],
+      "entered": [
+        "a"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 1,
+        "j": 0,
+        "done": 1,
+        "j.arrivals": 2,
+        "j.armed": 0
+      },
+      "seen": {
+        "j": true,
+        "done": true
+      },
+      "outcome": 0,
+      "fired": [
+        "ta"
+      ]
+    },
+    "abstract_stuck": true,
+    "structurally_enabled": [],
+    "equal": true
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "purpose": "Three credits, weighted read leaves signals unchanged, exhausted is local, finish still fires",
+  "steps": [
+    {
+      "transition_trigger": "begin",
+      "guards": {
+        "begin": true
+      },
+      "expected_marking_subset": {
+        "budget": 3,
+        "feint": 1
+      },
+      "expected_fired": [
+        "begin"
+      ]
+    },
+    {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 1
+      },
+      "expected_fired": [
+        "induce"
+      ]
+    },
+    {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 1
+      },
+      "expected_fired": []
+    },
+    {
+      "transition_trigger": "again",
+      "guards": {
+        "again": true,
+        "exhausted": true
+      },
+      "expected_marking_subset": {
+        "feint": 1
+      },
+      "expected_fired": [
+        "again"
+      ]
+    },
+    {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 1,
+        "signals": 2
+      },
+      "expected_fired": [
+        "induce"
+      ]
+    },
+    {
+      "transition_trigger": "exploit",
+      "guards": {
+        "exploit": true
+      },
+      "expected_marking_subset": {
+        "strike": 1,
+        "signals": 2
+      },
+      "expected_fired": [
+        "exploit"
+      ]
+    },
+    {
+      "transition_trigger": "again",
+      "guards": {
+        "again": true,
+        "exhausted": true
+      },
+      "expected_marking_subset": {
+        "feint": 1
+      },
+      "expected_fired": [
+        "again"
+      ]
+    },
+    {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 0,
+        "signals": 3
+      },
+      "expected_fired": [
+        "induce"
+      ]
+    },
+    {
+      "transition_trigger": "again",
+      "guards": {
+        "again": true,
+        "exhausted": true
+      },
+      "expected_marking_subset": {
+        "spent": 1,
+        "strike": 1
+      },
+      "expected_fired": [
+        "exhausted"
+      ]
+    },
+    {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 0,
+        "signals": 3
+      },
+      "expected_fired": []
+    },
+    {
+      "transition_trigger": "finish",
+      "guards": {
+        "finish": true
+      },
+      "expected_marking_subset": {
+        "win": 1,
+        "spent": 0
+      },
+      "expected_fired": [
+        "finish"
+      ]
+    }
+  ]
+}

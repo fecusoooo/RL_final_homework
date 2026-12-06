@@ -1,0 +1,71 @@
+{
+  "id": "fixture_021_wzsy_18_enter_signal",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/stratagems/wzsy_18_enter_signal.strat",
+  "golden_key": "examples/stratagems/wzsy_18_enter_signal.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_021_wzsy_18_enter_signal/input.strat",
+  "sha256": "fbf4c9287e56876d7338174b05a53e0e25ac476339389eba4cbbeb89e710cb6e",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ApparentStrengthDeception",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ApparentStrengthDeception' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ApparentStrengthDeception",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ApparentStrengthDeception' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ApparentStrengthDeception",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ApparentStrengthDeception' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.010709276422858238
+}

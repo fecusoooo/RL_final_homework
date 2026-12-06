@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "/home/dyt/RL_hw/tools/research_net.py",
+    "--output",
+    "/home/dyt/RL_hw/results/stage4/net/run02",
+    "--worker",
+    "--case",
+    "pnml_identifier_collision"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.26390647888183594
+}

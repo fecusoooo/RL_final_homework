@@ -1,0 +1,15 @@
+loose error NONE
+[ERROR] P006_BAD_SOURCE: transition 'go' source 'ghost' not found
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 's' has no outgoing transition
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+strict error NONE
+[ERROR] P006_BAD_SOURCE: transition 'go' source 'ghost' not found
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 's' has no outgoing transition
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+pipeline error NONE
+[ERROR] P006_BAD_SOURCE: transition 'go' source 'ghost' not found
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 's' has no outgoing transition
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start

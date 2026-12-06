@@ -1,0 +1,36 @@
+{
+  "analysis_limit_1": {
+    "net": {
+      "places": 2,
+      "transitions": 1,
+      "arcs": 2,
+      "silent": 0,
+      "dispatch": {
+        "event": 1
+      },
+      "halting": true
+    },
+    "components": 1,
+    "states": 1,
+    "complete": false,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "a": 1,
+      "b": 0
+    },
+    "terminals_reachable": [],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "snakes_limit_1": {
+    "ok": true,
+    "ours": 1,
+    "snakes": 0,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": "more than 1 plain markings"
+  }
+}

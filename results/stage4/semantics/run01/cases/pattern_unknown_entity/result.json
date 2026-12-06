@@ -1,0 +1,104 @@
+{
+  "id": "pattern_unknown_entity",
+  "expected": [
+    "C092_PATTERN_ENTITY_UNKNOWN"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/pattern_unknown_entity/input.strat",
+  "sha256": "21c74ef85506285bf81d07da84e6cf84a49c29ed2d9e943b93341d3bd4c601ed",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C092_PATTERN_ENTITY_UNKNOWN",
+          "message": "pattern role 'decoy' binds unknown entity 'ghost'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C092_PATTERN_ENTITY_UNKNOWN",
+            "message": "pattern role 'decoy' binds unknown entity 'ghost'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C092_PATTERN_ENTITY_UNKNOWN",
+          "message": "pattern role 'decoy' binds unknown entity 'ghost'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C092_PATTERN_ENTITY_UNKNOWN",
+            "message": "pattern role 'decoy' binds unknown entity 'ghost'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C092_PATTERN_ENTITY_UNKNOWN",
+          "message": "pattern role 'decoy' binds unknown entity 'ghost'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C092_PATTERN_ENTITY_UNKNOWN",
+            "message": "pattern role 'decoy' binds unknown entity 'ghost'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004113186150789261
+}

@@ -1,0 +1,71 @@
+{
+  "id": "fixture_005_04_petri_sync_counter",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/learning/04_petri_sync_counter.strat",
+  "golden_key": "examples/learning/04_petri_sync_counter.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_005_04_petri_sync_counter/input.strat",
+  "sha256": "f5b94d070cbe60368d7d5a9d8cd961ee9d99b662271670c4a7ced0c1b1effea6",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 16,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 16,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 16,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.003963565453886986
+}

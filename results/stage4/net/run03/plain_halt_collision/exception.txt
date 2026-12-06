@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/tools/research_net.py", line 275, in worker
+    theirs = snakes_reachability(plain, 20000) if len(ours) < 20000 else set()
+  File "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/snakes_bridge.py", line 58, in snakes_reachability
+    g = StateGraph(to_snakes(plain))
+  File "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/snakes_bridge.py", line 50, in to_snakes
+    n.add_input(a.place, t.id, ann)
+  File "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/snakes/nets.py", line 3718, in add_input
+    t.add_input(p, label)
+  File "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/snakes/nets.py", line 2329, in add_input
+    raise ConstraintError("already connected to '%s'" % place.name)
+snakes.ConstraintError: already connected to 'halt'

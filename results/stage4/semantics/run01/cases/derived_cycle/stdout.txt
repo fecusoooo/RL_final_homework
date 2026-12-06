@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] D002_DERIVED_CYCLE: derived expressions must be acyclic
+strict error NONE
+[ERROR] D002_DERIVED_CYCLE: derived expressions must be acyclic
+pipeline error NONE
+[ERROR] D002_DERIVED_CYCLE: derived expressions must be acyclic

@@ -1,0 +1,86 @@
+{
+  "id": "bad_vocabulary",
+  "expected": [
+    "T101_VOCAB"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/bad_vocabulary/input.strat",
+  "sha256": "a308a752628dfc853189949aec73eaf8b7c9fdd27a1163077c2d011b7258e263",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T101_VOCAB",
+          "message": "state(...) argument 2: \"Bogus\" is not one of ['attack_suppressed', 'buried', 'changeling', 'cloaked', 'dazed', 'detectable', 'detector', 'hallucination', 'hidden', 'idle', 'in_stasis', 'inside_transport', 'invulnerable', 'is_transport', 'move_suppressed', 'paused', 'radar', 'resistant', 'selectable', 'silenced', 'sleeping', 'stunned', 'targetable']",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T101_VOCAB",
+          "message": "state(...) argument 2: \"Bogus\" is not one of ['attack_suppressed', 'buried', 'changeling', 'cloaked', 'dazed', 'detectable', 'detector', 'hallucination', 'hidden', 'idle', 'in_stasis', 'inside_transport', 'invulnerable', 'is_transport', 'move_suppressed', 'paused', 'radar', 'resistant', 'selectable', 'silenced', 'sleeping', 'stunned', 'targetable']",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T101_VOCAB",
+          "message": "state(...) argument 2: \"Bogus\" is not one of ['attack_suppressed', 'buried', 'changeling', 'cloaked', 'dazed', 'detectable', 'detector', 'hallucination', 'hidden', 'idle', 'in_stasis', 'inside_transport', 'invulnerable', 'is_transport', 'move_suppressed', 'paused', 'radar', 'resistant', 'selectable', 'silenced', 'sleeping', 'stunned', 'targetable']",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002383926883339882
+}

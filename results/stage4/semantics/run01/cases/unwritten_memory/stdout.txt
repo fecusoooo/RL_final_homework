@@ -1,0 +1,6 @@
+loose no-error NONE
+[WARNING] W111_MEMORY_UNWRITTEN: marked("flag") reads a key nothing writes; it always sees the default
+strict no-error NONE
+[WARNING] W111_MEMORY_UNWRITTEN: marked("flag") reads a key nothing writes; it always sees the default
+pipeline no-error NONE
+[WARNING] W111_MEMORY_UNWRITTEN: marked("flag") reads a key nothing writes; it always sees the default

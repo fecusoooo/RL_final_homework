@@ -1,0 +1,17 @@
+[
+  {
+    "code": "N011_NEVER_MARKED",
+    "message": "plan node 'good' is structurally reachable but no run of the plan net marks it",
+    "severity": "warning"
+  },
+  {
+    "code": "N010_DEAD_TRANSITION",
+    "message": "transition 'win' can never fire: 'lose' outranks it on the same token and its guard is always true",
+    "severity": "warning"
+  },
+  {
+    "code": "N050_NO_SUCCESS_PATH",
+    "message": "no run of the plan net reaches a success terminal",
+    "severity": "warning"
+  }
+]

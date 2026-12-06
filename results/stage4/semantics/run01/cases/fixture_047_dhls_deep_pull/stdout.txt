@@ -1,0 +1,12 @@
+loose no-error NOT CHECKED
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+strict error NOT CHECKED
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E007_UNCONFIRMED_SUCCESS: deep_commitment: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: deep_commitment: success must exclude intent.failure in the same observation
+pipeline error NOT CHECKED
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E007_UNCONFIRMED_SUCCESS: deep_commitment: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: deep_commitment: success must exclude intent.failure in the same observation

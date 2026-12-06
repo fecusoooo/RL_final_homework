@@ -1,0 +1,119 @@
+{
+  "id": "bad_source",
+  "expected": [
+    "P006_BAD_SOURCE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/bad_source/input.strat",
+  "sha256": "a384aa7524bbe88330b3cfbb9c85b77a751ebfae1d77d817785031ad4706b22d",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P006_BAD_SOURCE",
+          "message": "transition 'go' source 'ghost' not found",
+          "severity": "error"
+        },
+        {
+          "code": "P016_NONTERMINAL_DEAD_END",
+          "message": "non-terminal phase 's' has no outgoing transition",
+          "severity": "warning"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P006_BAD_SOURCE",
+          "message": "transition 'go' source 'ghost' not found",
+          "severity": "error"
+        },
+        {
+          "code": "P016_NONTERMINAL_DEAD_END",
+          "message": "non-terminal phase 's' has no outgoing transition",
+          "severity": "warning"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P006_BAD_SOURCE",
+          "message": "transition 'go' source 'ghost' not found",
+          "severity": "error"
+        },
+        {
+          "code": "P016_NONTERMINAL_DEAD_END",
+          "message": "non-terminal phase 's' has no outgoing transition",
+          "severity": "warning"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0019358694553375244
+}

@@ -1,0 +1,71 @@
+{
+  "id": "fixture_006_05_petri_feint_budget",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/learning/05_petri_feint_budget.strat",
+  "golden_key": "examples/learning/05_petri_feint_budget.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_006_05_petri_feint_budget/input.strat",
+  "sha256": "8fe7a3790619bed9ec0f4c10e302d597cd6aea488549b6462b79a8183c8f3210",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 18,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 18,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 18,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0043793972581624985
+}

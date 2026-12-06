@@ -1,0 +1,1 @@
+{"catalog_rows": 135, "matrix_rows": 474, "source_evidence": "results/stage4/semantics/run01", "behavioral_reruns": 0}

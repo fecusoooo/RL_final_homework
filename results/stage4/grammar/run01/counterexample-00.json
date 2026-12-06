@@ -1,0 +1,43 @@
+{
+  "asts": {
+    "antlr": null,
+    "lark": null
+  },
+  "chars": 119,
+  "issues": [
+    "syntax_acceptance"
+  ],
+  "minimality": "bounded ddmin only; no global minimality claim",
+  "original_chars": 125,
+  "original_id": "boundary/expr-34",
+  "original_sha256": "c021d9269908151457b9e97fab7a116ee5150a5c8e28c1dacaf45b5719d513c3",
+  "parsers": {
+    "antlr": {
+      "ast_ok": false,
+      "error": {
+        "class": "builtins.SyntaxError",
+        "message": "1:40: token recognition error at: '\"\\q'\n1:110: token recognition error at: '\"; } }  }'\n1:119: mismatched input '<EOF>' expecting ';'",
+        "root_class": "builtins.SyntaxError",
+        "root_message": "1:40: token recognition error at: '\"\\q'\n1:110: token recognition error at: '\"; } }  }'\n1:119: mismatched input '<EOF>' expecting ';'"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": false
+    },
+    "lark": {
+      "ast_ok": false,
+      "error": {
+        "class": "lark.exceptions.VisitError",
+        "message": "Error trying to process rule \"ESCAPED_STRING\":\n\nInvalid \\escape: line 1 column 2 (char 1)",
+        "root_class": "json.decoder.JSONDecodeError",
+        "root_message": "Invalid \\escape: line 1 column 2 (char 1)"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    }
+  },
+  "reduction_calls": 160,
+  "sha256": "8e3173a9007a8fc919317fa3104fbe30905858408511d2fcc6440e6319f333ce",
+  "source": "strategy s { world {}  intent { primary \"\\q\"; success ue; failure lse; }  plan { start []; phase p { purpose \"\"; } }  }"
+}

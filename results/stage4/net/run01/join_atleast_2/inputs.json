@@ -1,0 +1,39 @@
+{
+  "purpose": "Repeatable same-edge arrivals: all is per edge, any/atleast counts tokens and armed releases once",
+  "steps": [
+    {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    },
+    {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta",
+        "j.sync",
+        "release"
+      ]
+    },
+    {
+      "transition_trigger": "tb",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "tb"
+      ]
+    },
+    {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    }
+  ]
+}

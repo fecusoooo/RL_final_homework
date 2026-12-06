@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Int
+strict error NONE
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Int
+pipeline error NONE
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Int

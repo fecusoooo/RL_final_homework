@@ -1,0 +1,1 @@
+strategy s{world{}intent{primary true;success true;failure false;}plan{start[];join j all;}}

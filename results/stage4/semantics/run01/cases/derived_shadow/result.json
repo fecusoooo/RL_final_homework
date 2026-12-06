@@ -1,0 +1,251 @@
+{
+  "id": "derived_shadow",
+  "expected": [
+    "D001_DERIVED_SHADOWS_SYMBOL"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/derived_shadow/input.strat",
+  "sha256": "c05d13555c4bc19bba528b382cbf950023e61c30e052696991cfd37fd82da96f",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "D001_DERIVED_SHADOWS_SYMBOL",
+          "message": "derived fact 'f' shadows an existing symbol",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "event 'enter' got (Bool, Region), expected (Force, Region)",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "P013_ACTOR_NOT_FORCE",
+          "message": "phase 's' actor 'f' is Bool, expected Force",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "action 'attack' got (Bool, Asset), expected (Force, Entity) or (Force, Force) or (Force, Asset)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "D001_DERIVED_SHADOWS_SYMBOL",
+          "message": "derived fact 'f' shadows an existing symbol",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "event 'enter' got (Bool, Region), expected (Force, Region)",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "P013_ACTOR_NOT_FORCE",
+          "message": "phase 's' actor 'f' is Bool, expected Force",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "action 'attack' got (Bool, Asset), expected (Force, Entity) or (Force, Force) or (Force, Asset)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "D001_DERIVED_SHADOWS_SYMBOL",
+          "message": "derived fact 'f' shadows an existing symbol",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "event 'enter' got (Bool, Region), expected (Force, Region)",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Bool), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T010_EXPECT_BOOL",
+          "message": "'not' expects Bool, got Any",
+          "severity": "error"
+        },
+        {
+          "code": "P013_ACTOR_NOT_FORCE",
+          "message": "phase 's' actor 'f' is Bool, expected Force",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "action 'attack' got (Bool, Asset), expected (Force, Entity) or (Force, Force) or (Force, Asset)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002839166671037674
+}

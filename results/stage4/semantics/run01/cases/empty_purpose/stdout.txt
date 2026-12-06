@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P011_EMPTY_PURPOSE: phase 's' has empty purpose
+strict error NONE
+[ERROR] P011_EMPTY_PURPOSE: phase 's' has empty purpose
+pipeline error NONE
+[ERROR] P011_EMPTY_PURPOSE: phase 's' has empty purpose

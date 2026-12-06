@@ -1,0 +1,86 @@
+{
+  "id": "derived_type",
+  "expected": [
+    "D003_DERIVED_TYPE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/derived_type/input.strat",
+  "sha256": "840c9f769bae1a9a82587d62003cbbf88f5d281a90da7aec7871a305547bd360",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "D003_DERIVED_TYPE",
+          "message": "derive x must yield Bool/Int/Float, got Region",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "D003_DERIVED_TYPE",
+          "message": "derive x must yield Bool/Int/Float, got Region",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "D003_DERIVED_TYPE",
+          "message": "derive x must yield Bool/Int/Float, got Region",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002413244917988777
+}

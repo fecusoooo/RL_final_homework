@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch</text>
+    </name>
+    <page id="plan">
+      <place id="p_a">
+        <name>
+          <text>a</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="a" once="false" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_b">
+        <name>
+          <text>b</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="b" once="false" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j">
+        <name>
+          <text>j</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="join" origin="j" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_done">
+        <name>
+          <text>done</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="done" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_arrivals">
+        <name>
+          <text>j.arrivals</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="join_arrivals" origin="j" once="false" capacity="2" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_armed">
+        <name>
+          <text>j.armed</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="join_armed" origin="j" once="false" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_ta">
+        <name>
+          <text>ta</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" event="enter(f, r)" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_a" target="t_ta" />
+      <arc id="a2" source="t_ta" target="p_a" />
+      <arc id="a3" source="t_ta" target="p_j_arrivals" />
+      <transition id="t_tb">
+        <name>
+          <text>tb</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="2" silent="false" event="enter(f, s)" />
+        </toolspecific>
+      </transition>
+      <arc id="a4" source="p_b" target="t_tb" />
+      <arc id="a5" source="t_tb" target="p_b" />
+      <arc id="a6" source="t_tb" target="p_j_arrivals" />
+      <transition id="t_release">
+        <name>
+          <text>release</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="immediate" priority="10" order="3" silent="false" guard="true" />
+        </toolspecific>
+      </transition>
+      <arc id="a7" source="p_j" target="t_release" />
+      <arc id="a8" source="t_release" target="p_done" />
+      <transition id="t_j_sync">
+        <name>
+          <text>j.sync</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="immediate" priority="-1" order="4" silent="true" />
+        </toolspecific>
+      </transition>
+      <arc id="a9" source="p_j_arrivals" target="t_j_sync" />
+      <arc id="a10" source="p_j_armed" target="t_j_sync" />
+      <arc id="a11" source="t_j_sync" target="p_j" />
+    </page>
+  </net>
+</pnml>

@@ -1,0 +1,7 @@
+[
+  {
+    "code": "P016_NONTERMINAL_DEAD_END",
+    "message": "non-terminal phase 'spent' has no outgoing transition",
+    "severity": "warning"
+  }
+]

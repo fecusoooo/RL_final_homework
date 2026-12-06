@@ -1,0 +1,9 @@
+loose error FAIL
+[ERROR] C091_PATTERN_ROLE_MISSING: pattern 'Feint' missing role binding 'decoy'
+[ERROR] C094_PATTERN_ROLE_UNKNOWN: pattern 'Feint' has no role 'wrong'
+strict error FAIL
+[ERROR] C091_PATTERN_ROLE_MISSING: pattern 'Feint' missing role binding 'decoy'
+[ERROR] C094_PATTERN_ROLE_UNKNOWN: pattern 'Feint' has no role 'wrong'
+pipeline error FAIL
+[ERROR] C091_PATTERN_ROLE_MISSING: pattern 'Feint' missing role binding 'decoy'
+[ERROR] C094_PATTERN_ROLE_UNKNOWN: pattern 'Feint' has no role 'wrong'

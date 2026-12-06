@@ -1,0 +1,4881 @@
+{
+  "format": "stratagemdsl.api-contracts.v1",
+  "apis": [
+    {
+      "name": "apply_effect",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitCreateEffectUnit",
+      "prerequisites": "script effect; game-data link validation remains external",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "attack",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Force"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Asset"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(attack, target group)",
+      "prerequisites": "bound group target",
+      "issue_evidence": "order requested",
+      "effect_evidence": "damage/kill needs observed evidence",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "block",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(ForceField, center)",
+      "prerequisites": "unit must actually have ForceField ability; region center",
+      "issue_evidence": "order requested",
+      "effect_evidence": "path denial needs observed check",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "build",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Asset",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 scripted construction spawn",
+      "prerequisites": "environment operation; not simulated worker control",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "cancel",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Asset"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "no cancel lowerer",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "enemy -> unsupported; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "cast",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "String"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "String",
+            "Entity"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "String",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(AbilityCommand(...))",
+      "prerequisites": "ability string and target shape require game-data validation",
+      "issue_evidence": "order requested",
+      "effect_evidence": "ability effect needs event/state check",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "choose",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: choose",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "clear_ability_cooldown",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: clear_ability_cooldown",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "clear_cooldown",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: clear_cooldown",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "clear_no_fly",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: clear_no_fly",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "clear_status_cooldown",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: clear_status_cooldown",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "control",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Force"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 scripted ownership rewrite",
+      "prerequisites": "environment operation; not simulated worker control",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "detach",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Number",
+            "Force"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: detach",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_ability_charge_regen",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_ability_charge_regen",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_ability_cooldown",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_ability_cooldown",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_alliance",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_alliance",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_charge_regen",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_charge_regen",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_cooldown",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_cooldown",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_disable",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_disable",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_enable",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_enable",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_face",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_face",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_hide",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Bool"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_hide",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_kill",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_kill",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_owner",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_owner",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_pause",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Bool"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_pause",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_remove",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_remove",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_replace",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_replace",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_sleep",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Bool"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_sleep",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_state",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Bool"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_state",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_status",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_status",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_status_charge_regen",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_status_charge_regen",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_status_cooldown",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_status_cooldown",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_status_duration",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_status_duration",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_status_off",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_status_off",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_status_remaining",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_status_remaining",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_status_stacks",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_status_stacks",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_teleport",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_teleport",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_upgrade",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_upgrade",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "force_vital",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: force_vital",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "forget",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: forget",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "hold",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(stop)",
+      "prerequisites": "bound force",
+      "issue_evidence": "stop order requested",
+      "effect_evidence": "no guaranteed sustained hold",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "hold_window",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Phase",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: hold_window",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "mark",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: mark",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "move",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Route"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Location"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(move, center)",
+      "prerequisites": "target needs concrete point; Route is strategic only",
+      "issue_evidence": "order requested",
+      "effect_evidence": "arrival needs enter/count_in check",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "no_fly",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: no_fly",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "pause_progress",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: pause_progress",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "recenter",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Region",
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: recenter",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "release",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: release",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "remember",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: remember",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "remember_event_unit",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: remember_event_unit",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "remember_position",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: remember_position",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "rescue",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: rescue",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "reset_ability",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: reset_ability",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "reset_cooldowns",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: reset_cooldowns",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "restart_window",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Phase",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: restart_window",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "restore_ability_charges",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: restore_ability_charges",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "restore_charges",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: restore_charges",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "restore_status_charges",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: restore_status_charges",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "resume_window",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Phase",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: resume_window",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "retarget",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Force"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Asset"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(attack or move)",
+      "prerequisites": "same-side target -> move to spawn point; opposing side -> attack",
+      "issue_evidence": "order requested",
+      "effect_evidence": "response and weakened defense need separate observation",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "retreat",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Route"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Location"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(move, center)",
+      "prerequisites": "point target; Route is strategic only",
+      "issue_evidence": "move order requested",
+      "effect_evidence": "safe escape needs enter/count_in check",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "reveal",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "Region",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: reveal",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "reveal_while",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: reveal_while",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "set_mode",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupIssueOrder(AbilityCommand(mode))",
+      "prerequisites": "mode must map to a real ability for unit type",
+      "issue_evidence": "order requested",
+      "effect_evidence": "mode state needs observation",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "snapshot",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: snapshot",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "spawn",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Location"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "CreateUnits + add to stable group",
+      "prerequisites": "spawn components and concrete target point",
+      "issue_evidence": "create requested",
+      "effect_evidence": "live unit count/position for effect",
+      "actor": "enemy -> Galaxy; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "spend_ability_charges",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: spend_ability_charges",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "spend_charges",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: spend_charges",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "spend_status_charges",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: spend_status_charges",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "strip_status",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: strip_status",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "tag",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: tag",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "tally",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: tally",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "transfer",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Force"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: transfer",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "transfer_status",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: transfer_status",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "transport",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "Force",
+            "Location"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "no transport lowerer",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "enemy -> unsupported; ally -> intent",
+      "alias_of": ""
+    },
+    {
+      "name": "unmark",
+      "namespace": "action",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: unmark",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "environment",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_cast",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitAbility(c_abilEffectStageCast)",
+      "prerequisites": "ability identifier must match game's data; unit match",
+      "issue_evidence": "",
+      "effect_evidence": "cast-stage event",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_completed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitAbility(c_unitAbilStageComplete)",
+      "prerequisites": "ability identifier must match game's data; unit match",
+      "issue_evidence": "",
+      "effect_evidence": "ability completion event",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_stage",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: ability_stage",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "acquired_target",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: acquired_target",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "attack_started",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: attack_started",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "autocast_changed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: autocast_changed",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "construction_completed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Asset"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitConstructProgress(c_unitProgressStageComplete)",
+      "prerequisites": "bound asset",
+      "issue_evidence": "",
+      "effect_evidence": "construction completion event",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "damage_absorbed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: damage_absorbed",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "effect_used",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventEffectUsed + caster membership",
+      "prerequisites": "game-data effect link",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "enter",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitRegion + EventUnit membership",
+      "prerequisites": "bound force and circle",
+      "issue_evidence": "",
+      "effect_evidence": "matching unit entered region",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "leave",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitRegion + EventUnit membership",
+      "prerequisites": "bound force and circle",
+      "issue_evidence": "",
+      "effect_evidence": "matching unit left region",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "loaded",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: loaded",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "produced",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: produced",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "property_changed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: property_changed",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "research_done",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: research_done",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "side_left",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: side_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_class_gained",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_class_gained",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_class_lost",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_class_lost",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "timer",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Any",
+            "Number"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "phase-local one-shot timer",
+      "prerequisites": "phase name and positive duration; starts at entry",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "trained",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: trained",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unit_attacked",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Entity",
+            "Force"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitAttacked2 + EventUnit + EventUnitTarget membership",
+      "prerequisites": "bound victim; optional attacking force uses stable group identity",
+      "issue_evidence": "",
+      "effect_evidence": "victim attacked by specified force; neither damage nor sustained targeting implied",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unit_became_idle",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitBecomesIdle(trigger,null,true) + EventUnit membership",
+      "prerequisites": "event denotes one bound member becoming idle, not all group members",
+      "issue_evidence": "",
+      "effect_evidence": "one member becomes idle; arrival and phase completion need separate conditions",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unit_damaged",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitDamaged + victim membership",
+      "prerequisites": "bound victim roster",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unit_died",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Any"
+        },
+        {
+          "args": [
+            "Entity",
+            "Force"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "TriggerAddEventUnitDied + EventUnit + libNtve_gf_KillingUnit membership",
+      "prerequisites": "stable victim roster; optional killer force may be absent for environmental deaths",
+      "issue_evidence": "",
+      "effect_evidence": "bound victim death and, when specified, killer membership observed",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unit_healed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: unit_healed",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unloaded",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: unloaded",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "upgrade_changed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: upgrade_changed",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "vital_changed",
+      "namespace": "event",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Any"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: vital_changed",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_charge_regen_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: ability_charge_regen_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_charges_used",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: ability_charges_used",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: ability_count",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_enabled",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: ability_enabled",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ability_level",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: ability_level",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "active",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Any"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "gv_net_m_<place> > 0",
+      "prerequisites": "plan place or phase name; true while it holds a token",
+      "issue_evidence": "",
+      "effect_evidence": "exact current marking",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "after",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Number"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "GameGetMissionTime() >= seconds",
+      "prerequisites": "nonnegative absolute mission-time threshold; eventless transition polls every 1s",
+      "issue_evidence": "",
+      "effect_evidence": "deadline reached, even when phase starts after deadline",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "airborne",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: airborne",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "alive",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupCount(group, alive)>0",
+      "prerequisites": "bound entity",
+      "issue_evidence": "",
+      "effect_evidence": "live group membership",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "allied",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: allied",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "apparent_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupCount(UnitGroup(null, owner, entire map, default filter), alive)",
+      "prerequisites": "compatibility alias; prefer player_unit_count",
+      "issue_evidence": "",
+      "effect_evidence": "owner-wide live units matching default filter, not observer-visible count",
+      "actor": "none",
+      "alias_of": "player_unit_count"
+    },
+    {
+      "name": "army_value",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: army_value",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "at",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Location"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "use in_region(force, circle) for a concrete guard",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "bearing",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Float"
+        },
+        {
+          "args": [
+            "Entity",
+            "Region"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: bearing",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "can_attack",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: can_attack",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "can_reach",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Bool"
+        },
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: can_reach",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "cargo_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: cargo_count",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "cargo_space",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: cargo_space",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "carried",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: carried",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "carried_by",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: carried_by",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "center_passable",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "PointPathingPassable(region.center)",
+      "prerequisites": "circle region with a point center",
+      "issue_evidence": "",
+      "effect_evidence": "center point passable; does not prove route reachability",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "charge_regen_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: charge_regen_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "charges_used",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: charges_used",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "chosen",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: chosen",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "combat_power",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: combat_power",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "construction_complete",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Asset"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "live singleton group AND !libNtve_gf_UnitIsUnderConstruction(UnitGroupUnit(group,1))",
+      "prerequisites": "asset must bind one stable unit; returns false when dead",
+      "issue_evidence": "",
+      "effect_evidence": "current live unit is no longer under construction",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "cooldown_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: cooldown_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupCount(bound force, alive)",
+      "prerequisites": "bound force",
+      "issue_evidence": "",
+      "effect_evidence": "live units in this exact bound group",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "count_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupCount(UnitGroupFilterRegion(...), alive)",
+      "prerequisites": "bound force and circle",
+      "issue_evidence": "",
+      "effect_evidence": "live bound members in region",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "count_matching",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitFilterMatch over alive bound members",
+      "prerequisites": "validated filter names",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "count_matching_vs",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: count_matching_vs",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "count_owned",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: count_owned",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "count_snapshot",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: count_snapshot",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "count_tagged",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: count_tagged",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "creep_adjacent",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: creep_adjacent",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "creep_available",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "CreepIsPresent(region.center)",
+      "prerequisites": "circle region with point center",
+      "issue_evidence": "",
+      "effect_evidence": "creep at center point",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "damage_from",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: damage_from",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "damaged_by",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity",
+            "Number"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: damaged_by",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "damaged_with",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: damaged_with",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "defeated",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupCount(group, alive)==0",
+      "prerequisites": "bound force",
+      "issue_evidence": "",
+      "effect_evidence": "no live group member",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "defense_weakened",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Asset"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "strategic_only",
+      "galaxy": "none",
+      "prerequisites": "pattern inference is plan evidence, not a runtime observation",
+      "issue_evidence": "",
+      "effect_evidence": "use count_in or other observable proof",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "destroyed",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupCount(group, alive)==0",
+      "prerequisites": "bound entity",
+      "issue_evidence": "",
+      "effect_evidence": "no live group member",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "distance",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "DistanceBetweenPoints(group center, group center)",
+      "prerequisites": "both live; strict guard requires explicit alive conjuncts",
+      "issue_evidence": "",
+      "effect_evidence": "distance of current group centers",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "elapsed",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Any"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "GameGetMissionTime() - phase entry time",
+      "prerequisites": "phase name; entry-relative game seconds",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "engaging",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: engaging",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_ability_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_ability_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_amount",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [],
+          "returns": "Float"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "event-specific numeric amount",
+      "prerequisites": "matching event context only",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_cargo_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_cargo_in",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_created_by",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_created_by",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_created_by_status",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_created_by_status",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_damage",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_damage",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_death_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_death_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_effect_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_effect_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "event subject within bound region",
+      "prerequisites": "unit event only",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_leeched",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_leeched",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_object_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_object_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_other_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_other_in",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_product_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_product_in",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_source_at",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_source_at",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_source_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "event-specific source unit membership",
+      "prerequisites": "matching event context only",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_source_side",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_source_side",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_stage_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_stage_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_target_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "event-specific target unit membership",
+      "prerequisites": "matching event context only",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_vital_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_vital_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "event_weapon_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "v04 registry mapping: event_weapon_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "firepower",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: firepower",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "flank_angle",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: flank_angle",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "has_ability",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: has_ability",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "has_addon",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: has_addon",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "has_status",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "any live member has behavior",
+      "prerequisites": "game-data behavior link",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "hostile",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: hostile",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "hostile_mutual",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: hostile_mutual",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "idle_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: idle_count",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "in_region",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupFilterRegion + UnitGroupCount > 0",
+      "prerequisites": "circle region and bound force/asset",
+      "issue_evidence": "",
+      "effect_evidence": "at least one live unit in region",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "invulnerable",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: invulnerable",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "killed_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "special_context",
+      "galaxy": "unit_died monitor + deduplicated counter",
+      "prerequisites": "circle; in guards use a comparison such as killed_in(f,r)>=3",
+      "issue_evidence": "",
+      "effect_evidence": "cumulative deduplicated death count in region",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "known",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: known",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "life_ratio",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "sum current life / sum maximum life",
+      "prerequisites": "alive members; empty group returns zero",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "marked",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: marked",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "mission_time",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "GameGetMissionTime()",
+      "prerequisites": "game-time seconds since mission start, not time since phase entry",
+      "issue_evidence": "",
+      "effect_evidence": "current mission clock",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "mode_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "ability order is not mode state",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "near_remembered",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Number"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: near_remembered",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "nearest_distance",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "minimum live member pair distance",
+      "prerequisites": "alive groups; no pairs return sentinel",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "order_rejected",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: order_rejected",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "ordered_with",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: ordered_with",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "path_connected",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region",
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "PointPathingIsConnected(a.center, b.center)",
+      "prerequisites": "two circle regions with point centers; ground pathing only",
+      "issue_evidence": "",
+      "effect_evidence": "center-to-center ground connectivity, not unit-specific reachability",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "path_passable",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "PointPathingPassable(region.center)",
+      "prerequisites": "compatibility alias; prefer center_passable",
+      "issue_evidence": "",
+      "effect_evidence": "center point only, no path",
+      "actor": "none",
+      "alias_of": "center_passable"
+    },
+    {
+      "name": "pathing_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Region",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: pathing_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "player_unit_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "UnitGroupCount(UnitGroup(null, owner, entire map, default filter), alive)",
+      "prerequisites": "force binding with numeric owner",
+      "issue_evidence": "",
+      "effect_evidence": "owner-wide live units matching default filter, not force roster or observer visibility",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "powered",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: powered",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "powered_by",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: powered_by",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "producing",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: producing",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "queue_used",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: queue_used",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "queued",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: queued",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "race_is",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: race_is",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "rallied_to",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: rallied_to",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "recall",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: recall",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "relieved",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Asset"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "strategic_only",
+      "galaxy": "none",
+      "prerequisites": "describe in intent/derive; ground a guard in observable state",
+      "issue_evidence": "",
+      "effect_evidence": "no automatic proof of relief",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "remembered_alive",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: remembered_alive",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "remembered_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: remembered_in",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "resources_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: resources_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "retargeted",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "strategic_only",
+      "galaxy": "none",
+      "prerequisites": "retarget order does not prove retargeting",
+      "issue_evidence": "",
+      "effect_evidence": "no runtime retarget proof",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "retreating",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "no movement-state observer in backend",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "score",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: score",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "score_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: score_count",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "shield_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: shield_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "side_active",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: side_active",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "side_size",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: side_size",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "snapshot_lost",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: snapshot_lost",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "state",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: state",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_active",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_active",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_charge_regen_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_charge_regen_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_charges_used",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_charges_used",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_cooldown_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_cooldown_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_count",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_fraction_left",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_fraction_left",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_source_in",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_source_in",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "status_source_side",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: status_source_side",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "strength",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "no unit-strength metric in backend",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "summoned_by",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: summoned_by",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "summoned_with",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: summoned_with",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "supply",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: supply",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "support_separated",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "no separation observer in backend",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "tallied",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: tallied",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "targeting",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Force",
+            "Entity"
+          ],
+          "returns": "Bool"
+        },
+        {
+          "args": [
+            "Force",
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "current live unit order target",
+      "prerequisites": "observable order target; does not establish damage",
+      "issue_evidence": "",
+      "effect_evidence": "current command target only",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "tech_allowed",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "String",
+            "String"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: tech_allowed",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "threatened",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Asset"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "unsupported",
+      "galaxy": "none",
+      "prerequisites": "no threat observer in backend",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "tokens",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Any"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "marking global gv_net_m_<place>",
+      "prerequisites": "plan place or phase name; reads the token count of the plan net",
+      "issue_evidence": "",
+      "effect_evidence": "exact current marking",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "train_progress",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Float"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: train_progress",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "under_construction",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: under_construction",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unit_status_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: unit_status_count",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "unit_upgrade_count",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Entity",
+            "String"
+          ],
+          "returns": "Int"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: unit_upgrade_count",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "visible_to",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "String",
+            "Entity"
+          ],
+          "returns": "Bool"
+        },
+        {
+          "args": [
+            "String",
+            "Region"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "unit visibility or region-center visibility",
+      "prerequisites": "single-player side; region query observes center",
+      "issue_evidence": "",
+      "effect_evidence": "",
+      "actor": "none",
+      "alias_of": ""
+    },
+    {
+      "name": "window_held",
+      "namespace": "function",
+      "signatures": [
+        {
+          "args": [
+            "Phase",
+            "Number"
+          ],
+          "returns": "Bool"
+        }
+      ],
+      "backend": "lowered",
+      "galaxy": "v04 registry mapping: window_held",
+      "prerequisites": "game-data links require engine validation",
+      "issue_evidence": "",
+      "effect_evidence": "compiler mapping only; outcome requires observation",
+      "actor": "none",
+      "alias_of": ""
+    }
+  ]
+}

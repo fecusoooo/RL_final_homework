@@ -1,0 +1,119 @@
+{
+  "id": "start_unknown",
+  "expected": [
+    "P003_START_NOT_FOUND"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/start_unknown/input.strat",
+  "sha256": "a7e3d3d4011dafb45c2b8ff8c9ccc871dde18579c858eaa0c1296b3331a18410",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P003_START_NOT_FOUND",
+          "message": "start node 'ghost' does not exist",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 's' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P003_START_NOT_FOUND",
+          "message": "start node 'ghost' does not exist",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 's' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P003_START_NOT_FOUND",
+          "message": "start node 'ghost' does not exist",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 's' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.005188683047890663
+}

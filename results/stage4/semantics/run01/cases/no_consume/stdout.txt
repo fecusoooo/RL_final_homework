@@ -1,0 +1,9 @@
+loose error NONE
+[ERROR] P044_NO_CONSUME: transition 'go' must consume a token from at least one input place
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 's' has no outgoing transition
+strict error NONE
+[ERROR] P044_NO_CONSUME: transition 'go' must consume a token from at least one input place
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 's' has no outgoing transition
+pipeline error NONE
+[ERROR] P044_NO_CONSUME: transition 'go' must consume a token from at least one input place
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 's' has no outgoing transition

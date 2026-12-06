@@ -1,0 +1,80 @@
+{
+  "id": "scripted_build",
+  "expected": [
+    "W113_SCRIPTED_BUILD"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/scripted_build/input.strat",
+  "sha256": "cd6d85e2c8f4483dc2bb41aa4a523aa34949925edefa651b1ea9e29b3599c8f8",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W113_SCRIPTED_BUILD",
+          "message": "s: enemy build(...) spawns a construction-stage structure; no worker or build ability is involved",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W113_SCRIPTED_BUILD",
+          "message": "s: enemy build(...) spawns a construction-stage structure; no worker or build ability is involved",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0029563363641500473
+}

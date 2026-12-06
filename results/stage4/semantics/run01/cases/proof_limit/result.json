@@ -1,0 +1,80 @@
+{
+  "id": "proof_limit",
+  "expected": [
+    "W101_PROOF_LIMIT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/proof_limit/input.strat",
+  "sha256": "0baf9de030480439812efed69de2a910dd4ff3cd5a44b6da7bc69ffe63e062b9",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W101_PROOF_LIMIT",
+          "message": "go: Boolean expansion exceeds 64 branches; satisfiability was not proven",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W101_PROOF_LIMIT",
+          "message": "go: Boolean expansion exceeds 64 branches; satisfiability was not proven",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.003949310630559921
+}

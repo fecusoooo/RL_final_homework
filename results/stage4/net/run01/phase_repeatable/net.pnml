@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch</text>
+    </name>
+    <page id="plan">
+      <place id="p_a">
+        <name>
+          <text>a</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="a" once="false" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_credit">
+        <name>
+          <text>credit</text>
+        </name>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="resource" origin="credit" once="false" capacity="2" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_loop">
+        <name>
+          <text>loop</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" event="enter(f, r)" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_a" target="t_loop" />
+      <arc id="a2" source="p_credit" target="t_loop" />
+      <arc id="a3" source="t_loop" target="p_a" />
+    </page>
+  </net>
+</pnml>

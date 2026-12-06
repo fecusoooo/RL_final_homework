@@ -1,0 +1,71 @@
+{
+  "id": "fixture_016_jdsr_18_enter_signal",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/stratagems/jdsr_18_enter_signal.strat",
+  "golden_key": "examples/stratagems/jdsr_18_enter_signal.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_016_jdsr_18_enter_signal/input.strat",
+  "sha256": "53b0e44596fb894f8b0814289476395f3ed41e511e5bf3e8b6b842319dddcf22",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "BorrowedWeapon",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'BorrowedWeapon' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "BorrowedWeapon",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'BorrowedWeapon' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "BorrowedWeapon",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'BorrowedWeapon' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.006439367309212685
+}

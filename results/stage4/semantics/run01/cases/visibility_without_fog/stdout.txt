@@ -1,0 +1,5 @@
+loose no-error NONE
+strict no-error NONE
+[WARNING] W103_VISIBILITY_WITHOUT_FOG: go: visible_to(...) is always true while fog of war is disabled; add setup(fog=true)
+pipeline no-error NONE
+[WARNING] W103_VISIBILITY_WITHOUT_FOG: go: visible_to(...) is always true while fog of war is disabled; add setup(fog=true)

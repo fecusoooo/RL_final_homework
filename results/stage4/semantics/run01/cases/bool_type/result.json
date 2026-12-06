@@ -1,0 +1,86 @@
+{
+  "id": "bool_type",
+  "expected": [
+    "T023_BOOL_TYPES"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/bool_type/input.strat",
+  "sha256": "427f82bb5f701f84bec03323f62aee713c6427478c00041b9b2c9234612289d9",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T023_BOOL_TYPES",
+          "message": "operator 'and' expects Bool operands, got Int and Bool",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T023_BOOL_TYPES",
+          "message": "operator 'and' expects Bool operands, got Int and Bool",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T023_BOOL_TYPES",
+          "message": "operator 'and' expects Bool operands, got Int and Bool",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002349007874727249
+}

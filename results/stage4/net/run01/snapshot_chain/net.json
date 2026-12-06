@@ -1,0 +1,150 @@
+{
+  "name": "NetResearch",
+  "places": {
+    "a": {
+      "id": "a",
+      "kind": "phase",
+      "origin": "a",
+      "initial": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "a"
+    },
+    "b": {
+      "id": "b",
+      "kind": "phase",
+      "origin": "b",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "b"
+    },
+    "c": {
+      "id": "c",
+      "kind": "phase",
+      "origin": "c",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "label": "c"
+    }
+  },
+  "transitions": [
+    {
+      "id": "ab",
+      "origin": "ab",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "a",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "b",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 1,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "f"
+          },
+          {
+            "name": "r"
+          }
+        ]
+      },
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "bc",
+      "origin": "bc",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "b",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "c",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 20,
+      "order": 2,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "f"
+          },
+          {
+            "name": "r"
+          }
+        ]
+      },
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    }
+  ],
+  "halting": true,
+  "derived": {},
+  "notes": [
+    "first_wins: the first marked terminal place halts the net"
+  ]
+}

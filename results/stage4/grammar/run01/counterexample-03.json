@@ -1,0 +1,119 @@
+{
+  "asts": {
+    "antlr": {
+      "__type__": "Strategy",
+      "backend": null,
+      "bindings": [],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "NameExpr",
+          "name": "se"
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "NameExpr",
+          "name": "t"
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Phase",
+            "actions": null,
+            "actors": [],
+            "entry": null,
+            "exit": null,
+            "focus": [],
+            "id": "p",
+            "invariant": null,
+            "purpose": "",
+            "repeatable": false,
+            "terminal": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": []
+    },
+    "lark": null
+  },
+  "chars": 122,
+  "issues": [
+    "syntax_acceptance",
+    "ast_acceptance"
+  ],
+  "minimality": "bounded ddmin only; no global minimality claim",
+  "original_chars": 135,
+  "original_id": "boundary/lexical-06",
+  "original_sha256": "fd6fffe4467aaf29ca8340e58263947d716c6c4139426f89f5a568b401848ad7",
+  "parsers": {
+    "antlr": {
+      "ast_ok": true,
+      "ast_sha256": "a92eb5161f352b4a5bea94917118fca83639a835cd53a646f0ec8f23cce7c250",
+      "primary": {
+        "__type__": "NameExpr",
+        "name": "t"
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "a92eb5161f352b4a5bea94917118fca83639a835cd53a646f0ec8f23cce7c250",
+            "equal": true,
+            "primary": {
+              "__type__": "NameExpr",
+              "name": "t"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "a92eb5161f352b4a5bea94917118fca83639a835cd53a646f0ec8f23cce7c250",
+            "equal": true,
+            "primary": {
+              "__type__": "NameExpr",
+              "name": "t"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n  }\n  intent {\n    primary t;\n    success true;\n    failure se;\n  }\n  plan {\n    start [];\n    phase p {\n      purpose \"\";\n    }\n  }\n}",
+        "source_sha256": "ea8931852b75570fbb92a6ad416ebdac3f76707d8a0df794db04e9a48bcf579f"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    },
+    "lark": {
+      "ast_ok": false,
+      "error": {
+        "class": "lark.exceptions.UnexpectedToken",
+        "message": "Unexpected token Token('$END', '') at line 1, column 12.\nExpected one of: \n\t* WORLD\n",
+        "root_class": "lark.exceptions.UnexpectedToken",
+        "root_message": "Unexpected token Token('$END', '') at line 1, column 12.\nExpected one of: \n\t* WORLD\n"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": false
+    }
+  },
+  "reduction_calls": 160,
+  "sha256": "623544e72ea44a67b396e17d69454c5cde91c96e7579ab355b31993ade6cdd4d",
+  "source": "strategy s { //nt\rworld {  }intent { primary t; success true; failure se; }  plan { start []; phase p { purpose \"\"; } }  }"
+}

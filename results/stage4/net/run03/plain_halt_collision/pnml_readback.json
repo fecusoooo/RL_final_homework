@@ -1,0 +1,51 @@
+{
+  "actual": {
+    "places": {
+      "halt": 1,
+      "done": 0
+    },
+    "transitions": [
+      "go"
+    ],
+    "arcs": [
+      [
+        "halt",
+        "go",
+        1,
+        "normal"
+      ],
+      [
+        "go",
+        "done",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "expected": {
+    "places": {
+      "halt": 1,
+      "done": 0
+    },
+    "transitions": [
+      "go"
+    ],
+    "arcs": [
+      [
+        "halt",
+        "go",
+        1,
+        "normal"
+      ],
+      [
+        "go",
+        "done",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "equal": true,
+  "duplicate_xml_ids": [],
+  "boundary": "from_pnml returns structure only, not a runnable restored Strategy/PetriNet"
+}

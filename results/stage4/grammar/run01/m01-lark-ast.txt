@@ -1,0 +1,600 @@
+Strategy
+├── name: 'DualLanePowerRaid'
+├── world: (10 items)
+│   ├── EntityDecl
+│   │   ├── kind: 'force'
+│   │   ├── name: 'decoy'
+│   │   └── properties: (2 items)
+│   │       ├── side: 'ally'
+│   │       └── role: 'decoy'
+│   ├── EntityDecl
+│   │   ├── kind: 'force'
+│   │   ├── name: 'relay'
+│   │   └── properties: (2 items)
+│   │       ├── side: 'ally'
+│   │       └── role: 'reserve_scout'
+│   ├── EntityDecl
+│   │   ├── kind: 'force'
+│   │   ├── name: 'main'
+│   │   └── properties: (2 items)
+│   │       ├── side: 'ally'
+│   │       └── role: 'main_attack'
+│   ├── EntityDecl
+│   │   ├── kind: 'force'
+│   │   ├── name: 'defenders'
+│   │   └── properties: (2 items)
+│   │       ├── side: 'enemy'
+│   │       └── role: 'mobile_defense'
+│   ├── EntityDecl
+│   │   ├── kind: 'asset'
+│   │   ├── name: 'fake'
+│   │   └── properties: (2 items)
+│   │       ├── side: 'enemy'
+│   │       └── role: 'fake_target'
+│   ├── EntityDecl
+│   │   ├── kind: 'asset'
+│   │   ├── name: 'real'
+│   │   └── properties: (2 items)
+│   │       ├── side: 'enemy'
+│   │       └── role: 'real_target'
+│   ├── EntityDecl
+│   │   ├── kind: 'region'
+│   │   ├── name: 'feint_zone'
+│   │   └── properties: (1 items)
+│   │       └── role: 'stimulus'
+│   ├── EntityDecl
+│   │   ├── kind: 'region'
+│   │   ├── name: 'rally_zone'
+│   │   └── properties: (1 items)
+│   │       └── role: 'staging'
+│   ├── EntityDecl
+│   │   ├── kind: 'region'
+│   │   ├── name: 'escape_zone'
+│   │   └── properties: (1 items)
+│   │       └── role: 'withdrawal'
+│   └── EntityDecl
+│       ├── kind: 'region'
+│       ├── name: 'defense_zone'
+│       └── properties: (1 items)
+│           └── role: 'coverage'
+├── initial: []
+├── intent: Intent
+│   ├── pattern: 'Feint'
+│   ├── primary: CallExpr
+│   │   ├── name: 'destroyed'
+│   │   └── args: (1 items)
+│   │       └── NameExpr
+│   │           └── name: 'real'
+│   ├── secondary: <none>
+│   ├── success: CallExpr
+│   │   ├── name: 'destroyed'
+│   │   └── args: (1 items)
+│   │       └── NameExpr
+│   │           └── name: 'real'
+│   ├── failure: UnaryExpr
+│   │   ├── op: 'not'
+│   │   └── operand: CallExpr
+│   │       ├── name: 'alive'
+│   │       └── args: (1 items)
+│   │           └── NameExpr
+│   │               └── name: 'main'
+│   └── pattern_bindings: (5 items)
+│       ├── decoy: 'decoy'
+│       ├── fake_target: 'fake'
+│       ├── defenders: 'defenders'
+│       ├── main_force: 'main'
+│       └── real_target: 'real'
+├── derived: (1 items)
+│   └── DerivedFact
+│       ├── name: 'exposed'
+│       └── expr: BinaryExpr
+│           ├── op: 'and'
+│           ├── left: BinaryExpr
+│           │   ├── op: '=='
+│           │   ├── left: CallExpr
+│           │   │   ├── name: 'count'
+│           │   │   └── args: (1 items)
+│           │   │       └── NameExpr
+│           │   │           └── name: 'defenders'
+│           │   └── right: NumberExpr
+│           │       └── value: 6.0
+│           └── right: BinaryExpr
+│               ├── op: '=='
+│               ├── left: CallExpr
+│               │   ├── name: 'count_in'
+│               │   └── args: (2 items)
+│               │       ├── NameExpr
+│               │       │   └── name: 'defenders'
+│               │       └── NameExpr
+│               │           └── name: 'defense_zone'
+│               └── right: NumberExpr
+│                   └── value: 0.0
+├── plan: Plan
+│   ├── start: (2 items)
+│   │   ├── 'feint'
+│   │   └── 'fail_watch'
+│   ├── nodes: (6 items)
+│   │   ├── Phase
+│   │   │   ├── id: 'feint'
+│   │   │   ├── purpose: 'Draw the mobile guard away from the northeastern power node'
+│   │   │   ├── actors: (3 items)
+│   │   │   │   ├── 'decoy'
+│   │   │   │   ├── 'relay'
+│   │   │   │   └── 'defenders'
+│   │   │   ├── focus: (1 items)
+│   │   │   │   └── 'fake'
+│   │   │   ├── entry: <none>
+│   │   │   ├── actions: ActionBlock
+│   │   │   │   ├── mode: 'parallel'
+│   │   │   │   └── actions: (3 items)
+│   │   │   │       ├── CallExpr
+│   │   │   │       │   ├── name: 'hold'
+│   │   │   │       │   └── args: (1 items)
+│   │   │   │       │       └── NameExpr
+│   │   │   │       │           └── name: 'defenders'
+│   │   │   │       ├── CallExpr
+│   │   │   │       │   ├── name: 'move'
+│   │   │   │       │   └── args: (2 items)
+│   │   │   │       │       ├── NameExpr
+│   │   │   │       │       │   └── name: 'decoy'
+│   │   │   │       │       └── NameExpr
+│   │   │   │       │           └── name: 'feint_zone'
+│   │   │   │       └── CallExpr
+│   │   │   │           ├── name: 'move'
+│   │   │   │           └── args: (2 items)
+│   │   │   │               ├── NameExpr
+│   │   │   │               │   └── name: 'relay'
+│   │   │   │               └── NameExpr
+│   │   │   │                   └── name: 'rally_zone'
+│   │   │   ├── invariant: <none>
+│   │   │   ├── exit: <none>
+│   │   │   ├── terminal: <none>
+│   │   │   └── repeatable: False
+│   │   ├── Phase
+│   │   │   ├── id: 'observe'
+│   │   │   ├── purpose: 'Withdraw the decoy and wait for every intact guard to leave coverage'
+│   │   │   ├── actors: (2 items)
+│   │   │   │   ├── 'decoy'
+│   │   │   │   └── 'relay'
+│   │   │   ├── focus: (1 items)
+│   │   │   │   └── 'real'
+│   │   │   ├── entry: <none>
+│   │   │   ├── actions: ActionBlock
+│   │   │   │   ├── mode: 'sequence'
+│   │   │   │   └── actions: (2 items)
+│   │   │   │       ├── CallExpr
+│   │   │   │       │   ├── name: 'move'
+│   │   │   │       │   └── args: (2 items)
+│   │   │   │       │       ├── NameExpr
+│   │   │   │       │       │   └── name: 'decoy'
+│   │   │   │       │       └── NameExpr
+│   │   │   │       │           └── name: 'escape_zone'
+│   │   │   │       └── CallExpr
+│   │   │   │           ├── name: 'hold'
+│   │   │   │           └── args: (1 items)
+│   │   │   │               └── NameExpr
+│   │   │   │                   └── name: 'relay'
+│   │   │   ├── invariant: <none>
+│   │   │   ├── exit: <none>
+│   │   │   ├── terminal: <none>
+│   │   │   └── repeatable: False
+│   │   ├── Phase
+│   │   │   ├── id: 'strike'
+│   │   │   ├── purpose: 'The reserve takes the northern ramp and destroys the power node'
+│   │   │   ├── actors: (1 items)
+│   │   │   │   └── 'main'
+│   │   │   ├── focus: (1 items)
+│   │   │   │   └── 'real'
+│   │   │   ├── entry: <none>
+│   │   │   ├── actions: ActionBlock
+│   │   │   │   ├── mode: 'sequence'
+│   │   │   │   └── actions: (1 items)
+│   │   │   │       └── CallExpr
+│   │   │   │           ├── name: 'attack'
+│   │   │   │           └── args: (2 items)
+│   │   │   │               ├── NameExpr
+│   │   │   │               │   └── name: 'main'
+│   │   │   │               └── NameExpr
+│   │   │   │                   └── name: 'real'
+│   │   │   ├── invariant: <none>
+│   │   │   ├── exit: <none>
+│   │   │   ├── terminal: <none>
+│   │   │   └── repeatable: False
+│   │   ├── Phase
+│   │   │   ├── id: 'win'
+│   │   │   ├── purpose: 'Confirm physical destruction while the strike force survives'
+│   │   │   ├── actors: []
+│   │   │   ├── focus: []
+│   │   │   ├── entry: <none>
+│   │   │   ├── actions: <none>
+│   │   │   ├── invariant: <none>
+│   │   │   ├── exit: <none>
+│   │   │   ├── terminal: 'success'
+│   │   │   └── repeatable: False
+│   │   ├── Phase
+│   │   │   ├── id: 'fail_watch'
+│   │   │   ├── purpose: 'Monitor loss of the strike force independently'
+│   │   │   ├── actors: []
+│   │   │   ├── focus: []
+│   │   │   ├── entry: <none>
+│   │   │   ├── actions: <none>
+│   │   │   ├── invariant: <none>
+│   │   │   ├── exit: <none>
+│   │   │   ├── terminal: <none>
+│   │   │   └── repeatable: False
+│   │   └── Phase
+│   │       ├── id: 'loss'
+│   │       ├── purpose: 'Record strike-force defeat'
+│   │       ├── actors: []
+│   │       ├── focus: []
+│   │       ├── entry: <none>
+│   │       ├── actions: <none>
+│   │       ├── invariant: <none>
+│   │       ├── exit: <none>
+│   │       ├── terminal: 'failure'
+│   │       └── repeatable: False
+│   └── transitions: (4 items)
+│       ├── Transition
+│       │   ├── id: 'induce'
+│       │   ├── source: 'feint'
+│       │   ├── target: 'observe'
+│       │   ├── event: CallExpr
+│       │   │   ├── name: 'enter'
+│       │   │   └── args: (2 items)
+│       │   │       ├── NameExpr
+│       │   │       │   └── name: 'decoy'
+│       │   │       └── NameExpr
+│       │   │           └── name: 'feint_zone'
+│       │   ├── guard: BinaryExpr
+│       │   │   ├── op: 'and'
+│       │   │   ├── left: CallExpr
+│       │   │   │   ├── name: 'alive'
+│       │   │   │   └── args: (1 items)
+│       │   │   │       └── NameExpr
+│       │   │   │           └── name: 'main'
+│       │   │   └── right: BinaryExpr
+│       │   │       ├── op: '=='
+│       │   │       ├── left: CallExpr
+│       │   │       │   ├── name: 'count'
+│       │   │       │   └── args: (1 items)
+│       │   │       │       └── NameExpr
+│       │   │       │           └── name: 'defenders'
+│       │   │       └── right: NumberExpr
+│       │   │           └── value: 6.0
+│       │   ├── actions: ActionBlock
+│       │   │   ├── mode: 'sequence'
+│       │   │   └── actions: (1 items)
+│       │   │       └── CallExpr
+│       │   │           ├── name: 'retarget'
+│       │   │           └── args: (2 items)
+│       │   │               ├── NameExpr
+│       │   │               │   └── name: 'defenders'
+│       │   │               └── NameExpr
+│       │   │                   └── name: 'fake'
+│       │   ├── priority: 10
+│       │   ├── inputs: (1 items)
+│       │   │   └── Arc
+│       │   │       ├── place: 'feint'
+│       │   │       ├── weight: 1
+│       │   │       └── kind: 'normal'
+│       │   └── outputs: (1 items)
+│       │       └── Arc
+│       │           ├── place: 'observe'
+│       │           ├── weight: 1
+│       │           └── kind: 'normal'
+│       ├── Transition
+│       │   ├── id: 'exploit'
+│       │   ├── source: 'observe'
+│       │   ├── target: 'strike'
+│       │   ├── event: <none>
+│       │   ├── guard: BinaryExpr
+│       │   │   ├── op: 'and'
+│       │   │   ├── left: NameExpr
+│       │   │   │   └── name: 'exposed'
+│       │   │   └── right: CallExpr
+│       │   │       ├── name: 'alive'
+│       │   │       └── args: (1 items)
+│       │   │           └── NameExpr
+│       │   │               └── name: 'main'
+│       │   ├── actions: <none>
+│       │   ├── priority: 10
+│       │   ├── inputs: (1 items)
+│       │   │   └── Arc
+│       │   │       ├── place: 'observe'
+│       │   │       ├── weight: 1
+│       │   │       └── kind: 'normal'
+│       │   └── outputs: (1 items)
+│       │       └── Arc
+│       │           ├── place: 'strike'
+│       │           ├── weight: 1
+│       │           └── kind: 'normal'
+│       ├── Transition
+│       │   ├── id: 'finish'
+│       │   ├── source: 'strike'
+│       │   ├── target: 'win'
+│       │   ├── event: <none>
+│       │   ├── guard: BinaryExpr
+│       │   │   ├── op: 'and'
+│       │   │   ├── left: CallExpr
+│       │   │   │   ├── name: 'destroyed'
+│       │   │   │   └── args: (1 items)
+│       │   │   │       └── NameExpr
+│       │   │   │           └── name: 'real'
+│       │   │   └── right: UnaryExpr
+│       │   │       ├── op: 'not'
+│       │   │       └── operand: UnaryExpr
+│       │   │           ├── op: 'not'
+│       │   │           └── operand: CallExpr
+│       │   │               ├── name: 'alive'
+│       │   │               └── args: (1 items)
+│       │   │                   └── NameExpr
+│       │   │                       └── name: 'main'
+│       │   ├── actions: <none>
+│       │   ├── priority: 10
+│       │   ├── inputs: (1 items)
+│       │   │   └── Arc
+│       │   │       ├── place: 'strike'
+│       │   │       ├── weight: 1
+│       │   │       └── kind: 'normal'
+│       │   └── outputs: (1 items)
+│       │       └── Arc
+│       │           ├── place: 'win'
+│       │           ├── weight: 1
+│       │           └── kind: 'normal'
+│       └── Transition
+│           ├── id: 'lose'
+│           ├── source: 'fail_watch'
+│           ├── target: 'loss'
+│           ├── event: <none>
+│           ├── guard: UnaryExpr
+│           │   ├── op: 'not'
+│           │   └── operand: CallExpr
+│           │       ├── name: 'alive'
+│           │       └── args: (1 items)
+│           │           └── NameExpr
+│           │               └── name: 'main'
+│           ├── actions: <none>
+│           ├── priority: 0
+│           ├── inputs: (1 items)
+│           │   └── Arc
+│           │       ├── place: 'fail_watch'
+│           │       ├── weight: 1
+│           │       └── kind: 'normal'
+│           └── outputs: (1 items)
+│               └── Arc
+│                   ├── place: 'loss'
+│                   ├── weight: 1
+│                   └── kind: 'normal'
+├── backend: 'sc2'
+└── bindings: (11 items)
+    ├── Binding
+    │   ├── name: 'decoy'
+    │   └── value: BindingCall
+    │       ├── name: 'unit_group'
+    │       └── args: (4 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'owner'
+    │           │   └── value: 1.0
+    │           ├── BindingArg
+    │           │   ├── name: 'unit_type'
+    │           │   └── value: 'Medivac'
+    │           ├── BindingArg
+    │           │   ├── name: 'count'
+    │           │   └── value: 1.0
+    │           └── BindingArg
+    │               ├── name: 'spawn'
+    │               └── value: BindingCall
+    │                   ├── name: 'point_xy'
+    │                   └── args: (2 items)
+    │                       ├── BindingArg
+    │                       │   ├── name: <none>
+    │                       │   └── value: 17.5
+    │                       └── BindingArg
+    │                           ├── name: <none>
+    │                           └── value: 50.5
+    ├── Binding
+    │   ├── name: 'relay'
+    │   └── value: BindingCall
+    │       ├── name: 'unit_group'
+    │       └── args: (4 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'owner'
+    │           │   └── value: 1.0
+    │           ├── BindingArg
+    │           │   ├── name: 'unit_type'
+    │           │   └── value: 'Medivac'
+    │           ├── BindingArg
+    │           │   ├── name: 'count'
+    │           │   └── value: 1.0
+    │           └── BindingArg
+    │               ├── name: 'spawn'
+    │               └── value: BindingCall
+    │                   ├── name: 'point_xy'
+    │                   └── args: (2 items)
+    │                       ├── BindingArg
+    │                       │   ├── name: <none>
+    │                       │   └── value: 19.5
+    │                       └── BindingArg
+    │                           ├── name: <none>
+    │                           └── value: 51.5
+    ├── Binding
+    │   ├── name: 'main'
+    │   └── value: BindingCall
+    │       ├── name: 'unit_group'
+    │       └── args: (4 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'owner'
+    │           │   └── value: 1.0
+    │           ├── BindingArg
+    │           │   ├── name: 'unit_type'
+    │           │   └── value: 'Marine'
+    │           ├── BindingArg
+    │           │   ├── name: 'count'
+    │           │   └── value: 4.0
+    │           └── BindingArg
+    │               ├── name: 'spawn'
+    │               └── value: BindingCall
+    │                   ├── name: 'point_xy'
+    │                   └── args: (2 items)
+    │                       ├── BindingArg
+    │                       │   ├── name: <none>
+    │                       │   └── value: 29.5
+    │                       └── BindingArg
+    │                           ├── name: <none>
+    │                           └── value: 54.5
+    ├── Binding
+    │   ├── name: 'defenders'
+    │   └── value: BindingCall
+    │       ├── name: 'unit_group'
+    │       └── args: (4 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'owner'
+    │           │   └── value: 2.0
+    │           ├── BindingArg
+    │           │   ├── name: 'unit_type'
+    │           │   └── value: 'Stalker'
+    │           ├── BindingArg
+    │           │   ├── name: 'count'
+    │           │   └── value: 6.0
+    │           └── BindingArg
+    │               ├── name: 'spawn'
+    │               └── value: BindingCall
+    │                   ├── name: 'point_xy'
+    │                   └── args: (2 items)
+    │                       ├── BindingArg
+    │                       │   ├── name: <none>
+    │                       │   └── value: 54.5
+    │                       └── BindingArg
+    │                           ├── name: <none>
+    │                           └── value: 50.5
+    ├── Binding
+    │   ├── name: 'fake'
+    │   └── value: BindingCall
+    │       ├── name: 'unit'
+    │       └── args: (3 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'owner'
+    │           │   └── value: 2.0
+    │           ├── BindingArg
+    │           │   ├── name: 'unit_type'
+    │           │   └── value: 'Nexus'
+    │           └── BindingArg
+    │               ├── name: 'at'
+    │               └── value: BindingCall
+    │                   ├── name: 'point_xy'
+    │                   └── args: (2 items)
+    │                       ├── BindingArg
+    │                       │   ├── name: <none>
+    │                       │   └── value: 21.5
+    │                       └── BindingArg
+    │                           ├── name: <none>
+    │                           └── value: 20.5
+    ├── Binding
+    │   ├── name: 'real'
+    │   └── value: BindingCall
+    │       ├── name: 'unit'
+    │       └── args: (3 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'owner'
+    │           │   └── value: 2.0
+    │           ├── BindingArg
+    │           │   ├── name: 'unit_type'
+    │           │   └── value: 'Pylon'
+    │           └── BindingArg
+    │               ├── name: 'at'
+    │               └── value: BindingCall
+    │                   ├── name: 'point_xy'
+    │                   └── args: (2 items)
+    │                       ├── BindingArg
+    │                       │   ├── name: <none>
+    │                       │   └── value: 55.0
+    │                       └── BindingArg
+    │                           ├── name: <none>
+    │                           └── value: 47.0
+    ├── Binding
+    │   ├── name: 'feint_zone'
+    │   └── value: BindingCall
+    │       ├── name: 'circle'
+    │       └── args: (2 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'center'
+    │           │   └── value: BindingCall
+    │           │       ├── name: 'point_xy'
+    │           │       └── args: (2 items)
+    │           │           ├── BindingArg
+    │           │           │   ├── name: <none>
+    │           │           │   └── value: 21.5
+    │           │           └── BindingArg
+    │           │               ├── name: <none>
+    │           │               └── value: 20.5
+    │           └── BindingArg
+    │               ├── name: 'radius'
+    │               └── value: 12.0
+    ├── Binding
+    │   ├── name: 'rally_zone'
+    │   └── value: BindingCall
+    │       ├── name: 'circle'
+    │       └── args: (2 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'center'
+    │           │   └── value: BindingCall
+    │           │       ├── name: 'point_xy'
+    │           │       └── args: (2 items)
+    │           │           ├── BindingArg
+    │           │           │   ├── name: <none>
+    │           │           │   └── value: 31.5
+    │           │           └── BindingArg
+    │           │               ├── name: <none>
+    │           │               └── value: 55.5
+    │           └── BindingArg
+    │               ├── name: 'radius'
+    │               └── value: 3.0
+    ├── Binding
+    │   ├── name: 'escape_zone'
+    │   └── value: BindingCall
+    │       ├── name: 'circle'
+    │       └── args: (2 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'center'
+    │           │   └── value: BindingCall
+    │           │       ├── name: 'point_xy'
+    │           │       └── args: (2 items)
+    │           │           ├── BindingArg
+    │           │           │   ├── name: <none>
+    │           │           │   └── value: 39.5
+    │           │           └── BindingArg
+    │           │               ├── name: <none>
+    │           │               └── value: 12.5
+    │           └── BindingArg
+    │               ├── name: 'radius'
+    │               └── value: 3.0
+    ├── Binding
+    │   ├── name: 'defense_zone'
+    │   └── value: BindingCall
+    │       ├── name: 'circle'
+    │       └── args: (2 items)
+    │           ├── BindingArg
+    │           │   ├── name: 'center'
+    │           │   └── value: BindingCall
+    │           │       ├── name: 'point_xy'
+    │           │       └── args: (2 items)
+    │           │           ├── BindingArg
+    │           │           │   ├── name: <none>
+    │           │           │   └── value: 55.0
+    │           │           └── BindingArg
+    │           │               ├── name: <none>
+    │           │               └── value: 47.0
+    │           └── BindingArg
+    │               ├── name: 'radius'
+    │               └── value: 22.0
+    └── Binding
+        ├── name: '__setup__'
+        └── value: BindingCall
+            ├── name: 'setup'
+            └── args: (2 items)
+                ├── BindingArg
+                │   ├── name: 'terminal_policy'
+                │   └── value: 'first_wins'
+                └── BindingArg
+                    ├── name: 'fog'
+                    └── value: False

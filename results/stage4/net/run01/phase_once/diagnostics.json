@@ -1,0 +1,12 @@
+[
+  {
+    "code": "P031_CYCLE",
+    "message": "plan cycle a -> a only passes once-per-round phases, so it can never repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase",
+    "severity": "error"
+  },
+  {
+    "code": "N040_DEADLOCK",
+    "message": "the plan can stop with no terminal result: tokens on [credit] enable no transition",
+    "severity": "warning"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "classification": "upstream_plain_expansion_and_snakes_bridge_failure_not_VM_mismatch",
+  "evidence": "plain_halt_collision/exception.txt",
+  "observed": "Zero static diagnostics. TokenGame and GalaxyVM boot at halt=1 and fire go to success. expand_plain overwrites original halt initial=1 with auxiliary control initial=0; SNAKES then raises ConstraintError already connected to halt because go has both normal and inhibitor input from the same conflated place.",
+  "trace_rows_written": 2,
+  "summary_trace_rows": 0,
+  "collector_accounting_issue": "trace_steps was assigned only after the SNAKES stage. Thus the summary undercounts the two already-written steps when upstream SNAKES raises. Preserve original summary; move the accounting assignment before the independent interchange stages in the replay tool.",
+  "rerun": "No rerun of this known failure is needed to confirm it; preserve full exception and partial artifacts."
+}

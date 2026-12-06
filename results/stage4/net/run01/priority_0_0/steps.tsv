@@ -1,0 +1,3 @@
+step	input	formal_marked	formal_fired	vm_fired	outcome	equal	abstract_stuck
+0	boot	{'a': 1}	[]	[]	0	True	False
+1	{'transition_trigger': 'win', 'guards': {}, 'expected_marking_subset': None, 'expected_fired': ['lose']}	{'bad': 1}	['lose']	['lose']	2	True	False

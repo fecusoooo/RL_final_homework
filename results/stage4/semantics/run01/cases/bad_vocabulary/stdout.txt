@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T101_VOCAB: state(...) argument 2: "Bogus" is not one of ['attack_suppressed', 'buried', 'changeling', 'cloaked', 'dazed', 'detectable', 'detector', 'hallucination', 'hidden', 'idle', 'in_stasis', 'inside_transport', 'invulnerable', 'is_transport', 'move_suppressed', 'paused', 'radar', 'resistant', 'selectable', 'silenced', 'sleeping', 'stunned', 'targetable']
+strict error NONE
+[ERROR] T101_VOCAB: state(...) argument 2: "Bogus" is not one of ['attack_suppressed', 'buried', 'changeling', 'cloaked', 'dazed', 'detectable', 'detector', 'hallucination', 'hidden', 'idle', 'in_stasis', 'inside_transport', 'invulnerable', 'is_transport', 'move_suppressed', 'paused', 'radar', 'resistant', 'selectable', 'silenced', 'sleeping', 'stunned', 'targetable']
+pipeline error NONE
+[ERROR] T101_VOCAB: state(...) argument 2: "Bogus" is not one of ['attack_suppressed', 'buried', 'changeling', 'cloaked', 'dazed', 'detectable', 'detector', 'hallucination', 'hidden', 'idle', 'in_stasis', 'inside_transport', 'invulnerable', 'is_transport', 'move_suppressed', 'paused', 'radar', 'resistant', 'selectable', 'silenced', 'sleeping', 'stunned', 'targetable']

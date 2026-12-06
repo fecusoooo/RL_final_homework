@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Int
+strict error NONE
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Int
+pipeline error NONE
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Int

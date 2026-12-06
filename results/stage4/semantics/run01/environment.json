@@ -1,0 +1,12 @@
+{
+  "executable": "/home/dyt/RL_hw/.conda/sc2/bin/python",
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+  "cwd": "/home/dyt/RL_hw",
+  "argv": [
+    "tools/research_semantics.py",
+    "--output",
+    "results/stage4/semantics/run01"
+  ],
+  "protocol": "results/stage4/semantics/protocol.json",
+  "protocol_sha256": "d51de4e56707fcfcd84fc0cbf9adc4348a3110751a81429eafd436ba269b927d"
+}

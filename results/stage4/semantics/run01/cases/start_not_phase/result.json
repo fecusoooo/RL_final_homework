@@ -1,0 +1,119 @@
+{
+  "id": "start_not_phase",
+  "expected": [
+    "P004_START_NOT_PHASE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/start_not_phase/input.strat",
+  "sha256": "a9472277549894e8448a595824cc3cde82bb826008150e1ac49c676034d132d8",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P004_START_NOT_PHASE",
+          "message": "start node 'p' must be a phase; give a place its tokens with `initial N;`",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 's' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P004_START_NOT_PHASE",
+          "message": "start node 'p' must be a phase; give a place its tokens with `initial N;`",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 's' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P004_START_NOT_PHASE",
+          "message": "start node 'p' must be a phase; give a place its tokens with `initial N;`",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 's' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002267623320221901
+}

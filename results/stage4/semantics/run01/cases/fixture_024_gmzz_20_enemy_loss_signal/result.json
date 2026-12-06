@@ -1,0 +1,344 @@
+{
+  "id": "fixture_024_gmzz_20_enemy_loss_signal",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/corpus/gmzz_20_enemy_loss_signal.strat",
+  "golden_key": "tests/fixtures/corpus/gmzz_20_enemy_loss_signal.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_024_gmzz_20_enemy_loss_signal/input.strat",
+  "sha256": "8e60a50aa31dcd4f4f300470732f1fe28ea6a70769f2b3a6dbb693b18511ef6d",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Commit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lower_a",
+              "evidence": "enemy ordered to engage the lure"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "enemy_committed",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Commit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lower_a",
+                "evidence": "enemy ordered to engage the lure"
+              },
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "enemy_committed",
+                "evidence": "the barrier at the way out is raised"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "enemy_committed",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "target": {
+              "id": "F0016",
+              "kind": "Exploit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "losses_force_retreat",
+              "evidence": "the plan reacts to the objective's losses"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "enemy_committed",
+                "evidence": "the barrier at the way out is raised"
+              },
+              {
+                "id": "F0016",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "losses_force_retreat",
+                "evidence": "the plan reacts to the objective's losses"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Commit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lower_a",
+              "evidence": "enemy ordered to engage the lure"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "enemy_committed",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Commit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lower_a",
+                "evidence": "enemy ordered to engage the lure"
+              },
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "enemy_committed",
+                "evidence": "the barrier at the way out is raised"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "enemy_committed",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "target": {
+              "id": "F0016",
+              "kind": "Exploit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "losses_force_retreat",
+              "evidence": "the plan reacts to the objective's losses"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "enemy_committed",
+                "evidence": "the barrier at the way out is raised"
+              },
+              {
+                "id": "F0016",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "losses_force_retreat",
+                "evidence": "the plan reacts to the objective's losses"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Commit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lower_a",
+              "evidence": "enemy ordered to engage the lure"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "enemy_committed",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Commit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lower_a",
+                "evidence": "enemy ordered to engage the lure"
+              },
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "enemy_committed",
+                "evidence": "the barrier at the way out is raised"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "enemy_committed",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "target": {
+              "id": "F0016",
+              "kind": "Exploit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "losses_force_retreat",
+              "evidence": "the plan reacts to the objective's losses"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "enemy_committed",
+                "evidence": "the barrier at the way out is raised"
+              },
+              {
+                "id": "F0016",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "losses_force_retreat",
+                "evidence": "the plan reacts to the objective's losses"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.015421992167830467
+}

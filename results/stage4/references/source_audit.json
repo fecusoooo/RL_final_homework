@@ -1,0 +1,1158 @@
+{
+  "id": "S4-REF-002",
+  "sources": {
+    "P1": {
+      "path": "reference/SMAC-AST论文（参考文献）.pdf",
+      "bytes": 6577513,
+      "sha256": "a9e26f75bda4c6068c8a54aecad82c317ea22575d2a6d3740df4c9b617b60135",
+      "matches_prior": true,
+      "pages": [
+        {
+          "physical_page": 1,
+          "chars": 7933,
+          "words": 782,
+          "text_sha256": "912150d47a774c079a7625f31de18fba71196f054607b5f90042e77bf9fb4af6",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 2,
+          "chars": 7905,
+          "words": 895,
+          "text_sha256": "10d962ffa1c4657e9936a418b386aa95efda25d3706fcf78d6d08b9d81b637eb",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 3,
+          "chars": 8705,
+          "words": 775,
+          "text_sha256": "533f6b82f834cd6afc6407dacccf6ba3586a71a92315aa893722469a4b280b80",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 4,
+          "chars": 11639,
+          "words": 771,
+          "text_sha256": "dd8822f44a1fb26c71f68bc82a20488d1423d8b324b53ebf4fb89333e77e338d",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 5,
+          "chars": 7398,
+          "words": 933,
+          "text_sha256": "947590c248a444dfc8257fcd445bb64347a7c78a31a855d70f1003877889c216",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 6,
+          "chars": 7828,
+          "words": 918,
+          "text_sha256": "9f906664bd3e4df7ccb418df53180b9e7e3fd51e928da18de02e53799c8562bd",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 7,
+          "chars": 9949,
+          "words": 840,
+          "text_sha256": "eb214f6ea47bd2f0a48d12d8c0c07399a1d236ce584f9a0160cadcf67082acf0",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 8,
+          "chars": 7516,
+          "words": 811,
+          "text_sha256": "11f758d691a425dd278ac7ef898cf91a6e5827cbfcc2dad60eea958b4ca5c97d",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 9,
+          "chars": 12970,
+          "words": 1330,
+          "text_sha256": "6cc3b2b26e54749d48a1c3b2fe93a18f0900932066124741ccdcb082aa7b1d2d",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 10,
+          "chars": 7944,
+          "words": 784,
+          "text_sha256": "eb55c45ede49ca438f3c51b64401353c20c74e229871e0653fb075595fac14be",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 11,
+          "chars": 7009,
+          "words": 439,
+          "text_sha256": "c542509923bbd620bbf0b69d267066057505b55fc28461bc34fb1baf7f3dae18",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 12,
+          "chars": 8473,
+          "words": 429,
+          "text_sha256": "46a32cda38899ce931ff6ad7edf5b0d372113386c415be512122a9865cf8787c",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 13,
+          "chars": 8051,
+          "words": 677,
+          "text_sha256": "a54595447fa7a3bb9d3e068ca6f6ab8d0512062033aa1f1f67f0314ebade5ee2",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 14,
+          "chars": 5088,
+          "words": 385,
+          "text_sha256": "2b668f9d7b193626460d4c7a3cc78501b969cdb98888b46c9071ad1c8326d325",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 15,
+          "chars": 8453,
+          "words": 968,
+          "text_sha256": "1b27a9f2570e65e99bfe07d3f579e17854099980c92662d79ff32314d6cf922f",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 16,
+          "chars": 7761,
+          "words": 826,
+          "text_sha256": "2524dfb55cecf50bc01ec9c89e9afe435960f6b3ddeb01a5be80219f822a346c",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 17,
+          "chars": 5459,
+          "words": 561,
+          "text_sha256": "29db6d93b396c257ec18226e2e1c022898e5f0dcd6ff05a196824919085b8172",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 18,
+          "chars": 4002,
+          "words": 452,
+          "text_sha256": "94d84f12d45b5274d97be7481f1a052be4b3ca5ec60f794a8351211879769392",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 19,
+          "chars": 4753,
+          "words": 525,
+          "text_sha256": "b451b828259450342dda6967c417aac6dd4be41f5e9c651b280f83c4987287b8",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 20,
+          "chars": 10955,
+          "words": 796,
+          "text_sha256": "1b3d0d11b5d5b5c36f6be032b0d717ea478592477458979fd2488eaaa494928a",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 21,
+          "chars": 8303,
+          "words": 876,
+          "text_sha256": "5750f2213ffe76bb49fcc69750064b76e41fe763b4ae93e4a89fc82931c1bae8",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 22,
+          "chars": 5084,
+          "words": 392,
+          "text_sha256": "2d4890fdb44af4e1665056bc59fd671ddaa3b59ecdf3d7729a73fe9f6a6e2b43",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 23,
+          "chars": 5092,
+          "words": 679,
+          "text_sha256": "d718d7d2a20923ec2ce8d63d32d913dd30b7ff35fb10d7674e06d3ae6dc44750",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 24,
+          "chars": 5260,
+          "words": 377,
+          "text_sha256": "51950bfdec21705513913bfbae2d1280934b6a0a662dfc8cab0d530f63b6b350",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 25,
+          "chars": 4323,
+          "words": 376,
+          "text_sha256": "89625b87f921b07130c4f3897f78536b5159b5c81ebd1574eed62e5188bccf90",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 26,
+          "chars": 4575,
+          "words": 367,
+          "text_sha256": "d61954b65744ace1a4eeabd2941551a08f7736b80b6bfbee5c16a298a3603218",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 27,
+          "chars": 3001,
+          "words": 425,
+          "text_sha256": "cf3d0c4bb5e2e8f63ae57c4106f8d2559ff16217f696b8146bdbf353f4db7ed1",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 28,
+          "chars": 2419,
+          "words": 312,
+          "text_sha256": "c8e9cb49d69a919ba988ce0ce0d8908d266dc2a59d26cdf4e3da8642207245d0",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 29,
+          "chars": 4214,
+          "words": 613,
+          "text_sha256": "dbe74baf08730540615acf2b3ebf35dc520834b5eea42845317c692f9c2c618f",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 30,
+          "chars": 2088,
+          "words": 288,
+          "text_sha256": "dbabd540c9ace2b95f4a874fae9b8886924c80e605bae19b5f124e05e7e0ef48",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 31,
+          "chars": 3516,
+          "words": 478,
+          "text_sha256": "06dbbcb1a468445404a00694e10cb2f4610e37b5636fa18c851501c96b1e719a",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 32,
+          "chars": 2560,
+          "words": 343,
+          "text_sha256": "43c1d136efdced31cd2e1a22b157dfaadaff564e635a102ded7a6ef5ebe81d94",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 33,
+          "chars": 3756,
+          "words": 526,
+          "text_sha256": "3fd011bf1a365acf81b4ccb7da2a2a49d3f54c0eaa5b5c737e11293f1c030ea9",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 34,
+          "chars": 3680,
+          "words": 515,
+          "text_sha256": "5bb61bde948eb0a6b2076b701d42e1d97eecf9a1f78b1ade364b68e33a339e56",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 35,
+          "chars": 3529,
+          "words": 287,
+          "text_sha256": "2311696559722cad8f2a35d588a04a2ee99ff7ded68e36fb552d01e7f1777e43",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 36,
+          "chars": 7489,
+          "words": 552,
+          "text_sha256": "bda4d5cc9355dc85ae5a12bb7672837400213c46b9fe55618f76b8b0a721405c",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 37,
+          "chars": 6439,
+          "words": 842,
+          "text_sha256": "7ce927cfb2aaf5890f111b246f601a9c0c2c347090429b0d1c63562a52b18d3b",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 38,
+          "chars": 7382,
+          "words": 704,
+          "text_sha256": "dded0335fa3b1f44285d74222982766e71782b711d039715ac2fc8b01aa98e94",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 39,
+          "chars": 13222,
+          "words": 1945,
+          "text_sha256": "cb3a17475841d1a6d144d1e9010be321fad0dde6a7c50edddd2d3aad02254cde",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 40,
+          "chars": 9621,
+          "words": 546,
+          "text_sha256": "16409b15660117203649a01aaf15a08a7e4472e247ee930b4f6fc1439a5b2f70",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 41,
+          "chars": 9903,
+          "words": 542,
+          "text_sha256": "269127fcf871f0f017adfeca4d0088278eb47fb1883ee1338869e600c77261fb",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 42,
+          "chars": 10259,
+          "words": 540,
+          "text_sha256": "4a23108a08f9b2437b81f01c560ef83415001fe956e60f41867987c6f1e7ad1b",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 43,
+          "chars": 9603,
+          "words": 498,
+          "text_sha256": "436701cf19f428da0c607e0617d25467be8e2535645587263e8fb35825cbc46e",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 44,
+          "chars": 9754,
+          "words": 546,
+          "text_sha256": "8aae553a768dcf207511030e57a2d45cb1173575af6ecb3eb593914b585acb1d",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 45,
+          "chars": 9898,
+          "words": 500,
+          "text_sha256": "9e851607cdbe70edd03f580069ee926f4466a3c69accbfa79124f90803037f56",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 46,
+          "chars": 3269,
+          "words": 472,
+          "text_sha256": "4ee629dde60707c6930e2691843d9818701e398a831d0db1a130b37de7dff010",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 47,
+          "chars": 3138,
+          "words": 488,
+          "text_sha256": "7248b0204d89cd8a8f9eb20a23dd7b3b16b178b55581381e9e712470116a26cd",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 48,
+          "chars": 2602,
+          "words": 378,
+          "text_sha256": "14ad18da1301f96ccd68876039dc85cb8dc883a9fca0a12f1e538d3db7f615c8",
+          "returncode": 0,
+          "stderr": ""
+        }
+      ],
+      "physical_pages": 48
+    },
+    "P2": {
+      "path": "reference/HLSMAC论文（参考文献）(1).pdf",
+      "bytes": 25372323,
+      "sha256": "a46c3bda25c19fe6a92faf84dc69d8f71b572c8d54f685bfbcdceba3b91489f3",
+      "matches_prior": true,
+      "pages": [
+        {
+          "physical_page": 1,
+          "chars": 7381,
+          "words": 596,
+          "text_sha256": "de8bb0c4ab45d892a00b1f2fdc2abb7182f990a6be5b9eff435f6685b77dc122",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 2,
+          "chars": 8993,
+          "words": 888,
+          "text_sha256": "ed912b2a85adc1e067d330aba151cb5f82050e46fc6f6cfa0d9fda7f39b8a350",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 3,
+          "chars": 6667,
+          "words": 824,
+          "text_sha256": "53b40c47bd43d0ebb64d41d6ddca5b08775ebdebc61fa22f2b7e06642cd8978d",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 4,
+          "chars": 8666,
+          "words": 995,
+          "text_sha256": "65b4e2387d335730ee2f08ba0fd27e743c3bb1dbdb91697f1a26d5bb5e6bff80",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 5,
+          "chars": 5877,
+          "words": 629,
+          "text_sha256": "fc3d765a6821b02e42658fe7d178ab5cbedfd5a0abfdd074d374c82434300dc4",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 6,
+          "chars": 9122,
+          "words": 893,
+          "text_sha256": "aaf6df513bfda8fb9623770bff007982c7308d6a2610589cba2dda7f046f10f0",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 7,
+          "chars": 8489,
+          "words": 673,
+          "text_sha256": "e0fa916933fc176a0759ca3147ee723bd0a4f49190e1aadf4ae06fdc6be58d0e",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 8,
+          "chars": 15103,
+          "words": 716,
+          "text_sha256": "a2c3989079313cf04f594f2c85604e78a77f22b5776ed6c558074232013cecc2",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 9,
+          "chars": 12764,
+          "words": 1369,
+          "text_sha256": "01c93aedb390b7a367db104334a5668f1bff5d0b2d1957bccec2589bc7233c91",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 10,
+          "chars": 4483,
+          "words": 475,
+          "text_sha256": "f70c6eb10efd8142ab1ff7d72ffd829cd39c1fdf1097f72ab30135c243c39f48",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 11,
+          "chars": 9314,
+          "words": 955,
+          "text_sha256": "6b46c729d1da5747a348638ad144ba816c1a46c622036d48f23f1672293e6f58",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 12,
+          "chars": 7939,
+          "words": 916,
+          "text_sha256": "524e44679d7be62c4c73f1885d6bd3fdf9c55aa01af30bf8c34aa5b703f3d779",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 13,
+          "chars": 7586,
+          "words": 849,
+          "text_sha256": "495b1c25c834a0edc10d75e8fa9f77bf785c71d22334b2f73bab58d77efd19a7",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 14,
+          "chars": 9442,
+          "words": 796,
+          "text_sha256": "005311442cd9a14bbbce6e5caf1884b12cb5d3eabd041abaac8ae0d3940f096a",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 15,
+          "chars": 3976,
+          "words": 493,
+          "text_sha256": "d95660f7b87ac71950a5bb5a4f42d2ebad069876f0ceb6345afc4c9fa5eacc70",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 16,
+          "chars": 1983,
+          "words": 198,
+          "text_sha256": "9b90023b140d1245365cabeb57104e97f5aa73f4620e29cde15a5d158196cc34",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 17,
+          "chars": 6305,
+          "words": 874,
+          "text_sha256": "57ab7077b10b38ff9cfbd2c78d4d39ea3bbb6f597a1a38cc07aaa28e043a05fd",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 18,
+          "chars": 7081,
+          "words": 361,
+          "text_sha256": "5abcc4326a29a24b5211c0d66b4dee47ba2d331b1242ec892ef3d9cca3e8c4ea",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 19,
+          "chars": 7770,
+          "words": 445,
+          "text_sha256": "b4e676906f11dfdc367968676269337253d1173569867dd879a41954028c4f34",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 20,
+          "chars": 6142,
+          "words": 316,
+          "text_sha256": "845b39d71666d4da40dee84d4a0e07e96de110c3f9a800ab4b39616526485374",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 21,
+          "chars": 7671,
+          "words": 377,
+          "text_sha256": "35d01bbb0eab8ac1c987e4d2a54d98e9ad3368eee81dd0336173ee7a4cc23abb",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 22,
+          "chars": 8035,
+          "words": 634,
+          "text_sha256": "be80d9032b7d8a79a3f48cbfdf28fd6cd46651bac2921d861df66952cfa22571",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 23,
+          "chars": 7921,
+          "words": 973,
+          "text_sha256": "e0c51fe59e7bb1a31b2560d7af4861888e35b18ecb037b4bb7b7bc49b9c94efe",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 24,
+          "chars": 3718,
+          "words": 436,
+          "text_sha256": "3058a7b9a1cd36d771b1e868976f7c08791d4c68a8550b81835a94696c439d5e",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 25,
+          "chars": 2015,
+          "words": 263,
+          "text_sha256": "b0da29b1ff21127e1c67411af0217903e879893dbcf3697fef736401e45eeb04",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 26,
+          "chars": 6756,
+          "words": 734,
+          "text_sha256": "f8292ed356d665317f8fba37d754a92d946a382e931d93ae18ff6acfd02ca0f8",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 27,
+          "chars": 6727,
+          "words": 734,
+          "text_sha256": "f7360d794bcd7de1f9c9e27de2f448c1f7ce6dcd14d8cf9b0bac847dbb5234cf",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 28,
+          "chars": 15724,
+          "words": 362,
+          "text_sha256": "1011560d3dceed5f16822dd00c67305fff861d91becaf2e659143757d8cdd16e",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 29,
+          "chars": 1412,
+          "words": 162,
+          "text_sha256": "7b5ac2412fb929ecafbcbb3096898a1f331a7cedaa5ef3150b45092946290548",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 30,
+          "chars": 1909,
+          "words": 299,
+          "text_sha256": "34eae249ed837265ab802bd5d0e8c20b5fba92d748aebed1a7a4d45de5f3f0de",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 31,
+          "chars": 1348,
+          "words": 144,
+          "text_sha256": "66e863abaca87a225664f49feb1e26861e26c092955359b3cf567e1ca1fe1a24",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 32,
+          "chars": 3204,
+          "words": 367,
+          "text_sha256": "72135f82bba332a494651d80fbc44320af84b85be540d135490cdcb1e57bd8d1",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 33,
+          "chars": 1190,
+          "words": 164,
+          "text_sha256": "2a6cc40dbc43ea1959481e513b96c764a4065d2031c322efe871a0cbf825df4f",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 34,
+          "chars": 1531,
+          "words": 165,
+          "text_sha256": "7b6c14a842d7b7937b4464fe4a55a825ccdd7fbfeb056e967533acbb8e52afde",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 35,
+          "chars": 1073,
+          "words": 152,
+          "text_sha256": "0fafbe584ba7e9e79fd1d8fa8c14c4f5dc3778ec4c182fd3a69f9588354bea71",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 36,
+          "chars": 1462,
+          "words": 159,
+          "text_sha256": "892021ef5ccac2a196c5f18dc5a2a3cce23bc7659660455496f9c24200178998",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "physical_page": 37,
+          "chars": 1511,
+          "words": 216,
+          "text_sha256": "ef606d01610256640a416b840ceb69da3a1d89a986646392f654a6f216d1ad69",
+          "returncode": 0,
+          "stderr": ""
+        }
+      ],
+      "physical_pages": 37
+    },
+    "H1": {
+      "path": "reference/探索分享(2).html",
+      "bytes": 653188,
+      "sha256": "679c560777eb621c9ef0737cf0607124a9cf743a51e3e997368bdcf513438070",
+      "matches_prior": true
+    },
+    "Q": {
+      "path": "reference/questons.md",
+      "bytes": 1767,
+      "sha256": "34ab8b5a1df3c1d3c6755dffbd2ece6c37287807d4556dbb6fdf2c5325ad1d0a",
+      "matches_prior": true
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "pdfinfo",
+        "reference/SMAC-AST论文（参考文献）.pdf"
+      ],
+      "stdout": "Title:           \nSubject:         \nAuthor:          Anonymous Author(s)\nCreator:         LaTeX with aamas 2026/06/27 v2.19 Typesetting articles for the Association for Computing Machinery and hyperref 2026-06-17 v7.01r Hypertext links for LaTeX\nProducer:        pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) kpathsea version 6.4.2\nCreationDate:    Thu Oct 29 19:29:22 2026 CST\nModDate:         Thu Oct 29 19:29:37 2026 CST\nCustom Metadata: yes\nMetadata Stream: yes\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           48\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       6577513 bytes\nOptimized:       no\nPDF version:     1.6\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "pdfinfo",
+        "reference/HLSMAC论文（参考文献）(1).pdf"
+      ],
+      "stdout": "Title:           \nSubject:         \nAuthor:          Xingxing Hong\nCreator:         Adobe Acrobat Pro DC 19.21.20049\nProducer:        Adobe Acrobat Pro DC 19.21.20049\nCreationDate:    Thu Oct 29 19:27:33 2026 CST\nModDate:         Thu Oct 29 19:27:33 2026 CST\nCustom Metadata: no\nMetadata Stream: yes\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           37\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       25372323 bytes\nOptimized:       yes\nPDF version:     1.6\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "command": "pdftotext -f N -l N -layout reference/<source>.pdf - (P1 N=1..48, P2 N=1..37)",
+      "invocations": 85,
+      "stdout_retention": "Full text held transiently in session for reading; exact stdout hashes/char/word counts retained per physical page, originals remain in reference; copyrighted text not duplicated into tracked evidence.",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "command": "Python hashlib.sha256 + json.loads on script#data; structural counts and source-text inspection",
+      "stdout": "{\"all_hashes_match\": true, \"nonempty_pages\": 85, \"embedded_episode_examples\": 21, \"embedded_frames\": 849, \"diagnostics\": 39, \"curve_series\": 23}",
+      "stderr": "",
+      "returncode": null,
+      "returncode_reason": "In-process eval Python cell completed normally, no subprocess exit status invented."
+    }
+  ],
+  "html_inventory": {
+    "source": "H1:840 script#data",
+    "source_sha256": "679c560777eb621c9ef0737cf0607124a9cf743a51e3e997368bdcf513438070",
+    "top_fields": {
+      "terrain": {
+        "type": "object",
+        "keys": [
+          "sdjx_te",
+          "jdsr_te",
+          "gmzz_te",
+          "wzsy_te",
+          "tlhz_te"
+        ],
+        "length": 5
+      },
+      "versions": {
+        "type": "array",
+        "length": 12
+      },
+      "extra": {
+        "type": "object",
+        "keys": [
+          "summit_kill"
+        ],
+        "length": 1
+      },
+      "curves": {
+        "type": "object",
+        "keys": [
+          "summit_none_t2050k_srand",
+          "summit_obs-oldtracker_t1550k_s1",
+          "summit_bonus-oldtracker_t1550k_s1",
+          "summit_obs-bonus-oldtracker_t2050k_srand",
+          "summit_obs-bonus-oldtracker_t1550k_s2",
+          "summit_obs-bonus_t1550k_s1",
+          "summit_obs-bonus_t1550k_s2",
+          "summit_obs-potential_t1500k_s1",
+          "summit_obs-potential_t1550k_s2",
+          "twolayer_none_t2050k_s1",
+          "twolayer_none_t2050k_s2",
+          "twolayer_obs-potential_t2050k_s1",
+          "twolayer_obs-potential_t2050k_s2",
+          "twolayer_obs-potential_t2050k_s3",
+          "twolayer_obs-potential_t2050k_buf5000_s1",
+          "twolayer_obs-potential_t2050k_buf5000_s3",
+          "twolayer_obs-potential_t2050k_lranneal_s1",
+          "twolayer_obs-potential_t2050k_lranneal_s3",
+          "twolayer_obs-potential_t2050k_reset200k_s1",
+          "twolayer_obs-potential_t2050k_reset200k_s3",
+          "twolayer_obs-bonus_t2050k_s1",
+          "twolayer_obs-bonus_t2050k_s2",
+          "twolayer_obs-bonus_t2050k_s3"
+        ],
+        "length": 23
+      },
+      "dsl": {
+        "type": "object",
+        "keys": [
+          "blocks",
+          "pipe"
+        ],
+        "length": 2
+      },
+      "dsl2": {
+        "type": "object",
+        "keys": [
+          "tokens",
+          "lark_tree",
+          "antlr_tree",
+          "ast_transition",
+          "ast_full",
+          "node_counts",
+          "strategy_fields",
+          "fuzz",
+          "fuzz_n",
+          "depth",
+          "grammar_steps",
+          "diag",
+          "join",
+          "join_all_svg",
+          "fork",
+          "tick",
+          "alarm",
+          "halt",
+          "svg_petri",
+          "svg_plan",
+          "svg_routes",
+          "mmd",
+          "dot"
+        ],
+        "length": 23
+      }
+    },
+    "dsl_fields": {
+      "blocks": {
+        "type": "object",
+        "keys": [
+          "world",
+          "initial",
+          "intent",
+          "semantics",
+          "plan",
+          "binding"
+        ],
+        "length": 6
+      },
+      "pipe": {
+        "type": "object",
+        "keys": [
+          "src",
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6",
+          "l7"
+        ],
+        "length": 8
+      }
+    },
+    "dsl2_fields": {
+      "tokens": {
+        "type": "array",
+        "length": 90
+      },
+      "lark_tree": {
+        "type": "string",
+        "chars": 15014,
+        "lines": 281
+      },
+      "antlr_tree": {
+        "type": "string",
+        "chars": 17612,
+        "lines": 350
+      },
+      "ast_transition": {
+        "type": "string",
+        "chars": 3272,
+        "lines": 100
+      },
+      "ast_full": {
+        "type": "string",
+        "chars": 32867,
+        "lines": 853
+      },
+      "node_counts": {
+        "type": "array",
+        "length": 18
+      },
+      "strategy_fields": {
+        "type": "array",
+        "length": 8
+      },
+      "fuzz": {
+        "type": "object",
+        "keys": [
+          "both_reject",
+          "same",
+          "lark_only"
+        ],
+        "length": 3
+      },
+      "fuzz_n": {
+        "type": "int"
+      },
+      "depth": {
+        "type": "object",
+        "keys": [
+          "括号嵌套",
+          "and / or / + 链",
+          "前缀 not"
+        ],
+        "length": 3
+      },
+      "grammar_steps": {
+        "type": "array",
+        "length": 5
+      },
+      "diag": {
+        "type": "array",
+        "length": 39
+      },
+      "join": {
+        "type": "object",
+        "keys": [
+          "all",
+          "any",
+          "atleast(2)"
+        ],
+        "length": 3
+      },
+      "join_all_svg": {
+        "type": "string",
+        "chars": 12861,
+        "lines": 220
+      },
+      "fork": {
+        "type": "object",
+        "keys": [
+          "transitions",
+          "code"
+        ],
+        "length": 2
+      },
+      "tick": {
+        "type": "string",
+        "chars": 1473,
+        "lines": 27
+      },
+      "alarm": {
+        "type": "string",
+        "chars": 750,
+        "lines": 23
+      },
+      "halt": {
+        "type": "string",
+        "chars": 480,
+        "lines": 14
+      },
+      "svg_petri": {
+        "type": "string",
+        "chars": 12025,
+        "lines": 182
+      },
+      "svg_plan": {
+        "type": "string",
+        "chars": 13422,
+        "lines": 150
+      },
+      "svg_routes": {
+        "type": "string",
+        "chars": 37666,
+        "lines": 491
+      },
+      "mmd": {
+        "type": "string",
+        "chars": 2472,
+        "lines": 25
+      },
+      "dot": {
+        "type": "string",
+        "chars": 1658,
+        "lines": 14
+      }
+    },
+    "families": {
+      "summit": 2,
+      "fourgates": 1,
+      "twolayer": 5,
+      "outpost": 1,
+      "tiger": 3
+    },
+    "retained_episode_examples": 21,
+    "retained_frames": 849,
+    "episode_keys": [
+      "verdict",
+      "won",
+      "outcome",
+      "seconds",
+      "hit",
+      "lam",
+      "sizes",
+      "intervals",
+      "fired",
+      "roles",
+      "frames"
+    ],
+    "frame_keys": [
+      "s",
+      "f",
+      "hp",
+      "ph"
+    ],
+    "diagnostic_cases": 39,
+    "diagnostic_severity_counts": {
+      "error": 36,
+      "warning": 3
+    },
+    "curve_series": 23,
+    "curve_window_values": 436,
+    "raw_training_logs_in_embedded_fields": false,
+    "checkpoint_weights_in_embedded_fields": false,
+    "limits": "Counts describe HTML embedded excerpts, not original dataset totals; no numerical arrays or source code copied into this evidence."
+  },
+  "reading": {
+    "P1": {
+      "physical_pages_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "mode": "all extractable text; figures only extracted labels/captions; no visual examination"
+    },
+    "P2": {
+      "physical_pages_read": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "mode": "all extractable text; page 28 figure labels partly garbled; no visual examination"
+    },
+    "H1": {
+      "body_lines": [
+        635,
+        839
+      ],
+      "embedded_json_line": 840,
+      "dynamic_research_sections_lines": [
+        997,
+        2427
+      ],
+      "mode": "static source and parsed embedded fields; no page execution; all substantive prose, diagnostic records, summaries and curve aggregates read; trajectory matrices inspected structurally, not independently verified"
+    }
+  },
+  "errors": [
+    {
+      "kind": "reader_output_truncation",
+      "detail": "Initial PDF reader output elided P2 middle lines and had an inconsistent footer; long single-line outputs also truncated. Missing portions read from physical-page pdftotext output with line wrapping. No PDF extraction subprocess failed."
+    }
+  ],
+  "not_executed": [
+    "browser interaction",
+    "visual PDF figure review",
+    "reference code or JavaScript execution",
+    "SC2 game",
+    "RL training",
+    "external artifact download",
+    "compiler tests"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "fixture_022_yqgz_18_enter_signal",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/stratagems/yqgz_18_enter_signal.strat",
+  "golden_key": "examples/stratagems/yqgz_18_enter_signal.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_022_yqgz_18_enter_signal/input.strat",
+  "sha256": "9d615bf0075c85db27fcb835a639c3e3c84ce35ae2e84fc1a4d63d024f44ffcc",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "SacrificeBait",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'SacrificeBait' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "SacrificeBait",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'SacrificeBait' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "SacrificeBait",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'SacrificeBait' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 14,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.009843694046139717
+}

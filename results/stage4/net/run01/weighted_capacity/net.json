@@ -1,0 +1,180 @@
+{
+  "name": "NetResearch",
+  "places": {
+    "a": {
+      "id": "a",
+      "kind": "phase",
+      "origin": "a",
+      "initial": 1,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "label": "a"
+    },
+    "budget": {
+      "id": "budget",
+      "kind": "resource",
+      "origin": "budget",
+      "initial": 4,
+      "capacity": 4,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "signals": {
+      "id": "signals",
+      "kind": "resource",
+      "origin": "signals",
+      "initial": 0,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "label": ""
+    },
+    "watch": {
+      "id": "watch",
+      "kind": "phase",
+      "origin": "watch",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "watch"
+    },
+    "readout": {
+      "id": "readout",
+      "kind": "phase",
+      "origin": "readout",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "readout"
+    }
+  },
+  "transitions": [
+    {
+      "id": "put",
+      "origin": "put",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "a",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "budget",
+          "weight": 2,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "a",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "signals",
+          "weight": 2,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 1,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "f"
+          },
+          {
+            "name": "r"
+          }
+        ]
+      },
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "readgate",
+      "origin": "readgate",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "signals",
+          "weight": 2,
+          "kind": "read"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "readout",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 2,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "f"
+          },
+          {
+            "name": "s"
+          }
+        ]
+      },
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "s"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    }
+  ],
+  "halting": true,
+  "derived": {},
+  "notes": [
+    "first_wins: the first marked terminal place halts the net"
+  ]
+}

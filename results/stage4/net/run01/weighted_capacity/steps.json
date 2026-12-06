@@ -1,0 +1,216 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "a": 1,
+        "budget": 4,
+        "signals": 0,
+        "watch": 0,
+        "readout": 0
+      },
+      "seen": {
+        "watch": false,
+        "readout": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "a",
+        "budget"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "budget": 4,
+        "signals": 0,
+        "watch": 0,
+        "readout": 0
+      },
+      "seen": {
+        "watch": false,
+        "readout": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "put"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "put",
+      "guards": {},
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 2
+      },
+      "expected_fired": [
+        "put"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "budget": 2,
+        "signals": 2,
+        "watch": 0,
+        "readout": 0
+      },
+      "seen": {
+        "watch": false,
+        "readout": false
+      },
+      "outcome": 0,
+      "fired": [
+        "put"
+      ],
+      "entered": [
+        "a",
+        "signals"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "budget": 2,
+        "signals": 2,
+        "watch": 0,
+        "readout": 0
+      },
+      "seen": {
+        "watch": false,
+        "readout": false
+      },
+      "outcome": 0,
+      "fired": [
+        "put"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "readgate"
+    ],
+    "equal": true
+  },
+  {
+    "step": 2,
+    "input": {
+      "transition_trigger": "put",
+      "guards": {},
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 2
+      },
+      "expected_fired": []
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "budget": 2,
+        "signals": 2,
+        "watch": 0,
+        "readout": 0
+      },
+      "seen": {
+        "watch": false,
+        "readout": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "budget": 2,
+        "signals": 2,
+        "watch": 0,
+        "readout": 0
+      },
+      "seen": {
+        "watch": false,
+        "readout": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "readgate"
+    ],
+    "equal": true
+  },
+  {
+    "step": 3,
+    "input": {
+      "transition_trigger": "readgate",
+      "guards": {},
+      "expected_marking_subset": {
+        "signals": 2,
+        "readout": 1
+      },
+      "expected_fired": [
+        "readgate"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "budget": 2,
+        "signals": 2,
+        "watch": 0,
+        "readout": 1
+      },
+      "seen": {
+        "watch": false,
+        "readout": true
+      },
+      "outcome": 0,
+      "fired": [
+        "readgate"
+      ],
+      "entered": [
+        "readout"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "budget": 2,
+        "signals": 2,
+        "watch": 0,
+        "readout": 1
+      },
+      "seen": {
+        "watch": false,
+        "readout": true
+      },
+      "outcome": 0,
+      "fired": [
+        "readgate"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "readgate"
+    ],
+    "equal": true
+  }
+]

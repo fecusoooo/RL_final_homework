@@ -1,0 +1,39 @@
+loose error NONE
+[ERROR] D001_DERIVED_SHADOWS_SYMBOL: derived fact 'f' shadows an existing symbol
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: event 'enter' got (Bool, Region), expected (Force, Region)
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] P013_ACTOR_NOT_FORCE: phase 's' actor 'f' is Bool, expected Force
+[ERROR] T061_ARGUMENT_TYPES: action 'attack' got (Bool, Asset), expected (Force, Entity) or (Force, Force) or (Force, Asset)
+strict error NONE
+[ERROR] D001_DERIVED_SHADOWS_SYMBOL: derived fact 'f' shadows an existing symbol
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: event 'enter' got (Bool, Region), expected (Force, Region)
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] P013_ACTOR_NOT_FORCE: phase 's' actor 'f' is Bool, expected Force
+[ERROR] T061_ARGUMENT_TYPES: action 'attack' got (Bool, Asset), expected (Force, Entity) or (Force, Force) or (Force, Asset)
+pipeline error NONE
+[ERROR] D001_DERIVED_SHADOWS_SYMBOL: derived fact 'f' shadows an existing symbol
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: event 'enter' got (Bool, Region), expected (Force, Region)
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Bool), expected (Entity)
+[ERROR] T010_EXPECT_BOOL: 'not' expects Bool, got Any
+[ERROR] P013_ACTOR_NOT_FORCE: phase 's' actor 'f' is Bool, expected Force
+[ERROR] T061_ARGUMENT_TYPES: action 'attack' got (Bool, Asset), expected (Force, Entity) or (Force, Force) or (Force, Asset)

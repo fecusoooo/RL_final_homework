@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T091_VISIBILITY_SIDE: visible_to(...) needs a literal side: ally or enemy
+strict error NONE
+[ERROR] T091_VISIBILITY_SIDE: visible_to(...) needs a literal side: ally or enemy
+pipeline error NONE
+[ERROR] T091_VISIBILITY_SIDE: visible_to(...) needs a literal side: ally or enemy

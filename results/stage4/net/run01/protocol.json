@@ -1,0 +1,44 @@
+{
+  "id": "S4-NET",
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "engine": "offline; no SC2, RL, package installs or compiler edits",
+  "goals": [
+    "Q05/Q11",
+    "M03/M04 finite paired execution",
+    "PNML structural readback",
+    "SNAKES plain reachability"
+  ],
+  "seed": [
+    0,
+    1,
+    2
+  ],
+  "budget": {
+    "wall_seconds": 240,
+    "cases": 20,
+    "random_steps_per_map_per_seed": 40,
+    "analysis_states_per_component": 50000,
+    "plain_markings": 20000
+  },
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "/home/dyt/RL_hw/tools/research_net.py",
+    "--output",
+    "/home/dyt/RL_hw/results/stage4/net/run01",
+    "--worker"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "script_sha256": "dda4f5044dec4c69d78cb97a7d3294cf743d3f862bb86c8aab728858118084bd",
+  "source_sha256": {
+    "maps/m03_two_signals.strat": "47ed635b7d63d57ac36d55e0ced021bc47b9425788b6a944b85a380ef1bd4a16",
+    "maps/m04_bounded_retry.strat": "b1e850d86b6bce742b806ccd34e3665b3450c6f96368880db14f82f08917e324"
+  },
+  "success": "All cases produce raw trace/outputs and explicit finite boundary flags; disagreements are retained, not suppressed",
+  "collector_failure": "Exception or disagreement with predeclared hand-calculation requires recording failure before collector correction",
+  "semantic_counterexample": "Difference in full marking/once/outcome/fired, PNML structural arcs/ids, or complete plain reachability sets",
+  "limits": [
+    "world guards supplied as explicit per-transition booleans, not physical SC2 observations",
+    "event dispatch manually injected, native APIs remain upstream VM stubs",
+    "plain net removes timing, event order, priorities and maximal progress; halt stops but does not clear other places"
+  ]
+}

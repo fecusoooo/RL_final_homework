@@ -1,0 +1,9 @@
+loose error NONE
+[ERROR] T060_ARITY: function 'alive' expects arity [1], got 2
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+strict error NONE
+[ERROR] T060_ARITY: function 'alive' expects arity [1], got 2
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+pipeline error NONE
+[ERROR] T060_ARITY: function 'alive' expects arity [1], got 2
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any

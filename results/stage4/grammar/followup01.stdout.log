@@ -1,0 +1,195 @@
+[
+  {
+    "id": "control",
+    "issues": [],
+    "chars": 92,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": true
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": true
+    }
+  },
+  {
+    "id": "keyword-primary",
+    "issues": [
+      "syntax_acceptance",
+      "ast_acceptance"
+    ],
+    "chars": 91,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": false
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": false
+    }
+  },
+  {
+    "id": "keyword-strategy",
+    "issues": [
+      "syntax_acceptance",
+      "ast_acceptance"
+    ],
+    "chars": 91,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": false
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": false
+    }
+  },
+  {
+    "id": "keyword-failure",
+    "issues": [
+      "syntax_acceptance",
+      "ast_acceptance"
+    ],
+    "chars": 91,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": false
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": false
+    }
+  },
+  {
+    "id": "whitespace-ff",
+    "issues": [
+      "syntax_acceptance",
+      "ast_acceptance"
+    ],
+    "chars": 93,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": false
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": false
+    }
+  },
+  {
+    "id": "comment-cr",
+    "issues": [
+      "syntax_acceptance",
+      "ast_acceptance"
+    ],
+    "chars": 96,
+    "syntax_ok": {
+      "lark": false,
+      "antlr": true
+    },
+    "ast_ok": {
+      "lark": false,
+      "antlr": true
+    }
+  },
+  {
+    "id": "string-invalid-escape",
+    "issues": [
+      "syntax_acceptance"
+    ],
+    "chars": 92,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": false
+    },
+    "ast_ok": {
+      "lark": false,
+      "antlr": false
+    }
+  },
+  {
+    "id": "string-raw-tab",
+    "issues": [],
+    "chars": 93,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": true
+    },
+    "ast_ok": {
+      "lark": false,
+      "antlr": false
+    }
+  },
+  {
+    "id": "empty-backend",
+    "issues": [
+      "roundtrip:lark:lark",
+      "roundtrip:lark:antlr",
+      "roundtrip:antlr:lark",
+      "roundtrip:antlr:antlr"
+    ],
+    "chars": 105,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": true
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": true
+    }
+  },
+  {
+    "id": "overflow-expr",
+    "issues": [
+      "roundtrip:lark:lark",
+      "roundtrip:lark:antlr",
+      "roundtrip:antlr:lark",
+      "roundtrip:antlr:antlr"
+    ],
+    "chars": 397,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": true
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": true
+    }
+  },
+  {
+    "id": "overflow-property",
+    "issues": [
+      "roundtrip:lark:lark",
+      "roundtrip:lark:antlr",
+      "roundtrip:antlr:lark",
+      "roundtrip:antlr:antlr"
+    ],
+    "chars": 413,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": true
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": true
+    }
+  },
+  {
+    "id": "overflow-binding",
+    "issues": [
+      "roundtrip:lark:lark",
+      "roundtrip:lark:antlr",
+      "roundtrip:antlr:lark",
+      "roundtrip:antlr:antlr"
+    ],
+    "chars": 417,
+    "syntax_ok": {
+      "lark": true,
+      "antlr": true
+    },
+    "ast_ok": {
+      "lark": true,
+      "antlr": true
+    }
+  }
+]

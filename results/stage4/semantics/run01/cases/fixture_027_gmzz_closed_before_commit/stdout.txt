@@ -1,0 +1,6 @@
+loose error FAIL
+[ERROR] C141_TRAP_COMMIT_TO_CLOSURE: Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them
+strict error FAIL
+[ERROR] C141_TRAP_COMMIT_TO_CLOSURE: Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them
+pipeline error FAIL
+[ERROR] C141_TRAP_COMMIT_TO_CLOSURE: Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them

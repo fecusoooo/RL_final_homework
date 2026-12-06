@@ -1,0 +1,231 @@
+{
+  "summary": {
+    "net": {
+      "places": 7,
+      "transitions": 4,
+      "arcs": 10,
+      "silent": 1,
+      "dispatch": {
+        "event": 2,
+        "immediate": 2
+      },
+      "halting": true
+    },
+    "components": 1,
+    "states": 4,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "a": 1,
+      "b": 1,
+      "j_in_ta": 1,
+      "j": 0,
+      "done": 1,
+      "j.in.ta": 1,
+      "j.in.tb": 1
+    },
+    "terminals_reachable": [
+      "done"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "components": [
+    {
+      "places": [
+        "a",
+        "b",
+        "j_in_ta",
+        "j",
+        "done",
+        "j.in.ta",
+        "j.in.tb"
+      ],
+      "transitions": [
+        "ta",
+        "tb",
+        "release",
+        "j.sync"
+      ],
+      "states": 4,
+      "edges": 4,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": [
+        "j.sync",
+        "release",
+        "ta",
+        "tb"
+      ],
+      "marked": [
+        "a",
+        "b",
+        "done",
+        "j",
+        "j.in.ta",
+        "j.in.tb",
+        "j_in_ta"
+      ],
+      "bound": {
+        "a": 1,
+        "b": 1,
+        "j_in_ta": 1,
+        "j": 0,
+        "done": 1,
+        "j.in.ta": 1,
+        "j.in.tb": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "done": [
+          "ta",
+          "tb",
+          "j.sync",
+          "release"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "ta": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "r"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "ta"
+            ]
+          ]
+        ],
+        "tb": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "s"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "tb"
+            ]
+          ]
+        ],
+        "j.sync": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "r"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "ta"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "s"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "tb"
+            ]
+          ]
+        ],
+        "release": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "r"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "ta"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "s"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "tb"
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

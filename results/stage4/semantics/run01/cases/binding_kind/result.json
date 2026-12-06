@@ -1,0 +1,86 @@
+{
+  "id": "binding_kind",
+  "expected": [
+    "B005_BINDING_KIND"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/binding_kind/input.strat",
+  "sha256": "cfb6d28f1481c528a2cddafc96b81078369b04c2a399f369069f8629f561ae07",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "B005_BINDING_KIND",
+          "message": "region 'r' must bind with one of ['circle', 'polygon', 'rect', 'region_id', 'union', 'whole_map'], got 'route'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "B005_BINDING_KIND",
+          "message": "region 'r' must bind with one of ['circle', 'polygon', 'rect', 'region_id', 'union', 'whole_map'], got 'route'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "B005_BINDING_KIND",
+          "message": "region 'r' must bind with one of ['circle', 'polygon', 'rect', 'region_id', 'union', 'whole_map'], got 'route'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002300964668393135
+}

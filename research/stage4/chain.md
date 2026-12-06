@@ -4,7 +4,7 @@
 
 ## Q04：实际层级、输入输出和失败出口
 
-执行：`source env/activate-sc2.sh; python tools/research_chain.py --output <新的空目录>`。本次目录为`results/stage4/M01-chain`，解释器`.conda/sc2/bin/python`。`summary.json`记录9.499秒、退出0、五阶段全部passed，80个实际call/return与11个逐行断点；不是仅绘制静态调用图。
+执行：`source env/activate-sc2.sh; python tools/research_chain.py --output <新的空目录>`。本次目录为`results/stage4/M01-chain`，解释器`.conda/sc2/bin/python`。`summary.json`记录9.499秒、退出0、五阶段全部passed：80条call/return事件（40对调用），7个源码行产生11次逐行断点命中；不是仅绘制静态调用图，也不是11个不同断点。
 
 | 层/具体入口 | 真实输入→输出 | 证据/失败出口 |
 |---|---|---|

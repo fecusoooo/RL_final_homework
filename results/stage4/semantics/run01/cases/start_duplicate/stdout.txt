@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P006_DUP_START: duplicate start phase 's'
+strict error NONE
+[ERROR] P006_DUP_START: duplicate start phase 's'
+pipeline error NONE
+[ERROR] P006_DUP_START: duplicate start phase 's'

@@ -1,0 +1,12 @@
+loose no-error NOT CHECKED
+[WARNING] C001_FEINT_NO_REDEPLOY: Feint should include an induced enemy relocation/retarget response
+[WARNING] C002_FEINT_NO_EXPLOIT: Feint should culminate in an attack/exploit against the real objective
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+strict no-error NOT CHECKED
+[WARNING] C001_FEINT_NO_REDEPLOY: Feint should include an induced enemy relocation/retarget response
+[WARNING] C002_FEINT_NO_EXPLOIT: Feint should culminate in an attack/exploit against the real objective
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+pipeline no-error NOT CHECKED
+[WARNING] C001_FEINT_NO_REDEPLOY: Feint should include an induced enemy relocation/retarget response
+[WARNING] C002_FEINT_NO_EXPLOIT: Feint should culminate in an attack/exploit against the real objective
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.

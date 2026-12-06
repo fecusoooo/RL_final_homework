@@ -1,0 +1,575 @@
+{
+  "name": "BoundedRetryPowerRaid",
+  "places": {
+    "budget": {
+      "id": "budget",
+      "kind": "resource",
+      "origin": "budget",
+      "initial": 3,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "label": "Remaining physical feint entries"
+    },
+    "signals": {
+      "id": "signals",
+      "kind": "resource",
+      "origin": "signals",
+      "initial": 0,
+      "capacity": 3,
+      "once": false,
+      "terminal": null,
+      "label": "Completed credible feints"
+    },
+    "prepare": {
+      "id": "prepare",
+      "kind": "phase",
+      "origin": "prepare",
+      "initial": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "Hold the original defense exactly once before the repeatable cycle"
+    },
+    "feint": {
+      "id": "feint",
+      "kind": "phase",
+      "origin": "feint",
+      "initial": 0,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "label": "Fly into the stimulus region for one budgeted feint"
+    },
+    "return_leg": {
+      "id": "return_leg",
+      "kind": "phase",
+      "origin": "return_leg",
+      "initial": 0,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "label": "Leave the stimulus region and return north before another entry"
+    },
+    "spent": {
+      "id": "spent",
+      "kind": "phase",
+      "origin": "spent",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "No credits remain; keep the decoy safely north"
+    },
+    "wait_strike": {
+      "id": "wait_strike",
+      "kind": "phase",
+      "origin": "wait_strike",
+      "initial": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "Wait for two signals and physical clearance"
+    },
+    "strike": {
+      "id": "strike",
+      "kind": "phase",
+      "origin": "strike",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "Destroy the physical node after the weighted read gate opens"
+    },
+    "win": {
+      "id": "win",
+      "kind": "phase",
+      "origin": "win",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "success",
+      "label": "Confirm physical destruction"
+    },
+    "fail_watch": {
+      "id": "fail_watch",
+      "kind": "phase",
+      "origin": "fail_watch",
+      "initial": 1,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "Watch physical loss independently"
+    },
+    "loss": {
+      "id": "loss",
+      "kind": "phase",
+      "origin": "loss",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": "failure",
+      "label": "Record physical defeat"
+    }
+  },
+  "transitions": [
+    {
+      "id": "begin",
+      "origin": "begin",
+      "dispatch": "polled",
+      "inputs": [
+        {
+          "place": "prepare",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "feint",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 1,
+      "event": null,
+      "guard": {
+        "name": "alive",
+        "args": [
+          {
+            "name": "main"
+          }
+        ]
+      },
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "poll"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "induce",
+      "origin": "induce",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "feint",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "budget",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "return_leg",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "signals",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 2,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "decoy"
+          },
+          {
+            "name": "feint_zone"
+          }
+        ]
+      },
+      "guard": {
+        "op": "and",
+        "left": {
+          "name": "alive",
+          "args": [
+            {
+              "name": "main"
+            }
+          ]
+        },
+        "right": {
+          "op": "==",
+          "left": {
+            "name": "count",
+            "args": [
+              {
+                "name": "defenders"
+              }
+            ]
+          },
+          "right": {
+            "value": 6.0
+          }
+        }
+      },
+      "actions": {
+        "mode": "sequence",
+        "actions": [
+          {
+            "name": "retarget",
+            "args": [
+              {
+                "name": "defenders"
+              },
+              {
+                "name": "fake"
+              }
+            ]
+          }
+        ]
+      },
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "decoy"
+            ],
+            [
+              "name",
+              "feint_zone"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "again",
+      "origin": "again",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "return_leg",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "budget",
+          "weight": 1,
+          "kind": "read"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "feint",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 3,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "decoy"
+          },
+          {
+            "name": "rally_zone"
+          }
+        ]
+      },
+      "guard": {
+        "name": "alive",
+        "args": [
+          {
+            "name": "main"
+          }
+        ]
+      },
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "decoy"
+            ],
+            [
+              "name",
+              "rally_zone"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "exhausted",
+      "origin": "exhausted",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "return_leg",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "budget",
+          "weight": 1,
+          "kind": "inhibit"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "spent",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 20,
+      "order": 4,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "decoy"
+          },
+          {
+            "name": "rally_zone"
+          }
+        ]
+      },
+      "guard": {
+        "name": "alive",
+        "args": [
+          {
+            "name": "main"
+          }
+        ]
+      },
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "decoy"
+            ],
+            [
+              "name",
+              "rally_zone"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "exploit",
+      "origin": "exploit",
+      "dispatch": "polled",
+      "inputs": [
+        {
+          "place": "wait_strike",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "signals",
+          "weight": 2,
+          "kind": "read"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "strike",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 5,
+      "event": null,
+      "guard": {
+        "op": "and",
+        "left": {
+          "name": "exposed"
+        },
+        "right": {
+          "name": "alive",
+          "args": [
+            {
+              "name": "main"
+            }
+          ]
+        }
+      },
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "poll"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "finish",
+      "origin": "finish",
+      "dispatch": "polled",
+      "inputs": [
+        {
+          "place": "strike",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "win",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 6,
+      "event": null,
+      "guard": {
+        "op": "and",
+        "left": {
+          "name": "destroyed",
+          "args": [
+            {
+              "name": "real"
+            }
+          ]
+        },
+        "right": {
+          "op": "not",
+          "operand": {
+            "op": "not",
+            "operand": {
+              "name": "alive",
+              "args": [
+                {
+                  "name": "main"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "poll"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "lose",
+      "origin": "lose",
+      "dispatch": "polled",
+      "inputs": [
+        {
+          "place": "fail_watch",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "loss",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 0,
+      "order": 7,
+      "event": null,
+      "guard": {
+        "op": "not",
+        "operand": {
+          "name": "alive",
+          "args": [
+            {
+              "name": "main"
+            }
+          ]
+        }
+      },
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "poll"
+      ],
+      "guard_static": null,
+      "marking_guard": false,
+      "note": ""
+    }
+  ],
+  "halting": true,
+  "derived": {
+    "exposed": {
+      "op": "and",
+      "left": {
+        "op": "==",
+        "left": {
+          "name": "count",
+          "args": [
+            {
+              "name": "defenders"
+            }
+          ]
+        },
+        "right": {
+          "value": 6.0
+        }
+      },
+      "right": {
+        "op": "==",
+        "left": {
+          "name": "count_in",
+          "args": [
+            {
+              "name": "defenders"
+            },
+            {
+              "name": "defense_zone"
+            }
+          ]
+        },
+        "right": {
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "notes": [
+    "first_wins: the first marked terminal place halts the net"
+  ]
+}

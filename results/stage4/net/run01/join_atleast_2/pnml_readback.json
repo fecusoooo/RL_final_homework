@@ -1,0 +1,173 @@
+{
+  "actual": {
+    "places": {
+      "a": 1,
+      "b": 1,
+      "j": 0,
+      "done": 0,
+      "j.arrivals": 0,
+      "j.armed": 1
+    },
+    "transitions": [
+      "ta",
+      "tb",
+      "release",
+      "j.sync"
+    ],
+    "arcs": [
+      [
+        "a",
+        "ta",
+        1,
+        "normal"
+      ],
+      [
+        "ta",
+        "a",
+        1,
+        "normal"
+      ],
+      [
+        "ta",
+        "j.arrivals",
+        1,
+        "normal"
+      ],
+      [
+        "b",
+        "tb",
+        1,
+        "normal"
+      ],
+      [
+        "tb",
+        "b",
+        1,
+        "normal"
+      ],
+      [
+        "tb",
+        "j.arrivals",
+        1,
+        "normal"
+      ],
+      [
+        "j",
+        "release",
+        1,
+        "normal"
+      ],
+      [
+        "release",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "j.arrivals",
+        "j.sync",
+        2,
+        "normal"
+      ],
+      [
+        "j.armed",
+        "j.sync",
+        1,
+        "normal"
+      ],
+      [
+        "j.sync",
+        "j",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "expected": {
+    "places": {
+      "a": 1,
+      "b": 1,
+      "j": 0,
+      "done": 0,
+      "j.arrivals": 0,
+      "j.armed": 1
+    },
+    "transitions": [
+      "ta",
+      "tb",
+      "release",
+      "j.sync"
+    ],
+    "arcs": [
+      [
+        "a",
+        "ta",
+        1,
+        "normal"
+      ],
+      [
+        "b",
+        "tb",
+        1,
+        "normal"
+      ],
+      [
+        "j",
+        "release",
+        1,
+        "normal"
+      ],
+      [
+        "j.arrivals",
+        "j.sync",
+        2,
+        "normal"
+      ],
+      [
+        "j.armed",
+        "j.sync",
+        1,
+        "normal"
+      ],
+      [
+        "ta",
+        "a",
+        1,
+        "normal"
+      ],
+      [
+        "ta",
+        "j.arrivals",
+        1,
+        "normal"
+      ],
+      [
+        "tb",
+        "b",
+        1,
+        "normal"
+      ],
+      [
+        "tb",
+        "j.arrivals",
+        1,
+        "normal"
+      ],
+      [
+        "release",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "j.sync",
+        "j",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "equal": true,
+  "duplicate_xml_ids": [],
+  "boundary": "from_pnml returns structure only, not a runnable restored Strategy/PetriNet"
+}

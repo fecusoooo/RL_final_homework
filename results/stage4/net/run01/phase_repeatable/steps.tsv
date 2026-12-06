@@ -1,0 +1,4 @@
+step	input	formal_marked	formal_fired	vm_fired	outcome	equal	abstract_stuck
+0	boot	{'a': 1, 'credit': 2}	[]	[]	0	True	False
+1	{'transition_trigger': 'loop', 'guards': {}, 'expected_marking_subset': {'a': 1, 'credit': 1}, 'expected_fired': ['loop']}	{'a': 1, 'credit': 1}	['loop']	['loop']	0	True	False
+2	{'transition_trigger': 'loop', 'guards': {}, 'expected_marking_subset': {'credit': 0}, 'expected_fired': ['loop']}	{'a': 1}	['loop']	['loop']	0	True	True

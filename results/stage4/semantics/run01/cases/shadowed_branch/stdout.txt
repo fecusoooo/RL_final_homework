@@ -1,0 +1,8 @@
+loose no-error NONE
+[WARNING] N010_DEAD_TRANSITION: transition 'go' can never fire: 'first' outranks it on the same token and its guard is always true
+strict error NONE
+[WARNING] N010_DEAD_TRANSITION: transition 'go' can never fire: 'first' outranks it on the same token and its guard is always true
+[ERROR] E009_SHADOWED_BRANCH: go is shadowed by unconditional same-dispatch branch first
+pipeline error NONE
+[WARNING] N010_DEAD_TRANSITION: transition 'go' can never fire: 'first' outranks it on the same token and its guard is always true
+[ERROR] E009_SHADOWED_BRANCH: go is shadowed by unconditional same-dispatch branch first

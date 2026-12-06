@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P010_NO_TRIGGER: transition 'go' needs at least 'on' or 'when'
+strict error NONE
+[ERROR] P010_NO_TRIGGER: transition 'go' needs at least 'on' or 'when'
+pipeline error NONE
+[ERROR] P010_NO_TRIGGER: transition 'go' needs at least 'on' or 'when'

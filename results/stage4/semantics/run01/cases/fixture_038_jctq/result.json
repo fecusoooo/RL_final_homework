@@ -1,0 +1,109 @@
+{
+  "id": "fixture_038_jctq",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/seeds/jctq.strat",
+  "golden_key": "tests/fixtures/seeds/jctq.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_038_jctq/input.strat",
+  "sha256": "968ccad8004d5acd1a35b93630be78c2af6ed8faa352fa57a178ff375c08f76b",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 3,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        },
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "conceal_and_escape: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 3,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        },
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "conceal_and_escape: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 3,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0032853148877620697
+}

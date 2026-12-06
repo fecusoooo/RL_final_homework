@@ -1,0 +1,5 @@
+loose no-error NONE
+strict no-error NONE
+[WARNING] W101_PROOF_LIMIT: go: Boolean expansion exceeds 64 branches; satisfiability was not proven
+pipeline no-error NONE
+[WARNING] W101_PROOF_LIMIT: go: Boolean expansion exceeds 64 branches; satisfiability was not proven

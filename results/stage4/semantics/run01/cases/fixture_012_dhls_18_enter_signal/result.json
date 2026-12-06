@@ -1,0 +1,503 @@
+{
+  "id": "fixture_012_dhls_18_enter_signal",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/stratagems/dhls_18_enter_signal.strat",
+  "golden_key": "examples/stratagems/dhls_18_enter_signal.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_012_dhls_18_enter_signal/input.strat",
+  "sha256": "fbafd6aa1ee01b0fd91d4382b935c600bfe43215e75f4ccecf432c1c922a8d1c",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+            "source": {
+              "id": "F0004",
+              "kind": "Stimulus",
+              "args": [
+                "allied_force",
+                "enemy_guard_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bait entry directly triggers enemy movement"
+            },
+            "target": {
+              "id": "F0003",
+              "kind": "Relocate",
+              "args": [
+                "enemy_guard_force",
+                "nydus_enemy_target"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "move action"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Stimulus",
+                "args": [
+                  "allied_force",
+                  "enemy_guard_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bait entry directly triggers enemy movement"
+              },
+              {
+                "id": "F0003",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_guard_force",
+                  "nydus_enemy_target"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "move action"
+              }
+            ]
+          },
+          {
+            "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+            "source": {
+              "id": "F0003",
+              "kind": "Relocate",
+              "args": [
+                "enemy_guard_force",
+                "nydus_enemy_target"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "move action"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "path": [
+              {
+                "id": "F0003",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_guard_force",
+                  "nydus_enemy_target"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "move action"
+              },
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              }
+            ]
+          },
+          {
+            "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "target": {
+              "id": "F0001",
+              "kind": "Attack",
+              "args": [
+                "allied_force",
+                "enemy_home"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "base_assault",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              },
+              {
+                "id": "F0001",
+                "kind": "Attack",
+                "args": [
+                  "allied_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "base_assault",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 20,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+            "source": {
+              "id": "F0004",
+              "kind": "Stimulus",
+              "args": [
+                "allied_force",
+                "enemy_guard_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bait entry directly triggers enemy movement"
+            },
+            "target": {
+              "id": "F0003",
+              "kind": "Relocate",
+              "args": [
+                "enemy_guard_force",
+                "nydus_enemy_target"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "move action"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Stimulus",
+                "args": [
+                  "allied_force",
+                  "enemy_guard_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bait entry directly triggers enemy movement"
+              },
+              {
+                "id": "F0003",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_guard_force",
+                  "nydus_enemy_target"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "move action"
+              }
+            ]
+          },
+          {
+            "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+            "source": {
+              "id": "F0003",
+              "kind": "Relocate",
+              "args": [
+                "enemy_guard_force",
+                "nydus_enemy_target"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "move action"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "path": [
+              {
+                "id": "F0003",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_guard_force",
+                  "nydus_enemy_target"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "move action"
+              },
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              }
+            ]
+          },
+          {
+            "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "target": {
+              "id": "F0001",
+              "kind": "Attack",
+              "args": [
+                "allied_force",
+                "enemy_home"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "base_assault",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              },
+              {
+                "id": "F0001",
+                "kind": "Attack",
+                "args": [
+                  "allied_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "base_assault",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 20,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+            "source": {
+              "id": "F0004",
+              "kind": "Stimulus",
+              "args": [
+                "allied_force",
+                "enemy_guard_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bait entry directly triggers enemy movement"
+            },
+            "target": {
+              "id": "F0003",
+              "kind": "Relocate",
+              "args": [
+                "enemy_guard_force",
+                "nydus_enemy_target"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "move action"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Stimulus",
+                "args": [
+                  "allied_force",
+                  "enemy_guard_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bait entry directly triggers enemy movement"
+              },
+              {
+                "id": "F0003",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_guard_force",
+                  "nydus_enemy_target"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "move action"
+              }
+            ]
+          },
+          {
+            "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+            "source": {
+              "id": "F0003",
+              "kind": "Relocate",
+              "args": [
+                "enemy_guard_force",
+                "nydus_enemy_target"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "move action"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "path": [
+              {
+                "id": "F0003",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_guard_force",
+                  "nydus_enemy_target"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "move action"
+              },
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              }
+            ]
+          },
+          {
+            "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "lure_via_nydus",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "target": {
+              "id": "F0001",
+              "kind": "Attack",
+              "args": [
+                "allied_force",
+                "enemy_home"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "base_assault",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "lure_via_nydus",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              },
+              {
+                "id": "F0001",
+                "kind": "Attack",
+                "args": [
+                  "allied_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "base_assault",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 20,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.009379778057336807
+}

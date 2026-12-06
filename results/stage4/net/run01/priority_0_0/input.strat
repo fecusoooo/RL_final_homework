@@ -1,0 +1,16 @@
+strategy NetResearch {
+ world { force f { side = ally; role = "probe"; }
+ region r { role = "first"; } region s { role = "second"; } }
+ intent { primary alive(f); success alive(f); failure not alive(f); }
+ plan {
+start [a]; phase a { purpose "a"; }
+ phase good { purpose "good"; terminal success; } phase bad { purpose "bad"; terminal failure; }
+transition win: a -> good { on enter(f, r); priority 10; }
+transition lose: a -> bad { on enter(f, r); priority 0; }
+ }
+ binding sc2 {
+ f = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(1, 1));
+ r = circle(center=point_xy(1, 1), radius=2);
+ s = circle(center=point_xy(5, 5), radius=2);
+ __setup__ = setup(terminal_policy="first_wins"); }
+}

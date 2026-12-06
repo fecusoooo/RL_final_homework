@@ -1,0 +1,12 @@
+Pattern: Trap
+Status : PASS
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Witnesses:
+  [C141_TRAP_COMMIT_TO_CLOSURE]
+       Commit(enemy_defenders) @ transition:seal [the plan observes the enemy entering the lure]
+    -> Enter(enemy_defenders, home_threat_zone) @ transition:seal [enter event]
+    -> Block(control_force, ramp_block_zone) @ transition:seal [block action]
+    -> Isolated(enemy_defenders) @ transition:seal [the way out is blocked]
+  [C142_TRAP_CLOSURE_TO_EXPLOIT]
+       Isolated(enemy_defenders) @ transition:seal [the way out is blocked]
+    -> Exploit(enemy_defenders) @ phase:assault_home [trap force attacks the objective]

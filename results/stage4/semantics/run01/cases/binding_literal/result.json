@@ -1,0 +1,86 @@
+{
+  "id": "binding_literal",
+  "expected": [
+    "B004_BINDING_CALL_EXPECTED"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/binding_literal/input.strat",
+  "sha256": "e81f41926d885736a5d2dc2602a9bf31ae11327fb98535fc93cc771befdf9b53",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "B004_BINDING_CALL_EXPECTED",
+          "message": "binding for 'r' must be a constructor call",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "B004_BINDING_CALL_EXPECTED",
+          "message": "binding for 'r' must be a constructor call",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "B004_BINDING_CALL_EXPECTED",
+          "message": "binding for 'r' must be a constructor call",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002326216548681259
+}

@@ -1,0 +1,86 @@
+{
+  "id": "event_context",
+  "expected": [
+    "T080_EVENT_CONTEXT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/event_context/input.strat",
+  "sha256": "9c023002a456a2c69dfa2cb85dc3c412fb2eef414c690ea051b65d9ec00f2897",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T080_EVENT_CONTEXT",
+          "message": "event_amount(...) in intent.primary has no event; use one of ['damage_absorbed', 'property_changed', 'unit_damaged', 'unit_healed', 'upgrade_changed', 'vital_changed']",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T080_EVENT_CONTEXT",
+          "message": "event_amount(...) in intent.primary has no event; use one of ['damage_absorbed', 'property_changed', 'unit_damaged', 'unit_healed', 'upgrade_changed', 'vital_changed']",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T080_EVENT_CONTEXT",
+          "message": "event_amount(...) in intent.primary has no event; use one of ['damage_absorbed', 'property_changed', 'unit_damaged', 'unit_healed', 'upgrade_changed', 'vital_changed']",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023937933146953583
+}

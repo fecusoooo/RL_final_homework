@@ -1,0 +1,96 @@
+{
+  "id": "shadowed_branch",
+  "expected": [
+    "E009_SHADOWED_BRANCH"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/shadowed_branch/input.strat",
+  "sha256": "fe5a574ee50631547dbd0b90325f65133883dc5b640231052cefa3020d0697c5",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "N010_DEAD_TRANSITION",
+          "message": "transition 'go' can never fire: 'first' outranks it on the same token and its guard is always true",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "N010_DEAD_TRANSITION",
+          "message": "transition 'go' can never fire: 'first' outranks it on the same token and its guard is always true",
+          "severity": "warning"
+        },
+        {
+          "code": "E009_SHADOWED_BRANCH",
+          "message": "go is shadowed by unconditional same-dispatch branch first",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "N010_DEAD_TRANSITION",
+          "message": "transition 'go' can never fire: 'first' outranks it on the same token and its guard is always true",
+          "severity": "warning"
+        },
+        {
+          "code": "E009_SHADOWED_BRANCH",
+          "message": "go is shadowed by unconditional same-dispatch branch first",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002913922071456909
+}

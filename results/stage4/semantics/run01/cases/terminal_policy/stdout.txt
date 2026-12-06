@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+pipeline error NONE
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result

@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P005_DUP_TRANSITION: duplicate transition 'go'
+strict error NONE
+[ERROR] P005_DUP_TRANSITION: duplicate transition 'go'
+pipeline error NONE
+[ERROR] P005_DUP_TRANSITION: duplicate transition 'go'

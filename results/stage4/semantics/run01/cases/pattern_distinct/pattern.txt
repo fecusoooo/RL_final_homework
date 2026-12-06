@@ -1,0 +1,5 @@
+Pattern: Feint
+Status : FAIL
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Diagnostics:
+  [ERROR] C095_PATTERN_DISTINCT: pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities

@@ -1,0 +1,6 @@
+loose error FAIL
+[ERROR] C093_PATTERN_ROLE_TYPE: pattern role 'decoy' expects Force, got Asset from 'real'
+strict error FAIL
+[ERROR] C093_PATTERN_ROLE_TYPE: pattern role 'decoy' expects Force, got Asset from 'real'
+pipeline error FAIL
+[ERROR] C093_PATTERN_ROLE_TYPE: pattern role 'decoy' expects Force, got Asset from 'real'

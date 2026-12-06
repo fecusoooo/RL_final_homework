@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] B111_OWNER_SIDE: 'f' is side 'ally' but owner 2 is not in that side's players
+strict error NONE
+[ERROR] B111_OWNER_SIDE: 'f' is side 'ally' but owner 2 is not in that side's players
+pipeline error NONE
+[ERROR] B111_OWNER_SIDE: 'f' is side 'ally' but owner 2 is not in that side's players

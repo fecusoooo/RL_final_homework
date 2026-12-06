@@ -1,0 +1,89 @@
+{
+  "id": "fixture_031_once_cycle",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/petri_negative/once_cycle.strat",
+  "golden_key": "tests/fixtures/petri_negative/once_cycle.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_031_once_cycle/input.strat",
+  "sha256": "7c9ae6eac46af984b5c3f092424a1e8af4b4b16d1733114dc74c9d83529a508f",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P031_CYCLE",
+          "message": "plan cycle scout -> report -> scout only passes once-per-round phases, so it can never repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P031_CYCLE",
+          "message": "plan cycle scout -> report -> scout only passes once-per-round phases, so it can never repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P031_CYCLE",
+          "message": "plan cycle scout -> report -> scout only passes once-per-round phases, so it can never repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0024952664971351624
+}

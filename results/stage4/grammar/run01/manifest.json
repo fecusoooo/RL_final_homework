@@ -1,0 +1,30 @@
+{
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "executable": "/home/dyt/RL_hw/.conda/sc2/bin/python",
+  "files": {
+    "env/sc2-requirements.lock.txt": "5b50fb5a4f711b2463318a62163bdd2c2b2f6cdfd584de1b6319c1fd7e238550",
+    "tools/research_grammar.py": "1ef907747931dc677b928c0b3e4190b1d6e54fbba25f85f7e6437df68ee4c80e",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/core/model.py": "88cdafc7189bb1da62983b5595113ed121865d37d18776c9faf867aa4380bf88",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py": "71558feb681db94a9b75ecfb8b03478b7bdabb1960db3d39b840ddc12dc8fd02",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__main__.py": "fdb1af928e00fc9d2540824de39faa0e88857004ee30856615fe76e356e83254",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLLexer.py": "8443922c59759208878373e46abed49a76d3ad5c9ccea2f697389bccc4c57335",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLParser.py": "329e40ad3c02899b9daf4fc85ef020780f2e0d721d595c948ceed8954d73e0b3",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLVisitor.py": "7ce9c1447a705707d24ac36ee7b1850edb89e84d7d9c1fdc244fb76ad5625f1f",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py": "f52c98a4a255947ad7a9be3c91cf6e8fa2e7860d3f6c35857b4b36776372598a",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/grammar/StratagemDSL.g4": "f06df902afbdffbf48de012d985d840df10172ef9ac089c8c9052f31528994b1",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/grammar/StratagemDSL.lark": "02f67c9b6c98cfb92c13b2102b7fff0304e97f496431d407a5dca7d0724fb804",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py": "dfd772e985996f258951a67b941fa7310c04145c016f29c7b374ea17aec8ab00",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/pretty.py": "73fddf09f57f10703faf802378b85f9f9b1135d22715500c83b16a53a56285f9",
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/unparse.py": "a28ad1663287ebcbb930ed9dd404a893385a9a233e1f79639f22b1b9d3bc22e6"
+  },
+  "module_paths": {
+    "antlr": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py",
+    "lark": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py"
+  },
+  "packages": {
+    "antlr4-python3-runtime": "4.13.2",
+    "lark": "1.2.2"
+  },
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]"
+}

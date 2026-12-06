@@ -1,0 +1,204 @@
+{
+  "asts": {
+    "antlr": {
+      "__type__": "Strategy",
+      "backend": null,
+      "bindings": [],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "BoolExpr",
+          "value": false
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "NumberExpr",
+          "value": {
+            "__float__": "inf"
+          }
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Phase",
+            "actions": null,
+            "actors": [],
+            "entry": null,
+            "exit": null,
+            "focus": [],
+            "id": "p",
+            "invariant": null,
+            "purpose": "",
+            "repeatable": false,
+            "terminal": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": []
+    },
+    "lark": {
+      "__type__": "Strategy",
+      "backend": null,
+      "bindings": [],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "BoolExpr",
+          "value": false
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "NumberExpr",
+          "value": {
+            "__float__": "inf"
+          }
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Phase",
+            "actions": null,
+            "actors": [],
+            "entry": null,
+            "exit": null,
+            "focus": [],
+            "id": "p",
+            "invariant": null,
+            "purpose": "",
+            "repeatable": false,
+            "terminal": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": []
+    }
+  },
+  "chars": 430,
+  "issues": [
+    "roundtrip:lark:lark",
+    "roundtrip:lark:antlr",
+    "roundtrip:antlr:lark",
+    "roundtrip:antlr:antlr"
+  ],
+  "minimality": "bounded ddmin only; no global minimality claim",
+  "original_chars": 437,
+  "original_id": "mutation/0523",
+  "original_sha256": "26072e78c14a808b1039db5ead0afc564ca5ecf1cdf9925b86f10e6063673b8b",
+  "parsers": {
+    "antlr": {
+      "ast_ok": true,
+      "ast_sha256": "3cea7f2429d4323cf2c5d52a32cd56a12a95ca5f77545a9348746da877877eca",
+      "primary": {
+        "__type__": "NumberExpr",
+        "value": {
+          "__float__": "inf"
+        }
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "2078974c8ed40756bd540a6d3ab65e9132485d037dc1268b8c73e26236c2c293",
+            "equal": false,
+            "primary": {
+              "__type__": "NameExpr",
+              "name": "inf"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "2078974c8ed40756bd540a6d3ab65e9132485d037dc1268b8c73e26236c2c293",
+            "equal": false,
+            "primary": {
+              "__type__": "NameExpr",
+              "name": "inf"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n  }\n  intent {\n    primary inf;\n    success true;\n    failure false;\n  }\n  plan {\n    start [];\n    phase p {\n      purpose \"\";\n    }\n  }\n}",
+        "source_sha256": "c4f20bdc12c81ff45179e72a23b45db62bbc62001c48375f9f4670599d126886"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    },
+    "lark": {
+      "ast_ok": true,
+      "ast_sha256": "3cea7f2429d4323cf2c5d52a32cd56a12a95ca5f77545a9348746da877877eca",
+      "primary": {
+        "__type__": "NumberExpr",
+        "value": {
+          "__float__": "inf"
+        }
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "2078974c8ed40756bd540a6d3ab65e9132485d037dc1268b8c73e26236c2c293",
+            "equal": false,
+            "primary": {
+              "__type__": "NameExpr",
+              "name": "inf"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "2078974c8ed40756bd540a6d3ab65e9132485d037dc1268b8c73e26236c2c293",
+            "equal": false,
+            "primary": {
+              "__type__": "NameExpr",
+              "name": "inf"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n  }\n  intent {\n    primary inf;\n    success true;\n    failure false;\n  }\n  plan {\n    start [];\n    phase p {\n      purpose \"\";\n    }\n  }\n}",
+        "source_sha256": "c4f20bdc12c81ff45179e72a23b45db62bbc62001c48375f9f4670599d126886"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    }
+  },
+  "reduction_calls": 160,
+  "sha256": "67597eece91fc6d83d98b5f1d6a36a29a885c025433a06e076a994935b73b276",
+  "source": "strategy s { world {  }  intent { primary 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999; success true; failure false; }  plan { start []; phase p { purpose \"\"; } }  }"
+}

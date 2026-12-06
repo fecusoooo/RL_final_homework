@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E002_PHASE_CONTRACT: s.entry is an annotation in this backend; encode an explicit transition/monitor instead
+pipeline error NONE
+[ERROR] E002_PHASE_CONTRACT: s.entry is an annotation in this backend; encode an explicit transition/monitor instead

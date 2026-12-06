@@ -1,0 +1,92 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "halt": 1,
+        "done": 0
+      },
+      "seen": {
+        "halt": true,
+        "done": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "halt"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "halt": 1,
+        "done": 0
+      },
+      "seen": {
+        "halt": true,
+        "done": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "go"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "go",
+      "guards": {},
+      "expected_marking_subset": {
+        "halt": 0,
+        "done": 1
+      },
+      "expected_fired": [
+        "go"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "halt": 0,
+        "done": 1
+      },
+      "seen": {
+        "halt": true,
+        "done": true
+      },
+      "outcome": 1,
+      "fired": [
+        "go"
+      ],
+      "entered": [
+        "done"
+      ],
+      "left": [
+        "halt"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "halt": 0,
+        "done": 1
+      },
+      "seen": {
+        "halt": true,
+        "done": true
+      },
+      "outcome": 1,
+      "fired": [
+        "go"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [],
+    "equal": true
+  }
+]

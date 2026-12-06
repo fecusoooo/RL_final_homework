@@ -1,0 +1,74 @@
+{
+  "id": "unknown_arc",
+  "expected": [
+    "P040_BAD_ARC"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unknown_arc/input.strat",
+  "sha256": "45d2402d72583546ae1976322903e4d79fcc7fc936293372d387d3a69eb8f936",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P040_BAD_ARC",
+          "message": "transition 'go' input arc 'ghost' not found",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P040_BAD_ARC",
+          "message": "transition 'go' input arc 'ghost' not found",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P040_BAD_ARC",
+          "message": "transition 'go' input arc 'ghost' not found",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0019561853259801865
+}

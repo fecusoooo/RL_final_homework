@@ -1,0 +1,104 @@
+{
+  "id": "pattern_unbound",
+  "expected": [
+    "C090_PATTERN_UNBOUND"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/pattern_unbound/input.strat",
+  "sha256": "b017b8375df35806e27fe8589470c614756cd26da61af9b533a905c753e94ba4",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004985427483916283
+}

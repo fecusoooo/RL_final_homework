@@ -1,0 +1,119 @@
+{
+  "asts": {
+    "antlr": null,
+    "lark": {
+      "__type__": "Strategy",
+      "backend": null,
+      "bindings": [],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "NameExpr",
+          "name": "se"
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "StringExpr",
+          "value": "{ho"
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "NameExpr",
+          "name": "e"
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Phase",
+            "actions": null,
+            "actors": [],
+            "entry": null,
+            "exit": null,
+            "focus": [],
+            "id": "p",
+            "invariant": null,
+            "purpose": "  ",
+            "repeatable": false,
+            "terminal": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": []
+    }
+  },
+  "chars": 123,
+  "issues": [
+    "syntax_acceptance",
+    "ast_acceptance"
+  ],
+  "minimality": "bounded ddmin only; no global minimality claim",
+  "original_chars": 132,
+  "original_id": "mutation/0823",
+  "original_sha256": "3317a95d4bf3339c916f6c52cd457b6589b105d759170b5b9dcfd9d100e9e10c",
+  "parsers": {
+    "antlr": {
+      "ast_ok": false,
+      "error": {
+        "class": "builtins.SyntaxError",
+        "message": "1:68: token recognition error at: '\f'",
+        "root_class": "builtins.SyntaxError",
+        "root_message": "1:68: token recognition error at: '\f'"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": false
+    },
+    "lark": {
+      "ast_ok": true,
+      "ast_sha256": "b753d98782361bd8b311b676d0f583d35dcd36fcc065d0641aa0cc5aebdd15f4",
+      "primary": {
+        "__type__": "StringExpr",
+        "value": "{ho"
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "b753d98782361bd8b311b676d0f583d35dcd36fcc065d0641aa0cc5aebdd15f4",
+            "equal": true,
+            "primary": {
+              "__type__": "StringExpr",
+              "value": "{ho"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "b753d98782361bd8b311b676d0f583d35dcd36fcc065d0641aa0cc5aebdd15f4",
+            "equal": true,
+            "primary": {
+              "__type__": "StringExpr",
+              "value": "{ho"
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n  }\n  intent {\n    primary \"{ho\";\n    success e;\n    failure se;\n  }\n  plan {\n    start [];\n    phase p {\n      purpose \"  \";\n    }\n  }\n}",
+        "source_sha256": "e78098d4c56fefe2cce75a7a86f19c83afb03a938033513f87d24055742bbe39"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    }
+  },
+  "reduction_calls": 160,
+  "sha256": "b022cd67efade8c9948953279bb4e8981512f63c43fbd24f6b9dd7aa2ae9e6ee",
+  "source": "strategy s { world {  }  intent { primary \"{ho\"; success e; failure \fse; }  plan { start []; phase p { purpose \"  \"; } }  }"
+}

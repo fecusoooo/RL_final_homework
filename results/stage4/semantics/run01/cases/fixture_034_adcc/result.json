@@ -1,0 +1,406 @@
+{
+  "id": "fixture_034_adcc",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/seeds/adcc.strat",
+  "golden_key": "tests/fixtures/seeds/adcc.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_034_adcc/input.strat",
+  "sha256": "d6e80a762e107ff3edd6b9e9d62c42a8f10737875fb5355663002c038a20c68f",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "CovertBypass",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C131_BYPASS_CONCEAL_TO_REAR",
+            "source": {
+              "id": "F0002",
+              "kind": "Conceal",
+              "args": [
+                "allied_force"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "Burrow concealment action"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Bypass",
+              "args": [
+                "allied_force",
+                "enemy_blockers",
+                "enemy_rear_zone"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "concealed movement reaches a rear region around the bound blocker"
+            },
+            "path": [
+              {
+                "id": "F0002",
+                "kind": "Conceal",
+                "args": [
+                  "allied_force"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "Burrow concealment action"
+              },
+              {
+                "id": "F0004",
+                "kind": "Bypass",
+                "args": [
+                  "allied_force",
+                  "enemy_blockers",
+                  "enemy_rear_zone"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "concealed movement reaches a rear region around the bound blocker"
+              }
+            ]
+          },
+          {
+            "code": "C132_BYPASS_REAR_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Bypass",
+              "args": [
+                "allied_force",
+                "enemy_blockers",
+                "enemy_rear_zone"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "concealed movement reaches a rear region around the bound blocker"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "Attack",
+              "args": [
+                "allied_force",
+                "enemy_home"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "rear_assault",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Bypass",
+                "args": [
+                  "allied_force",
+                  "enemy_blockers",
+                  "enemy_rear_zone"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "concealed movement reaches a rear region around the bound blocker"
+              },
+              {
+                "id": "F0005",
+                "kind": "Attack",
+                "args": [
+                  "allied_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "rear_assault",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 3,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "reach_enemy_rear: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "reach_enemy_rear: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "CovertBypass",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C131_BYPASS_CONCEAL_TO_REAR",
+            "source": {
+              "id": "F0002",
+              "kind": "Conceal",
+              "args": [
+                "allied_force"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "Burrow concealment action"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Bypass",
+              "args": [
+                "allied_force",
+                "enemy_blockers",
+                "enemy_rear_zone"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "concealed movement reaches a rear region around the bound blocker"
+            },
+            "path": [
+              {
+                "id": "F0002",
+                "kind": "Conceal",
+                "args": [
+                  "allied_force"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "Burrow concealment action"
+              },
+              {
+                "id": "F0004",
+                "kind": "Bypass",
+                "args": [
+                  "allied_force",
+                  "enemy_blockers",
+                  "enemy_rear_zone"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "concealed movement reaches a rear region around the bound blocker"
+              }
+            ]
+          },
+          {
+            "code": "C132_BYPASS_REAR_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Bypass",
+              "args": [
+                "allied_force",
+                "enemy_blockers",
+                "enemy_rear_zone"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "concealed movement reaches a rear region around the bound blocker"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "Attack",
+              "args": [
+                "allied_force",
+                "enemy_home"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "rear_assault",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Bypass",
+                "args": [
+                  "allied_force",
+                  "enemy_blockers",
+                  "enemy_rear_zone"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "concealed movement reaches a rear region around the bound blocker"
+              },
+              {
+                "id": "F0005",
+                "kind": "Attack",
+                "args": [
+                  "allied_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "rear_assault",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 3,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "reach_enemy_rear: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "reach_enemy_rear: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "CovertBypass",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C131_BYPASS_CONCEAL_TO_REAR",
+            "source": {
+              "id": "F0002",
+              "kind": "Conceal",
+              "args": [
+                "allied_force"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "Burrow concealment action"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Bypass",
+              "args": [
+                "allied_force",
+                "enemy_blockers",
+                "enemy_rear_zone"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "concealed movement reaches a rear region around the bound blocker"
+            },
+            "path": [
+              {
+                "id": "F0002",
+                "kind": "Conceal",
+                "args": [
+                  "allied_force"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "Burrow concealment action"
+              },
+              {
+                "id": "F0004",
+                "kind": "Bypass",
+                "args": [
+                  "allied_force",
+                  "enemy_blockers",
+                  "enemy_rear_zone"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "concealed movement reaches a rear region around the bound blocker"
+              }
+            ]
+          },
+          {
+            "code": "C132_BYPASS_REAR_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Bypass",
+              "args": [
+                "allied_force",
+                "enemy_blockers",
+                "enemy_rear_zone"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "covert_bypass",
+              "evidence": "concealed movement reaches a rear region around the bound blocker"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "Attack",
+              "args": [
+                "allied_force",
+                "enemy_home"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "rear_assault",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Bypass",
+                "args": [
+                  "allied_force",
+                  "enemy_blockers",
+                  "enemy_rear_zone"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "covert_bypass",
+                "evidence": "concealed movement reaches a rear region around the bound blocker"
+              },
+              {
+                "id": "F0005",
+                "kind": "Attack",
+                "args": [
+                  "allied_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "rear_assault",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 3,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0034317299723625183
+}

@@ -20,7 +20,7 @@
 
 共503帧，12帧不一致；503个真实内部State均在全网可达集合内。六局脚本全部完成物理目标，6份回放与hash保存；这不是RL结果，也不是原30局的替代。分组件`analysis`忽略跨组件first_wins剪枝，状态乘积不是完整全网可达数；不能拿8/16/28与7/15/18的差直接指控模型不一致。
 
-`comparison.json`列出每一不一致episode/step；完整raw单位、事件、internal/estimated state在每图`steps.jsonl`。
+`comparison.json`列出每一不一致episode/step；每图`steps.jsonl`保存双方raw单位字段摘录（tag/owner/type/位置/HP/盾/订单等）、UnitTracker推导的events、两项原始资源及internal/estimated State。不是完整ResponseObservation，也不是Galaxy逐事件日志；没有归档原始dead_units/display_type等全部字段。
 
 ### 1. 轮询相位导致观测估计超前
 
@@ -28,7 +28,7 @@
 - M03两局step9：实际`rendezvous=1`，估计已`feint=1`。join all汇合本身完成，但后继`joined`的world guard需要poll。
 - M01第二局step47、M03第二局step32/33：估计已strike，实际仍observe。
 
-对应源码：R1 `backend/galaxy/program.py:247–261`候选快照/settle；生成M01 `.galaxy:267–270`默认1.0游戏秒periodic trigger；R2 `sc2_tactics/stratagem/plan.py:158–161`每次观测都做poll，包括初始update。采样8 loops约0.357游戏秒，不等于地图poll周期。真正的region-enter触发与采样重建时序也不是同一事件流。本记录证明具体偏差存在，不宣称单纯改poll频率就能使任意游戏完全同步。
+对应源码：R1 `backend/galaxy/program.py:247–261`候选快照/settle；冻结原版M01 `.galaxy:267–270`注册`periodic(1.0, c_timeGame)`；R2 `sc2_tactics/stratagem/plan.py:158–161`每次观测都做poll，包括初始update。采样间隔是8 raw game loops；观察器seconds按22.4换算，不将其与Galaxy c_timeGame的秒直接等同。本节使用原始loop区间：M04首局0/8仍prepare、16已feint；M03第二局866/874仍observe、882已strike。稀疏采样只定位区间，不给出精确触发时刻。region-enter触发与采样重建也不是同一事件流，单改poll频率不能据此保证任意游戏完全同步。
 
 ### 2. 敌方完全消失不等于观察器确认摧毁
 
@@ -38,7 +38,7 @@ M01第一局step108、M03第二局step76、M04第一局step64：真实Galaxy已w
 
 ### 3. 外部intent终止也可能先于内部poll终止
 
-M01第二局、M03第一局、M04第二局在外部intent结束时，两种计划状态都尚未win；停止发送动作后，额外8 game loops观察到真实内部win。tail另存`episodes.json`，不计入503帧、不更新已经停止的估计器。最多32 loops的预注册排空只用于理解周期边界，不把额外tail误算成学习环境步。
+M01第二局、M03第一局、M04第二局在外部intent结束时，两种计划状态都尚未win；停止发送动作后，额外8 raw game loops观察到真实内部win。tail另存`episodes.json`，不计入503帧、不更新已停止的估计器。tail只留解码State和loop，未单独保存资源原整数，不能仅靠该JSON独立重解码；保留此限制，不补造旧观测。最多32 loops的预注册排空仅用于理解周期边界，不算学习环境步。
 
 ## 关于M04局部死端
 
@@ -50,3 +50,5 @@ M01第二局、M03第一局、M04第二局在外部intent结束时，两种计�
 2. 选择修复应区分可修的已知死亡/可见性信息接入，与无法从离散采样完整恢复的任意内部事件。
 3. 保留原版与修改版相同输入对照；不得把遥测硬塞进生产policy来获得虚假的一致率或胜率。
 4. SNAKES/VM通过不能替代以上RUN-SC2；反过来503帧也不能证明全部guard、事件、重置情况正确。
+
+独立审查：research/stage4/review-runtime.md确认核心通道及计数；本稿已按RUNTIME-R1区分时基，并明确tail/原始观测摘录范围。审查引用的旧稿SHA和行号保留为当时快照，不改历史审查记录。

@@ -1,0 +1,90 @@
+{
+  "id": "empty_distance",
+  "expected": [
+    "E005_EMPTY_DISTANCE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/empty_distance/input.strat",
+  "sha256": "d001b5c968b005d16a0c5a014d8e6898195ed048840108b6de306dcae51f9674",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "go: distance(f, ...) requires an explicit alive(f) conjunct",
+          "severity": "error"
+        },
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "go: distance(e, ...) requires an explicit alive(e) conjunct",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "go: distance(f, ...) requires an explicit alive(f) conjunct",
+          "severity": "error"
+        },
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "go: distance(e, ...) requires an explicit alive(e) conjunct",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002733364701271057
+}

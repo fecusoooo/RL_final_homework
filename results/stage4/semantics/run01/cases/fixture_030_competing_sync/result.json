@@ -1,0 +1,134 @@
+{
+  "id": "fixture_030_competing_sync",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/petri_negative/competing_sync.strat",
+  "golden_key": "tests/fixtures/petri_negative/competing_sync.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_030_competing_sync/input.strat",
+  "sha256": "286fd716fa57d4abe9b4d8b4e054338f2078b5954e198f157319175346920994",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "N011_NEVER_MARKED",
+          "message": "plan node 'done' is structurally reachable but no run of the plan net marks it",
+          "severity": "warning"
+        },
+        {
+          "code": "N011_NEVER_MARKED",
+          "message": "plan node 'win' is structurally reachable but no run of the plan net marks it",
+          "severity": "warning"
+        },
+        {
+          "code": "N010_DEAD_TRANSITION",
+          "message": "transition 'sync' can never fire: its input places are never marked together, or a higher-ranked transition always takes the token first",
+          "severity": "warning"
+        },
+        {
+          "code": "N050_NO_SUCCESS_PATH",
+          "message": "no run of the plan net reaches a success terminal",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "N011_NEVER_MARKED",
+          "message": "plan node 'done' is structurally reachable but no run of the plan net marks it",
+          "severity": "warning"
+        },
+        {
+          "code": "N011_NEVER_MARKED",
+          "message": "plan node 'win' is structurally reachable but no run of the plan net marks it",
+          "severity": "warning"
+        },
+        {
+          "code": "N010_DEAD_TRANSITION",
+          "message": "transition 'sync' can never fire: its input places are never marked together, or a higher-ranked transition always takes the token first",
+          "severity": "warning"
+        },
+        {
+          "code": "N050_NO_SUCCESS_PATH",
+          "message": "no run of the plan net reaches a success terminal",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "N011_NEVER_MARKED",
+          "message": "plan node 'done' is structurally reachable but no run of the plan net marks it",
+          "severity": "warning"
+        },
+        {
+          "code": "N011_NEVER_MARKED",
+          "message": "plan node 'win' is structurally reachable but no run of the plan net marks it",
+          "severity": "warning"
+        },
+        {
+          "code": "N010_DEAD_TRANSITION",
+          "message": "transition 'sync' can never fire: its input places are never marked together, or a higher-ranked transition always takes the token first",
+          "severity": "warning"
+        },
+        {
+          "code": "N050_NO_SUCCESS_PATH",
+          "message": "no run of the plan net reaches a success terminal",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0033231601119041443
+}

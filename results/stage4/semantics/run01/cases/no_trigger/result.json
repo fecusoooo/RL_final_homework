@@ -1,0 +1,86 @@
+{
+  "id": "no_trigger",
+  "expected": [
+    "P010_NO_TRIGGER"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/no_trigger/input.strat",
+  "sha256": "bd093596156403b011b98633caf169ba57c9739e5314d5d8b1d8c3275aa7ff29",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P010_NO_TRIGGER",
+          "message": "transition 'go' needs at least 'on' or 'when'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 4,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P010_NO_TRIGGER",
+          "message": "transition 'go' needs at least 'on' or 'when'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 4,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P010_NO_TRIGGER",
+          "message": "transition 'go' needs at least 'on' or 'when'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 4,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002203492447733879
+}

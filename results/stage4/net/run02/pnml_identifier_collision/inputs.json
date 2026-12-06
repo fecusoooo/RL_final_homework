@@ -1,0 +1,23 @@
+{
+  "purpose": "Legal DSL resource j_in_ta collides with generated j.in.ta after PNML sanitization",
+  "steps": [
+    {
+      "transition_trigger": "ta",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "ta"
+      ]
+    },
+    {
+      "transition_trigger": "tb",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "tb",
+        "j.sync",
+        "release"
+      ]
+    }
+  ]
+}

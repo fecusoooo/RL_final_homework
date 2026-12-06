@@ -1,0 +1,6 @@
+loose error FAIL
+[ERROR] C095_PATTERN_DISTINCT: pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities
+strict error FAIL
+[ERROR] C095_PATTERN_DISTINCT: pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities
+pipeline error FAIL
+[ERROR] C095_PATTERN_DISTINCT: pattern 'Feint' requires roles 'fake_target' and 'real_target' to bind distinct entities

@@ -1,0 +1,86 @@
+{
+  "id": "actor_not_force",
+  "expected": [
+    "P013_ACTOR_NOT_FORCE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/actor_not_force/input.strat",
+  "sha256": "daf3d64bccbe00b04458bb2208345a3c51a044bf79daac0a59119116013e9f98",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P013_ACTOR_NOT_FORCE",
+          "message": "phase 's' actor 'a' is Asset, expected Force",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P013_ACTOR_NOT_FORCE",
+          "message": "phase 's' actor 'a' is Asset, expected Force",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P013_ACTOR_NOT_FORCE",
+          "message": "phase 's' actor 'a' is Asset, expected Force",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023471806198358536
+}

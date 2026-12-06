@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T090_FILTER_SPEC: count_matching filter: unknown target filter 'Bogus'
+strict error NONE
+[ERROR] T090_FILTER_SPEC: count_matching filter: unknown target filter 'Bogus'
+pipeline error NONE
+[ERROR] T090_FILTER_SPEC: count_matching filter: unknown target filter 'Bogus'

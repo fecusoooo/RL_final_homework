@@ -1,0 +1,13 @@
+Pattern: Lure
+Status : PASS
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Witnesses:
+  [C111_LURE_STIMULUS_TO_RELOCATION]
+       Stimulus(zergling_bait, protoss_guard) @ transition:bait_spotted [bait entry directly triggers enemy movement]
+    -> Relocate(protoss_guard, decoy_ground) @ transition:bait_spotted [move action]
+  [C112_LURE_RELOCATION_TO_EXPOSURE]
+       Relocate(protoss_guard, decoy_ground) @ transition:bait_spotted [move action]
+    -> DefenseWeakened(protoss_nexus) @ transition:bait_spotted [bound defender leaves its stronghold for the lure target]
+  [C113_LURE_EXPOSURE_TO_EXPLOIT]
+       DefenseWeakened(protoss_nexus) @ transition:bait_spotted [bound defender leaves its stronghold for the lure target]
+    -> Attack(roach_strike, protoss_nexus) @ phase:strike [attack action]

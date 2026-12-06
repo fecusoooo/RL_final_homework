@@ -1,0 +1,74 @@
+{
+  "id": "read_output",
+  "expected": [
+    "P041_ARC_KIND"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/read_output/input.strat",
+  "sha256": "4156a3525d4b642293d06df8d43efffed01dc9771c0873fdb693abb22bb88732",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P041_ARC_KIND",
+          "message": "transition 'go' output 'mid' cannot be a read/inhibitor arc",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P041_ARC_KIND",
+          "message": "transition 'go' output 'mid' cannot be a read/inhibitor arc",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P041_ARC_KIND",
+          "message": "transition 'go' output 'mid' cannot be a read/inhibitor arc",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0019187889993190765
+}

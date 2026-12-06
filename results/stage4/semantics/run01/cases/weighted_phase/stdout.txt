@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P042_ARC_WEIGHT: transition 'go' arc 's': phases and joins hold one token, use weight 1
+strict error NONE
+[ERROR] P042_ARC_WEIGHT: transition 'go' arc 's': phases and joins hold one token, use weight 1
+pipeline error NONE
+[ERROR] P042_ARC_WEIGHT: transition 'go' arc 's': phases and joins hold one token, use weight 1

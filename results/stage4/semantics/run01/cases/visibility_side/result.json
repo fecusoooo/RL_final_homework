@@ -1,0 +1,86 @@
+{
+  "id": "visibility_side",
+  "expected": [
+    "T091_VISIBILITY_SIDE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/visibility_side/input.strat",
+  "sha256": "60598f403ace1bd05f9ceadd8da0026cfc1d65cb99123a2b08afd7812c279d4f",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T091_VISIBILITY_SIDE",
+          "message": "visible_to(...) needs a literal side: ally or enemy",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T091_VISIBILITY_SIDE",
+          "message": "visible_to(...) needs a literal side: ally or enemy",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T091_VISIBILITY_SIDE",
+          "message": "visible_to(...) needs a literal side: ally or enemy",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0024139005690813065
+}

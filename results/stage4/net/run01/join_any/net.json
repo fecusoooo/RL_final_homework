@@ -1,0 +1,259 @@
+{
+  "name": "NetResearch",
+  "places": {
+    "a": {
+      "id": "a",
+      "kind": "phase",
+      "origin": "a",
+      "initial": 1,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "label": "a"
+    },
+    "b": {
+      "id": "b",
+      "kind": "phase",
+      "origin": "b",
+      "initial": 1,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "label": "b"
+    },
+    "j": {
+      "id": "j",
+      "kind": "join",
+      "origin": "j",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "join any"
+    },
+    "done": {
+      "id": "done",
+      "kind": "phase",
+      "origin": "done",
+      "initial": 0,
+      "capacity": 1,
+      "once": true,
+      "terminal": null,
+      "label": "released"
+    },
+    "j.arrivals": {
+      "id": "j.arrivals",
+      "kind": "join_arrivals",
+      "origin": "j",
+      "initial": 0,
+      "capacity": 2,
+      "once": false,
+      "terminal": null,
+      "label": "arrivals at j"
+    },
+    "j.armed": {
+      "id": "j.armed",
+      "kind": "join_armed",
+      "origin": "j",
+      "initial": 1,
+      "capacity": 1,
+      "once": false,
+      "terminal": null,
+      "label": "j not yet released"
+    }
+  },
+  "transitions": [
+    {
+      "id": "ta",
+      "origin": "ta",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "a",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "a",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j.arrivals",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 1,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "f"
+          },
+          {
+            "name": "r"
+          }
+        ]
+      },
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "tb",
+      "origin": "tb",
+      "dispatch": "event",
+      "inputs": [
+        {
+          "place": "b",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "b",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j.arrivals",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 2,
+      "event": {
+        "name": "enter",
+        "args": [
+          {
+            "name": "f"
+          },
+          {
+            "name": "s"
+          }
+        ]
+      },
+      "guard": null,
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "event",
+        [
+          "enter",
+          [
+            [
+              "name",
+              "f"
+            ],
+            [
+              "name",
+              "s"
+            ]
+          ]
+        ]
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "release",
+      "origin": "release",
+      "dispatch": "immediate",
+      "inputs": [
+        {
+          "place": "j",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "done",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": 10,
+      "order": 3,
+      "event": null,
+      "guard": {
+        "value": true
+      },
+      "actions": null,
+      "silent": false,
+      "trigger": [
+        "immediate"
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": ""
+    },
+    {
+      "id": "j.sync",
+      "origin": null,
+      "dispatch": "immediate",
+      "inputs": [
+        {
+          "place": "j.arrivals",
+          "weight": 1,
+          "kind": "normal"
+        },
+        {
+          "place": "j.armed",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "outputs": [
+        {
+          "place": "j",
+          "weight": 1,
+          "kind": "normal"
+        }
+      ],
+      "priority": -1,
+      "order": 4,
+      "event": null,
+      "guard": null,
+      "actions": null,
+      "silent": true,
+      "trigger": [
+        "immediate"
+      ],
+      "guard_static": true,
+      "marking_guard": false,
+      "note": "join j any"
+    }
+  ],
+  "halting": true,
+  "derived": {},
+  "notes": [
+    "first_wins: the first marked terminal place halts the net"
+  ]
+}

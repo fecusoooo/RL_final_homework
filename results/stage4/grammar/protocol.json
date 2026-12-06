@@ -1,0 +1,16 @@
+{
+  "id": "S4-GRAMMAR-406",
+  "questions": ["Q01", "Q02", "Q07"],
+  "engine": "RUN-OFFLINE",
+  "goal": "比较固定基线的双parser语法接受性、AST构造成功性、带节点类型规范化AST以及两方向unparse往返；完整注释文法与M01真实Python跟步。",
+  "hypothesis": "现有语料应大体保持一致；边界差异及往返失真均如实保留，不要求必须发现新缺陷。",
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "seed": 406,
+  "mutations": 1200,
+  "budget": {"wall_seconds_internal": 540, "wall_seconds_external": 600, "mutated_input_chars_max_base": 8500, "operations_per_mutation": [1, 3], "minimization_representatives_max": 12, "minimization_calls_each_max": 160},
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; timeout 600 python tools/research_grammar.py --seed 406 --mutations 1200 --budget-seconds 540 --output results/stage4/grammar/run01 > results/stage4/grammar/run01.stdout.log 2> results/stage4/grammar/run01.stderr.log; code=$?; printf \"%s\\n\" \"$code\" > results/stage4/grammar/run01.exit-code.txt; exit \"$code\"'",
+  "success": ["至少1000次有界随机变异实际执行并保存每次原文、hash、错误类别与原文", "现有examples/fixtures/maps/cases及前端回归中完整字符串常量收集并列出", "M01的Transformer/Visitor真实call/line/return事件、局部变量与可读AST快照", "注释行剥离后逐字节恢复原文，规则/词法项覆盖清单", "差异原件全部保存，代表性差异作有界最小化"],
+  "failure": ["采集器异常、超时、变异不足1000次、版本/import漂移均视为未完成，保留stdout/stderr/退出码", "双parser均拒绝不等于同一种错误；语法通过但JSON构造失败必须区分", "双parser一致不能证明所有输入等价；不将解析或抽象结果当游戏/静态语义证明"],
+  "preservation": "不改任何compiler、原图、stage1-3、report、reference；脚本只写归属research/stage4/grammar和新results/stage4/grammar证据。",
+  "known_prior": ["test_control_flow.py F10无空格减法和F11蕴含右结合为上游已修问题", "test_petri_syntax.py空列表和Petri六弧已有回归", "test_review_v15.py R05极小浮点unparse已修；不算本项目首次发现", "参考HTML的双parser研究不作为本项目实验结果"]
+}

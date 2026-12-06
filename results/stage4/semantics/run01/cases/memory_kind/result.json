@@ -1,0 +1,86 @@
+{
+  "id": "memory_kind",
+  "expected": [
+    "T111_MEMORY_KIND"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/memory_kind/input.strat",
+  "sha256": "b0a2fc63e00cf1f14994b018ff0ceb7681e0ce53391207f01be0070d6404eaf9",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T111_MEMORY_KIND",
+          "message": "memory key \"x\" is used as ['flag', 'number']; one key holds one kind",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T111_MEMORY_KIND",
+          "message": "memory key \"x\" is used as ['flag', 'number']; one key holds one kind",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T111_MEMORY_KIND",
+          "message": "memory key \"x\" is used as ['flag', 'number']; one key holds one kind",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002468317747116089
+}

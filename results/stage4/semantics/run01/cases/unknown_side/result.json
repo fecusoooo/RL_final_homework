@@ -1,0 +1,86 @@
+{
+  "id": "unknown_side",
+  "expected": [
+    "S010_UNKNOWN_SIDE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unknown_side/input.strat",
+  "sha256": "5f0414b6e861021b565a663938fd16767e097c5d696859e777f2f462e09e1b26",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "S010_UNKNOWN_SIDE",
+          "message": "f.side is 'unusual', expected ally/enemy/neutral",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "S010_UNKNOWN_SIDE",
+          "message": "f.side is 'unusual', expected ally/enemy/neutral",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "S010_UNKNOWN_SIDE",
+          "message": "f.side is 'unusual', expected ally/enemy/neutral",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002880282700061798
+}

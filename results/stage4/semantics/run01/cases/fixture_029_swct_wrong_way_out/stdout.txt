@@ -1,0 +1,9 @@
+loose error FAIL
+[ERROR] C141_TRAP_COMMIT_TO_CLOSURE: Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)
+[ERROR] C142_TRAP_CLOSURE_TO_EXPLOIT: Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)
+strict error FAIL
+[ERROR] C141_TRAP_COMMIT_TO_CLOSURE: Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)
+[ERROR] C142_TRAP_CLOSURE_TO_EXPLOIT: Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)
+pipeline error FAIL
+[ERROR] C141_TRAP_COMMIT_TO_CLOSURE: Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)
+[ERROR] C142_TRAP_CLOSURE_TO_EXPLOIT: Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)

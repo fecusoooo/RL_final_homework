@@ -1,0 +1,13 @@
+Pattern: Lure
+Status : PASS
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Witnesses:
+  [C111_LURE_STIMULUS_TO_RELOCATION]
+       Stimulus(allied_force, enemy_guard_force) @ transition:lure_via_nydus [bait entry directly triggers enemy movement]
+    -> Relocate(enemy_guard_force, nydus_enemy_target) @ transition:lure_via_nydus [move action]
+  [C112_LURE_RELOCATION_TO_EXPOSURE]
+       Relocate(enemy_guard_force, nydus_enemy_target) @ transition:lure_via_nydus [move action]
+    -> DefenseWeakened(enemy_home) @ transition:lure_via_nydus [bound defender leaves its stronghold for the lure target]
+  [C113_LURE_EXPOSURE_TO_EXPLOIT]
+       DefenseWeakened(enemy_home) @ transition:lure_via_nydus [bound defender leaves its stronghold for the lure target]
+    -> Attack(allied_force, enemy_home) @ phase:base_assault [attack action]

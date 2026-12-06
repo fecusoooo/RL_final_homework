@@ -1,0 +1,9 @@
+loose error NONE
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'stranded' has no outgoing transition
+[ERROR] P030_UNREACHABLE: plan node 'stranded' is unreachable from start
+strict error NONE
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'stranded' has no outgoing transition
+[ERROR] P030_UNREACHABLE: plan node 'stranded' is unreachable from start
+pipeline error NONE
+[WARNING] P016_NONTERMINAL_DEAD_END: non-terminal phase 'stranded' has no outgoing transition
+[ERROR] P030_UNREACHABLE: plan node 'stranded' is unreachable from start

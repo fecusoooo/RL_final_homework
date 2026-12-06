@@ -1,0 +1,55 @@
+{
+  "case": "pnml_identifier_collision",
+  "purpose": "Legal DSL resource j_in_ta collides with generated j.in.ta after PNML sanitization",
+  "exceptions": [],
+  "mismatches": [],
+  "hand_check_failures": [],
+  "analysis": {
+    "net": {
+      "places": 7,
+      "transitions": 4,
+      "arcs": 9,
+      "silent": 1,
+      "dispatch": {
+        "event": 2,
+        "immediate": 2
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 4,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "a": 1,
+      "b": 1,
+      "j": 0,
+      "done": 1,
+      "j.in.ta": 1,
+      "j.in.tb": 1,
+      "j_in_ta": 1
+    },
+    "terminals_reachable": [
+      "done"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "truncated_choices": false,
+  "pnml_roundtrip_equal": true,
+  "pnml_duplicate_ids": [
+    "p_j_in_ta"
+  ],
+  "snakes": {
+    "ok": true,
+    "ours": 6,
+    "snakes": 6,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "trace_steps": 3
+}

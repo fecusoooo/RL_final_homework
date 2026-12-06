@@ -1,0 +1,129 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "a": 1,
+        "credit": 2
+      },
+      "seen": {},
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "a",
+        "credit"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "credit": 2
+      },
+      "seen": {},
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "loop"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "loop",
+      "guards": {},
+      "expected_marking_subset": {
+        "a": 1,
+        "credit": 1
+      },
+      "expected_fired": [
+        "loop"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "credit": 1
+      },
+      "seen": {},
+      "outcome": 0,
+      "fired": [
+        "loop"
+      ],
+      "entered": [
+        "a"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "credit": 1
+      },
+      "seen": {},
+      "outcome": 0,
+      "fired": [
+        "loop"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "loop"
+    ],
+    "equal": true
+  },
+  {
+    "step": 2,
+    "input": {
+      "transition_trigger": "loop",
+      "guards": {},
+      "expected_marking_subset": {
+        "credit": 0
+      },
+      "expected_fired": [
+        "loop"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 1,
+        "credit": 0
+      },
+      "seen": {},
+      "outcome": 0,
+      "fired": [
+        "loop"
+      ],
+      "entered": [
+        "a"
+      ],
+      "left": [
+        "a",
+        "credit"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "credit": 0
+      },
+      "seen": {},
+      "outcome": 0,
+      "fired": [
+        "loop"
+      ]
+    },
+    "abstract_stuck": true,
+    "structurally_enabled": [],
+    "equal": true
+  }
+]

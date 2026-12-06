@@ -1,0 +1,13 @@
+{
+  "id": "S4-NET-COLLECTOR-ACCOUNTING",
+  "engine": "RUN-OFFLINE",
+  "goal": "Verify the final collector-only change preserves already-written paired rows and our plain reachability set before a known upstream SNAKES exception.",
+  "not_goal": "Do not re-establish the already confirmed halt defect or rerun the 20-case suite.",
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; python tools/research_net.py --output results/stage4/net/run04 --case plain_halt_collision'",
+  "budget_seconds": 240,
+  "expected_research_exit": 1,
+  "criterion": "New summary records the two written paired rows and the upstream exception, and saves our plain reachability set. Original run03 stays untouched.",
+  "seed": "No random map differential selected by this case",
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "compiler_fix": false
+}

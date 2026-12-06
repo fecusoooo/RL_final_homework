@@ -1,0 +1,66 @@
+{
+  "id": "pattern_undefined",
+  "expected": [],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/pattern_undefined/input.strat",
+  "sha256": "706b06c762c8ad911afc47dc1a64270ae2dc298905e154bb5b02cfe3563691e0",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ForwardDeployment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ForwardDeployment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ForwardDeployment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ForwardDeployment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ForwardDeployment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ForwardDeployment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004956165328621864
+}

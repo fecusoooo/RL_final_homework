@@ -1,0 +1,89 @@
+{
+  "id": "fixture_032_unbounded_counter",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/petri_negative/unbounded_counter.strat",
+  "golden_key": "tests/fixtures/petri_negative/unbounded_counter.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_032_unbounded_counter/input.strat",
+  "sha256": "51dbcd37be760c277c7dbbdd0ce41dd981e69a8bfee283b616310ed29444e020",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "N001_UNBOUNDED_PLACE",
+          "message": "place 'kills' can exceed 64 tokens; declare `capacity` (witness: count_kill, count_kill, count_kill, count_kill, count_kill, count_kill)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 258,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "N001_UNBOUNDED_PLACE",
+          "message": "place 'kills' can exceed 64 tokens; declare `capacity` (witness: count_kill, count_kill, count_kill, count_kill, count_kill, count_kill)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 258,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "N001_UNBOUNDED_PLACE",
+          "message": "place 'kills' can exceed 64 tokens; declare `capacity` (witness: count_kill, count_kill, count_kill, count_kill, count_kill, count_kill)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 258,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.008908281102776527
+}

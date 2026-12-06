@@ -1,0 +1,135 @@
+{
+  "id": "legacy_lint_IndirectRelief",
+  "expected": [
+    "C020_RELIEF_NO_RETARGET",
+    "C021_RELIEF_NO_EXPLOIT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/legacy_lint_IndirectRelief/input.strat",
+  "sha256": "b6c7ed98cc784b55633a9f476c46cf9d0721ba1357551119f3b2077c6f82437c",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C020_RELIEF_NO_RETARGET",
+          "message": "IndirectRelief should causally force enemy retargeting/relocation",
+          "severity": "warning"
+        },
+        {
+          "code": "C021_RELIEF_NO_EXPLOIT",
+          "message": "IndirectRelief should include interception or exploitation after relief",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "IndirectRelief",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C020_RELIEF_NO_RETARGET",
+          "message": "IndirectRelief should causally force enemy retargeting/relocation",
+          "severity": "warning"
+        },
+        {
+          "code": "C021_RELIEF_NO_EXPLOIT",
+          "message": "IndirectRelief should include interception or exploitation after relief",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "IndirectRelief",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C020_RELIEF_NO_RETARGET",
+          "message": "IndirectRelief should causally force enemy retargeting/relocation",
+          "severity": "warning"
+        },
+        {
+          "code": "C021_RELIEF_NO_EXPLOIT",
+          "message": "IndirectRelief should include interception or exploitation after relief",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "IndirectRelief",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.006563754752278328
+}

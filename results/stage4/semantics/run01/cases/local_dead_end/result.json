@@ -1,0 +1,101 @@
+{
+  "id": "local_dead_end",
+  "expected": [
+    "P016_NONTERMINAL_DEAD_END"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/local_dead_end/input.strat",
+  "sha256": "61b7039f7c6f64aeb5e5fd219c8c2752931eaa99de09133dc5a9158aeddff5ca",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P016_NONTERMINAL_DEAD_END",
+          "message": "non-terminal phase 'stranded' has no outgoing transition",
+          "severity": "warning"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'stranded' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P016_NONTERMINAL_DEAD_END",
+          "message": "non-terminal phase 'stranded' has no outgoing transition",
+          "severity": "warning"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'stranded' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P016_NONTERMINAL_DEAD_END",
+          "message": "non-terminal phase 'stranded' has no outgoing transition",
+          "severity": "warning"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'stranded' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002515813335776329
+}

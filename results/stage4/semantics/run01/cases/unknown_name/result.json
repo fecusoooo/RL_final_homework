@@ -1,0 +1,116 @@
+{
+  "id": "unknown_name",
+  "expected": [
+    "T001_UNKNOWN_NAME"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unknown_name/input.strat",
+  "sha256": "9e1a847e91335c603c4d4d1cb3fb361f3d35cc1fe250c2c92759cf328042a21c",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T001_UNKNOWN_NAME",
+          "message": "unknown name 'ghost' in transition go.when: alive",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Any), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T001_UNKNOWN_NAME",
+          "message": "unknown name 'ghost' in transition go.when: alive",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Any), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T001_UNKNOWN_NAME",
+          "message": "unknown name 'ghost' in transition go.when: alive",
+          "severity": "error"
+        },
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Any), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0025030989199876785
+}

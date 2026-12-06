@@ -1,0 +1,7 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E005_EMPTY_DISTANCE: go: distance(f, ...) requires an explicit alive(f) conjunct
+[ERROR] E005_EMPTY_DISTANCE: go: distance(e, ...) requires an explicit alive(e) conjunct
+pipeline error NONE
+[ERROR] E005_EMPTY_DISTANCE: go: distance(f, ...) requires an explicit alive(f) conjunct
+[ERROR] E005_EMPTY_DISTANCE: go: distance(e, ...) requires an explicit alive(e) conjunct

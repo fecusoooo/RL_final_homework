@@ -1,0 +1,71 @@
+{
+  "id": "fixture_025_jctq_api_contract_demo",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/demos/jctq_api_contract_demo.strat",
+  "golden_key": "tests/fixtures/demos/jctq_api_contract_demo.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_025_jctq_api_contract_demo/input.strat",
+  "sha256": "96eccf14876d2a89f9a6ab2ca70ed931f06e76fa0f919029ff78082e69541101",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.006291216239333153
+}

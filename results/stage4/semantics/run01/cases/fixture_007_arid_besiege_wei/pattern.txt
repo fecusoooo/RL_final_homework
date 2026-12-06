@@ -1,0 +1,13 @@
+Pattern: IndirectRelief
+Status : PASS
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Witnesses:
+  [C121_RELIEF_THREAT_TO_REDIRECT]
+       Threat(raid_force, enemy_home) @ transition:rear_threat [rear entry threatens the bound diversion target]
+    -> Relocate(siege_force, raid_force) @ transition:rear_threat [retarget action]
+  [C122_RELIEF_REDIRECT_TO_RELIEF]
+       Relocate(siege_force, raid_force) @ transition:rear_threat [retarget action]
+    -> PressureReduced(besieged_base) @ transition:rear_threat [pressure force retargets away from the protected target]
+  [C123_RELIEF_TO_INTERCEPT]
+       PressureReduced(besieged_base) @ transition:rear_threat [pressure force retargets away from the protected target]
+    -> Attack(raid_force, siege_force) @ phase:pincer [attack action]

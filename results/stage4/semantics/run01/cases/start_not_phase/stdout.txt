@@ -1,0 +1,15 @@
+loose error NONE
+[ERROR] P004_START_NOT_PHASE: start node 'p' must be a phase; give a place its tokens with `initial N;`
+[ERROR] P030_UNREACHABLE: plan node 's' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+strict error NONE
+[ERROR] P004_START_NOT_PHASE: start node 'p' must be a phase; give a place its tokens with `initial N;`
+[ERROR] P030_UNREACHABLE: plan node 's' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+pipeline error NONE
+[ERROR] P004_START_NOT_PHASE: start node 'p' must be a phase; give a place its tokens with `initial N;`
+[ERROR] P030_UNREACHABLE: plan node 's' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start

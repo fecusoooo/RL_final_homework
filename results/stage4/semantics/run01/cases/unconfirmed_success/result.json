@@ -1,0 +1,90 @@
+{
+  "id": "unconfirmed_success",
+  "expected": [
+    "E007_UNCONFIRMED_SUCCESS"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unconfirmed_success/input.strat",
+  "sha256": "9df47c98b47c114761c784dba5cb4f4ccaced9a6376e922f8fdfdc597170c131",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "finish: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "finish: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "finish: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "finish: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002505658194422722
+}

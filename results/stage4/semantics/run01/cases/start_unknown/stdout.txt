@@ -1,0 +1,15 @@
+loose error NONE
+[ERROR] P003_START_NOT_FOUND: start node 'ghost' does not exist
+[ERROR] P030_UNREACHABLE: plan node 's' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+strict error NONE
+[ERROR] P003_START_NOT_FOUND: start node 'ghost' does not exist
+[ERROR] P030_UNREACHABLE: plan node 's' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+pipeline error NONE
+[ERROR] P003_START_NOT_FOUND: start node 'ghost' does not exist
+[ERROR] P030_UNREACHABLE: plan node 's' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start

@@ -1,0 +1,135 @@
+{
+  "id": "legacy_lint_Trap",
+  "expected": [
+    "C010_TRAP_NO_CLOSURE",
+    "C011_TRAP_NO_COMMIT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/legacy_lint_Trap/input.strat",
+  "sha256": "d7dc444a406e2ab97cc8f6ec9e12f865009c8ebf7886a80e98eeef0c02fe0877",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C010_TRAP_NO_CLOSURE",
+          "message": "Trap should contain an explicit closure/mobility-denial action",
+          "severity": "warning"
+        },
+        {
+          "code": "C011_TRAP_NO_COMMIT",
+          "message": "Trap should observe enemy commitment before closure",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C010_TRAP_NO_CLOSURE",
+          "message": "Trap should contain an explicit closure/mobility-denial action",
+          "severity": "warning"
+        },
+        {
+          "code": "C011_TRAP_NO_COMMIT",
+          "message": "Trap should observe enemy commitment before closure",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C010_TRAP_NO_CLOSURE",
+          "message": "Trap should contain an explicit closure/mobility-denial action",
+          "severity": "warning"
+        },
+        {
+          "code": "C011_TRAP_NO_COMMIT",
+          "message": "Trap should observe enemy commitment before closure",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002994401380419731
+}

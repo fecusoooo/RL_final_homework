@@ -1,0 +1,86 @@
+{
+  "id": "bad_filter",
+  "expected": [
+    "T090_FILTER_SPEC"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/bad_filter/input.strat",
+  "sha256": "71d3d697eda8308bd28e385b0d5be460d4a3a866ff36d9ef5cbe9b080f0ec414",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T090_FILTER_SPEC",
+          "message": "count_matching filter: unknown target filter 'Bogus'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T090_FILTER_SPEC",
+          "message": "count_matching filter: unknown target filter 'Bogus'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T090_FILTER_SPEC",
+          "message": "count_matching filter: unknown target filter 'Bogus'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002457810565829277
+}

@@ -1,0 +1,6 @@
+loose no-error NOT CHECKED
+[WARNING] C096_PATTERN_UNKNOWN: unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap
+strict no-error NOT CHECKED
+[WARNING] C096_PATTERN_UNKNOWN: unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap
+pipeline no-error NOT CHECKED
+[WARNING] C096_PATTERN_UNKNOWN: unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap

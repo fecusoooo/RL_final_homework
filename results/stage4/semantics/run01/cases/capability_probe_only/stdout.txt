@@ -1,0 +1,4 @@
+loose no-error NONE
+strict no-error NONE
+pipeline error NONE
+[ERROR] E010_BACKEND_CAPABILITY: region 'r' supports circle(center=..., radius=...), circle(attached=F, radius=...), rect(x1, y1, x2, y2), union(...) and whole_map()

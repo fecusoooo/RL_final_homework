@@ -1,0 +1,6 @@
+loose no-error NONE
+[WARNING] S010_UNKNOWN_SIDE: f.side is 'unusual', expected ally/enemy/neutral
+strict no-error NONE
+[WARNING] S010_UNKNOWN_SIDE: f.side is 'unusual', expected ally/enemy/neutral
+pipeline no-error NONE
+[WARNING] S010_UNKNOWN_SIDE: f.side is 'unusual', expected ally/enemy/neutral

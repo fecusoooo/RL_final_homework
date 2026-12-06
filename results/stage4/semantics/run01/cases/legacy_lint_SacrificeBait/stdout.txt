@@ -1,0 +1,9 @@
+loose no-error NOT CHECKED
+[WARNING] C030_SACRIFICE_NO_LOSS_TRIGGER: SacrificeBait should explicitly observe bounded bait losses
+[WARNING] C031_SACRIFICE_NO_COMPENSATION: SacrificeBait needs a compensating enemy mode/position change or exploit
+strict no-error NOT CHECKED
+[WARNING] C030_SACRIFICE_NO_LOSS_TRIGGER: SacrificeBait should explicitly observe bounded bait losses
+[WARNING] C031_SACRIFICE_NO_COMPENSATION: SacrificeBait needs a compensating enemy mode/position change or exploit
+pipeline no-error NOT CHECKED
+[WARNING] C030_SACRIFICE_NO_LOSS_TRIGGER: SacrificeBait should explicitly observe bounded bait losses
+[WARNING] C031_SACRIFICE_NO_COMPENSATION: SacrificeBait needs a compensating enemy mode/position change or exploit

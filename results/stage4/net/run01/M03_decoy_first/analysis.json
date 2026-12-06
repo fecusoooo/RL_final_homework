@@ -1,0 +1,548 @@
+{
+  "summary": {
+    "net": {
+      "places": 11,
+      "transitions": 8,
+      "arcs": 17,
+      "silent": 1,
+      "dispatch": {
+        "event": 3,
+        "polled": 4,
+        "immediate": 1
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 16,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "signal_decoy": 1,
+      "signal_relay": 1,
+      "rendezvous": 1,
+      "feint": 1,
+      "observe": 1,
+      "strike": 1,
+      "win": 1,
+      "rendezvous.in.first_signal": 1,
+      "rendezvous.in.second_signal": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "components": [
+    {
+      "places": [
+        "signal_decoy",
+        "signal_relay",
+        "rendezvous",
+        "feint",
+        "observe",
+        "strike",
+        "win",
+        "rendezvous.in.first_signal",
+        "rendezvous.in.second_signal"
+      ],
+      "transitions": [
+        "first_signal",
+        "second_signal",
+        "joined",
+        "induce",
+        "exploit",
+        "finish",
+        "rendezvous.sync"
+      ],
+      "states": 8,
+      "edges": 8,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": [
+        "exploit",
+        "finish",
+        "first_signal",
+        "induce",
+        "joined",
+        "rendezvous.sync",
+        "second_signal"
+      ],
+      "marked": [
+        "feint",
+        "observe",
+        "rendezvous",
+        "rendezvous.in.first_signal",
+        "rendezvous.in.second_signal",
+        "signal_decoy",
+        "signal_relay",
+        "strike",
+        "win"
+      ],
+      "bound": {
+        "signal_decoy": 1,
+        "signal_relay": 1,
+        "rendezvous": 1,
+        "feint": 1,
+        "observe": 1,
+        "strike": 1,
+        "win": 1,
+        "rendezvous.in.first_signal": 1,
+        "rendezvous.in.second_signal": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "win": [
+          "first_signal",
+          "second_signal",
+          "rendezvous.sync",
+          "joined",
+          "induce",
+          "exploit",
+          "finish"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "first_signal": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "first_signal"
+            ]
+          ]
+        ],
+        "second_signal": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "relay"
+                  ],
+                  [
+                    "name",
+                    "escape_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "second_signal"
+            ]
+          ]
+        ],
+        "rendezvous.sync": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "first_signal"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "relay"
+                  ],
+                  [
+                    "name",
+                    "escape_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "second_signal"
+            ]
+          ]
+        ],
+        "joined": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "first_signal"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "relay"
+                  ],
+                  [
+                    "name",
+                    "escape_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "second_signal"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "joined"
+            ]
+          ]
+        ],
+        "induce": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "first_signal"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "relay"
+                  ],
+                  [
+                    "name",
+                    "escape_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "second_signal"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "joined"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ]
+        ],
+        "exploit": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "first_signal"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "relay"
+                  ],
+                  [
+                    "name",
+                    "escape_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "second_signal"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "joined"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "exploit"
+            ]
+          ]
+        ],
+        "finish": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "first_signal"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "relay"
+                  ],
+                  [
+                    "name",
+                    "escape_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "second_signal"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "joined"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "exploit"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "finish"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "places": [
+        "fail_watch",
+        "loss"
+      ],
+      "transitions": [
+        "lose"
+      ],
+      "states": 2,
+      "edges": 1,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": [
+        "lose"
+      ],
+      "marked": [
+        "fail_watch",
+        "loss"
+      ],
+      "bound": {
+        "fail_watch": 1,
+        "loss": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "loss": [
+          "lose"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "lose": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "lose"
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

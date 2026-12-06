@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E010_BACKEND_CAPABILITY: go: relieved cannot lower into a Galaxy guard; describe in intent/derive; ground a guard in observable state
+pipeline error NONE
+[ERROR] E010_BACKEND_CAPABILITY: go: relieved cannot lower into a Galaxy guard; describe in intent/derive; ground a guard in observable state

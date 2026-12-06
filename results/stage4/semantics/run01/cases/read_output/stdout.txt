@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P041_ARC_KIND: transition 'go' output 'mid' cannot be a read/inhibitor arc
+strict error NONE
+[ERROR] P041_ARC_KIND: transition 'go' output 'mid' cannot be a read/inhibitor arc
+pipeline error NONE
+[ERROR] P041_ARC_KIND: transition 'go' output 'mid' cannot be a read/inhibitor arc

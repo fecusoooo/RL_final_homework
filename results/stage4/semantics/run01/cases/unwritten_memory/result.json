@@ -1,0 +1,86 @@
+{
+  "id": "unwritten_memory",
+  "expected": [
+    "W111_MEMORY_UNWRITTEN"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unwritten_memory/input.strat",
+  "sha256": "18f3f737d280f0efd0c74d22aeb22bde27564c68b9aedc07c304a94f2400884a",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "W111_MEMORY_UNWRITTEN",
+          "message": "marked(\"flag\") reads a key nothing writes; it always sees the default",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W111_MEMORY_UNWRITTEN",
+          "message": "marked(\"flag\") reads a key nothing writes; it always sees the default",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W111_MEMORY_UNWRITTEN",
+          "message": "marked(\"flag\") reads a key nothing writes; it always sees the default",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002953534945845604
+}

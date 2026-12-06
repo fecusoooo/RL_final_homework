@@ -1,0 +1,121 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "kind": "Attack",
+      "args": [
+        "enemy_blockers",
+        "allied_home"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "incoming_pressure",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0002",
+      "kind": "Conceal",
+      "args": [
+        "allied_force"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "covert_bypass",
+      "evidence": "Burrow concealment action"
+    },
+    {
+      "id": "F0003",
+      "kind": "Relocate",
+      "args": [
+        "allied_force",
+        "enemy_rear_zone"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "covert_bypass",
+      "evidence": "move action"
+    },
+    {
+      "id": "F0004",
+      "kind": "Bypass",
+      "args": [
+        "allied_force",
+        "enemy_blockers",
+        "enemy_rear_zone"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "covert_bypass",
+      "evidence": "concealed movement reaches a rear region around the bound blocker"
+    },
+    {
+      "id": "F0005",
+      "kind": "Attack",
+      "args": [
+        "allied_force",
+        "enemy_home"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "rear_assault",
+      "evidence": "attack action"
+    }
+  ],
+  "edges": [
+    {
+      "source": "F0002",
+      "target": "F0003",
+      "evidence": "sequential action order",
+      "strength": "strong"
+    },
+    {
+      "source": "F0002",
+      "target": "F0004",
+      "evidence": "concealment enables bypass",
+      "strength": "semantic"
+    },
+    {
+      "source": "F0003",
+      "target": "F0004",
+      "evidence": "rearward movement completes bypass",
+      "strength": "semantic"
+    },
+    {
+      "source": "F0001",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0003",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0004",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    }
+  ]
+}

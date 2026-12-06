@@ -1,0 +1,7 @@
+[
+  {
+    "code": "N040_DEADLOCK",
+    "message": "the plan can stop with no terminal result: tokens on [a] enable no transition",
+    "severity": "warning"
+  }
+]

@@ -1,0 +1,535 @@
+{
+  "id": "fixture_040_sdjx",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/seeds/sdjx.strat",
+  "golden_key": "tests/fixtures/seeds/sdjx.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_040_sdjx/input.strat",
+  "sha256": "0af361fd5673e160da8c0781422a22826b4d8fb35af73ba9a3b8a2b6c4908dfe",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C101_FEINT_THREAT_TO_RELOCATION",
+            "source": {
+              "id": "F0006",
+              "kind": "Threat",
+              "args": [
+                "feint_force",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "decoy entry directly triggers defender response"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Relocate",
+              "args": [
+                "defenders",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "retarget action"
+            },
+            "path": [
+              {
+                "id": "F0006",
+                "kind": "Threat",
+                "args": [
+                  "feint_force",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "decoy entry directly triggers defender response"
+              },
+              {
+                "id": "F0004",
+                "kind": "Relocate",
+                "args": [
+                  "defenders",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "retarget action"
+              }
+            ]
+          },
+          {
+            "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+            "source": {
+              "id": "F0004",
+              "kind": "Relocate",
+              "args": [
+                "defenders",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "retarget action"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_expansion"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "pattern interpretation: defenders relocated away from real target"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Relocate",
+                "args": [
+                  "defenders",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "retarget action"
+              },
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_expansion"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "pattern interpretation: defenders relocated away from real target"
+              }
+            ]
+          },
+          {
+            "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+            "source": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_expansion"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "pattern interpretation: defenders relocated away from real target"
+            },
+            "target": {
+              "id": "F0002",
+              "kind": "Attack",
+              "args": [
+                "main_force",
+                "enemy_expansion"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "strike",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_expansion"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "pattern interpretation: defenders relocated away from real target"
+              },
+              {
+                "id": "F0002",
+                "kind": "Attack",
+                "args": [
+                  "main_force",
+                  "enemy_expansion"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "strike",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "launch_real_attack: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "launch_real_attack: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C101_FEINT_THREAT_TO_RELOCATION",
+            "source": {
+              "id": "F0006",
+              "kind": "Threat",
+              "args": [
+                "feint_force",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "decoy entry directly triggers defender response"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Relocate",
+              "args": [
+                "defenders",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "retarget action"
+            },
+            "path": [
+              {
+                "id": "F0006",
+                "kind": "Threat",
+                "args": [
+                  "feint_force",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "decoy entry directly triggers defender response"
+              },
+              {
+                "id": "F0004",
+                "kind": "Relocate",
+                "args": [
+                  "defenders",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "retarget action"
+              }
+            ]
+          },
+          {
+            "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+            "source": {
+              "id": "F0004",
+              "kind": "Relocate",
+              "args": [
+                "defenders",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "retarget action"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_expansion"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "pattern interpretation: defenders relocated away from real target"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Relocate",
+                "args": [
+                  "defenders",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "retarget action"
+              },
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_expansion"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "pattern interpretation: defenders relocated away from real target"
+              }
+            ]
+          },
+          {
+            "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+            "source": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_expansion"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "pattern interpretation: defenders relocated away from real target"
+            },
+            "target": {
+              "id": "F0002",
+              "kind": "Attack",
+              "args": [
+                "main_force",
+                "enemy_expansion"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "strike",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_expansion"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "pattern interpretation: defenders relocated away from real target"
+              },
+              {
+                "id": "F0002",
+                "kind": "Attack",
+                "args": [
+                  "main_force",
+                  "enemy_expansion"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "strike",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "launch_real_attack: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "launch_real_attack: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C101_FEINT_THREAT_TO_RELOCATION",
+            "source": {
+              "id": "F0006",
+              "kind": "Threat",
+              "args": [
+                "feint_force",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "decoy entry directly triggers defender response"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Relocate",
+              "args": [
+                "defenders",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "retarget action"
+            },
+            "path": [
+              {
+                "id": "F0006",
+                "kind": "Threat",
+                "args": [
+                  "feint_force",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "decoy entry directly triggers defender response"
+              },
+              {
+                "id": "F0004",
+                "kind": "Relocate",
+                "args": [
+                  "defenders",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "retarget action"
+              }
+            ]
+          },
+          {
+            "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+            "source": {
+              "id": "F0004",
+              "kind": "Relocate",
+              "args": [
+                "defenders",
+                "enemy_main"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "retarget action"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_expansion"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "pattern interpretation: defenders relocated away from real target"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Relocate",
+                "args": [
+                  "defenders",
+                  "enemy_main"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "retarget action"
+              },
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_expansion"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "pattern interpretation: defenders relocated away from real target"
+              }
+            ]
+          },
+          {
+            "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+            "source": {
+              "id": "F0005",
+              "kind": "DefenseWeakened",
+              "args": [
+                "enemy_expansion"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "feint_induces_redeploy",
+              "evidence": "pattern interpretation: defenders relocated away from real target"
+            },
+            "target": {
+              "id": "F0002",
+              "kind": "Attack",
+              "args": [
+                "main_force",
+                "enemy_expansion"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "strike",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "enemy_expansion"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "feint_induces_redeploy",
+                "evidence": "pattern interpretation: defenders relocated away from real target"
+              },
+              {
+                "id": "F0002",
+                "kind": "Attack",
+                "args": [
+                  "main_force",
+                  "enemy_expansion"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "strike",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.005581626668572426
+}

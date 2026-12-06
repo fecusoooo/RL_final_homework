@@ -1,0 +1,86 @@
+{
+  "id": "terminal_outgoing",
+  "expected": [
+    "P015_TERMINAL_OUTGOING"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/terminal_outgoing/input.strat",
+  "sha256": "9a7a7d9215329948c1f5fd7a4b93e352d654a44b9d0aa8ed5256dd40db70dddd",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P015_TERMINAL_OUTGOING",
+          "message": "terminal phase 's' must not have outgoing transitions",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P015_TERMINAL_OUTGOING",
+          "message": "terminal phase 's' must not have outgoing transitions",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P015_TERMINAL_OUTGOING",
+          "message": "terminal phase 's' must not have outgoing transitions",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023562517017126083
+}

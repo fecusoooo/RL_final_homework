@@ -1,0 +1,12 @@
+loose no-error NOT CHECKED
+[WARNING] C020_RELIEF_NO_RETARGET: IndirectRelief should causally force enemy retargeting/relocation
+[WARNING] C021_RELIEF_NO_EXPLOIT: IndirectRelief should include interception or exploitation after relief
+[WARNING] C090_PATTERN_UNBOUND: pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+strict no-error NOT CHECKED
+[WARNING] C020_RELIEF_NO_RETARGET: IndirectRelief should causally force enemy retargeting/relocation
+[WARNING] C021_RELIEF_NO_EXPLOIT: IndirectRelief should include interception or exploitation after relief
+[WARNING] C090_PATTERN_UNBOUND: pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+pipeline no-error NOT CHECKED
+[WARNING] C020_RELIEF_NO_RETARGET: IndirectRelief should causally force enemy retargeting/relocation
+[WARNING] C021_RELIEF_NO_EXPLOIT: IndirectRelief should include interception or exploitation after relief
+[WARNING] C090_PATTERN_UNBOUND: pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.

@@ -1,0 +1,99 @@
+{
+  "summary": {
+    "net": {
+      "places": 3,
+      "transitions": 2,
+      "arcs": 4,
+      "silent": 0,
+      "dispatch": {
+        "event": 2
+      },
+      "halting": true
+    },
+    "components": 1,
+    "states": 2,
+    "complete": true,
+    "dead_transitions": [
+      "lose"
+    ],
+    "never_marked": [
+      "bad"
+    ],
+    "bounds": {
+      "a": 1,
+      "good": 1,
+      "bad": 0
+    },
+    "terminals_reachable": [
+      "good"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "components": [
+    {
+      "places": [
+        "a",
+        "good",
+        "bad"
+      ],
+      "transitions": [
+        "win",
+        "lose"
+      ],
+      "states": 2,
+      "edges": 1,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": [
+        "win"
+      ],
+      "marked": [
+        "a",
+        "good"
+      ],
+      "bound": {
+        "a": 1,
+        "good": 1,
+        "bad": 0
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "good": [
+          "win"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "win": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "r"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "win",
+              "lose"
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

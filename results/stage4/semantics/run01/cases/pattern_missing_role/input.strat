@@ -1,0 +1,79 @@
+// Original M01: separated air feint and ground strike lanes on yqgz_te terrain.
+// Terrain is a provided base asset; units, goals, geometry and logic below are our design.
+strategy DualLanePowerRaid {
+  world {
+    force decoy { side = ally; role = "decoy"; }
+    force relay { side = ally; role = "reserve_scout"; }
+    force main { side = ally; role = "main_attack"; }
+    force defenders { side = enemy; role = "mobile_defense"; }
+    asset fake { side = enemy; role = "fake_target"; }
+    asset real { side = enemy; role = "real_target"; }
+    region feint_zone { role = "stimulus"; }
+    region rally_zone { role = "staging"; }
+    region escape_zone { role = "withdrawal"; }
+    region defense_zone { role = "coverage"; }
+  }
+  intent {
+    pattern Feint {
+      fake_target = fake;
+      defenders = defenders;
+      main_force = main;
+      real_target = real;
+    }
+    primary destroyed(real);
+    success destroyed(real);
+    failure not alive(main);
+  }
+  semantics {
+    derive exposed = count(defenders) == 6 and count_in(defenders, defense_zone) == 0;
+  }
+  plan {
+    start [feint, fail_watch];
+    phase feint {
+      purpose "Draw the mobile guard away from the northeastern power node";
+      actors [decoy, relay, defenders]; focus [fake];
+      do parallel { hold(defenders); move(decoy, feint_zone); move(relay, rally_zone); }
+    }
+    phase observe {
+      purpose "Withdraw the decoy and wait for every intact guard to leave coverage";
+      actors [decoy, relay]; focus [real];
+      do { move(decoy, escape_zone); hold(relay); }
+    }
+    phase strike {
+      purpose "The reserve takes the northern ramp and destroys the power node";
+      actors [main]; focus [real];
+      do { attack(main, real); }
+    }
+    phase win { purpose "Confirm physical destruction while the strike force survives"; terminal success; }
+    phase fail_watch { purpose "Monitor loss of the strike force independently"; }
+    phase loss { purpose "Record strike-force defeat"; terminal failure; }
+    transition induce: feint -> observe {
+      on enter(decoy, feint_zone);
+      when alive(main) and count(defenders) == 6;
+      do { retarget(defenders, fake); }
+      priority 10;
+    }
+    transition exploit: observe -> strike {
+      when exposed and alive(main); priority 10;
+    }
+    transition finish: strike -> win {
+      when destroyed(real) and not (not alive(main)); priority 10;
+    }
+    transition lose: fail_watch -> loss {
+      when not alive(main); priority 0;
+    }
+  }
+  binding sc2 {
+    decoy = unit_group(owner=1, unit_type="Medivac", count=1, spawn=point_xy(17.5, 50.5));
+    relay = unit_group(owner=1, unit_type="Medivac", count=1, spawn=point_xy(19.5, 51.5));
+    main = unit_group(owner=1, unit_type="Marine", count=4, spawn=point_xy(29.5, 54.5));
+    defenders = unit_group(owner=2, unit_type="Stalker", count=6, spawn=point_xy(54.5, 50.5));
+    fake = unit(owner=2, unit_type="Nexus", at=point_xy(21.5, 20.5));
+    real = unit(owner=2, unit_type="Pylon", at=point_xy(55, 47));
+    feint_zone = circle(center=point_xy(21.5, 20.5), radius=12);
+    rally_zone = circle(center=point_xy(31.5, 55.5), radius=3);
+    escape_zone = circle(center=point_xy(39.5, 12.5), radius=3);
+    defense_zone = circle(center=point_xy(55, 47), radius=22);
+    __setup__ = setup(terminal_policy="first_wins", fog=false);
+  }
+}

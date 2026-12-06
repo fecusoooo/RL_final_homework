@@ -1,0 +1,11 @@
+{
+  "purpose": "final collector accounting fix, not re-confirmation of upstream defect",
+  "actual_research_exit": 1,
+  "expected_research_exit": 1,
+  "paired_rows_reported": 2,
+  "paired_rows_written": 2,
+  "our_plain_set_preserved": true,
+  "upstream_exceptions_retained": 1,
+  "original_run03_summary_still_zero": true,
+  "passed": true
+}

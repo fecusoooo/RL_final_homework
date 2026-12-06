@@ -1,0 +1,949 @@
+{
+  "defined": {
+    "Feint": {
+      "name": "Feint",
+      "roles": [
+        {
+          "name": "decoy",
+          "type_name": "Force"
+        },
+        {
+          "name": "fake_target",
+          "type_name": "Asset"
+        },
+        {
+          "name": "defenders",
+          "type_name": "Force"
+        },
+        {
+          "name": "main_force",
+          "type_name": "Force"
+        },
+        {
+          "name": "real_target",
+          "type_name": "Asset"
+        }
+      ],
+      "distinct_roles": [
+        [
+          "fake_target",
+          "real_target"
+        ]
+      ],
+      "obligations": [
+        {
+          "source": {
+            "kind": "Threat",
+            "args": [
+              "$decoy",
+              "$fake_target"
+            ]
+          },
+          "target": {
+            "kind": "Relocate",
+            "args": [
+              "$defenders",
+              "$fake_target"
+            ]
+          },
+          "relation": "causes",
+          "code": "C101_FEINT_THREAT_TO_RELOCATION",
+          "message": "Feint requires the fake threat to causally induce defender relocation."
+        },
+        {
+          "source": {
+            "kind": "Relocate",
+            "args": [
+              "$defenders",
+              "$fake_target"
+            ]
+          },
+          "target": {
+            "kind": "DefenseWeakened",
+            "args": [
+              "$real_target"
+            ]
+          },
+          "relation": "causes",
+          "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+          "message": "Feint requires defender relocation to create a weakened real objective."
+        },
+        {
+          "source": {
+            "kind": "DefenseWeakened",
+            "args": [
+              "$real_target"
+            ]
+          },
+          "target": {
+            "kind": "Attack",
+            "args": [
+              "$main_force",
+              "$real_target"
+            ]
+          },
+          "relation": "causes",
+          "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+          "message": "Feint requires the weakened real objective to be exploited by the main force."
+        }
+      ],
+      "composed_from": [
+        "Induce",
+        "Redirect",
+        "Exploit"
+      ],
+      "description": "Create a credible threat against a fake target, induce defender relocation, then exploit the real target.",
+      "interpretations": [
+        {
+          "scope": "transition",
+          "match": [
+            [
+              "relocate",
+              {
+                "kind": "Relocate",
+                "args": [
+                  "$defenders",
+                  "$fake_target"
+                ]
+              }
+            ]
+          ],
+          "event": null,
+          "distinct": [
+            [
+              "fake_target",
+              "real_target"
+            ]
+          ],
+          "derive": [
+            {
+              "fact": {
+                "kind": "DefenseWeakened",
+                "args": [
+                  "$real_target"
+                ]
+              },
+              "evidence": "pattern interpretation: defenders relocated away from real target",
+              "links": [
+                {
+                  "source": "relocate",
+                  "target": "new",
+                  "evidence": "relocation -> weakening interpretation",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "transition",
+          "match": [
+            [
+              "relocate",
+              {
+                "kind": "Relocate",
+                "args": [
+                  "$defenders",
+                  "$fake_target"
+                ]
+              }
+            ]
+          ],
+          "event": {
+            "kind": "Enter",
+            "args": [
+              "$decoy"
+            ]
+          },
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Threat",
+                "args": [
+                  "$decoy",
+                  "$fake_target"
+                ]
+              },
+              "evidence": "decoy entry directly triggers defender response",
+              "links": [
+                {
+                  "source": "new",
+                  "target": "relocate",
+                  "evidence": "threat stimulus -> defender response",
+                  "strength": "strong"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Lure": {
+      "name": "Lure",
+      "roles": [
+        {
+          "name": "bait",
+          "type_name": "Force"
+        },
+        {
+          "name": "enemy",
+          "type_name": "Force"
+        },
+        {
+          "name": "stronghold",
+          "type_name": "Asset"
+        },
+        {
+          "name": "lure_zone",
+          "type_name": "Region"
+        },
+        {
+          "name": "relocation_target",
+          "type_name": "Region"
+        },
+        {
+          "name": "strike_force",
+          "type_name": "Force"
+        }
+      ],
+      "distinct_roles": [
+        [
+          "bait",
+          "enemy"
+        ]
+      ],
+      "obligations": [
+        {
+          "source": {
+            "kind": "Stimulus",
+            "args": [
+              "$bait",
+              "$enemy"
+            ]
+          },
+          "target": {
+            "kind": "Relocate",
+            "args": [
+              "$enemy",
+              "$relocation_target"
+            ]
+          },
+          "relation": "causes",
+          "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+          "message": "Lure requires the bait stimulus to induce enemy relocation."
+        },
+        {
+          "source": {
+            "kind": "Relocate",
+            "args": [
+              "$enemy",
+              "$relocation_target"
+            ]
+          },
+          "target": {
+            "kind": "DefenseWeakened",
+            "args": [
+              "$stronghold"
+            ]
+          },
+          "relation": "causes",
+          "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+          "message": "Lure requires relocation to expose the defended stronghold."
+        },
+        {
+          "source": {
+            "kind": "DefenseWeakened",
+            "args": [
+              "$stronghold"
+            ]
+          },
+          "target": {
+            "kind": "Attack",
+            "args": [
+              "$strike_force",
+              "$stronghold"
+            ]
+          },
+          "relation": "causes",
+          "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+          "message": "Lure requires exploitation of the exposed stronghold."
+        }
+      ],
+      "composed_from": [
+        "Induce",
+        "Redirect",
+        "Exploit"
+      ],
+      "description": "Induce a defending force to leave an advantageous position, then exploit the exposed objective.",
+      "interpretations": [
+        {
+          "scope": "transition",
+          "match": [
+            [
+              "relocate",
+              {
+                "kind": "Relocate",
+                "args": [
+                  "$enemy",
+                  "$relocation_target"
+                ]
+              }
+            ]
+          ],
+          "event": {
+            "kind": "Enter",
+            "args": [
+              "$bait"
+            ]
+          },
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Stimulus",
+                "args": [
+                  "$bait",
+                  "$enemy"
+                ]
+              },
+              "evidence": "bait entry directly triggers enemy movement",
+              "links": [
+                {
+                  "source": "new",
+                  "target": "relocate",
+                  "evidence": "bait stimulus -> induced response",
+                  "strength": "strong"
+                }
+              ]
+            },
+            {
+              "fact": {
+                "kind": "DefenseWeakened",
+                "args": [
+                  "$stronghold"
+                ]
+              },
+              "evidence": "bound defender leaves its stronghold for the lure target",
+              "links": [
+                {
+                  "source": "relocate",
+                  "target": "new",
+                  "evidence": "relocation -> loss of local defense",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "IndirectRelief": {
+      "name": "IndirectRelief",
+      "roles": [
+        {
+          "name": "relief_force",
+          "type_name": "Force"
+        },
+        {
+          "name": "pressure_force",
+          "type_name": "Force"
+        },
+        {
+          "name": "protected_target",
+          "type_name": "Asset"
+        },
+        {
+          "name": "diversion_target",
+          "type_name": "Asset"
+        }
+      ],
+      "distinct_roles": [
+        [
+          "protected_target",
+          "diversion_target"
+        ],
+        [
+          "relief_force",
+          "pressure_force"
+        ]
+      ],
+      "obligations": [
+        {
+          "source": {
+            "kind": "Threat",
+            "args": [
+              "$relief_force",
+              "$diversion_target"
+            ]
+          },
+          "target": {
+            "kind": "Relocate",
+            "args": [
+              "$pressure_force",
+              "$relief_force"
+            ]
+          },
+          "relation": "causes",
+          "code": "C121_RELIEF_THREAT_TO_REDIRECT",
+          "message": "IndirectRelief requires the rear threat to redirect the pressure force."
+        },
+        {
+          "source": {
+            "kind": "Relocate",
+            "args": [
+              "$pressure_force",
+              "$relief_force"
+            ]
+          },
+          "target": {
+            "kind": "PressureReduced",
+            "args": [
+              "$protected_target"
+            ]
+          },
+          "relation": "causes",
+          "code": "C122_RELIEF_REDIRECT_TO_RELIEF",
+          "message": "IndirectRelief requires redirection to reduce pressure on the protected target."
+        },
+        {
+          "source": {
+            "kind": "PressureReduced",
+            "args": [
+              "$protected_target"
+            ]
+          },
+          "target": {
+            "kind": "Attack",
+            "args": [
+              "$relief_force",
+              "$pressure_force"
+            ]
+          },
+          "relation": "causes",
+          "code": "C123_RELIEF_TO_INTERCEPT",
+          "message": "IndirectRelief requires exploitation through interception of the redirected force."
+        }
+      ],
+      "composed_from": [
+        "Induce",
+        "Redirect",
+        "Exploit"
+      ],
+      "description": "Threaten a critical rear objective to redirect pressure from a protected target, then intercept.",
+      "interpretations": [
+        {
+          "scope": "transition",
+          "match": [
+            [
+              "relocate",
+              {
+                "kind": "Relocate",
+                "args": [
+                  "$pressure_force",
+                  "$relief_force"
+                ]
+              }
+            ]
+          ],
+          "event": {
+            "kind": "Enter",
+            "args": [
+              "$relief_force"
+            ]
+          },
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Threat",
+                "args": [
+                  "$relief_force",
+                  "$diversion_target"
+                ]
+              },
+              "evidence": "rear entry threatens the bound diversion target",
+              "links": [
+                {
+                  "source": "new",
+                  "target": "relocate",
+                  "evidence": "rear threat -> pressure-force response",
+                  "strength": "strong"
+                }
+              ]
+            },
+            {
+              "fact": {
+                "kind": "PressureReduced",
+                "args": [
+                  "$protected_target"
+                ]
+              },
+              "evidence": "pressure force retargets away from the protected target",
+              "links": [
+                {
+                  "source": "relocate",
+                  "target": "new",
+                  "evidence": "retargeting -> pressure reduction",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "CovertBypass": {
+      "name": "CovertBypass",
+      "roles": [
+        {
+          "name": "covert_force",
+          "type_name": "Force"
+        },
+        {
+          "name": "blocker",
+          "type_name": "Force"
+        },
+        {
+          "name": "rear_region",
+          "type_name": "Region"
+        },
+        {
+          "name": "target",
+          "type_name": "Asset"
+        }
+      ],
+      "distinct_roles": [
+        [
+          "covert_force",
+          "blocker"
+        ]
+      ],
+      "obligations": [
+        {
+          "source": {
+            "kind": "Conceal",
+            "args": [
+              "$covert_force"
+            ]
+          },
+          "target": {
+            "kind": "Bypass",
+            "args": [
+              "$covert_force",
+              "$blocker",
+              "$rear_region"
+            ]
+          },
+          "relation": "causes",
+          "code": "C131_BYPASS_CONCEAL_TO_REAR",
+          "message": "CovertBypass requires concealment to enable a route around the blocker."
+        },
+        {
+          "source": {
+            "kind": "Bypass",
+            "args": [
+              "$covert_force",
+              "$blocker",
+              "$rear_region"
+            ]
+          },
+          "target": {
+            "kind": "Attack",
+            "args": [
+              "$covert_force",
+              "$target"
+            ]
+          },
+          "relation": "causes",
+          "code": "C132_BYPASS_REAR_TO_EXPLOIT",
+          "message": "CovertBypass requires the bypassed force to exploit the rear objective."
+        }
+      ],
+      "composed_from": [
+        "Conceal",
+        "Exploit"
+      ],
+      "description": "Conceal movement around a frontal blocker, reach the rear, and attack the real objective.",
+      "interpretations": [
+        {
+          "scope": "phase",
+          "match": [
+            [
+              "conceal",
+              {
+                "kind": "Conceal",
+                "args": [
+                  "$covert_force"
+                ]
+              }
+            ],
+            [
+              "move",
+              {
+                "kind": "Relocate",
+                "args": [
+                  "$covert_force",
+                  "$rear_region"
+                ]
+              }
+            ]
+          ],
+          "event": null,
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Bypass",
+                "args": [
+                  "$covert_force",
+                  "$blocker",
+                  "$rear_region"
+                ]
+              },
+              "evidence": "concealed movement reaches a rear region around the bound blocker",
+              "links": [
+                {
+                  "source": "conceal",
+                  "target": "new",
+                  "evidence": "concealment enables bypass",
+                  "strength": "semantic"
+                },
+                {
+                  "source": "move",
+                  "target": "new",
+                  "evidence": "rearward movement completes bypass",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Trap": {
+      "name": "Trap",
+      "roles": [
+        {
+          "name": "enemy",
+          "type_name": "Force"
+        },
+        {
+          "name": "lure",
+          "type_name": "Any"
+        },
+        {
+          "name": "way_out",
+          "type_name": "Any"
+        },
+        {
+          "name": "trap_force",
+          "type_name": "Force"
+        },
+        {
+          "name": "objective",
+          "type_name": "Entity"
+        }
+      ],
+      "distinct_roles": [
+        [
+          "enemy",
+          "trap_force"
+        ]
+      ],
+      "obligations": [
+        {
+          "source": {
+            "kind": "Commit",
+            "args": [
+              "$enemy"
+            ]
+          },
+          "target": {
+            "kind": "Isolated",
+            "args": [
+              "$enemy"
+            ]
+          },
+          "relation": "causes",
+          "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+          "message": "Trap requires the way out to be closed after the enemy commits."
+        },
+        {
+          "source": {
+            "kind": "Isolated",
+            "args": [
+              "$enemy"
+            ]
+          },
+          "target": {
+            "kind": "Exploit",
+            "args": [
+              "$objective"
+            ]
+          },
+          "relation": "causes",
+          "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+          "message": "Trap requires the cut-off enemy to be exploited."
+        }
+      ],
+      "composed_from": [
+        "Induce",
+        "Isolate",
+        "Exploit"
+      ],
+      "description": "Let the enemy commit to a position, close its way out, then exploit it while it is cut off.",
+      "interpretations": [
+        {
+          "scope": "any",
+          "match": [
+            [
+              "order",
+              {
+                "kind": "Attack",
+                "args": [
+                  "$enemy",
+                  "$lure"
+                ]
+              }
+            ]
+          ],
+          "event": null,
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Commit",
+                "args": [
+                  "$enemy"
+                ]
+              },
+              "evidence": "enemy ordered to engage the lure",
+              "links": [
+                {
+                  "source": "new",
+                  "target": "order",
+                  "evidence": "commitment -> engagement order",
+                  "strength": "strong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "any",
+          "match": [
+            [
+              "order",
+              {
+                "kind": "Relocate",
+                "args": [
+                  "$enemy",
+                  "$lure"
+                ]
+              }
+            ]
+          ],
+          "event": null,
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Commit",
+                "args": [
+                  "$enemy"
+                ]
+              },
+              "evidence": "enemy ordered to move to the lure",
+              "links": [
+                {
+                  "source": "new",
+                  "target": "order",
+                  "evidence": "commitment -> movement order",
+                  "strength": "strong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "transition",
+          "match": [],
+          "event": {
+            "kind": "Enter",
+            "args": [
+              "$enemy",
+              "$lure"
+            ]
+          },
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Commit",
+                "args": [
+                  "$enemy"
+                ]
+              },
+              "evidence": "the plan observes the enemy entering the lure",
+              "links": [
+                {
+                  "source": "new",
+                  "target": "event",
+                  "evidence": "commitment -> observed entry",
+                  "strength": "strong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "any",
+          "match": [
+            [
+              "close",
+              {
+                "kind": "Block",
+                "args": [
+                  "_",
+                  "$way_out"
+                ]
+              }
+            ]
+          ],
+          "event": null,
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Isolated",
+                "args": [
+                  "$enemy"
+                ]
+              },
+              "evidence": "the way out is blocked",
+              "links": [
+                {
+                  "source": "close",
+                  "target": "new",
+                  "evidence": "closure -> enemy cut off",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "any",
+          "match": [
+            [
+              "close",
+              {
+                "kind": "SetMode",
+                "args": [
+                  "$way_out",
+                  "raised"
+                ]
+              }
+            ]
+          ],
+          "event": null,
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Isolated",
+                "args": [
+                  "$enemy"
+                ]
+              },
+              "evidence": "the barrier at the way out is raised",
+              "links": [
+                {
+                  "source": "close",
+                  "target": "new",
+                  "evidence": "closure -> enemy cut off",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "any",
+          "match": [
+            [
+              "strike",
+              {
+                "kind": "Attack",
+                "args": [
+                  "$trap_force",
+                  "$objective"
+                ]
+              }
+            ]
+          ],
+          "event": null,
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Exploit",
+                "args": [
+                  "$objective"
+                ]
+              },
+              "evidence": "trap force attacks the objective",
+              "links": [
+                {
+                  "source": "strike",
+                  "target": "new",
+                  "evidence": "attack -> exploitation",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "transition",
+          "match": [],
+          "event": {
+            "kind": "UnitDied",
+            "args": [
+              "$objective"
+            ]
+          },
+          "distinct": [],
+          "derive": [
+            {
+              "fact": {
+                "kind": "Exploit",
+                "args": [
+                  "$objective"
+                ]
+              },
+              "evidence": "the plan reacts to the objective's losses",
+              "links": [
+                {
+                  "source": "event",
+                  "target": "new",
+                  "evidence": "losses observed -> exploitation",
+                  "strength": "semantic"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "unchecked": [
+    "ApparentStrengthDeception",
+    "AssetSubstitution",
+    "BorrowedWeapon",
+    "EscapeConcealment",
+    "ForwardDeployment",
+    "SacrificeBait"
+  ]
+}

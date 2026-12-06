@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T082_TIMER_DURATION: timer(...) needs a positive number literal in seconds
+strict error NONE
+[ERROR] T082_TIMER_DURATION: timer(...) needs a positive number literal in seconds
+pipeline error NONE
+[ERROR] T082_TIMER_DURATION: timer(...) needs a positive number literal in seconds

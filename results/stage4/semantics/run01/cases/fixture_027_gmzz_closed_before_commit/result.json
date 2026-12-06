@@ -1,0 +1,245 @@
+{
+  "id": "fixture_027_gmzz_closed_before_commit",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/pattern_negative/gmzz_closed_before_commit.strat",
+  "golden_key": "tests/fixtures/pattern_negative/gmzz_closed_before_commit.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_027_gmzz_closed_before_commit/input.strat",
+  "sha256": "89f7066df889423ba3317021de53b1b7eed038da4ceb12d90dc11bbdf59e67bf",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+          "message": "Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": false,
+        "witnesses": [
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "gate_control",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "target": {
+              "id": "F0016",
+              "kind": "Exploit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "losses_force_retreat",
+              "evidence": "the plan reacts to the objective's losses"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "gate_control",
+                "evidence": "the barrier at the way out is raised"
+              },
+              {
+                "id": "F0016",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "losses_force_retreat",
+                "evidence": "the plan reacts to the objective's losses"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "message": "Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+          "message": "Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": false,
+        "witnesses": [
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "gate_control",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "target": {
+              "id": "F0016",
+              "kind": "Exploit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "losses_force_retreat",
+              "evidence": "the plan reacts to the objective's losses"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "gate_control",
+                "evidence": "the barrier at the way out is raised"
+              },
+              {
+                "id": "F0016",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "losses_force_retreat",
+                "evidence": "the plan reacts to the objective's losses"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "message": "Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+          "message": "Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": false,
+        "witnesses": [
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0004",
+              "kind": "Isolated",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "gate_control",
+              "evidence": "the barrier at the way out is raised"
+            },
+            "target": {
+              "id": "F0016",
+              "kind": "Exploit",
+              "args": [
+                "enemy_raiders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "losses_force_retreat",
+              "evidence": "the plan reacts to the objective's losses"
+            },
+            "path": [
+              {
+                "id": "F0004",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "gate_control",
+                "evidence": "the barrier at the way out is raised"
+              },
+              {
+                "id": "F0016",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_raiders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "losses_force_retreat",
+                "evidence": "the plan reacts to the objective's losses"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "message": "Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.006687553599476814
+}

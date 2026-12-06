@@ -1,0 +1,13 @@
+{
+  "purpose": "Lower numeric priority wins; equal priority uses declaration order",
+  "steps": [
+    {
+      "transition_trigger": "win",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "win"
+      ]
+    }
+  ]
+}

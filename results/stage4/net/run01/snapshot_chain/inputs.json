@@ -1,0 +1,26 @@
+{
+  "purpose": "Newly enabled same-event transition waits for the next occurrence",
+  "steps": [
+    {
+      "transition_trigger": "ab",
+      "guards": {},
+      "expected_marking_subset": {
+        "b": 1,
+        "c": 0
+      },
+      "expected_fired": [
+        "ab"
+      ]
+    },
+    {
+      "transition_trigger": "ab",
+      "guards": {},
+      "expected_marking_subset": {
+        "c": 1
+      },
+      "expected_fired": [
+        "bc"
+      ]
+    }
+  ]
+}

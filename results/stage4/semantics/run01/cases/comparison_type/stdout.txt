@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T021_COMPARE_TYPES: operator '<' expects numeric operands, got Bool and Int
+strict error NONE
+[ERROR] T021_COMPARE_TYPES: operator '<' expects numeric operands, got Bool and Int
+pipeline error NONE
+[ERROR] T021_COMPARE_TYPES: operator '<' expects numeric operands, got Bool and Int

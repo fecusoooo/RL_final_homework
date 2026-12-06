@@ -1,0 +1,198 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "kind": "Relocate",
+      "args": [
+        "feint_force",
+        "main_threat_zone"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "feint",
+      "evidence": "move action"
+    },
+    {
+      "id": "F0002",
+      "kind": "Attack",
+      "args": [
+        "main_force",
+        "enemy_expansion"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "strike",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0003",
+      "kind": "Enter",
+      "args": [
+        "feint_force",
+        "main_threat_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "feint_induces_redeploy",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0004",
+      "kind": "Relocate",
+      "args": [
+        "defenders",
+        "enemy_main"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "feint_induces_redeploy",
+      "evidence": "retarget action"
+    },
+    {
+      "id": "F0005",
+      "kind": "DefenseWeakened",
+      "args": [
+        "enemy_expansion"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "feint_induces_redeploy",
+      "evidence": "pattern interpretation: defenders relocated away from real target"
+    },
+    {
+      "id": "F0006",
+      "kind": "Threat",
+      "args": [
+        "feint_force",
+        "enemy_main"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "feint_induces_redeploy",
+      "evidence": "decoy entry directly triggers defender response"
+    },
+    {
+      "id": "F0007",
+      "kind": "Enter",
+      "args": [
+        "main_force",
+        "expansion_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "premature_expansion_approach",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0008",
+      "kind": "Relocate",
+      "args": [
+        "defenders",
+        "enemy_expansion"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "premature_expansion_approach",
+      "evidence": "retarget action"
+    },
+    {
+      "id": "F0009",
+      "kind": "Enter",
+      "args": [
+        "feint_force",
+        "main_threat_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "review_release",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0010",
+      "kind": "Derived",
+      "args": [
+        "expansion_exposed"
+      ],
+      "origin_kind": "derived",
+      "origin_id": "expansion_exposed",
+      "evidence": "scenario-local derived fact"
+    }
+  ],
+  "edges": [
+    {
+      "source": "F0003",
+      "target": "F0004",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0004",
+      "target": "F0005",
+      "evidence": "relocation -> weakening interpretation",
+      "strength": "semantic"
+    },
+    {
+      "source": "F0006",
+      "target": "F0004",
+      "evidence": "threat stimulus -> defender response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0007",
+      "target": "F0008",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0001",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0006",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0003",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0004",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+loose no-error NONE
+strict no-error NONE
+[WARNING] W113_SCRIPTED_BUILD: s: enemy build(...) spawns a construction-stage structure; no worker or build ability is involved
+pipeline no-error NONE
+[WARNING] W113_SCRIPTED_BUILD: s: enemy build(...) spawns a construction-stage structure; no worker or build ability is involved

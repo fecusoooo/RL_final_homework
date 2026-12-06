@@ -1,0 +1,86 @@
+{
+  "id": "unknown_focus",
+  "expected": [
+    "P014_UNKNOWN_FOCUS"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unknown_focus/input.strat",
+  "sha256": "a525bcccbb1179c202729a559166dd205476721a9f013e7065a5fb1605454546",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P014_UNKNOWN_FOCUS",
+          "message": "phase 's' focus 'ghost' not found",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P014_UNKNOWN_FOCUS",
+          "message": "phase 's' focus 'ghost' not found",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P014_UNKNOWN_FOCUS",
+          "message": "phase 's' focus 'ghost' not found",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023533888161182404
+}

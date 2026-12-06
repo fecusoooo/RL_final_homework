@@ -1,0 +1,27 @@
+strategy SemanticsProbe {
+ world {
+  force f { side = ally; } force f { }
+  force e { side = enemy; }
+  asset a { side = enemy; }
+  region r { }
+ }
+ intent { primary destroyed(a); success destroyed(a); failure not alive(f); }
+ plan {
+  start [s, watch];
+  phase s { purpose "Observe stimulus"; actors [f]; focus [a]; do { hold(e); } }
+  phase mid { purpose "Exploit"; do { attack(f, a); } }
+  phase win { purpose "Confirmed success"; terminal success; }
+  phase watch { purpose "Independent failure monitor"; }
+  phase loss { purpose "Confirmed failure"; terminal failure; }
+  transition go: s -> mid { on enter(f, r); when alive(f); do { retarget(e, a); } priority 10; }
+  transition finish: mid -> win { when destroyed(a) and not (not alive(f)); priority 10; }
+  transition lose: watch -> loss { when not alive(f); priority 0; }
+ }
+ binding sc2 {
+  f = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(10,10));
+  e = unit_group(owner=2, unit_type="Marine", count=1, spawn=point_xy(20,20));
+  a = unit(owner=2, unit_type="Pylon", at=point_xy(25,25));
+  r = circle(center=point_xy(15,15), radius=3);
+  __setup__ = setup(terminal_policy="first_wins", fog=false);
+ }
+}

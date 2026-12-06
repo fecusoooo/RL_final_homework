@@ -1,0 +1,74 @@
+{
+  "id": "duplicate_transition",
+  "expected": [
+    "P005_DUP_TRANSITION"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/duplicate_transition/input.strat",
+  "sha256": "a38a1f41bc2663288de06c407c5788229722d2b1248da94c666e75a299508a26",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P005_DUP_TRANSITION",
+          "message": "duplicate transition 'go'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P005_DUP_TRANSITION",
+          "message": "duplicate transition 'go'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P005_DUP_TRANSITION",
+          "message": "duplicate transition 'go'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0019123200327157974
+}

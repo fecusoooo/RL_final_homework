@@ -1,0 +1,152 @@
+{
+  "budget_seconds": 540,
+  "completed": true,
+  "completed_cases": 1414,
+  "completed_mutations": 1200,
+  "counts": {
+    "antlr:ast_False": 1197,
+    "antlr:ast_True": 217,
+    "antlr:syntax_False": 1195,
+    "antlr:syntax_True": 219,
+    "binding": 17,
+    "concurrency": 16,
+    "corpus": 58,
+    "empty": 2,
+    "empty_concurrency": 15,
+    "expression": 40,
+    "lark:ast_False": 1194,
+    "lark:ast_True": 220,
+    "lark:syntax_False": 1186,
+    "lark:syntax_True": 228,
+    "lexical_eof_comment": 12,
+    "mutation": 1200,
+    "property": 13,
+    "regression_literal": 17,
+    "reserved": 24
+  },
+  "coverage": {
+    "g4": {
+      "lexer_rule": 78,
+      "parser_rule": 65
+    },
+    "lark": {
+      "lexer_directive": 6,
+      "lexer_rule": 17,
+      "parser_rule": 66
+    }
+  },
+  "discrepancy_cases": 16,
+  "elapsed_seconds": 21.53876017779112,
+  "error_counts": {
+    "antlr:builtins.SyntaxError": 1195,
+    "antlr:json.decoder.JSONDecodeError": 2,
+    "lark:json.decoder.JSONDecodeError": 8,
+    "lark:lark.exceptions.UnexpectedCharacters": 68,
+    "lark:lark.exceptions.UnexpectedToken": 1118
+  },
+  "issue_counts": {
+    "ast_acceptance": 5,
+    "roundtrip:antlr:antlr": 5,
+    "roundtrip:antlr:lark": 5,
+    "roundtrip:lark:antlr": 5,
+    "roundtrip:lark:lark": 5,
+    "syntax_acceptance": 11
+  },
+  "minimized": [
+    {
+      "chars": 119,
+      "file": "counterexample-00.json",
+      "issues": [
+        "syntax_acceptance"
+      ],
+      "original_id": "boundary/expr-34"
+    },
+    {
+      "chars": 110,
+      "file": "counterexample-01.json",
+      "issues": [
+        "syntax_acceptance",
+        "ast_acceptance"
+      ],
+      "original_id": "boundary/lexical-09"
+    },
+    {
+      "chars": 123,
+      "file": "counterexample-02.json",
+      "issues": [
+        "syntax_acceptance",
+        "ast_acceptance"
+      ],
+      "original_id": "mutation/0823"
+    },
+    {
+      "chars": 122,
+      "file": "counterexample-03.json",
+      "issues": [
+        "syntax_acceptance",
+        "ast_acceptance"
+      ],
+      "original_id": "boundary/lexical-06"
+    },
+    {
+      "chars": 127,
+      "file": "counterexample-04.json",
+      "issues": [
+        "roundtrip:lark:lark",
+        "roundtrip:lark:antlr",
+        "roundtrip:antlr:lark",
+        "roundtrip:antlr:antlr"
+      ],
+      "original_id": "boundary/binding-special-0"
+    },
+    {
+      "chars": 431,
+      "file": "counterexample-05.json",
+      "issues": [
+        "roundtrip:lark:lark",
+        "roundtrip:lark:antlr",
+        "roundtrip:antlr:lark",
+        "roundtrip:antlr:antlr"
+      ],
+      "original_id": "boundary/expr-29"
+    },
+    {
+      "chars": 430,
+      "file": "counterexample-06.json",
+      "issues": [
+        "roundtrip:lark:lark",
+        "roundtrip:lark:antlr",
+        "roundtrip:antlr:lark",
+        "roundtrip:antlr:antlr"
+      ],
+      "original_id": "mutation/0523"
+    },
+    {
+      "chars": 450,
+      "file": "counterexample-07.json",
+      "issues": [
+        "roundtrip:lark:lark",
+        "roundtrip:lark:antlr",
+        "roundtrip:antlr:lark",
+        "roundtrip:antlr:antlr"
+      ],
+      "original_id": "boundary/property-12"
+    },
+    {
+      "chars": 4572,
+      "file": "counterexample-08.json",
+      "issues": [
+        "syntax_acceptance"
+      ],
+      "original_id": "mutation/0057"
+    }
+  ],
+  "planned_cases": 1414,
+  "requested_mutations": 1200,
+  "scope": "RUN-OFFLINE; parser/AST/unparse only, no SC2 or semantic validator",
+  "seed": 406,
+  "trace_events": {
+    "antlr": 2157,
+    "lark": 2592
+  }
+}

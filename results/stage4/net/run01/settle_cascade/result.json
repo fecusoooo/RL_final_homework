@@ -1,0 +1,50 @@
+{
+  "case": "settle_cascade",
+  "purpose": "One event followed by eager settle closure",
+  "exceptions": [],
+  "mismatches": [],
+  "hand_check_failures": [],
+  "analysis": {
+    "net": {
+      "places": 4,
+      "transitions": 3,
+      "arcs": 6,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "immediate": 2
+      },
+      "halting": true
+    },
+    "components": 1,
+    "states": 2,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "done": 1
+    },
+    "terminals_reachable": [
+      "done"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "truncated_choices": false,
+  "pnml_roundtrip_equal": true,
+  "pnml_duplicate_ids": [],
+  "snakes": {
+    "ok": true,
+    "ours": 4,
+    "snakes": 4,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "trace_steps": 2
+}

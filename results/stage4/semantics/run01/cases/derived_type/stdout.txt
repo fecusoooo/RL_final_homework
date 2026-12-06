@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] D003_DERIVED_TYPE: derive x must yield Bool/Int/Float, got Region
+strict error NONE
+[ERROR] D003_DERIVED_TYPE: derive x must yield Bool/Int/Float, got Region
+pipeline error NONE
+[ERROR] D003_DERIVED_TYPE: derive x must yield Bool/Int/Float, got Region

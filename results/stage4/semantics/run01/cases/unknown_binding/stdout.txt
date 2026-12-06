@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] B006_UNKNOWN_BINDING_TARGET: binding target 'ghost' is not a world entity
+strict error NONE
+[ERROR] B006_UNKNOWN_BINDING_TARGET: binding target 'ghost' is not a world entity
+pipeline error NONE
+[ERROR] B006_UNKNOWN_BINDING_TARGET: binding target 'ghost' is not a world entity

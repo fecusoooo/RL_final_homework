@@ -1,0 +1,22 @@
+[
+  {
+    "code": "P044_NO_CONSUME",
+    "message": "transition 'readgate' must consume a token from at least one input place",
+    "severity": "error"
+  },
+  {
+    "code": "P016_NONTERMINAL_DEAD_END",
+    "message": "non-terminal phase 'watch' has no outgoing transition",
+    "severity": "warning"
+  },
+  {
+    "code": "P016_NONTERMINAL_DEAD_END",
+    "message": "non-terminal phase 'readout' has no outgoing transition",
+    "severity": "warning"
+  },
+  {
+    "code": "P030_UNREACHABLE",
+    "message": "plan node 'watch' is unreachable from start",
+    "severity": "error"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "purpose": "Duplicate first signal cannot replace missing second",
+  "steps": [
+    {
+      "transition_trigger": "first_signal",
+      "guards": {
+        "first_signal": true
+      },
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "first_signal"
+      ]
+    },
+    {
+      "transition_trigger": "first_signal",
+      "guards": {
+        "first_signal": true
+      },
+      "expected_marking_subset": {
+        "rendezvous.in.first_signal": 1,
+        "rendezvous": 0
+      },
+      "expected_fired": []
+    },
+    {
+      "transition_trigger": "joined",
+      "guards": {
+        "joined": true
+      },
+      "expected_marking_subset": {
+        "feint": 0
+      },
+      "expected_fired": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P030_UNREACHABLE: plan node 'isolated' is unreachable from start
+strict error NONE
+[ERROR] P030_UNREACHABLE: plan node 'isolated' is unreachable from start
+pipeline error NONE
+[ERROR] P030_UNREACHABLE: plan node 'isolated' is unreachable from start

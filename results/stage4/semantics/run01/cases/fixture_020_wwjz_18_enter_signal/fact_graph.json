@@ -1,0 +1,263 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "kind": "Attack",
+      "args": [
+        "enemy_siege_force",
+        "besieged_base"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "siege",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0002",
+      "kind": "Relocate",
+      "args": [
+        "relief_force",
+        "enemy_home_zone"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "threaten_home",
+      "evidence": "move action"
+    },
+    {
+      "id": "F0003",
+      "kind": "Attack",
+      "args": [
+        "relief_force",
+        "enemy_siege_force"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "intercept",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0004",
+      "kind": "Enter",
+      "args": [
+        "relief_force",
+        "enemy_home_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "rear_threat_causes_retarget",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0005",
+      "kind": "Relocate",
+      "args": [
+        "enemy_siege_force",
+        "relief_force"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "rear_threat_causes_retarget",
+      "evidence": "retarget action"
+    },
+    {
+      "id": "F0006",
+      "kind": "Threat",
+      "args": [
+        "relief_force",
+        "enemy_home"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "rear_threat_causes_retarget",
+      "evidence": "rear entry threatens the bound diversion target"
+    },
+    {
+      "id": "F0007",
+      "kind": "PressureReduced",
+      "args": [
+        "besieged_base"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "rear_threat_causes_retarget",
+      "evidence": "pressure force retargets away from the protected target"
+    },
+    {
+      "id": "F0008",
+      "kind": "Enter",
+      "args": [
+        "relief_force",
+        "enemy_home_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "review_release",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0009",
+      "kind": "Derived",
+      "args": [
+        "rear_threat_active"
+      ],
+      "origin_kind": "derived",
+      "origin_id": "rear_threat_active",
+      "evidence": "scenario-local derived fact"
+    },
+    {
+      "id": "F0010",
+      "kind": "Derived",
+      "args": [
+        "base_relieved"
+      ],
+      "origin_kind": "derived",
+      "origin_id": "base_relieved",
+      "evidence": "scenario-local derived fact"
+    }
+  ],
+  "edges": [
+    {
+      "source": "F0004",
+      "target": "F0005",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0006",
+      "target": "F0005",
+      "evidence": "rear threat -> pressure-force response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0005",
+      "target": "F0007",
+      "evidence": "retargeting -> pressure reduction",
+      "strength": "semantic"
+    },
+    {
+      "source": "F0001",
+      "target": "F0008",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0006",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0007",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0006",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0007",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0004",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0005",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0006",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0007",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    }
+  ]
+}

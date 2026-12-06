@@ -1,0 +1,101 @@
+{
+  "id": "argument_type",
+  "expected": [
+    "T061_ARGUMENT_TYPES"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/argument_type/input.strat",
+  "sha256": "62b4ccaf8cdcdc110b744688226f9a1c8f7472f37f84e250ab6bdd0927c82bda",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Region), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Region), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T061_ARGUMENT_TYPES",
+          "message": "function 'alive' got (Region), expected (Entity)",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023843683302402496
+}

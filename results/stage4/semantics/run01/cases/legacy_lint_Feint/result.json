@@ -1,0 +1,135 @@
+{
+  "id": "legacy_lint_Feint",
+  "expected": [
+    "C001_FEINT_NO_REDEPLOY",
+    "C002_FEINT_NO_EXPLOIT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/legacy_lint_Feint/input.strat",
+  "sha256": "cf0bc0ab1afcee7ffd5eec842063e630f13c4344a9970c70e78d33a587761167",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C001_FEINT_NO_REDEPLOY",
+          "message": "Feint should include an induced enemy relocation/retarget response",
+          "severity": "warning"
+        },
+        {
+          "code": "C002_FEINT_NO_EXPLOIT",
+          "message": "Feint should culminate in an attack/exploit against the real objective",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C001_FEINT_NO_REDEPLOY",
+          "message": "Feint should include an induced enemy relocation/retarget response",
+          "severity": "warning"
+        },
+        {
+          "code": "C002_FEINT_NO_EXPLOIT",
+          "message": "Feint should culminate in an attack/exploit against the real objective",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C001_FEINT_NO_REDEPLOY",
+          "message": "Feint should include an induced enemy relocation/retarget response",
+          "severity": "warning"
+        },
+        {
+          "code": "C002_FEINT_NO_EXPLOIT",
+          "message": "Feint should culminate in an attack/exploit against the real objective",
+          "severity": "warning"
+        },
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002970615401864052
+}

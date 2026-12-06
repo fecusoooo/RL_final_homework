@@ -1,0 +1,335 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "signal_decoy": 1,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 0,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": false,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "signal_decoy",
+        "signal_relay",
+        "fail_watch"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "signal_decoy": 1,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 0,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": false,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "first_signal",
+      "second_signal",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "first_signal",
+      "guards": {
+        "first_signal": true
+      },
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "first_signal"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "signal_decoy": 0,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 1,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": true,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": [
+        "first_signal"
+      ],
+      "entered": [
+        "rendezvous.in.first_signal"
+      ],
+      "left": [
+        "signal_decoy"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "signal_decoy": 0,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 1,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": true,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": [
+        "first_signal"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "second_signal",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 2,
+    "input": {
+      "transition_trigger": "first_signal",
+      "guards": {
+        "first_signal": true
+      },
+      "expected_marking_subset": {
+        "rendezvous.in.first_signal": 1,
+        "rendezvous": 0
+      },
+      "expected_fired": []
+    },
+    "formal": {
+      "marking": {
+        "signal_decoy": 0,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 1,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": true,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "signal_decoy": 0,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 1,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": true,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "second_signal",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 3,
+    "input": {
+      "transition_trigger": "joined",
+      "guards": {
+        "joined": true
+      },
+      "expected_marking_subset": {
+        "feint": 0
+      },
+      "expected_fired": []
+    },
+    "formal": {
+      "marking": {
+        "signal_decoy": 0,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 1,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": true,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "signal_decoy": 0,
+        "signal_relay": 1,
+        "rendezvous": 0,
+        "feint": 0,
+        "observe": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0,
+        "rendezvous.in.first_signal": 1,
+        "rendezvous.in.second_signal": 0
+      },
+      "seen": {
+        "signal_decoy": true,
+        "signal_relay": true,
+        "rendezvous": false,
+        "feint": false,
+        "observe": false,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false,
+        "rendezvous.in.first_signal": true,
+        "rendezvous.in.second_signal": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "second_signal",
+      "lose"
+    ],
+    "equal": true
+  }
+]

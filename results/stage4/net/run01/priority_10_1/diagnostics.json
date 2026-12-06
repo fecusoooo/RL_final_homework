@@ -1,0 +1,7 @@
+[
+  {
+    "code": "P009_DUP_PRIORITY",
+    "message": "source 'a' has duplicate priority 10",
+    "severity": "error"
+  }
+]

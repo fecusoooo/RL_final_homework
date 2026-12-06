@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] N001_UNBOUNDED_PLACE: place 'kills' can exceed 64 tokens; declare `capacity` (witness: count_kill, count_kill, count_kill, count_kill, count_kill, count_kill)
+strict error NONE
+[ERROR] N001_UNBOUNDED_PLACE: place 'kills' can exceed 64 tokens; declare `capacity` (witness: count_kill, count_kill, count_kill, count_kill, count_kill, count_kill)
+pipeline error NONE
+[ERROR] N001_UNBOUNDED_PLACE: place 'kills' can exceed 64 tokens; declare `capacity` (witness: count_kill, count_kill, count_kill, count_kill, count_kill, count_kill)

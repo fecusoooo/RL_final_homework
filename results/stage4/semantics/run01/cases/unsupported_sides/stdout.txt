@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] B112_UNSUPPORTED_SIDES: this backend supports only side("ally", players=[1]) and side("enemy", players=[2]); custom or aggregate sides need a broader reset/ownership implementation
+strict error NONE
+[ERROR] B112_UNSUPPORTED_SIDES: this backend supports only side("ally", players=[1]) and side("enemy", players=[2]); custom or aggregate sides need a broader reset/ownership implementation
+pipeline error NONE
+[ERROR] B112_UNSUPPORTED_SIDES: this backend supports only side("ally", players=[1]) and side("enemy", players=[2]); custom or aggregate sides need a broader reset/ownership implementation

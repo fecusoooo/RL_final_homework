@@ -1,0 +1,101 @@
+{
+  "id": "empty_memory_key",
+  "expected": [
+    "T110_MEMORY_KEY"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/empty_memory_key/input.strat",
+  "sha256": "6f8ad31d76420232779ee711f633cb738acfeb0da8985b3d678b982ca1e41c6c",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T110_MEMORY_KEY",
+          "message": "marked(...) key must be a non-empty string literal",
+          "severity": "error"
+        },
+        {
+          "code": "W111_MEMORY_UNWRITTEN",
+          "message": "marked(\"\") reads a key nothing writes; it always sees the default",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T110_MEMORY_KEY",
+          "message": "marked(...) key must be a non-empty string literal",
+          "severity": "error"
+        },
+        {
+          "code": "W111_MEMORY_UNWRITTEN",
+          "message": "marked(\"\") reads a key nothing writes; it always sees the default",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T110_MEMORY_KEY",
+          "message": "marked(...) key must be a non-empty string literal",
+          "severity": "error"
+        },
+        {
+          "code": "W111_MEMORY_UNWRITTEN",
+          "message": "marked(\"\") reads a key nothing writes; it always sees the default",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023999884724617004
+}

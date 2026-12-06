@@ -1,0 +1,91 @@
+{
+  "actual": {
+    "places": {
+      "a": 1,
+      "q": 1,
+      "done": 0
+    },
+    "transitions": [
+      "below",
+      "inc"
+    ],
+    "arcs": [
+      [
+        "a",
+        "below",
+        1,
+        "read"
+      ],
+      [
+        "q",
+        "below",
+        2,
+        "inhibit"
+      ],
+      [
+        "below",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "a",
+        "inc",
+        1,
+        "read"
+      ],
+      [
+        "inc",
+        "q",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "expected": {
+    "places": {
+      "a": 1,
+      "q": 1,
+      "done": 0
+    },
+    "transitions": [
+      "below",
+      "inc"
+    ],
+    "arcs": [
+      [
+        "a",
+        "below",
+        1,
+        "read"
+      ],
+      [
+        "q",
+        "below",
+        2,
+        "inhibit"
+      ],
+      [
+        "a",
+        "inc",
+        1,
+        "read"
+      ],
+      [
+        "below",
+        "done",
+        1,
+        "normal"
+      ],
+      [
+        "inc",
+        "q",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "equal": true,
+  "duplicate_xml_ids": [],
+  "boundary": "from_pnml returns structure only, not a runnable restored Strategy/PetriNet"
+}

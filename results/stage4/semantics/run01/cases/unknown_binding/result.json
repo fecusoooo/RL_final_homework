@@ -1,0 +1,86 @@
+{
+  "id": "unknown_binding",
+  "expected": [
+    "B006_UNKNOWN_BINDING_TARGET"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unknown_binding/input.strat",
+  "sha256": "459b45120e30b59593554e7ed6d2ddcd729c688c43916f2ab7168163e72f7ce1",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "B006_UNKNOWN_BINDING_TARGET",
+          "message": "binding target 'ghost' is not a world entity",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "B006_UNKNOWN_BINDING_TARGET",
+          "message": "binding target 'ghost' is not a world entity",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "B006_UNKNOWN_BINDING_TARGET",
+          "message": "binding target 'ghost' is not a world entity",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002498062327504158
+}

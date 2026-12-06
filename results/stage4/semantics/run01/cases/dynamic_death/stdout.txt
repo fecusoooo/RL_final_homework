@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E006_DYNAMIC_DEATH: go: dynamic live-group queries exclude the dead EventUnit; use a stable roster or observed-live then count polling
+pipeline error NONE
+[ERROR] E006_DYNAMIC_DEATH: go: dynamic live-group queries exclude the dead EventUnit; use a stable roster or observed-live then count polling

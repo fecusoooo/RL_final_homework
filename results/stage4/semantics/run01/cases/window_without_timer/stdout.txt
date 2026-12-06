@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E120_WINDOW_TIMER: go: window_held(s, 1) needs a transition on timer(s, 1)
+pipeline error NONE
+[ERROR] E120_WINDOW_TIMER: go: window_held(s, 1) needs a transition on timer(s, 1)

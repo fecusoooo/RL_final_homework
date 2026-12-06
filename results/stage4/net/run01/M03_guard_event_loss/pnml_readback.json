@@ -1,0 +1,263 @@
+{
+  "actual": {
+    "places": {
+      "signal_decoy": 1,
+      "signal_relay": 1,
+      "rendezvous": 0,
+      "feint": 0,
+      "observe": 0,
+      "strike": 0,
+      "win": 0,
+      "fail_watch": 1,
+      "loss": 0,
+      "rendezvous.in.first_signal": 0,
+      "rendezvous.in.second_signal": 0
+    },
+    "transitions": [
+      "first_signal",
+      "second_signal",
+      "joined",
+      "induce",
+      "exploit",
+      "finish",
+      "lose",
+      "rendezvous.sync"
+    ],
+    "arcs": [
+      [
+        "signal_decoy",
+        "first_signal",
+        1,
+        "normal"
+      ],
+      [
+        "first_signal",
+        "rendezvous.in.first_signal",
+        1,
+        "normal"
+      ],
+      [
+        "signal_relay",
+        "second_signal",
+        1,
+        "normal"
+      ],
+      [
+        "second_signal",
+        "rendezvous.in.second_signal",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous",
+        "joined",
+        1,
+        "normal"
+      ],
+      [
+        "joined",
+        "feint",
+        1,
+        "normal"
+      ],
+      [
+        "feint",
+        "induce",
+        1,
+        "normal"
+      ],
+      [
+        "induce",
+        "observe",
+        1,
+        "normal"
+      ],
+      [
+        "observe",
+        "exploit",
+        1,
+        "normal"
+      ],
+      [
+        "exploit",
+        "strike",
+        1,
+        "normal"
+      ],
+      [
+        "strike",
+        "finish",
+        1,
+        "normal"
+      ],
+      [
+        "finish",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "fail_watch",
+        "lose",
+        1,
+        "normal"
+      ],
+      [
+        "lose",
+        "loss",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous.in.first_signal",
+        "rendezvous.sync",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous.in.second_signal",
+        "rendezvous.sync",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous.sync",
+        "rendezvous",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "expected": {
+    "places": {
+      "signal_decoy": 1,
+      "signal_relay": 1,
+      "rendezvous": 0,
+      "feint": 0,
+      "observe": 0,
+      "strike": 0,
+      "win": 0,
+      "fail_watch": 1,
+      "loss": 0,
+      "rendezvous.in.first_signal": 0,
+      "rendezvous.in.second_signal": 0
+    },
+    "transitions": [
+      "first_signal",
+      "second_signal",
+      "joined",
+      "induce",
+      "exploit",
+      "finish",
+      "lose",
+      "rendezvous.sync"
+    ],
+    "arcs": [
+      [
+        "signal_decoy",
+        "first_signal",
+        1,
+        "normal"
+      ],
+      [
+        "signal_relay",
+        "second_signal",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous",
+        "joined",
+        1,
+        "normal"
+      ],
+      [
+        "feint",
+        "induce",
+        1,
+        "normal"
+      ],
+      [
+        "observe",
+        "exploit",
+        1,
+        "normal"
+      ],
+      [
+        "strike",
+        "finish",
+        1,
+        "normal"
+      ],
+      [
+        "fail_watch",
+        "lose",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous.in.first_signal",
+        "rendezvous.sync",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous.in.second_signal",
+        "rendezvous.sync",
+        1,
+        "normal"
+      ],
+      [
+        "first_signal",
+        "rendezvous.in.first_signal",
+        1,
+        "normal"
+      ],
+      [
+        "second_signal",
+        "rendezvous.in.second_signal",
+        1,
+        "normal"
+      ],
+      [
+        "joined",
+        "feint",
+        1,
+        "normal"
+      ],
+      [
+        "induce",
+        "observe",
+        1,
+        "normal"
+      ],
+      [
+        "exploit",
+        "strike",
+        1,
+        "normal"
+      ],
+      [
+        "finish",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "lose",
+        "loss",
+        1,
+        "normal"
+      ],
+      [
+        "rendezvous.sync",
+        "rendezvous",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "equal": true,
+  "duplicate_xml_ids": [],
+  "boundary": "from_pnml returns structure only, not a runnable restored Strategy/PetriNet"
+}

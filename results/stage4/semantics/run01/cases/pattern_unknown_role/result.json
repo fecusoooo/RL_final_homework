@@ -1,0 +1,134 @@
+{
+  "id": "pattern_unknown_role",
+  "expected": [
+    "C094_PATTERN_ROLE_UNKNOWN"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/pattern_unknown_role/input.strat",
+  "sha256": "e84cc48a48ec85fd29b64fef98f6d43524d2ecbc1bfd5aae1ef3775e4777f4a9",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C091_PATTERN_ROLE_MISSING",
+          "message": "pattern 'Feint' missing role binding 'decoy'",
+          "severity": "error"
+        },
+        {
+          "code": "C094_PATTERN_ROLE_UNKNOWN",
+          "message": "pattern 'Feint' has no role 'wrong'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C091_PATTERN_ROLE_MISSING",
+            "message": "pattern 'Feint' missing role binding 'decoy'",
+            "severity": "error"
+          },
+          {
+            "code": "C094_PATTERN_ROLE_UNKNOWN",
+            "message": "pattern 'Feint' has no role 'wrong'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C091_PATTERN_ROLE_MISSING",
+          "message": "pattern 'Feint' missing role binding 'decoy'",
+          "severity": "error"
+        },
+        {
+          "code": "C094_PATTERN_ROLE_UNKNOWN",
+          "message": "pattern 'Feint' has no role 'wrong'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C091_PATTERN_ROLE_MISSING",
+            "message": "pattern 'Feint' missing role binding 'decoy'",
+            "severity": "error"
+          },
+          {
+            "code": "C094_PATTERN_ROLE_UNKNOWN",
+            "message": "pattern 'Feint' has no role 'wrong'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C091_PATTERN_ROLE_MISSING",
+          "message": "pattern 'Feint' missing role binding 'decoy'",
+          "severity": "error"
+        },
+        {
+          "code": "C094_PATTERN_ROLE_UNKNOWN",
+          "message": "pattern 'Feint' has no role 'wrong'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C091_PATTERN_ROLE_MISSING",
+            "message": "pattern 'Feint' missing role binding 'decoy'",
+            "severity": "error"
+          },
+          {
+            "code": "C094_PATTERN_ROLE_UNKNOWN",
+            "message": "pattern 'Feint' has no role 'wrong'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004081245511770248
+}

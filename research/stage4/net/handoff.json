@@ -1,0 +1,32 @@
+{
+  "scope": ["Q05", "Q11", "M03", "M04", "P016"],
+  "status": "analysis_and_finite_experiments_completed_pending_main_independent_review",
+  "analysis": "research/stage4/net/Q05_Q11.md",
+  "findings": "research/stage4/net/findings.json",
+  "replay_tool": "tools/research_net.py",
+  "evidence": ["results/stage4/net/run01", "results/stage4/net/run02", "results/stage4/net/run03"],
+  "execution": {
+    "run01": {"cases": 20, "paired_rows": 92, "exit_code": 0, "vm_mismatches": 0, "hand_check_failures": 0, "snakes_skips": 0, "snakes_set_mismatches": 0},
+    "run02": {"cases": 1, "paired_rows": 3, "exit_code": 0, "vm_mismatches": 0, "static_diagnostics": 0, "pnml_readback_equal": false},
+    "run03": {"cases": 1, "paired_rows_written": 2, "exit_code": 1, "vm_mismatches": 0, "static_diagnostics": 0, "upstream_failure": "snakes.ConstraintError already connected to halt", "old_summary_undercount_disclosed": true},
+    "upstream_net_diff": {"M03_steps": 143, "M04_steps": 145, "seeds": [0, 1, 2], "resets_total": 12, "mismatches": 0, "covered_M03": 8, "covered_M04": 7},
+    "new_sc2_runs_by_this_task": 0,
+    "build_test_lint_formatter_suites": "not run"
+  },
+  "conclusions": [
+    "Same explicitly supplied event/poll and guard inputs yielded matching TokenGame/VM marking, seen, outcome and ordered fired on all 97 saved paired rows.",
+    "P016 is a local structural warning for spent, not evidence that independent strike/fail_watch are blocked; explicit traces terminate both success and failure after spent.",
+    "M03 all retains independent evidence; repeatable same-edge arrivals can satisfy atleast(2), while any/atleast one-shot armed can leave a saturated arrivals queue.",
+    "NET-01: duplicate PNML identifiers silently redirect a resource read arc. Direct-IR SNAKES agreement cannot detect the XML export defect.",
+    "NET-02: plain expansion overwrites a legal halt phase and SNAKES raises; original Galaxy token game remains correct on the same source.",
+    "Main telemetry reports 12 unequal sampled states among 503 across 6 real episodes; analysis links observer-per-step poll versus Galaxy periodic poll and observation boundaries without claiming complete equivalence."
+  ],
+  "accounting_fix_verified": "Main ran only the changed failure-accounting path: results/stage4/net/run04/accounting-verification.json; two paired rows and own plain set retained, upstream exception/exit 1 unchanged. Original run03 remains frozen.",
+  "unverified": [
+    "No strict_sc2=True invocation for minimal interchange counterexamples; base Validator returned zero diagnostics.",
+    "No external third-party PNML importer run; own from_pnml wrong arc and duplicate IDs are directly observed.",
+    "No general finite-state equivalence proof, native SC2 VM semantics, Zeno runtime experiment or global novelty claim."
+  ],
+  "main_review_suggestion": "Use the targeted --case pnml_identifier_collision or --case plain_halt_collision with a new output directory, not all 20 prior cases, if independently verifying the final collector. The halt case is expected to retain exit 1 until a separately authorized compiler fix; do not treat it as a successful SNAKES comparison.",
+  "protected_files": "No compiler, original checkout, maps, stage1-3, report, reference or top-level five-file edits. No commits."
+}

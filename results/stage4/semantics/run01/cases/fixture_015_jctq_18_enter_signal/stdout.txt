@@ -1,0 +1,6 @@
+loose no-error NOT CHECKED
+[WARNING] W110_LEGACY_API: path_passable is a compatibility alias for center_passable; center point only, no path
+strict no-error NOT CHECKED
+[WARNING] W110_LEGACY_API: path_passable is a compatibility alias for center_passable; center point only, no path
+pipeline no-error NOT CHECKED
+[WARNING] W110_LEGACY_API: path_passable is a compatibility alias for center_passable; center point only, no path

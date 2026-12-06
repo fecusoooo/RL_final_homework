@@ -1,0 +1,96 @@
+{
+  "id": "no_backend",
+  "expected": [
+    "B001_NO_BACKEND"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/no_backend/input.strat",
+  "sha256": "2e443f40d27c8f37791409e7125334ce513d3138062dbc7abedf38b54af7a9d7",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "B001_NO_BACKEND",
+          "message": "no binding section; strategy is analyzable but not executable",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "B001_NO_BACKEND",
+          "message": "no binding section; strategy is analyzable but not executable",
+          "severity": "warning"
+        },
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "B001_NO_BACKEND",
+          "message": "no binding section; strategy is analyzable but not executable",
+          "severity": "warning"
+        },
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002319304272532463
+}

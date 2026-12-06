@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] B110_BAD_SIDES: setup sides must be a list of side constructors
+strict error NONE
+[ERROR] B110_BAD_SIDES: setup sides must be a list of side constructors
+pipeline error NONE
+[ERROR] B110_BAD_SIDES: setup sides must be a list of side constructors

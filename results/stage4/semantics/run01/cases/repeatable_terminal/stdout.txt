@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P052_REPEATABLE_TERMINAL: terminal phase 'win' cannot be repeatable
+strict error NONE
+[ERROR] P052_REPEATABLE_TERMINAL: terminal phase 'win' cannot be repeatable
+pipeline error NONE
+[ERROR] P052_REPEATABLE_TERMINAL: terminal phase 'win' cannot be repeatable

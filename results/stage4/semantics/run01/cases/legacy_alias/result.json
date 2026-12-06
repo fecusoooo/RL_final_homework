@@ -1,0 +1,86 @@
+{
+  "id": "legacy_alias",
+  "expected": [
+    "W110_LEGACY_API"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/legacy_alias/input.strat",
+  "sha256": "fda758bebc44b705a0f3f3084bbd954123357b67b6092b6d7774099e3a36912b",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0028752051293849945
+}

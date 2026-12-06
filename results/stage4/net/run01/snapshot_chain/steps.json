@@ -1,0 +1,157 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      "seen": {
+        "a": true,
+        "b": false,
+        "c": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "a"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      "seen": {
+        "a": true,
+        "b": false,
+        "c": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "ab"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "ab",
+      "guards": {},
+      "expected_marking_subset": {
+        "b": 1,
+        "c": 0
+      },
+      "expected_fired": [
+        "ab"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 0,
+        "b": 1,
+        "c": 0
+      },
+      "seen": {
+        "a": true,
+        "b": true,
+        "c": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ab"
+      ],
+      "entered": [
+        "b"
+      ],
+      "left": [
+        "a"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 0,
+        "b": 1,
+        "c": 0
+      },
+      "seen": {
+        "a": true,
+        "b": true,
+        "c": false
+      },
+      "outcome": 0,
+      "fired": [
+        "ab"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "bc"
+    ],
+    "equal": true
+  },
+  {
+    "step": 2,
+    "input": {
+      "transition_trigger": "ab",
+      "guards": {},
+      "expected_marking_subset": {
+        "c": 1
+      },
+      "expected_fired": [
+        "bc"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "a": 0,
+        "b": 0,
+        "c": 1
+      },
+      "seen": {
+        "a": true,
+        "b": true,
+        "c": true
+      },
+      "outcome": 1,
+      "fired": [
+        "bc"
+      ],
+      "entered": [
+        "c"
+      ],
+      "left": [
+        "b"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "a": 0,
+        "b": 0,
+        "c": 1
+      },
+      "seen": {
+        "a": true,
+        "b": true,
+        "c": true
+      },
+      "outcome": 1,
+      "fired": [
+        "bc"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [],
+    "equal": true
+  }
+]

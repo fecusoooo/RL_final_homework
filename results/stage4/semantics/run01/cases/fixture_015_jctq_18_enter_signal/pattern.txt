@@ -1,0 +1,3 @@
+Pattern: EscapeConcealment
+Status : NOT CHECKED
+Reason : pattern 'EscapeConcealment' has no causal definition yet; no causal obligation was checked.

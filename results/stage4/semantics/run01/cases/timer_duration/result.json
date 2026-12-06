@@ -1,0 +1,86 @@
+{
+  "id": "timer_duration",
+  "expected": [
+    "T082_TIMER_DURATION"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/timer_duration/input.strat",
+  "sha256": "dbcf5c89786a0a0546d6692b33ddaec39fb03cfeda598625d8a0861b35755ddf",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T082_TIMER_DURATION",
+          "message": "timer(...) needs a positive number literal in seconds",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T082_TIMER_DURATION",
+          "message": "timer(...) needs a positive number literal in seconds",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T082_TIMER_DURATION",
+          "message": "timer(...) needs a positive number literal in seconds",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0024408064782619476
+}

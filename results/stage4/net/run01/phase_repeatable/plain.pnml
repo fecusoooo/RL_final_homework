@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch_plain" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch_plain</text>
+    </name>
+    <page id="plan">
+      <place id="p_a">
+        <name>
+          <text>a</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_a_">
+        <name>
+          <text>a~</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_credit">
+        <name>
+          <text>credit</text>
+        </name>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="resource" origin="credit" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_credit_">
+        <name>
+          <text>credit~</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="credit" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_halt">
+        <name>
+          <text>halt</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_loop">
+        <name>
+          <text>loop</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_a" target="t_loop" />
+      <arc id="a2" source="p_credit" target="t_loop" />
+      <arc id="a3" source="p_halt" target="t_loop">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a4" source="t_loop" target="p_credit_" />
+      <arc id="a5" source="t_loop" target="p_a" />
+    </page>
+  </net>
+</pnml>

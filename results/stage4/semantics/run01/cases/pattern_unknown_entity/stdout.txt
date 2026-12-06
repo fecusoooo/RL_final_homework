@@ -1,0 +1,6 @@
+loose error FAIL
+[ERROR] C092_PATTERN_ENTITY_UNKNOWN: pattern role 'decoy' binds unknown entity 'ghost'
+strict error FAIL
+[ERROR] C092_PATTERN_ENTITY_UNKNOWN: pattern role 'decoy' binds unknown entity 'ghost'
+pipeline error FAIL
+[ERROR] C092_PATTERN_ENTITY_UNKNOWN: pattern role 'decoy' binds unknown entity 'ghost'

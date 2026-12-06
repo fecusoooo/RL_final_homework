@@ -1,0 +1,410 @@
+{
+  "id": "fixture_010_swct_fork_trap",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/petri/swct_fork_trap.strat",
+  "golden_key": "examples/petri/swct_fork_trap.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_010_swct_fork_trap/input.strat",
+  "sha256": "a862f6453b4d8f093947926bb6eddb63743c98810c6a2de9f204e9b9e798cb8d",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0009",
+              "kind": "Commit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the plan observes the enemy entering the lure"
+            },
+            "target": {
+              "id": "F0008",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the way out is blocked"
+            },
+            "path": [
+              {
+                "id": "F0009",
+                "kind": "Commit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the plan observes the enemy entering the lure"
+              },
+              {
+                "id": "F0006",
+                "kind": "Enter",
+                "args": [
+                  "enemy_defenders",
+                  "home_threat_zone"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "enter event"
+              },
+              {
+                "id": "F0007",
+                "kind": "Block",
+                "args": [
+                  "control_force",
+                  "ramp_block_zone"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "block action"
+              },
+              {
+                "id": "F0008",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the way out is blocked"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0008",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the way out is blocked"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Exploit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "assault_home",
+              "evidence": "trap force attacks the objective"
+            },
+            "path": [
+              {
+                "id": "F0008",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the way out is blocked"
+              },
+              {
+                "id": "F0004",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "assault_home",
+                "evidence": "trap force attacks the objective"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 18,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0009",
+              "kind": "Commit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the plan observes the enemy entering the lure"
+            },
+            "target": {
+              "id": "F0008",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the way out is blocked"
+            },
+            "path": [
+              {
+                "id": "F0009",
+                "kind": "Commit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the plan observes the enemy entering the lure"
+              },
+              {
+                "id": "F0006",
+                "kind": "Enter",
+                "args": [
+                  "enemy_defenders",
+                  "home_threat_zone"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "enter event"
+              },
+              {
+                "id": "F0007",
+                "kind": "Block",
+                "args": [
+                  "control_force",
+                  "ramp_block_zone"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "block action"
+              },
+              {
+                "id": "F0008",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the way out is blocked"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0008",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the way out is blocked"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Exploit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "assault_home",
+              "evidence": "trap force attacks the objective"
+            },
+            "path": [
+              {
+                "id": "F0008",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the way out is blocked"
+              },
+              {
+                "id": "F0004",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "assault_home",
+                "evidence": "trap force attacks the objective"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 18,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0009",
+              "kind": "Commit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the plan observes the enemy entering the lure"
+            },
+            "target": {
+              "id": "F0008",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the way out is blocked"
+            },
+            "path": [
+              {
+                "id": "F0009",
+                "kind": "Commit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the plan observes the enemy entering the lure"
+              },
+              {
+                "id": "F0006",
+                "kind": "Enter",
+                "args": [
+                  "enemy_defenders",
+                  "home_threat_zone"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "enter event"
+              },
+              {
+                "id": "F0007",
+                "kind": "Block",
+                "args": [
+                  "control_force",
+                  "ramp_block_zone"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "block action"
+              },
+              {
+                "id": "F0008",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the way out is blocked"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0008",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "seal",
+              "evidence": "the way out is blocked"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Exploit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "assault_home",
+              "evidence": "trap force attacks the objective"
+            },
+            "path": [
+              {
+                "id": "F0008",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "seal",
+                "evidence": "the way out is blocked"
+              },
+              {
+                "id": "F0004",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "assault_home",
+                "evidence": "trap force attacks the objective"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 18,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.007422052323818207
+}

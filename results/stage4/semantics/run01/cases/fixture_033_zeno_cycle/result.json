@@ -1,0 +1,89 @@
+{
+  "id": "fixture_033_zeno_cycle",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/petri_negative/zeno_cycle.strat",
+  "golden_key": "tests/fixtures/petri_negative/zeno_cycle.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_033_zeno_cycle/input.strat",
+  "sha256": "f68179d6f76aa13b6646815ba1b9d3c5292e2676f5455cef250dced3159e5b37",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "N030_IMMEDIATE_CYCLE",
+          "message": "immediate transitions form a cycle through ping -> pong -> ping; the token game would never settle -- give one transition an event or a live guard",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 1,
+        "complete": false
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "N030_IMMEDIATE_CYCLE",
+          "message": "immediate transitions form a cycle through ping -> pong -> ping; the token game would never settle -- give one transition an event or a live guard",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 1,
+        "complete": false
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "N030_IMMEDIATE_CYCLE",
+          "message": "immediate transitions form a cycle through ping -> pong -> ping; the token game would never settle -- give one transition an event or a live guard",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 1,
+        "complete": false
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.036350490525364876
+}

@@ -1,0 +1,14 @@
+{
+  "id": "S4-GRAMMAR-406-FOLLOWUP",
+  "engine": "RUN-OFFLINE",
+  "seed": 406,
+  "baseline": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+  "goal": "对run01实际差异进行保持根因的结构化短反例取证；不是重跑1200变异或上游测试。",
+  "motivation": "run01有界ddmin只保持issue列表，counterexample-01从换页符机制漂移到关键字前缀机制，且大语料最多160步未充分缩减。因此原始结果全部保留，新增明确单机制案例，不把缩减样本误标成原根因。run01无执行异常。",
+  "cases": ["紧凑合法对照", "primarytrue", "strategys", "failurenot x", "换页符FF", "仅CR终止行注释", "非法JSON转义", "原始TAB字符串", "空binding", "309位数字表达式/属性/绑定"],
+  "budget": {"cases": 12, "wall_seconds": 60},
+  "success": "逐项保存完整原文/错误/AST/往返及版本；是否有差异以实际结果为准，不要求所有变体必然失败。",
+  "failure": "采集器异常或超时退出非零，保留所有输出。",
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; timeout 60 python tools/research_grammar.py --followup --output results/stage4/grammar/followup01 > results/stage4/grammar/followup01.stdout.log 2> results/stage4/grammar/followup01.stderr.log; code=$?; printf \"%s\\n\" \"$code\" > results/stage4/grammar/followup01.exit-code.txt; exit \"$code\"'",
+  "scope": "不修compiler，不调用游戏。空world/start的短程序仅是语法反例，不宣称通过静态语义或可执行。"
+}

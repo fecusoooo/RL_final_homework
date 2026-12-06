@@ -1,0 +1,16 @@
+{
+  "purpose": "Plain expansion must not overwrite a legal user phase named halt with the auxiliary halt place",
+  "steps": [
+    {
+      "transition_trigger": "go",
+      "guards": {},
+      "expected_marking_subset": {
+        "halt": 0,
+        "done": 1
+      },
+      "expected_fired": [
+        "go"
+      ]
+    }
+  ]
+}

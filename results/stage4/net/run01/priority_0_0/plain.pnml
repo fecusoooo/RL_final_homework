@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch_plain" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch_plain</text>
+    </name>
+    <page id="plan">
+      <place id="p_a">
+        <name>
+          <text>a</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_a_">
+        <name>
+          <text>a^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_good">
+        <name>
+          <text>good</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="good" once="false" capacity="" terminal="success" />
+        </toolspecific>
+      </place>
+      <place id="p_good_">
+        <name>
+          <text>good^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="good" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_bad">
+        <name>
+          <text>bad</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="bad" once="false" capacity="" terminal="failure" />
+        </toolspecific>
+      </place>
+      <place id="p_bad_">
+        <name>
+          <text>bad^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="bad" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_halt">
+        <name>
+          <text>halt</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_win_f">
+        <name>
+          <text>win#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_a" target="t_win_f" />
+      <arc id="a2" source="p_good_" target="t_win_f" />
+      <arc id="a3" source="p_halt" target="t_win_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a4" source="t_win_f" target="p_good" />
+      <arc id="a5" source="t_win_f" target="p_halt" />
+      <transition id="t_win_s">
+        <name>
+          <text>win#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a6" source="p_a" target="t_win_s" />
+      <arc id="a7" source="p_good_" target="t_win_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a8" source="p_halt" target="t_win_s">
+        <type value="inhibitor" />
+      </arc>
+      <transition id="t_lose_f">
+        <name>
+          <text>lose#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="0" order="2" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a9" source="p_a" target="t_lose_f" />
+      <arc id="a10" source="p_bad_" target="t_lose_f" />
+      <arc id="a11" source="p_halt" target="t_lose_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a12" source="t_lose_f" target="p_bad" />
+      <arc id="a13" source="t_lose_f" target="p_halt" />
+      <transition id="t_lose_s">
+        <name>
+          <text>lose#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="0" order="2" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a14" source="p_a" target="t_lose_s" />
+      <arc id="a15" source="p_bad_" target="t_lose_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a16" source="p_halt" target="t_lose_s">
+        <type value="inhibitor" />
+      </arc>
+    </page>
+  </net>
+</pnml>

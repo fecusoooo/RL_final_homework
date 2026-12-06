@@ -1,0 +1,102 @@
+{
+  "id": "legacy_lint_BorrowedWeapon",
+  "expected": [
+    "C040_BORROW_NO_CONTROL",
+    "C041_BORROW_NO_REDIRECT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/legacy_lint_BorrowedWeapon/input.strat",
+  "sha256": "99ab328278143f7340fbdff9e15c6a8e9e172ee3d78d6efd249f3475007de5fd",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C040_BORROW_NO_CONTROL",
+          "message": "BorrowedWeapon requires a control/capability-capture action",
+          "severity": "warning"
+        },
+        {
+          "code": "C041_BORROW_NO_REDIRECT",
+          "message": "BorrowedWeapon should redirect captured power against another target",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "BorrowedWeapon",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'BorrowedWeapon' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C040_BORROW_NO_CONTROL",
+          "message": "BorrowedWeapon requires a control/capability-capture action",
+          "severity": "warning"
+        },
+        {
+          "code": "C041_BORROW_NO_REDIRECT",
+          "message": "BorrowedWeapon should redirect captured power against another target",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "BorrowedWeapon",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'BorrowedWeapon' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C040_BORROW_NO_CONTROL",
+          "message": "BorrowedWeapon requires a control/capability-capture action",
+          "severity": "warning"
+        },
+        {
+          "code": "C041_BORROW_NO_REDIRECT",
+          "message": "BorrowedWeapon should redirect captured power against another target",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "BorrowedWeapon",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'BorrowedWeapon' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0029361173510551453
+}

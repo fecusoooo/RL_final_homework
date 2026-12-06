@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch</text>
+    </name>
+    <page id="plan">
+      <place id="p_a">
+        <name>
+          <text>a</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="a" once="false" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_budget">
+        <name>
+          <text>budget</text>
+        </name>
+        <initialMarking>
+          <text>4</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="resource" origin="budget" once="false" capacity="4" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_signals">
+        <name>
+          <text>signals</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="resource" origin="signals" once="false" capacity="3" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_watch">
+        <name>
+          <text>watch</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="watch" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_readout">
+        <name>
+          <text>readout</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="readout" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_put">
+        <name>
+          <text>put</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" event="enter(f, r)" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_a" target="t_put" />
+      <arc id="a2" source="p_budget" target="t_put">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="t_put" target="p_a" />
+      <arc id="a4" source="t_put" target="p_signals">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <transition id="t_readgate">
+        <name>
+          <text>readgate</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="2" silent="false" event="enter(f, s)" />
+        </toolspecific>
+      </transition>
+      <arc id="a5" source="p_signals" target="t_readgate">
+        <inscription>
+          <text>2</text>
+        </inscription>
+        <type value="test" />
+      </arc>
+      <arc id="a6" source="t_readgate" target="p_readout" />
+    </page>
+  </net>
+</pnml>

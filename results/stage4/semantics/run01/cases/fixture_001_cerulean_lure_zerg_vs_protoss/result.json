@@ -1,0 +1,503 @@
+{
+  "id": "fixture_001_cerulean_lure_zerg_vs_protoss",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/demos/cerulean_lure_zerg_vs_protoss.strat",
+  "golden_key": "examples/demos/cerulean_lure_zerg_vs_protoss.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_001_cerulean_lure_zerg_vs_protoss/input.strat",
+  "sha256": "0565df818295b11fb7b1b0da7761c877a1db8189ee5459176114b1b42524091b",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+            "source": {
+              "id": "F0008",
+              "kind": "Stimulus",
+              "args": [
+                "zergling_bait",
+                "protoss_guard"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bait entry directly triggers enemy movement"
+            },
+            "target": {
+              "id": "F0007",
+              "kind": "Relocate",
+              "args": [
+                "protoss_guard",
+                "decoy_ground"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "move action"
+            },
+            "path": [
+              {
+                "id": "F0008",
+                "kind": "Stimulus",
+                "args": [
+                  "zergling_bait",
+                  "protoss_guard"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bait entry directly triggers enemy movement"
+              },
+              {
+                "id": "F0007",
+                "kind": "Relocate",
+                "args": [
+                  "protoss_guard",
+                  "decoy_ground"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "move action"
+              }
+            ]
+          },
+          {
+            "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Relocate",
+              "args": [
+                "protoss_guard",
+                "decoy_ground"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "move action"
+            },
+            "target": {
+              "id": "F0009",
+              "kind": "DefenseWeakened",
+              "args": [
+                "protoss_nexus"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Relocate",
+                "args": [
+                  "protoss_guard",
+                  "decoy_ground"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "move action"
+              },
+              {
+                "id": "F0009",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "protoss_nexus"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              }
+            ]
+          },
+          {
+            "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0009",
+              "kind": "DefenseWeakened",
+              "args": [
+                "protoss_nexus"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Attack",
+              "args": [
+                "roach_strike",
+                "protoss_nexus"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "strike",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0009",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "protoss_nexus"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              },
+              {
+                "id": "F0004",
+                "kind": "Attack",
+                "args": [
+                  "roach_strike",
+                  "protoss_nexus"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "strike",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+            "source": {
+              "id": "F0008",
+              "kind": "Stimulus",
+              "args": [
+                "zergling_bait",
+                "protoss_guard"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bait entry directly triggers enemy movement"
+            },
+            "target": {
+              "id": "F0007",
+              "kind": "Relocate",
+              "args": [
+                "protoss_guard",
+                "decoy_ground"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "move action"
+            },
+            "path": [
+              {
+                "id": "F0008",
+                "kind": "Stimulus",
+                "args": [
+                  "zergling_bait",
+                  "protoss_guard"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bait entry directly triggers enemy movement"
+              },
+              {
+                "id": "F0007",
+                "kind": "Relocate",
+                "args": [
+                  "protoss_guard",
+                  "decoy_ground"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "move action"
+              }
+            ]
+          },
+          {
+            "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Relocate",
+              "args": [
+                "protoss_guard",
+                "decoy_ground"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "move action"
+            },
+            "target": {
+              "id": "F0009",
+              "kind": "DefenseWeakened",
+              "args": [
+                "protoss_nexus"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Relocate",
+                "args": [
+                  "protoss_guard",
+                  "decoy_ground"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "move action"
+              },
+              {
+                "id": "F0009",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "protoss_nexus"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              }
+            ]
+          },
+          {
+            "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0009",
+              "kind": "DefenseWeakened",
+              "args": [
+                "protoss_nexus"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Attack",
+              "args": [
+                "roach_strike",
+                "protoss_nexus"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "strike",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0009",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "protoss_nexus"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              },
+              {
+                "id": "F0004",
+                "kind": "Attack",
+                "args": [
+                  "roach_strike",
+                  "protoss_nexus"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "strike",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C111_LURE_STIMULUS_TO_RELOCATION",
+            "source": {
+              "id": "F0008",
+              "kind": "Stimulus",
+              "args": [
+                "zergling_bait",
+                "protoss_guard"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bait entry directly triggers enemy movement"
+            },
+            "target": {
+              "id": "F0007",
+              "kind": "Relocate",
+              "args": [
+                "protoss_guard",
+                "decoy_ground"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "move action"
+            },
+            "path": [
+              {
+                "id": "F0008",
+                "kind": "Stimulus",
+                "args": [
+                  "zergling_bait",
+                  "protoss_guard"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bait entry directly triggers enemy movement"
+              },
+              {
+                "id": "F0007",
+                "kind": "Relocate",
+                "args": [
+                  "protoss_guard",
+                  "decoy_ground"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "move action"
+              }
+            ]
+          },
+          {
+            "code": "C112_LURE_RELOCATION_TO_EXPOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Relocate",
+              "args": [
+                "protoss_guard",
+                "decoy_ground"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "move action"
+            },
+            "target": {
+              "id": "F0009",
+              "kind": "DefenseWeakened",
+              "args": [
+                "protoss_nexus"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Relocate",
+                "args": [
+                  "protoss_guard",
+                  "decoy_ground"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "move action"
+              },
+              {
+                "id": "F0009",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "protoss_nexus"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              }
+            ]
+          },
+          {
+            "code": "C113_LURE_EXPOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0009",
+              "kind": "DefenseWeakened",
+              "args": [
+                "protoss_nexus"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "bait_spotted",
+              "evidence": "bound defender leaves its stronghold for the lure target"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Attack",
+              "args": [
+                "roach_strike",
+                "protoss_nexus"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "strike",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0009",
+                "kind": "DefenseWeakened",
+                "args": [
+                  "protoss_nexus"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "bait_spotted",
+                "evidence": "bound defender leaves its stronghold for the lure target"
+              },
+              {
+                "id": "F0004",
+                "kind": "Attack",
+                "args": [
+                  "roach_strike",
+                  "protoss_nexus"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "strike",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.008037056773900986
+}

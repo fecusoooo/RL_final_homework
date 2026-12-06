@@ -1,0 +1,9 @@
+loose no-error PASS
+strict error PASS
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E007_UNCONFIRMED_SUCCESS: closure: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: closure: success must exclude intent.failure in the same observation
+pipeline error PASS
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E007_UNCONFIRMED_SUCCESS: closure: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: closure: success must exclude intent.failure in the same observation

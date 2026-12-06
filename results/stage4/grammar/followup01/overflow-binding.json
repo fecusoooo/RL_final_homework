@@ -1,0 +1,195 @@
+{
+  "asts": {
+    "antlr": {
+      "__type__": "Strategy",
+      "backend": "sc2",
+      "bindings": [
+        {
+          "__type__": "Binding",
+          "name": "x",
+          "value": {
+            "__float__": "inf"
+          }
+        }
+      ],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "BoolExpr",
+          "value": false
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "BoolExpr",
+          "value": true
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Join",
+            "id": "j",
+            "policy": "all",
+            "quorum": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": []
+    },
+    "lark": {
+      "__type__": "Strategy",
+      "backend": "sc2",
+      "bindings": [
+        {
+          "__type__": "Binding",
+          "name": "x",
+          "value": {
+            "__float__": "inf"
+          }
+        }
+      ],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "BoolExpr",
+          "value": false
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "BoolExpr",
+          "value": true
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Join",
+            "id": "j",
+            "policy": "all",
+            "quorum": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": []
+    }
+  },
+  "id": "overflow-binding",
+  "issues": [
+    "roundtrip:lark:lark",
+    "roundtrip:lark:antlr",
+    "roundtrip:antlr:lark",
+    "roundtrip:antlr:antlr"
+  ],
+  "minimality": "\u7ed3\u6784\u5316\u77ed\u53cd\u4f8b\uff1b\u4e0d\u5ba3\u79f0\u5168\u5c40\u6700\u5c0f",
+  "parsers": {
+    "antlr": {
+      "ast_ok": true,
+      "ast_sha256": "f936439285f734f4902cbd11bebfdb53beab603ec5d22ce0d772351dec243f8b",
+      "primary": {
+        "__type__": "BoolExpr",
+        "value": true
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "9144f6bb79296cfa4387623630fb3c55433dcead3361ca3a2baae19dfa0083bf",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "9144f6bb79296cfa4387623630fb3c55433dcead3361ca3a2baae19dfa0083bf",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n  }\n  intent {\n    primary true;\n    success true;\n    failure false;\n  }\n  plan {\n    start [];\n    join j all;\n  }\n  binding sc2 {\n    x = inf;\n  }\n}",
+        "source_sha256": "e46e293a13672564ec250fb23c4614ba5d70e0ce9829a43d734e94c049f7785c"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    },
+    "lark": {
+      "ast_ok": true,
+      "ast_sha256": "f936439285f734f4902cbd11bebfdb53beab603ec5d22ce0d772351dec243f8b",
+      "primary": {
+        "__type__": "BoolExpr",
+        "value": true
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "9144f6bb79296cfa4387623630fb3c55433dcead3361ca3a2baae19dfa0083bf",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "9144f6bb79296cfa4387623630fb3c55433dcead3361ca3a2baae19dfa0083bf",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n  }\n  intent {\n    primary true;\n    success true;\n    failure false;\n  }\n  plan {\n    start [];\n    join j all;\n  }\n  binding sc2 {\n    x = inf;\n  }\n}",
+        "source_sha256": "e46e293a13672564ec250fb23c4614ba5d70e0ce9829a43d734e94c049f7785c"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    }
+  },
+  "reason": "\u7ed1\u5b9a\u6570\u503c\u6ea2\u51fa\u5f80\u8fd4\u6210\u5b57\u7b26\u4e32",
+  "source": "strategy s{world{}intent{primary true;success true;failure false;}plan{start[];join j all;}binding sc2{x=999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999;}}",
+  "source_sha256": "714fdf174fbfdca426434f1359b83333a85f9c479e88fc2a958e4ecc728c7c52"
+}

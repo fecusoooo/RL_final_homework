@@ -1,0 +1,22 @@
+[
+  {
+    "code": "P016_NONTERMINAL_DEAD_END",
+    "message": "non-terminal phase 'done' has no outgoing transition",
+    "severity": "warning"
+  },
+  {
+    "code": "N020_CAPACITY_BLOCKED",
+    "message": "transition 'ta' can be blocked because an output place is full (witness: ta, j.sync, release, ta, ta)",
+    "severity": "warning"
+  },
+  {
+    "code": "N020_CAPACITY_BLOCKED",
+    "message": "transition 'tb' can be blocked because an output place is full (witness: ta, j.sync, release, ta, ta)",
+    "severity": "warning"
+  },
+  {
+    "code": "N040_DEADLOCK",
+    "message": "the plan can stop with no terminal result: tokens on [a, b, done, j.arrivals] enable no transition",
+    "severity": "warning"
+  }
+]

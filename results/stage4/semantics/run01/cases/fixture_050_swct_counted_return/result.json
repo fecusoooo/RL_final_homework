@@ -1,0 +1,376 @@
+{
+  "id": "fixture_050_swct_counted_return",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/variants/swct_counted_return.strat",
+  "golden_key": "tests/fixtures/variants/swct_counted_return.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_050_swct_counted_return/input.strat",
+  "sha256": "d9e1444a6a8ad529c837161a54f174de8a0f6f90eb32e30a154f49882674b401",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Commit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "credible_threat",
+              "evidence": "enemy ordered to move to the lure"
+            },
+            "target": {
+              "id": "F0002",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "close_ramp",
+              "evidence": "the way out is blocked"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Commit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "credible_threat",
+                "evidence": "enemy ordered to move to the lure"
+              },
+              {
+                "id": "F0002",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "close_ramp",
+                "evidence": "the way out is blocked"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0002",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "close_ramp",
+              "evidence": "the way out is blocked"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Exploit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "assault",
+              "evidence": "trap force attacks the objective"
+            },
+            "path": [
+              {
+                "id": "F0002",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "close_ramp",
+                "evidence": "the way out is blocked"
+              },
+              {
+                "id": "F0004",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "assault",
+                "evidence": "trap force attacks the objective"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 4,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "closure: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "closure: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Commit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "credible_threat",
+              "evidence": "enemy ordered to move to the lure"
+            },
+            "target": {
+              "id": "F0002",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "close_ramp",
+              "evidence": "the way out is blocked"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Commit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "credible_threat",
+                "evidence": "enemy ordered to move to the lure"
+              },
+              {
+                "id": "F0002",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "close_ramp",
+                "evidence": "the way out is blocked"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0002",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "close_ramp",
+              "evidence": "the way out is blocked"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Exploit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "assault",
+              "evidence": "trap force attacks the objective"
+            },
+            "path": [
+              {
+                "id": "F0002",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "close_ramp",
+                "evidence": "the way out is blocked"
+              },
+              {
+                "id": "F0004",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "assault",
+                "evidence": "trap force attacks the objective"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 4,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "closure: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "closure: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "source": {
+              "id": "F0007",
+              "kind": "Commit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "credible_threat",
+              "evidence": "enemy ordered to move to the lure"
+            },
+            "target": {
+              "id": "F0002",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "close_ramp",
+              "evidence": "the way out is blocked"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "Commit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "credible_threat",
+                "evidence": "enemy ordered to move to the lure"
+              },
+              {
+                "id": "F0002",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "close_ramp",
+                "evidence": "the way out is blocked"
+              }
+            ]
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "source": {
+              "id": "F0002",
+              "kind": "Isolated",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "close_ramp",
+              "evidence": "the way out is blocked"
+            },
+            "target": {
+              "id": "F0004",
+              "kind": "Exploit",
+              "args": [
+                "enemy_defenders"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "assault",
+              "evidence": "trap force attacks the objective"
+            },
+            "path": [
+              {
+                "id": "F0002",
+                "kind": "Isolated",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "close_ramp",
+                "evidence": "the way out is blocked"
+              },
+              {
+                "id": "F0004",
+                "kind": "Exploit",
+                "args": [
+                  "enemy_defenders"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "assault",
+                "evidence": "trap force attacks the objective"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 4,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004241297021508217
+}

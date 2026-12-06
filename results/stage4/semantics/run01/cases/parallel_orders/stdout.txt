@@ -1,0 +1,5 @@
+loose no-error NONE
+strict no-error NONE
+[WARNING] W102_REPLACED_ORDER: s: parallel orders to e each replace the preceding order
+pipeline no-error NONE
+[WARNING] W102_REPLACED_ORDER: s: parallel orders to e each replace the preceding order

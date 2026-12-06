@@ -1,0 +1,912 @@
+[
+  {
+    "id": "M03_v2",
+    "path": "results/stage3/M03/plan-v2/trajectory-analysis.json",
+    "sha256": "4e603268c3fd76399e0e29e1945dc3760341ceb16f172d21e80ced298237ce93",
+    "record": {
+      "run": "results/stage3/M03/plan-v2",
+      "engine": "sc2",
+      "policy": "plan",
+      "map_sha256": "3f003f6bf5b661f0bbe5eba320ae8b71b36d158e1dda5e906d6b0712c0ffcd4e",
+      "outcomes": {
+        "success": 3
+      },
+      "episodes": [
+        {
+          "episode": 0,
+          "first_enter_events": {
+            "decoy:rally_zone": 9,
+            "relay:defense_zone": 10,
+            "relay:escape_zone": 12,
+            "decoy:feint_zone": 22,
+            "defenders:feint_zone": 41
+          },
+          "first_intact_guard_clearance_step": 35,
+          "first_real_damage_step": 45,
+          "real_destroyed_step": 79,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "signal_decoy": {
+              "min": 0,
+              "max": 1
+            },
+            "signal_relay": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "observe": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.first_signal": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous.in.second_signal": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 9,
+              "transition": "first_signal"
+            },
+            {
+              "step": 12,
+              "transition": "second_signal"
+            },
+            {
+              "step": 12,
+              "transition": "joined"
+            },
+            {
+              "step": 22,
+              "transition": "induce"
+            },
+            {
+              "step": 35,
+              "transition": "exploit"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            56.0,
+            57.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 1,
+          "first_enter_events": {
+            "decoy:rally_zone": 9,
+            "relay:defense_zone": 10,
+            "relay:escape_zone": 12,
+            "decoy:feint_zone": 22,
+            "defenders:feint_zone": 41
+          },
+          "first_intact_guard_clearance_step": 35,
+          "first_real_damage_step": 46,
+          "real_destroyed_step": 79,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "signal_decoy": {
+              "min": 0,
+              "max": 1
+            },
+            "signal_relay": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "observe": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.first_signal": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous.in.second_signal": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 9,
+              "transition": "first_signal"
+            },
+            {
+              "step": 12,
+              "transition": "second_signal"
+            },
+            {
+              "step": 12,
+              "transition": "joined"
+            },
+            {
+              "step": 22,
+              "transition": "induce"
+            },
+            {
+              "step": 35,
+              "transition": "exploit"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            56.0,
+            57.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 2,
+          "first_enter_events": {
+            "decoy:rally_zone": 9,
+            "relay:defense_zone": 10,
+            "relay:escape_zone": 12,
+            "decoy:feint_zone": 22,
+            "defenders:feint_zone": 41
+          },
+          "first_intact_guard_clearance_step": 36,
+          "first_real_damage_step": 47,
+          "real_destroyed_step": 79,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "signal_decoy": {
+              "min": 0,
+              "max": 1
+            },
+            "signal_relay": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "observe": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.first_signal": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous.in.second_signal": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 9,
+              "transition": "first_signal"
+            },
+            {
+              "step": 12,
+              "transition": "second_signal"
+            },
+            {
+              "step": 12,
+              "transition": "joined"
+            },
+            {
+              "step": 22,
+              "transition": "induce"
+            },
+            {
+              "step": 36,
+              "transition": "exploit"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            56.0,
+            57.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        }
+      ],
+      "boundary": "Raw sampled-state evidence for these scripted episodes; estimated markings are not game-internal values, and finite policy controls do not prove universal necessity."
+    }
+  },
+  {
+    "id": "M03_v3",
+    "path": "results/stage3/M03/plan-v3/trajectory-analysis.json",
+    "sha256": "0c3818dbc9eb999d83a3c9f070fbf4ff1500b662c561f39303b1ad861998d90a",
+    "record": {
+      "run": "results/stage3/M03/plan-v3",
+      "engine": "sc2",
+      "policy": "plan",
+      "map_sha256": "f7612300b7b635b49c51293cb8447295e443f47e8414af909d6eb5cc240f49d0",
+      "outcomes": {
+        "success": 3
+      },
+      "episodes": [
+        {
+          "episode": 0,
+          "first_enter_events": {
+            "relay:defense_zone": 2,
+            "relay:escape_zone": 4,
+            "decoy:rally_zone": 9,
+            "decoy:feint_zone": 19,
+            "defenders:feint_zone": 38
+          },
+          "first_intact_guard_clearance_step": 32,
+          "first_real_damage_step": 42,
+          "real_destroyed_step": 75,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "signal_decoy": {
+              "min": 0,
+              "max": 1
+            },
+            "signal_relay": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "observe": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.first_signal": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.second_signal": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 4,
+              "transition": "second_signal"
+            },
+            {
+              "step": 9,
+              "transition": "first_signal"
+            },
+            {
+              "step": 9,
+              "transition": "joined"
+            },
+            {
+              "step": 19,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exploit"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            56.0,
+            57.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 1,
+          "first_enter_events": {
+            "relay:defense_zone": 2,
+            "relay:escape_zone": 4,
+            "decoy:rally_zone": 9,
+            "decoy:feint_zone": 19,
+            "defenders:feint_zone": 38
+          },
+          "first_intact_guard_clearance_step": 32,
+          "first_real_damage_step": 43,
+          "real_destroyed_step": 76,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "signal_decoy": {
+              "min": 0,
+              "max": 1
+            },
+            "signal_relay": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "observe": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.first_signal": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.second_signal": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 4,
+              "transition": "second_signal"
+            },
+            {
+              "step": 9,
+              "transition": "first_signal"
+            },
+            {
+              "step": 9,
+              "transition": "joined"
+            },
+            {
+              "step": 19,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exploit"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            56.0,
+            57.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 2,
+          "first_enter_events": {
+            "relay:defense_zone": 2,
+            "relay:escape_zone": 4,
+            "decoy:rally_zone": 9,
+            "decoy:feint_zone": 19,
+            "defenders:feint_zone": 38
+          },
+          "first_intact_guard_clearance_step": 32,
+          "first_real_damage_step": 42,
+          "real_destroyed_step": 75,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "signal_decoy": {
+              "min": 0,
+              "max": 1
+            },
+            "signal_relay": {
+              "min": 0,
+              "max": 1
+            },
+            "rendezvous": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "observe": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.first_signal": {
+              "min": 0,
+              "max": 0
+            },
+            "rendezvous.in.second_signal": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 4,
+              "transition": "second_signal"
+            },
+            {
+              "step": 9,
+              "transition": "first_signal"
+            },
+            {
+              "step": 9,
+              "transition": "joined"
+            },
+            {
+              "step": 19,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exploit"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            56.0,
+            57.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        }
+      ],
+      "boundary": "Raw sampled-state evidence for these scripted episodes; estimated markings are not game-internal values, and finite policy controls do not prove universal necessity."
+    }
+  },
+  {
+    "id": "M04_v2",
+    "path": "results/stage3/M04/plan-v2/trajectory-analysis.json",
+    "sha256": "7f82cbce59a58b6f1cf9976b498872eb6e58df4915517e75eb575b7ff0e6e1f0",
+    "record": {
+      "run": "results/stage3/M04/plan-v2",
+      "engine": "sc2",
+      "policy": "plan",
+      "map_sha256": "4e3483d8d6661224fb3064e67d2940e75a58ab7dbb428a28cfda249990c28803",
+      "outcomes": {
+        "success": 3
+      },
+      "episodes": [
+        {
+          "episode": 0,
+          "first_enter_events": {
+            "decoy:feint_zone": 3,
+            "decoy:escape_zone": 5,
+            "decoy:rally_zone": 11,
+            "defenders:feint_zone": 23
+          },
+          "first_intact_guard_clearance_step": 17,
+          "first_real_damage_step": 31,
+          "real_destroyed_step": 64,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 3
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 1
+            },
+            "spent": {
+              "min": 0,
+              "max": 1
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 3,
+              "transition": "induce"
+            },
+            {
+              "step": 11,
+              "transition": "again"
+            },
+            {
+              "step": 17,
+              "transition": "induce"
+            },
+            {
+              "step": 17,
+              "transition": "exploit"
+            },
+            {
+              "step": 22,
+              "transition": "again"
+            },
+            {
+              "step": 27,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exhausted"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 1,
+          "first_enter_events": {
+            "decoy:feint_zone": 3,
+            "decoy:escape_zone": 5,
+            "decoy:rally_zone": 11,
+            "defenders:feint_zone": 23
+          },
+          "first_intact_guard_clearance_step": 18,
+          "first_real_damage_step": 32,
+          "real_destroyed_step": 65,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 3
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 1
+            },
+            "spent": {
+              "min": 0,
+              "max": 1
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 3,
+              "transition": "induce"
+            },
+            {
+              "step": 11,
+              "transition": "again"
+            },
+            {
+              "step": 17,
+              "transition": "induce"
+            },
+            {
+              "step": 18,
+              "transition": "exploit"
+            },
+            {
+              "step": 22,
+              "transition": "again"
+            },
+            {
+              "step": 27,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exhausted"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        },
+        {
+          "episode": 2,
+          "first_enter_events": {
+            "decoy:feint_zone": 3,
+            "decoy:escape_zone": 5,
+            "decoy:rally_zone": 11,
+            "defenders:feint_zone": 23,
+            "relay:escape_zone": 40
+          },
+          "first_intact_guard_clearance_step": 17,
+          "first_real_damage_step": 31,
+          "real_destroyed_step": 64,
+          "first_damage_guard_state": {
+            "alive": 6,
+            "inside_coverage": 0,
+            "main_alive": 4
+          },
+          "estimated_marking_ranges": {
+            "budget": {
+              "min": 0,
+              "max": 3
+            },
+            "signals": {
+              "min": 0,
+              "max": 3
+            },
+            "prepare": {
+              "min": 0,
+              "max": 0
+            },
+            "feint": {
+              "min": 0,
+              "max": 1
+            },
+            "return_leg": {
+              "min": 0,
+              "max": 1
+            },
+            "spent": {
+              "min": 0,
+              "max": 1
+            },
+            "wait_strike": {
+              "min": 0,
+              "max": 1
+            },
+            "strike": {
+              "min": 0,
+              "max": 1
+            },
+            "win": {
+              "min": 0,
+              "max": 0
+            },
+            "fail_watch": {
+              "min": 1,
+              "max": 1
+            },
+            "loss": {
+              "min": 0,
+              "max": 0
+            }
+          },
+          "estimated_transitions": [
+            {
+              "step": 3,
+              "transition": "induce"
+            },
+            {
+              "step": 11,
+              "transition": "again"
+            },
+            {
+              "step": 17,
+              "transition": "induce"
+            },
+            {
+              "step": 17,
+              "transition": "exploit"
+            },
+            {
+              "step": 22,
+              "transition": "again"
+            },
+            {
+              "step": 27,
+              "transition": "induce"
+            },
+            {
+              "step": 32,
+              "transition": "exhausted"
+            }
+          ],
+          "initial_real_hp_plus_shield": 400.0,
+          "initial_real_xy": [
+            67.0,
+            26.0
+          ],
+          "outcome": "success",
+          "hit_after_intact_clearance": true
+        }
+      ],
+      "boundary": "Raw sampled-state evidence for these scripted episodes; estimated markings are not game-internal values, and finite policy controls do not prove universal necessity."
+    }
+  }
+]

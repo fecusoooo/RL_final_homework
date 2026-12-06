@@ -1,0 +1,21 @@
+loose no-error PASS
+strict error PASS
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E005_EMPTY_DISTANCE: raise_a_forces_retreat: distance(enemy_raiders, ...) requires an explicit alive(enemy_raiders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_a_forces_retreat: distance(allied_defenders, ...) requires an explicit alive(allied_defenders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_b_forces_retreat: distance(enemy_raiders, ...) requires an explicit alive(enemy_raiders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_b_forces_retreat: distance(allied_defenders, ...) requires an explicit alive(allied_defenders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_c_forces_retreat: distance(enemy_raiders, ...) requires an explicit alive(enemy_raiders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_c_forces_retreat: distance(allied_defenders, ...) requires an explicit alive(allied_defenders) conjunct
+[ERROR] E007_UNCONFIRMED_SUCCESS: raiders_destroyed: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: raiders_destroyed: success must exclude intent.failure in the same observation
+pipeline error PASS
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E005_EMPTY_DISTANCE: raise_a_forces_retreat: distance(enemy_raiders, ...) requires an explicit alive(enemy_raiders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_a_forces_retreat: distance(allied_defenders, ...) requires an explicit alive(allied_defenders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_b_forces_retreat: distance(enemy_raiders, ...) requires an explicit alive(enemy_raiders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_b_forces_retreat: distance(allied_defenders, ...) requires an explicit alive(allied_defenders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_c_forces_retreat: distance(enemy_raiders, ...) requires an explicit alive(enemy_raiders) conjunct
+[ERROR] E005_EMPTY_DISTANCE: raise_c_forces_retreat: distance(allied_defenders, ...) requires an explicit alive(allied_defenders) conjunct
+[ERROR] E007_UNCONFIRMED_SUCCESS: raiders_destroyed: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: raiders_destroyed: success must exclude intent.failure in the same observation

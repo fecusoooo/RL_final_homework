@@ -1,0 +1,285 @@
+{
+  "actual": {
+    "places": {
+      "budget": 3,
+      "signals": 0,
+      "prepare": 1,
+      "feint": 0,
+      "return_leg": 0,
+      "spent": 0,
+      "wait_strike": 1,
+      "strike": 0,
+      "win": 0,
+      "fail_watch": 1,
+      "loss": 0
+    },
+    "transitions": [
+      "begin",
+      "induce",
+      "again",
+      "exhausted",
+      "exploit",
+      "finish",
+      "lose"
+    ],
+    "arcs": [
+      [
+        "prepare",
+        "begin",
+        1,
+        "normal"
+      ],
+      [
+        "begin",
+        "feint",
+        1,
+        "normal"
+      ],
+      [
+        "feint",
+        "induce",
+        1,
+        "normal"
+      ],
+      [
+        "budget",
+        "induce",
+        1,
+        "normal"
+      ],
+      [
+        "induce",
+        "return_leg",
+        1,
+        "normal"
+      ],
+      [
+        "induce",
+        "signals",
+        1,
+        "normal"
+      ],
+      [
+        "return_leg",
+        "again",
+        1,
+        "normal"
+      ],
+      [
+        "budget",
+        "again",
+        1,
+        "read"
+      ],
+      [
+        "again",
+        "feint",
+        1,
+        "normal"
+      ],
+      [
+        "return_leg",
+        "exhausted",
+        1,
+        "normal"
+      ],
+      [
+        "budget",
+        "exhausted",
+        1,
+        "inhibit"
+      ],
+      [
+        "exhausted",
+        "spent",
+        1,
+        "normal"
+      ],
+      [
+        "wait_strike",
+        "exploit",
+        1,
+        "normal"
+      ],
+      [
+        "signals",
+        "exploit",
+        2,
+        "read"
+      ],
+      [
+        "exploit",
+        "strike",
+        1,
+        "normal"
+      ],
+      [
+        "strike",
+        "finish",
+        1,
+        "normal"
+      ],
+      [
+        "finish",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "fail_watch",
+        "lose",
+        1,
+        "normal"
+      ],
+      [
+        "lose",
+        "loss",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "expected": {
+    "places": {
+      "budget": 3,
+      "signals": 0,
+      "prepare": 1,
+      "feint": 0,
+      "return_leg": 0,
+      "spent": 0,
+      "wait_strike": 1,
+      "strike": 0,
+      "win": 0,
+      "fail_watch": 1,
+      "loss": 0
+    },
+    "transitions": [
+      "begin",
+      "induce",
+      "again",
+      "exhausted",
+      "exploit",
+      "finish",
+      "lose"
+    ],
+    "arcs": [
+      [
+        "prepare",
+        "begin",
+        1,
+        "normal"
+      ],
+      [
+        "feint",
+        "induce",
+        1,
+        "normal"
+      ],
+      [
+        "budget",
+        "induce",
+        1,
+        "normal"
+      ],
+      [
+        "return_leg",
+        "again",
+        1,
+        "normal"
+      ],
+      [
+        "budget",
+        "again",
+        1,
+        "read"
+      ],
+      [
+        "return_leg",
+        "exhausted",
+        1,
+        "normal"
+      ],
+      [
+        "budget",
+        "exhausted",
+        1,
+        "inhibit"
+      ],
+      [
+        "wait_strike",
+        "exploit",
+        1,
+        "normal"
+      ],
+      [
+        "signals",
+        "exploit",
+        2,
+        "read"
+      ],
+      [
+        "strike",
+        "finish",
+        1,
+        "normal"
+      ],
+      [
+        "fail_watch",
+        "lose",
+        1,
+        "normal"
+      ],
+      [
+        "begin",
+        "feint",
+        1,
+        "normal"
+      ],
+      [
+        "induce",
+        "return_leg",
+        1,
+        "normal"
+      ],
+      [
+        "induce",
+        "signals",
+        1,
+        "normal"
+      ],
+      [
+        "again",
+        "feint",
+        1,
+        "normal"
+      ],
+      [
+        "exhausted",
+        "spent",
+        1,
+        "normal"
+      ],
+      [
+        "exploit",
+        "strike",
+        1,
+        "normal"
+      ],
+      [
+        "finish",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "lose",
+        "loss",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "equal": true,
+  "duplicate_xml_ids": [],
+  "boundary": "from_pnml returns structure only, not a runnable restored Strategy/PetriNet"
+}

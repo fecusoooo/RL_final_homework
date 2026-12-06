@@ -1,0 +1,74 @@
+{
+  "id": "place_capacity",
+  "expected": [
+    "P050_PLACE_CAPACITY"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/place_capacity/input.strat",
+  "sha256": "4c27f306bdad3ecf83d0ba420042cb4f2c769454750975f7aae7a9ace2322c1f",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P050_PLACE_CAPACITY",
+          "message": "place 'p' starts with 2 tokens but its capacity is 1",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P050_PLACE_CAPACITY",
+          "message": "place 'p' starts with 2 tokens but its capacity is 1",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P050_PLACE_CAPACITY",
+          "message": "place 'p' starts with 2 tokens but its capacity is 1",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.001974087208509445
+}

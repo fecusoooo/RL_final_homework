@@ -1,0 +1,12 @@
+loose error NONE
+[ERROR] P007_BAD_TARGET: transition 'go' target 'ghost' not found
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+strict error NONE
+[ERROR] P007_BAD_TARGET: transition 'go' target 'ghost' not found
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start
+pipeline error NONE
+[ERROR] P007_BAD_TARGET: transition 'go' target 'ghost' not found
+[ERROR] P030_UNREACHABLE: plan node 'mid' is unreachable from start
+[ERROR] P030_UNREACHABLE: plan node 'win' is unreachable from start

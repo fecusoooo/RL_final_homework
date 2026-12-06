@@ -1,0 +1,133 @@
+{
+  "id": "fixture_044_wzsy",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/seeds/wzsy.strat",
+  "golden_key": "tests/fixtures/seeds/wzsy.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_044_wzsy/input.strat",
+  "sha256": "a5c09880e575bd7fca280605b94ae59f1df3ea1b4d5a2ae4ef52d4217084ec34",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ApparentStrengthDeception",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ApparentStrengthDeception' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "apparent_strength_forces_retreat: distance(real_force, ...) requires an explicit alive(real_force) conjunct",
+          "severity": "error"
+        },
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "apparent_strength_forces_retreat: distance(enemy_force, ...) requires an explicit alive(enemy_force) conjunct",
+          "severity": "error"
+        },
+        {
+          "code": "E006_DYNAMIC_DEATH",
+          "message": "illusion_collapses: dynamic live-group queries exclude the dead EventUnit; use a stable roster or observed-live then count polling",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "exploit_window: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "exploit_window: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "ApparentStrengthDeception",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ApparentStrengthDeception' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "apparent_strength_forces_retreat: distance(real_force, ...) requires an explicit alive(real_force) conjunct",
+          "severity": "error"
+        },
+        {
+          "code": "E005_EMPTY_DISTANCE",
+          "message": "apparent_strength_forces_retreat: distance(enemy_force, ...) requires an explicit alive(enemy_force) conjunct",
+          "severity": "error"
+        },
+        {
+          "code": "E006_DYNAMIC_DEATH",
+          "message": "illusion_collapses: dynamic live-group queries exclude the dead EventUnit; use a stable roster or observed-live then count polling",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "exploit_window: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "exploit_window: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "ApparentStrengthDeception",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ApparentStrengthDeception' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004007019102573395
+}

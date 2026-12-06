@@ -1,0 +1,74 @@
+{
+  "purpose": "Reverse order of the same two input signals",
+  "steps": [
+    {
+      "transition_trigger": "second_signal",
+      "guards": {
+        "second_signal": true
+      },
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "second_signal"
+      ]
+    },
+    {
+      "transition_trigger": "first_signal",
+      "guards": {
+        "first_signal": true
+      },
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "first_signal",
+        "rendezvous.sync"
+      ]
+    },
+    {
+      "transition_trigger": "joined",
+      "guards": {
+        "joined": true
+      },
+      "expected_marking_subset": {
+        "feint": 1
+      },
+      "expected_fired": [
+        "joined"
+      ]
+    },
+    {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "observe": 1
+      },
+      "expected_fired": [
+        "induce"
+      ]
+    },
+    {
+      "transition_trigger": "exploit",
+      "guards": {
+        "exploit": true
+      },
+      "expected_marking_subset": {
+        "strike": 1
+      },
+      "expected_fired": [
+        "exploit"
+      ]
+    },
+    {
+      "transition_trigger": "finish",
+      "guards": {
+        "finish": true
+      },
+      "expected_marking_subset": {
+        "win": 1
+      },
+      "expected_fired": [
+        "finish"
+      ]
+    }
+  ]
+}

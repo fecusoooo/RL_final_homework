@@ -1,0 +1,4433 @@
+[
+  {
+    "id": "minimal_valid",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/minimal_valid/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_name",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_name/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T001_UNKNOWN_NAME",
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T001_UNKNOWN_NAME",
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T001_UNKNOWN_NAME",
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "not_number",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/not_number/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T010_EXPECT_BOOL"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T010_EXPECT_BOOL"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T010_EXPECT_BOOL"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "minus_bool",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/minus_bool/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T011_EXPECT_NUMBER",
+          "T021_COMPARE_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T011_EXPECT_NUMBER",
+          "T021_COMPARE_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T011_EXPECT_NUMBER",
+          "T021_COMPARE_TYPES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "arithmetic_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/arithmetic_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T020_ARITH_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T020_ARITH_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T020_ARITH_TYPES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "comparison_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/comparison_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T021_COMPARE_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T021_COMPARE_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T021_COMPARE_TYPES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "equality_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/equality_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T022_EQUALITY_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T022_EQUALITY_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T022_EQUALITY_TYPES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "bool_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/bool_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T023_BOOL_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T023_BOOL_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T023_BOOL_TYPES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_function",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_function/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T030_UNKNOWN_FUNCTION",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T030_UNKNOWN_FUNCTION",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T030_UNKNOWN_FUNCTION",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "negative_time",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/negative_time/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T080_NEGATIVE_TIME"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T080_NEGATIVE_TIME"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T080_NEGATIVE_TIME"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "phase_reference",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/phase_reference/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T081_PHASE_REFERENCE",
+          "N011_NEVER_MARKED",
+          "N011_NEVER_MARKED",
+          "N010_DEAD_TRANSITION",
+          "N050_NO_SUCCESS_PATH"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T081_PHASE_REFERENCE",
+          "N011_NEVER_MARKED",
+          "N011_NEVER_MARKED",
+          "N010_DEAD_TRANSITION",
+          "N050_NO_SUCCESS_PATH"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T081_PHASE_REFERENCE",
+          "N011_NEVER_MARKED",
+          "N011_NEVER_MARKED",
+          "N010_DEAD_TRANSITION",
+          "N050_NO_SUCCESS_PATH"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "visibility_side",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/visibility_side/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T091_VISIBILITY_SIDE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T091_VISIBILITY_SIDE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T091_VISIBILITY_SIDE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "bad_filter",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/bad_filter/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T090_FILTER_SPEC"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T090_FILTER_SPEC"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T090_FILTER_SPEC"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "bad_vocabulary",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/bad_vocabulary/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T101_VOCAB"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T101_VOCAB"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T101_VOCAB"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "empty_memory_key",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/empty_memory_key/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T110_MEMORY_KEY",
+          "W111_MEMORY_UNWRITTEN"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T110_MEMORY_KEY",
+          "W111_MEMORY_UNWRITTEN"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T110_MEMORY_KEY",
+          "W111_MEMORY_UNWRITTEN"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unwritten_memory",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unwritten_memory/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "W111_MEMORY_UNWRITTEN"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W111_MEMORY_UNWRITTEN"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W111_MEMORY_UNWRITTEN"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "arity",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/arity/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T060_ARITY",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T060_ARITY",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T060_ARITY",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "argument_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/argument_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "boolean_context",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/boolean_context/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T070_BOOL_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "legacy_alias",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/legacy_alias/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "W110_LEGACY_API"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W110_LEGACY_API"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W110_LEGACY_API"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "impossible_guard",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/impossible_guard/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E004_IMPOSSIBLE_GUARD"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E004_IMPOSSIBLE_GUARD"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "empty_distance",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/empty_distance/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "elapsed_scope",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/elapsed_scope/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E011_ELAPSED_SCOPE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E011_ELAPSED_SCOPE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "visibility_without_fog",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/visibility_without_fog/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W103_VISIBILITY_WITHOUT_FOG"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W103_VISIBILITY_WITHOUT_FOG"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unsupported_guard",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unsupported_guard/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E010_BACKEND_CAPABILITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E010_BACKEND_CAPABILITY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "window_without_timer",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/window_without_timer/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E120_WINDOW_TIMER"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E120_WINDOW_TIMER"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "event_context",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/event_context/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T080_EVENT_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T080_EVENT_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T080_EVENT_CONTEXT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_event",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_event/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T040_UNKNOWN_EVENT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T040_UNKNOWN_EVENT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T040_UNKNOWN_EVENT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "timer_duration",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/timer_duration/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T082_TIMER_DURATION"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T082_TIMER_DURATION"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T082_TIMER_DURATION"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_action",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_action/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T050_UNKNOWN_ACTION"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T050_UNKNOWN_ACTION"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T050_UNKNOWN_ACTION"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "memory_kind",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/memory_kind/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T111_MEMORY_KIND"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T111_MEMORY_KIND"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T111_MEMORY_KIND"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "tag_slots",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/tag_slots/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "T112_TAG_SLOTS"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "T112_TAG_SLOTS"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "T112_TAG_SLOTS"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "duplicate_entity",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/duplicate_entity/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "S001_DUP_ENTITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "S001_DUP_ENTITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "S001_DUP_ENTITY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_side",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_side/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "S010_UNKNOWN_SIDE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "S010_UNKNOWN_SIDE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "S010_UNKNOWN_SIDE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "derived_shadow",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/derived_shadow/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "D001_DERIVED_SHADOWS_SYMBOL",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "T061_ARGUMENT_TYPES",
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "P013_ACTOR_NOT_FORCE",
+          "T061_ARGUMENT_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "D001_DERIVED_SHADOWS_SYMBOL",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "T061_ARGUMENT_TYPES",
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "P013_ACTOR_NOT_FORCE",
+          "T061_ARGUMENT_TYPES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "D001_DERIVED_SHADOWS_SYMBOL",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "T061_ARGUMENT_TYPES",
+          "T061_ARGUMENT_TYPES",
+          "T070_BOOL_CONTEXT",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "T061_ARGUMENT_TYPES",
+          "T010_EXPECT_BOOL",
+          "P013_ACTOR_NOT_FORCE",
+          "T061_ARGUMENT_TYPES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "derived_cycle",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/derived_cycle/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "D002_DERIVED_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "D002_DERIVED_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "D002_DERIVED_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "derived_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/derived_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "D003_DERIVED_TYPE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "D003_DERIVED_TYPE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "D003_DERIVED_TYPE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "duplicate_node",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/duplicate_node/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P002_DUP_NODE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P002_DUP_NODE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P002_DUP_NODE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "start_unknown",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/start_unknown/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P003_START_NOT_FOUND",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P003_START_NOT_FOUND",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P003_START_NOT_FOUND",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "start_duplicate",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/start_duplicate/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P006_DUP_START"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P006_DUP_START"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P006_DUP_START"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "start_not_phase",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/start_not_phase/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P004_START_NOT_PHASE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P004_START_NOT_PHASE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P004_START_NOT_PHASE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "duplicate_transition",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/duplicate_transition/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P005_DUP_TRANSITION"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P005_DUP_TRANSITION"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P005_DUP_TRANSITION"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "bad_source",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/bad_source/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P006_BAD_SOURCE",
+          "P016_NONTERMINAL_DEAD_END",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P006_BAD_SOURCE",
+          "P016_NONTERMINAL_DEAD_END",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P006_BAD_SOURCE",
+          "P016_NONTERMINAL_DEAD_END",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "bad_target",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/bad_target/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P007_BAD_TARGET",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P007_BAD_TARGET",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P007_BAD_TARGET",
+          "P030_UNREACHABLE",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "duplicate_priority",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/duplicate_priority/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P009_DUP_PRIORITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P009_DUP_PRIORITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P009_DUP_PRIORITY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "no_trigger",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/no_trigger/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P010_NO_TRIGGER"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P010_NO_TRIGGER"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P010_NO_TRIGGER"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "empty_purpose",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/empty_purpose/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P011_EMPTY_PURPOSE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P011_EMPTY_PURPOSE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P011_EMPTY_PURPOSE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_actor",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_actor/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P012_UNKNOWN_ACTOR"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P012_UNKNOWN_ACTOR"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P012_UNKNOWN_ACTOR"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "actor_not_force",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/actor_not_force/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P013_ACTOR_NOT_FORCE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P013_ACTOR_NOT_FORCE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P013_ACTOR_NOT_FORCE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_focus",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_focus/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P014_UNKNOWN_FOCUS"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P014_UNKNOWN_FOCUS"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P014_UNKNOWN_FOCUS"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "terminal_outgoing",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/terminal_outgoing/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P015_TERMINAL_OUTGOING"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P015_TERMINAL_OUTGOING"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P015_TERMINAL_OUTGOING"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "local_dead_end",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/local_dead_end/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P016_NONTERMINAL_DEAD_END",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P016_NONTERMINAL_DEAD_END",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P016_NONTERMINAL_DEAD_END",
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unreachable",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unreachable/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P030_UNREACHABLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "place_capacity",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/place_capacity/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P050_PLACE_CAPACITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P050_PLACE_CAPACITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P050_PLACE_CAPACITY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "repeatable_terminal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/repeatable_terminal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P052_REPEATABLE_TERMINAL"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P052_REPEATABLE_TERMINAL"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P052_REPEATABLE_TERMINAL"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "missing_binding",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/missing_binding/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B003_MISSING_BINDING"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B003_MISSING_BINDING"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B003_MISSING_BINDING"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "duplicate_binding",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/duplicate_binding/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B002_DUP_BINDING"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B002_DUP_BINDING"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B002_DUP_BINDING"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "binding_literal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/binding_literal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B004_BINDING_CALL_EXPECTED"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B004_BINDING_CALL_EXPECTED"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B004_BINDING_CALL_EXPECTED"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "binding_kind",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/binding_kind/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B005_BINDING_KIND"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B005_BINDING_KIND"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B005_BINDING_KIND"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_binding",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_binding/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B006_UNKNOWN_BINDING_TARGET"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B006_UNKNOWN_BINDING_TARGET"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B006_UNKNOWN_BINDING_TARGET"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "bad_setup",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/bad_setup/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B008_BAD_SETUP"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B008_BAD_SETUP"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B008_BAD_SETUP"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "bad_sides",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/bad_sides/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B110_BAD_SIDES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B110_BAD_SIDES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B110_BAD_SIDES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unsupported_sides",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unsupported_sides/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B112_UNSUPPORTED_SIDES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B112_UNSUPPORTED_SIDES"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B112_UNSUPPORTED_SIDES"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "strict_owner",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/strict_owner/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E014_OWNER_SIDE_MISMATCH"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E014_OWNER_SIDE_MISMATCH"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "terminal_policy",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/terminal_policy/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "phase_contract",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/phase_contract/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E002_PHASE_CONTRACT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E002_PHASE_CONTRACT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "terminal_start",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/terminal_start/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E003_TERMINAL_START"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E003_TERMINAL_START"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unconfirmed_success",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unconfirmed_success/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "success_race",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/success_race/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "parallel_orders",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/parallel_orders/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W102_REPLACED_ORDER"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W102_REPLACED_ORDER"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "rewrite_warning",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/rewrite_warning/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W110_REWRITE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W110_REWRITE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "rewrite_success",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/rewrite_success/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "W110_REWRITE",
+          "E122_REWRITE_SUCCESS"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "W110_REWRITE",
+          "E122_REWRITE_SUCCESS"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "reveal_scope",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/reveal_scope/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "W103_VISIBILITY_WITHOUT_FOG",
+          "E123_REVEAL_SCOPE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "W103_VISIBILITY_WITHOUT_FOG",
+          "E123_REVEAL_SCOPE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "no_fly_warning",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/no_fly_warning/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W112_NO_FLY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W112_NO_FLY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "scripted_build",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/scripted_build/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W113_SCRIPTED_BUILD"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W113_SCRIPTED_BUILD"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "no_backend",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/no_backend/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "B001_NO_BACKEND"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B001_NO_BACKEND",
+          "E001_TERMINAL_POLICY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B001_NO_BACKEND",
+          "E001_TERMINAL_POLICY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "focus_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/focus_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P014_FOCUS_TYPE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P014_FOCUS_TYPE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P014_FOCUS_TYPE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "owner_side_table",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/owner_side_table/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "B111_OWNER_SIDE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "B111_OWNER_SIDE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "B111_OWNER_SIDE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "dynamic_death",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/dynamic_death/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E006_DYNAMIC_DEATH"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E006_DYNAMIC_DEATH"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "shadowed_branch",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/shadowed_branch/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "N010_DEAD_TRANSITION"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "N010_DEAD_TRANSITION",
+          "E009_SHADOWED_BRANCH"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "N010_DEAD_TRANSITION",
+          "E009_SHADOWED_BRANCH"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "proof_limit",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/proof_limit/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W101_PROOF_LIMIT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W101_PROOF_LIMIT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "capability_probe_only",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/capability_probe_only/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E010_BACKEND_CAPABILITY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "unknown_arc",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/unknown_arc/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P040_BAD_ARC"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P040_BAD_ARC"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P040_BAD_ARC"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "duplicate_arc",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/duplicate_arc/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P043_DUP_ARC",
+          "P009_DUP_PRIORITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P043_DUP_ARC",
+          "P009_DUP_PRIORITY"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P043_DUP_ARC",
+          "P009_DUP_PRIORITY"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "weighted_phase",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/weighted_phase/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P042_ARC_WEIGHT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P042_ARC_WEIGHT"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P042_ARC_WEIGHT"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "read_output",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/read_output/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P041_ARC_KIND"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P041_ARC_KIND"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P041_ARC_KIND"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "no_consume",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/no_consume/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P044_NO_CONSUME",
+          "P016_NONTERMINAL_DEAD_END"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P044_NO_CONSUME",
+          "P016_NONTERMINAL_DEAD_END"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P044_NO_CONSUME",
+          "P016_NONTERMINAL_DEAD_END"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "pattern_legal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_legal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "pattern_missing_role",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_missing_role/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C091_PATTERN_ROLE_MISSING"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C091_PATTERN_ROLE_MISSING"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C091_PATTERN_ROLE_MISSING"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "pattern_unknown_entity",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_unknown_entity/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C092_PATTERN_ENTITY_UNKNOWN"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C092_PATTERN_ENTITY_UNKNOWN"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C092_PATTERN_ENTITY_UNKNOWN"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "pattern_role_type",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_role_type/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C093_PATTERN_ROLE_TYPE"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C093_PATTERN_ROLE_TYPE"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C093_PATTERN_ROLE_TYPE"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "pattern_unknown_role",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_unknown_role/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C091_PATTERN_ROLE_MISSING",
+          "C094_PATTERN_ROLE_UNKNOWN"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C091_PATTERN_ROLE_MISSING",
+          "C094_PATTERN_ROLE_UNKNOWN"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C091_PATTERN_ROLE_MISSING",
+          "C094_PATTERN_ROLE_UNKNOWN"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "pattern_distinct",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_distinct/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C095_PATTERN_DISTINCT"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C095_PATTERN_DISTINCT"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C095_PATTERN_DISTINCT"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "pattern_unbound",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_unbound/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "pattern_undefined",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_undefined/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "pattern_unknown",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/pattern_unknown/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C096_PATTERN_UNKNOWN"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "C096_PATTERN_UNKNOWN"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "C096_PATTERN_UNKNOWN"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "legacy_lint_Feint",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/legacy_lint_Feint/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C001_FEINT_NO_REDEPLOY",
+          "C002_FEINT_NO_EXPLOIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "C001_FEINT_NO_REDEPLOY",
+          "C002_FEINT_NO_EXPLOIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "C001_FEINT_NO_REDEPLOY",
+          "C002_FEINT_NO_EXPLOIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "legacy_lint_Trap",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/legacy_lint_Trap/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C010_TRAP_NO_CLOSURE",
+          "C011_TRAP_NO_COMMIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "C010_TRAP_NO_CLOSURE",
+          "C011_TRAP_NO_COMMIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "C010_TRAP_NO_CLOSURE",
+          "C011_TRAP_NO_COMMIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "legacy_lint_IndirectRelief",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/legacy_lint_IndirectRelief/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C020_RELIEF_NO_RETARGET",
+          "C021_RELIEF_NO_EXPLOIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "C020_RELIEF_NO_RETARGET",
+          "C021_RELIEF_NO_EXPLOIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "C020_RELIEF_NO_RETARGET",
+          "C021_RELIEF_NO_EXPLOIT",
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "legacy_lint_SacrificeBait",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/legacy_lint_SacrificeBait/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C030_SACRIFICE_NO_LOSS_TRIGGER",
+          "C031_SACRIFICE_NO_COMPENSATION"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "C030_SACRIFICE_NO_LOSS_TRIGGER",
+          "C031_SACRIFICE_NO_COMPENSATION"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "C030_SACRIFICE_NO_LOSS_TRIGGER",
+          "C031_SACRIFICE_NO_COMPENSATION"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "legacy_lint_BorrowedWeapon",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/legacy_lint_BorrowedWeapon/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C040_BORROW_NO_CONTROL",
+          "C041_BORROW_NO_REDIRECT"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "C040_BORROW_NO_CONTROL",
+          "C041_BORROW_NO_REDIRECT"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "C040_BORROW_NO_CONTROL",
+          "C041_BORROW_NO_REDIRECT"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_000_cerulean_hellbat_raid",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_000_cerulean_hellbat_raid/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_001_cerulean_lure_zerg_vs_protoss",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_001_cerulean_lure_zerg_vs_protoss/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_002_01_event_redeploy",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_002_01_event_redeploy/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_003_02_join_and_counter",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_003_02_join_and_counter/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_004_03_typed_feint",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_004_03_typed_feint/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_005_04_petri_sync_counter",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_005_04_petri_sync_counter/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_006_05_petri_feint_budget",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_006_05_petri_feint_budget/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_007_arid_besiege_wei",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_007_arid_besiege_wei/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_008_cerulean_feint_cycle",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_008_cerulean_feint_cycle/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_009_sdjx_feint_cycle",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_009_sdjx_feint_cycle/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_010_swct_fork_trap",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_010_swct_fork_trap/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_011_adcc_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_011_adcc_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_012_dhls_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_012_dhls_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_013_fkwz_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_013_fkwz_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_014_gmzz_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_014_gmzz_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_015_jctq_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_015_jctq_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "W110_LEGACY_API"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "W110_LEGACY_API"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "W110_LEGACY_API"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_016_jdsr_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_016_jdsr_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_017_sdjx_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_017_sdjx_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_018_swct_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_018_swct_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_019_tlhz_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_019_tlhz_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_020_wwjz_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_020_wwjz_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_021_wzsy_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_021_wzsy_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_022_yqgz_18_enter_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_022_yqgz_18_enter_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_023_fkwz_11_ready_pair",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_023_fkwz_11_ready_pair/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_024_gmzz_20_enemy_loss_signal",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_024_gmzz_20_enemy_loss_signal/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_025_jctq_api_contract_demo",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_025_jctq_api_contract_demo/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_026_jctq_talv_queue_timeout",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_026_jctq_talv_queue_timeout/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_027_gmzz_closed_before_commit",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_027_gmzz_closed_before_commit/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C141_TRAP_COMMIT_TO_CLOSURE"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C141_TRAP_COMMIT_TO_CLOSURE"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C141_TRAP_COMMIT_TO_CLOSURE"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "fixture_028_sdjx_wrong_relocation",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_028_sdjx_wrong_relocation/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C101_FEINT_THREAT_TO_RELOCATION",
+          "C102_FEINT_RELOCATION_TO_WEAKENING",
+          "C103_FEINT_WEAKENING_TO_EXPLOIT"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C101_FEINT_THREAT_TO_RELOCATION",
+          "C102_FEINT_RELOCATION_TO_WEAKENING",
+          "C103_FEINT_WEAKENING_TO_EXPLOIT"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C101_FEINT_THREAT_TO_RELOCATION",
+          "C102_FEINT_RELOCATION_TO_WEAKENING",
+          "C103_FEINT_WEAKENING_TO_EXPLOIT"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "fixture_029_swct_wrong_way_out",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_029_swct_wrong_way_out/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "C141_TRAP_COMMIT_TO_CLOSURE",
+          "C142_TRAP_CLOSURE_TO_EXPLOIT"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C141_TRAP_COMMIT_TO_CLOSURE",
+          "C142_TRAP_CLOSURE_TO_EXPLOIT"
+        ],
+        "pattern_status": "FAIL"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C141_TRAP_COMMIT_TO_CLOSURE",
+          "C142_TRAP_CLOSURE_TO_EXPLOIT"
+        ],
+        "pattern_status": "FAIL"
+      }
+    }
+  },
+  {
+    "id": "fixture_030_competing_sync",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_030_competing_sync/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "N011_NEVER_MARKED",
+          "N011_NEVER_MARKED",
+          "N010_DEAD_TRANSITION",
+          "N050_NO_SUCCESS_PATH"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "N011_NEVER_MARKED",
+          "N011_NEVER_MARKED",
+          "N010_DEAD_TRANSITION",
+          "N050_NO_SUCCESS_PATH"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "N011_NEVER_MARKED",
+          "N011_NEVER_MARKED",
+          "N010_DEAD_TRANSITION",
+          "N050_NO_SUCCESS_PATH"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_031_once_cycle",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_031_once_cycle/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "P031_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "P031_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "P031_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_032_unbounded_counter",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_032_unbounded_counter/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "N001_UNBOUNDED_PLACE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "N001_UNBOUNDED_PLACE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "N001_UNBOUNDED_PLACE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_033_zeno_cycle",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_033_zeno_cycle/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": true,
+        "codes": [
+          "N030_IMMEDIATE_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "N030_IMMEDIATE_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "N030_IMMEDIATE_CYCLE"
+        ],
+        "pattern_status": "NONE"
+      }
+    }
+  },
+  {
+    "id": "fixture_034_adcc",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_034_adcc/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_035_dhls",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_035_dhls/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_036_fkwz",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_036_fkwz/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_037_gmzz",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_037_gmzz/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_038_jctq",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_038_jctq/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "W110_LEGACY_API"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "W110_LEGACY_API",
+          "E001_TERMINAL_POLICY",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "W110_LEGACY_API",
+          "E001_TERMINAL_POLICY",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_039_jdsr",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_039_jdsr/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_040_sdjx",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_040_sdjx/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_041_swct",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_041_swct/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_042_tlhz",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_042_tlhz/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_043_wwjz",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_043_wwjz/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_044_wzsy",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_044_wzsy/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E006_DYNAMIC_DEATH",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E005_EMPTY_DISTANCE",
+          "E005_EMPTY_DISTANCE",
+          "E006_DYNAMIC_DEATH",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_045_yqgz",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_045_yqgz/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_046_adcc_decoy_retarget",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_046_adcc_decoy_retarget/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C090_PATTERN_UNBOUND",
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C090_PATTERN_UNBOUND",
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_047_dhls_deep_pull",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_047_dhls_deep_pull/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C090_PATTERN_UNBOUND",
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C090_PATTERN_UNBOUND",
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_048_dhls_dual_corridor",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_048_dhls_dual_corridor/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "C090_PATTERN_UNBOUND"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "C090_PATTERN_UNBOUND",
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "C090_PATTERN_UNBOUND",
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "NOT CHECKED"
+      }
+    }
+  },
+  {
+    "id": "fixture_049_gmzz_two_stage_gate",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_049_gmzz_two_stage_gate/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "fixture_050_swct_counted_return",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/fixture_050_swct_counted_return/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": true,
+        "codes": [
+          "E001_TERMINAL_POLICY",
+          "E007_UNCONFIRMED_SUCCESS",
+          "E008_SUCCESS_FAILURE_RACE"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "m01_dual_lane",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/m01_dual_lane/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "m02_choke_bypass",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/m02_choke_bypass/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "m03_two_signals",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/m03_two_signals/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "m04_bounded_retry",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/m04_bounded_retry/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [
+          "P016_NONTERMINAL_DEAD_END"
+        ],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [
+          "P016_NONTERMINAL_DEAD_END"
+        ],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [
+          "P016_NONTERMINAL_DEAD_END"
+        ],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "m05_heldout_turn",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/m05_heldout_turn/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "g3_bad_candidate",
+    "status": "recorded",
+    "input": "results/stage4/semantics/run01/cases/g3_bad_candidate/input.strat",
+    "profiles": {
+      "loose": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "strict": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      },
+      "pipeline": {
+        "has_errors": false,
+        "codes": [],
+        "pattern_status": "PASS"
+      }
+    }
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "code": "P016_NONTERMINAL_DEAD_END",
+    "message": "non-terminal phase 'c' has no outgoing transition",
+    "severity": "warning"
+  },
+  {
+    "code": "N040_DEADLOCK",
+    "message": "the plan can stop with no terminal result: tokens on [c, q] enable no transition",
+    "severity": "warning"
+  }
+]

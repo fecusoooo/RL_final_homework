@@ -1,0 +1,15 @@
+loose no-error NOT CHECKED
+strict error NOT CHECKED
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E005_EMPTY_DISTANCE: apparent_strength_forces_retreat: distance(real_force, ...) requires an explicit alive(real_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: apparent_strength_forces_retreat: distance(enemy_force, ...) requires an explicit alive(enemy_force) conjunct
+[ERROR] E006_DYNAMIC_DEATH: illusion_collapses: dynamic live-group queries exclude the dead EventUnit; use a stable roster or observed-live then count polling
+[ERROR] E007_UNCONFIRMED_SUCCESS: exploit_window: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: exploit_window: success must exclude intent.failure in the same observation
+pipeline error NOT CHECKED
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E005_EMPTY_DISTANCE: apparent_strength_forces_retreat: distance(real_force, ...) requires an explicit alive(real_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: apparent_strength_forces_retreat: distance(enemy_force, ...) requires an explicit alive(enemy_force) conjunct
+[ERROR] E006_DYNAMIC_DEATH: illusion_collapses: dynamic live-group queries exclude the dead EventUnit; use a stable roster or observed-live then count polling
+[ERROR] E007_UNCONFIRMED_SUCCESS: exploit_window: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: exploit_window: success must exclude intent.failure in the same observation

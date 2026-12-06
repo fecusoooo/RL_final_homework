@@ -1,0 +1,86 @@
+{
+  "id": "missing_binding",
+  "expected": [
+    "B003_MISSING_BINDING"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/missing_binding/input.strat",
+  "sha256": "76070babc7f5acd2578c31a34d7306658d6c0c7fdb939a5efcc7f4426029f426",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "B003_MISSING_BINDING",
+          "message": "executable world entity 'r' (region) has no sc2 binding",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "B003_MISSING_BINDING",
+          "message": "executable world entity 'r' (region) has no sc2 binding",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "B003_MISSING_BINDING",
+          "message": "executable world entity 'r' (region) has no sc2 binding",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002258235588669777
+}

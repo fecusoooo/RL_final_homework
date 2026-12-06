@@ -1,0 +1,577 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "kind": "SetMode",
+      "args": [
+        "inner_gate",
+        "raised"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "close_inner",
+      "evidence": "set_mode action"
+    },
+    {
+      "id": "F0002",
+      "kind": "Isolated",
+      "args": [
+        "raiders"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "close_inner",
+      "evidence": "the barrier at the way out is raised"
+    },
+    {
+      "id": "F0003",
+      "kind": "Attack",
+      "args": [
+        "defenders",
+        "raiders"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "finish",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0004",
+      "kind": "Exploit",
+      "args": [
+        "raiders"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "finish",
+      "evidence": "trap force attacks the objective"
+    },
+    {
+      "id": "F0005",
+      "kind": "AbilityCompleted",
+      "args": [
+        "outer_gate",
+        "SupplyDepotLower"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "outer_opened",
+      "evidence": "ability_completed event"
+    },
+    {
+      "id": "F0006",
+      "kind": "Relocate",
+      "args": [
+        "raiders",
+        "inner_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "outer_opened",
+      "evidence": "move action"
+    },
+    {
+      "id": "F0007",
+      "kind": "Commit",
+      "args": [
+        "raiders"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "outer_opened",
+      "evidence": "enemy ordered to move to the lure"
+    },
+    {
+      "id": "F0008",
+      "kind": "Enter",
+      "args": [
+        "raiders",
+        "inner_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "inner_commit",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0009",
+      "kind": "Relocate",
+      "args": [
+        "raiders",
+        "fallback"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "inner_commit",
+      "evidence": "retreat action"
+    },
+    {
+      "id": "F0010",
+      "kind": "Commit",
+      "args": [
+        "raiders"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "inner_commit",
+      "evidence": "the plan observes the enemy entering the lure"
+    },
+    {
+      "id": "F0011",
+      "kind": "AbilityCompleted",
+      "args": [
+        "inner_gate",
+        "SupplyDepotRaise"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "inner_closed",
+      "evidence": "ability_completed event"
+    },
+    {
+      "id": "F0012",
+      "kind": "Attack",
+      "args": [
+        "raiders",
+        "defenders"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "inner_closed",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0013",
+      "kind": "Enter",
+      "args": [
+        "raiders",
+        "fallback"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "escaped",
+      "evidence": "enter event"
+    }
+  ],
+  "edges": [
+    {
+      "source": "F0001",
+      "target": "F0002",
+      "evidence": "closure -> enemy cut off",
+      "strength": "semantic"
+    },
+    {
+      "source": "F0003",
+      "target": "F0004",
+      "evidence": "attack -> exploitation",
+      "strength": "semantic"
+    },
+    {
+      "source": "F0005",
+      "target": "F0006",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0007",
+      "target": "F0006",
+      "evidence": "commitment -> movement order",
+      "strength": "strong"
+    },
+    {
+      "source": "F0008",
+      "target": "F0009",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0010",
+      "target": "F0008",
+      "evidence": "commitment -> observed entry",
+      "strength": "strong"
+    },
+    {
+      "source": "F0011",
+      "target": "F0012",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0001",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0001",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0008",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0009",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0010",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0008",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0009",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0010",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0008",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0009",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0010",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0002",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0011",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0011",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0012",
+      "target": "F0003",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0012",
+      "target": "F0004",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    }
+  ]
+}

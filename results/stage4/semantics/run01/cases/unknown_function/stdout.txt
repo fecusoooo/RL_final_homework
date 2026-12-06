@@ -1,0 +1,9 @@
+loose error NONE
+[ERROR] T030_UNKNOWN_FUNCTION: unknown predicate/metric 'unregistered' in transition go.when
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+strict error NONE
+[ERROR] T030_UNKNOWN_FUNCTION: unknown predicate/metric 'unregistered' in transition go.when
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+pipeline error NONE
+[ERROR] T030_UNKNOWN_FUNCTION: unknown predicate/metric 'unregistered' in transition go.when
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any

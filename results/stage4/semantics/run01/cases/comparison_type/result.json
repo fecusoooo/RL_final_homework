@@ -1,0 +1,86 @@
+{
+  "id": "comparison_type",
+  "expected": [
+    "T021_COMPARE_TYPES"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/comparison_type/input.strat",
+  "sha256": "f0522e10385bf4414841c20af67aae8a43f5142ef2f40bbafdd433aef6f272ed",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T021_COMPARE_TYPES",
+          "message": "operator '<' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T021_COMPARE_TYPES",
+          "message": "operator '<' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T021_COMPARE_TYPES",
+          "message": "operator '<' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002382870763540268
+}

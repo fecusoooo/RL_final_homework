@@ -1,0 +1,10 @@
+Pattern: CovertBypass
+Status : PASS
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Witnesses:
+  [C131_BYPASS_CONCEAL_TO_REAR]
+       Conceal(allied_force) @ phase:covert_bypass [Burrow concealment action]
+    -> Bypass(allied_force, enemy_blockers, enemy_rear_zone) @ phase:covert_bypass [concealed movement reaches a rear region around the bound blocker]
+  [C132_BYPASS_REAR_TO_EXPLOIT]
+       Bypass(allied_force, enemy_blockers, enemy_rear_zone) @ phase:covert_bypass [concealed movement reaches a rear region around the bound blocker]
+    -> Attack(allied_force, enemy_home) @ phase:rear_assault [attack action]

@@ -1,0 +1,74 @@
+{
+  "id": "duplicate_priority",
+  "expected": [
+    "P009_DUP_PRIORITY"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/duplicate_priority/input.strat",
+  "sha256": "155689f7803ca70ac0ff0841b29dc5302eafb64aa7749ebdac0e272a7bb9db17",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P009_DUP_PRIORITY",
+          "message": "source 's' has duplicate priority 10",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P009_DUP_PRIORITY",
+          "message": "source 's' has duplicate priority 10",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P009_DUP_PRIORITY",
+          "message": "source 's' has duplicate priority 10",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002007456496357918
+}

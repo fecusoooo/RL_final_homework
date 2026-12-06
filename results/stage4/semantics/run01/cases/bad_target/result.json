@@ -1,0 +1,104 @@
+{
+  "id": "bad_target",
+  "expected": [
+    "P007_BAD_TARGET"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/bad_target/input.strat",
+  "sha256": "9127ef7e960ea830ea0e6631fff0214093257b43ee35696b8c3374908c6809ee",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P007_BAD_TARGET",
+          "message": "transition 'go' target 'ghost' not found",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P007_BAD_TARGET",
+          "message": "transition 'go' target 'ghost' not found",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P007_BAD_TARGET",
+          "message": "transition 'go' target 'ghost' not found",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'mid' is unreachable from start",
+          "severity": "error"
+        },
+        {
+          "code": "P030_UNREACHABLE",
+          "message": "plan node 'win' is unreachable from start",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0019301380962133408
+}

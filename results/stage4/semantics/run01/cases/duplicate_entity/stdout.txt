@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] S001_DUP_ENTITY: duplicate world entity 'f'
+strict error NONE
+[ERROR] S001_DUP_ENTITY: duplicate world entity 'f'
+pipeline error NONE
+[ERROR] S001_DUP_ENTITY: duplicate world entity 'f'

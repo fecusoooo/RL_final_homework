@@ -1,0 +1,101 @@
+{
+  "cross_check": {
+    "ok": true,
+    "ours": 3,
+    "snakes": 3,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "ours_markings": [
+    [
+      [
+        "a",
+        1
+      ],
+      [
+        "bad^",
+        1
+      ],
+      [
+        "good^",
+        1
+      ]
+    ],
+    [
+      [
+        "bad",
+        1
+      ],
+      [
+        "good^",
+        1
+      ],
+      [
+        "halt",
+        1
+      ]
+    ],
+    [
+      [
+        "bad^",
+        1
+      ],
+      [
+        "good",
+        1
+      ],
+      [
+        "halt",
+        1
+      ]
+    ]
+  ],
+  "snakes_markings": [
+    [
+      [
+        "a",
+        1
+      ],
+      [
+        "bad^",
+        1
+      ],
+      [
+        "good^",
+        1
+      ]
+    ],
+    [
+      [
+        "bad",
+        1
+      ],
+      [
+        "good^",
+        1
+      ],
+      [
+        "halt",
+        1
+      ]
+    ],
+    [
+      [
+        "bad^",
+        1
+      ],
+      [
+        "good",
+        1
+      ],
+      [
+        "halt",
+        1
+      ]
+    ]
+  ],
+  "explicit_reachability_limit": 20000,
+  "finite_set_equal": true,
+  "truncated": false
+}

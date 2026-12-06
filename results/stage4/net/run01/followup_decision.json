@@ -1,0 +1,6 @@
+{
+  "status": "initial_experiment_completed_no_collector_exception",
+  "observed": "pnml_identifier_collision emits duplicate XML id p_j_in_ta, but its unused j_in_ta resource has no arcs, so structure-only readback equality remains true. This is a real identifier uniqueness failure, not yet an observed arc redirection.",
+  "followup": "Add a read arc from the existing resource to ta, retaining all earlier case inputs/outputs in run01. Run only this refined collision case in a new directory; expose duplicate identifiers in top-level summary even if readback equality happens to pass.",
+  "unchanged": "No original map or compiler changes; no deletion or rewriting of successful run01 evidence."
+}

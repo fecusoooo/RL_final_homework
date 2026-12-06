@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T040_UNKNOWN_EVENT: unknown event 'unregistered'
+strict error NONE
+[ERROR] T040_UNKNOWN_EVENT: unknown event 'unregistered'
+pipeline error NONE
+[ERROR] T040_UNKNOWN_EVENT: unknown event 'unregistered'

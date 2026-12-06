@@ -1,0 +1,218 @@
+{
+  "asts": {
+    "antlr": {
+      "__type__": "Strategy",
+      "backend": null,
+      "bindings": [],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "BoolExpr",
+          "value": false
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "BoolExpr",
+          "value": true
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Phase",
+            "actions": null,
+            "actors": [],
+            "entry": null,
+            "exit": null,
+            "focus": [],
+            "id": "p",
+            "invariant": null,
+            "purpose": "",
+            "repeatable": false,
+            "terminal": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": [
+        {
+          "__type__": "EntityDecl",
+          "kind": "force",
+          "name": "f",
+          "properties": {
+            "x": {
+              "__float__": "inf"
+            }
+          }
+        }
+      ]
+    },
+    "lark": {
+      "__type__": "Strategy",
+      "backend": null,
+      "bindings": [],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "BoolExpr",
+          "value": false
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "BoolExpr",
+          "value": true
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Phase",
+            "actions": null,
+            "actors": [],
+            "entry": null,
+            "exit": null,
+            "focus": [],
+            "id": "p",
+            "invariant": null,
+            "purpose": "",
+            "repeatable": false,
+            "terminal": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": [
+        {
+          "__type__": "EntityDecl",
+          "kind": "force",
+          "name": "f",
+          "properties": {
+            "x": {
+              "__float__": "inf"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "chars": 450,
+  "issues": [
+    "roundtrip:lark:lark",
+    "roundtrip:lark:antlr",
+    "roundtrip:antlr:lark",
+    "roundtrip:antlr:antlr"
+  ],
+  "minimality": "bounded ddmin only; no global minimality claim",
+  "original_chars": 450,
+  "original_id": "boundary/property-12",
+  "original_sha256": "f3c2fa0ffe2661f1b7cb2c36870c850348307c788d081346a406fb751e92e933",
+  "parsers": {
+    "antlr": {
+      "ast_ok": true,
+      "ast_sha256": "b5eab9be70adb1053b9b38f752c478e21aa1a40f43530ccfe2eb83c48e7a43de",
+      "primary": {
+        "__type__": "BoolExpr",
+        "value": true
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "c490e32e073c7d1143d6c05ad24370bd2e5e767a36972057f9e82cf583c9937a",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "c490e32e073c7d1143d6c05ad24370bd2e5e767a36972057f9e82cf583c9937a",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n    force f {\n      x = inf;\n    }\n  }\n  intent {\n    primary true;\n    success true;\n    failure false;\n  }\n  plan {\n    start [];\n    phase p {\n      purpose \"\";\n    }\n  }\n}",
+        "source_sha256": "48f1e12475c330a531da2345d6cc4ef1e6b5ae450f18870c8b434fe58265f411"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    },
+    "lark": {
+      "ast_ok": true,
+      "ast_sha256": "b5eab9be70adb1053b9b38f752c478e21aa1a40f43530ccfe2eb83c48e7a43de",
+      "primary": {
+        "__type__": "BoolExpr",
+        "value": true
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "c490e32e073c7d1143d6c05ad24370bd2e5e767a36972057f9e82cf583c9937a",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "c490e32e073c7d1143d6c05ad24370bd2e5e767a36972057f9e82cf583c9937a",
+            "equal": false,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n    force f {\n      x = inf;\n    }\n  }\n  intent {\n    primary true;\n    success true;\n    failure false;\n  }\n  plan {\n    start [];\n    phase p {\n      purpose \"\";\n    }\n  }\n}",
+        "source_sha256": "48f1e12475c330a531da2345d6cc4ef1e6b5ae450f18870c8b434fe58265f411"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    }
+  },
+  "reduction_calls": 160,
+  "sha256": "f3c2fa0ffe2661f1b7cb2c36870c850348307c788d081346a406fb751e92e933",
+  "source": "strategy s { world { force f { x=9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999; } }  intent { primary true; success true; failure false; }  plan { start []; phase p { purpose \"\"; } }  }"
+}

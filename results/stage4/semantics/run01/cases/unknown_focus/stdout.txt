@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P014_UNKNOWN_FOCUS: phase 's' focus 'ghost' not found
+strict error NONE
+[ERROR] P014_UNKNOWN_FOCUS: phase 's' focus 'ghost' not found
+pipeline error NONE
+[ERROR] P014_UNKNOWN_FOCUS: phase 's' focus 'ghost' not found

@@ -1,0 +1,75 @@
+{
+  "case": "M04_budget_success",
+  "purpose": "Three credits, weighted read leaves signals unchanged, exhausted is local, finish still fires",
+  "exceptions": [],
+  "mismatches": [],
+  "hand_check_failures": [],
+  "analysis": {
+    "net": {
+      "places": 11,
+      "transitions": 7,
+      "arcs": 19,
+      "silent": 0,
+      "dispatch": {
+        "polled": 4,
+        "event": 3
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 28,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "budget": 3,
+      "signals": 3,
+      "prepare": 1,
+      "feint": 1,
+      "return_leg": 1,
+      "spent": 1,
+      "wait_strike": 1,
+      "strike": 1,
+      "win": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "truncated_choices": false,
+  "pnml_roundtrip_equal": true,
+  "pnml_duplicate_ids": [],
+  "snakes": {
+    "ok": true,
+    "ours": 28,
+    "snakes": 28,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "upstream_diff": {
+    "strategy": "BoundedRetryPowerRaid",
+    "steps": 145,
+    "fired": 10,
+    "resets": 6,
+    "mismatches": [],
+    "triggers": 3,
+    "covered": [
+      "again",
+      "begin",
+      "exhausted",
+      "exploit",
+      "finish",
+      "induce",
+      "lose"
+    ]
+  },
+  "trace_steps": 12
+}

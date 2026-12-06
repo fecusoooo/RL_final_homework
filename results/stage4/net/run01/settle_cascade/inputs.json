@@ -1,0 +1,17 @@
+{
+  "purpose": "One event followed by eager settle closure",
+  "steps": [
+    {
+      "transition_trigger": "ab",
+      "guards": {},
+      "expected_marking_subset": {
+        "done": 1
+      },
+      "expected_fired": [
+        "ab",
+        "bc",
+        "cd"
+      ]
+    }
+  ]
+}

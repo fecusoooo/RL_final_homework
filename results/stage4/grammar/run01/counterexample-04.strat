@@ -1,0 +1,1 @@
+strategy s { world {  }  intent { primary e; success t; failure fa; }  plan { start []; phase p { purpose ""; } } binding s{} }

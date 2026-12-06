@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P013_ACTOR_NOT_FORCE: phase 's' actor 'a' is Asset, expected Force
+strict error NONE
+[ERROR] P013_ACTOR_NOT_FORCE: phase 's' actor 'a' is Asset, expected Force
+pipeline error NONE
+[ERROR] P013_ACTOR_NOT_FORCE: phase 's' actor 'a' is Asset, expected Force

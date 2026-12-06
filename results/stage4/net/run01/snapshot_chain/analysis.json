@@ -1,0 +1,141 @@
+{
+  "summary": {
+    "net": {
+      "places": 3,
+      "transitions": 2,
+      "arcs": 4,
+      "silent": 0,
+      "dispatch": {
+        "event": 2
+      },
+      "halting": true
+    },
+    "components": 1,
+    "states": 3,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "a": 1,
+      "b": 1,
+      "c": 1
+    },
+    "terminals_reachable": [
+      "c"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "components": [
+    {
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "transitions": [
+        "ab",
+        "bc"
+      ],
+      "states": 3,
+      "edges": 2,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": [
+        "ab",
+        "bc"
+      ],
+      "marked": [
+        "a",
+        "b",
+        "c"
+      ],
+      "bound": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "c": [
+          "ab",
+          "bc"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "ab": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "r"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "ab"
+            ]
+          ]
+        ],
+        "bc": [
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "r"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "ab"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "f"
+                  ],
+                  [
+                    "name",
+                    "r"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "bc"
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

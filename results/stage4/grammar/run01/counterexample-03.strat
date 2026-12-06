@@ -1,0 +1,1 @@
+strategy s { //ntworld {  }intent { primary t; success true; failure se; }  plan { start []; phase p { purpose ""; } }  }

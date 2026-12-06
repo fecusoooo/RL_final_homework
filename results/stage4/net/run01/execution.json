@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "/home/dyt/RL_hw/tools/research_net.py",
+    "--output",
+    "/home/dyt/RL_hw/results/stage4/net/run01",
+    "--worker"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.8150577545166016
+}

@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E014_OWNER_SIDE_MISMATCH: f: side=ally declares player 1 but binding owner=2.0; align side (controller policy) with the actual owner
+pipeline error NONE
+[ERROR] E014_OWNER_SIDE_MISMATCH: f: side=ally declares player 1 but binding owner=2.0; align side (controller policy) with the actual owner

@@ -1,0 +1,86 @@
+{
+  "id": "negative_time",
+  "expected": [
+    "T080_NEGATIVE_TIME"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/negative_time/input.strat",
+  "sha256": "5dfc51b5afc8c51f0e2a968f33d07e55dfde936980ab7964aa1334026a2b0f42",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T080_NEGATIVE_TIME",
+          "message": "after(seconds) requires a nonnegative mission-time threshold",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T080_NEGATIVE_TIME",
+          "message": "after(seconds) requires a nonnegative mission-time threshold",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T080_NEGATIVE_TIME",
+          "message": "after(seconds) requires a nonnegative mission-time threshold",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023793671280145645
+}

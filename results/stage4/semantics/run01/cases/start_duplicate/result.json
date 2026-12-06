@@ -1,0 +1,74 @@
+{
+  "id": "start_duplicate",
+  "expected": [
+    "P006_DUP_START"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/start_duplicate/input.strat",
+  "sha256": "5af71b568fa35c356c92e395b3646d9bf78cb3d3dc60f9ee8aee3c4624977899",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P006_DUP_START",
+          "message": "duplicate start phase 's'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P006_DUP_START",
+          "message": "duplicate start phase 's'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P006_DUP_START",
+          "message": "duplicate start phase 's'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0018915068358182907
+}

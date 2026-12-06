@@ -1,0 +1,43 @@
+{
+  "asts": {
+    "antlr": null,
+    "lark": null
+  },
+  "chars": 4572,
+  "issues": [
+    "syntax_acceptance"
+  ],
+  "minimality": "bounded ddmin only; no global minimality claim",
+  "original_chars": 5421,
+  "original_id": "mutation/0057",
+  "original_sha256": "93190f21d093f0397e71a9bb9d092806b63a9bbd668ae4c3980fd509ff90ffab",
+  "parsers": {
+    "antlr": {
+      "ast_ok": false,
+      "error": {
+        "class": "builtins.SyntaxError",
+        "message": "79:14: token recognition error at: '\"\\u663e\\u5f0f\\u5931\\u8d25\\u7e\f'\n79:46: token recognition error at: '\\'\n79:52: token recognition error at: '\\'\n79:58: token recognition error at: '\";\\n'\n79:44: mismatched input 'c8' expecting STRING",
+        "root_class": "builtins.SyntaxError",
+        "root_message": "79:14: token recognition error at: '\"\\u663e\\u5f0f\\u5931\\u8d25\\u7e\f'\n79:46: token recognition error at: '\\'\n79:52: token recognition error at: '\\'\n79:58: token recognition error at: '\";\\n'\n79:44: mismatched input 'c8' expecting STRING"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": false
+    },
+    "lark": {
+      "ast_ok": false,
+      "error": {
+        "class": "lark.exceptions.VisitError",
+        "message": "Error trying to process rule \"ESCAPED_STRING\":\n\nInvalid \\uXXXX escape: line 1 column 27 (char 26)",
+        "root_class": "json.decoder.JSONDecodeError",
+        "root_message": "Invalid \\uXXXX escape: line 1 column 27 (char 26)"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    }
+  },
+  "reduction_calls": 160,
+  "sha256": "cf762da335078403d7117be06ecb87647e736cfc8fd9162d200b8c4625ef0b87",
+  "source": "strategy swct_18_enter_signal {\n  world {\n    force transport_force {\n      side = \"ally\";\n      role = \"insertion\";\n    }\n    force control_force {\n      side = \"ally\";\n      role = \"terrain_control\";\n    }\n    force allied_presence {\n      side = \"ally\";\n      role = \"proximity_observer\";\n      initial = false;\n    }\n    force enemy_defe {\n      role = \"lure_trigger\";\n    }\n    region ramp_block_zone {\n      role = \"mobility_choke\";\n    }\n    region review_rally {\n      role = \"corpus_gate\";\n    }\n  }\n  initial { alive(transport_force); alive(control_force); alive(enemy_defenders); alive(enemy_home); }\n  intent {\n    pattern Trap {\n      enemy = enemy_defenders;\n      lure = enemy_home;\n      way_out = ramp_block_zone;\n      trap_force = control_force;\n      objective = enemy_home;\n    }\n    primary destroyed(enemy_home);\n    secondary alive(control_force);\n    success (destroyed(enemy_home) or defeated(enemy_defenders));\n    failure not (alive(control_force));\n  }\n  plan {\n    start [insert_force, review_failure_watch];\n    phase insert_force {\n      purpose \"Use Warp Prism transport to place Sentries on the enemy high ground.\";\n      actors [transport_force, control_force];\n      focus [enemy_home];\n      do { transport(transport_force, control_force, home_threat_zone); }\n    }\n    phase wait_commitment {\n      purpose \"Threaten the Hatchery until enough allied units are committed nearby or the Hatchery is attacked.\";\n      actors [control_force];\n      focus [enemy_home, home_threat_zone];\n    }\n    join enemy_returned any;\n    phase close_ramp {\n      purpose \"After the Zerglings return, use Force Field to remove the ramp as an escape/approach route.\";\n      actors [control_force];\n      focus [ramp_block_zone];\n      do { block(control_force, ramp_block_zone); }\n    }\n    phase assault_home {\n      purpose \"Exploit the constrained enemy mobility and attack the Hatchery.\";\n      actors [control_force];\n      focus [enemy_home];\n      do { attack(control_force, enemy_home); }\n    }\n    phase confirmed_assault_home {\n      purpose \"\\u786e\\u8ba4\\u53ef\\u89c2\\u6d4b\\u76ee\\u6807\\u8fbe\\u6210\\uff0c\\u9501\\u5b9a\\u8ba1\\u5212\\u6210\\u529f\\u3002\";\n      actors [control_force];\n      terminal success;\n    }\n    phase review_gate {\n      purpose \"\\u5165\\u533a\\u4fe1\\u53f7\";\n      actors [control_force];\n    }\n    phase review_failure_watch {\n      purpose \"\\u72ec\\u7acb\\u68c0\\u67e5intent.failure\\uff1b\\u5931\\u8d25\\u540e\\u505c\\u6b62\\u6240\\u6709\\u8ba1\\u5212\\u5206\\u652f\\u3002\";\n    }\n    phase review_failure {\n      purpose \"\\u663e\\u5f0f\\u5931\\u8d25\\u7e\fc8\\u70b9\\u3002\";\n      terminal failure;\n    }\n    transition inserted: insert_force -> review_gate {\n      when (in_region(control_forcelive(control_force)));\n      do { retarget(enemy_defenders, enemy_home); }\n      priority 20;\n    }\n    transition close_after_return: enemy_returned -> close_ramp {\n      when ((alive(control_force) and in_region(enemy_defenders, home_threat_zone)) and not (not (alive(control_force))));\n      priority 10;\n    }\n    transition exploit: close_ramp -> assault_home {\n      on ability_cast(control_force, \"ForceField\");\n      when (alive(control_force) and not (not (alive(control_force))));\n      priority 10;\n    }\n    transition confirm_assault_home: assault_home -> confirmed_assault_home {\n      when ((destroyed(enemy_home) or defeated(enemy_defenders)) and not (not (alive(control_force))));\n      priority 10;\n    }\n    transition review_release: review_gate -> wait_commitment {\n      on enter(control_force, home_threat_zone);\n      when ((alive(control_force) and in_region(control_force, home_threat_zone)) and not (not (alive(control_force))));\n      priority 10;\n    }\n    transition review_failure_detected: review_failure_watch -> review_failure {\n      when not (alive(control_force));\n      priority 0;\n    }\n  }\n  binding sc2 {\n    transport_force = unit_group(owner=1, unit_type=\"WarpPrism\", count=1, spawn=point_id(1843575778));\n    control_force = unit_group(owner=1, unit_type=\"Sentry\", count=4, spawn=point_id(933802495));\n    allied_presence = dynamic_group(owner=1);\n    enemy_defenders = unit_group(owner=2, unit_type=\"Zergling\", count=10, spawn=point_id(232630513));\n    enemy_home = unit(owner=2, unit_dius=2);\n    __setup__ = setup(behaviors=[remove_behavior(asset=\"enemy_home\", name=\"SpawnLarva\"), remove_behavior(asset=\"enemy_home\", name=\"ZergBuildingDies9\"), remove_behavior(asset=\"enemy_home\", name=\"makeCreep8x6\")], terminal_policy=\"first_wins\");\n    review_rally = circle(center=point_id(933802495), radius=5);\n  }\n}\n"
+}

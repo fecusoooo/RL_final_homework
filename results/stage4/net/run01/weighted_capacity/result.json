@@ -1,0 +1,52 @@
+{
+  "case": "weighted_capacity",
+  "purpose": "Consume/output weights two, output capacity blocks atomically, read weight does not consume",
+  "exceptions": [],
+  "mismatches": [],
+  "hand_check_failures": [],
+  "analysis": {
+    "net": {
+      "places": 5,
+      "transitions": 2,
+      "arcs": 6,
+      "silent": 0,
+      "dispatch": {
+        "event": 2
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 3,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [
+      "watch"
+    ],
+    "bounds": {
+      "a": 1,
+      "budget": 4,
+      "signals": 2,
+      "readout": 1,
+      "watch": 0
+    },
+    "terminals_reachable": [],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": [
+      "put"
+    ]
+  },
+  "truncated_choices": false,
+  "pnml_roundtrip_equal": true,
+  "pnml_duplicate_ids": [],
+  "snakes": {
+    "ok": true,
+    "ours": 3,
+    "snakes": 3,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "trace_steps": 4
+}

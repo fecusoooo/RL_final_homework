@@ -1,0 +1,24 @@
+{
+  "purpose": "Once stale output is discarded; repeatable self-loop spends each event credit",
+  "steps": [
+    {
+      "transition_trigger": "loop",
+      "guards": {},
+      "expected_marking_subset": {
+        "a": 0,
+        "credit": 1
+      },
+      "expected_fired": [
+        "loop"
+      ]
+    },
+    {
+      "transition_trigger": "loop",
+      "guards": {},
+      "expected_marking_subset": {
+        "credit": 1
+      },
+      "expected_fired": []
+    }
+  ]
+}

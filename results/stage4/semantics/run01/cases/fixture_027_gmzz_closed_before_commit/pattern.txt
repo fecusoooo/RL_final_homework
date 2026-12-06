@@ -1,0 +1,9 @@
+Pattern: Trap
+Status : FAIL
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Witnesses:
+  [C142_TRAP_CLOSURE_TO_EXPLOIT]
+       Isolated(enemy_raiders) @ phase:gate_control [the barrier at the way out is raised]
+    -> Exploit(enemy_raiders) @ transition:losses_force_retreat [the plan reacts to the objective's losses]
+Diagnostics:
+  [ERROR] C141_TRAP_COMMIT_TO_CLOSURE: Trap requires the way out to be closed after the enemy commits. source and target exist but no causal/ordered path connects them

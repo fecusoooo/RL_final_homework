@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E003_TERMINAL_START: win: strict plans need an observable transition before a terminal result
+pipeline error NONE
+[ERROR] E003_TERMINAL_START: win: strict plans need an observable transition before a terminal result

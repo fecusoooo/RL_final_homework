@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch_plain" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch_plain</text>
+    </name>
+    <page id="plan">
+      <place id="p_a">
+        <name>
+          <text>a</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_a_">
+        <name>
+          <text>a^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_b">
+        <name>
+          <text>b</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="b" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_b_">
+        <name>
+          <text>b^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="b" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_c">
+        <name>
+          <text>c</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="c" once="false" capacity="" terminal="success" />
+        </toolspecific>
+      </place>
+      <place id="p_c_">
+        <name>
+          <text>c^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="c" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_halt">
+        <name>
+          <text>halt</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_ab_f">
+        <name>
+          <text>ab#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_a" target="t_ab_f" />
+      <arc id="a2" source="p_b_" target="t_ab_f" />
+      <arc id="a3" source="p_halt" target="t_ab_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a4" source="t_ab_f" target="p_b" />
+      <transition id="t_ab_s">
+        <name>
+          <text>ab#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a5" source="p_a" target="t_ab_s" />
+      <arc id="a6" source="p_b_" target="t_ab_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a7" source="p_halt" target="t_ab_s">
+        <type value="inhibitor" />
+      </arc>
+      <transition id="t_bc_f">
+        <name>
+          <text>bc#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="20" order="2" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a8" source="p_b" target="t_bc_f" />
+      <arc id="a9" source="p_c_" target="t_bc_f" />
+      <arc id="a10" source="p_halt" target="t_bc_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a11" source="t_bc_f" target="p_c" />
+      <arc id="a12" source="t_bc_f" target="p_halt" />
+      <transition id="t_bc_s">
+        <name>
+          <text>bc#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="20" order="2" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a13" source="p_b" target="t_bc_s" />
+      <arc id="a14" source="p_c_" target="t_bc_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a15" source="p_halt" target="t_bc_s">
+        <type value="inhibitor" />
+      </arc>
+    </page>
+  </net>
+</pnml>

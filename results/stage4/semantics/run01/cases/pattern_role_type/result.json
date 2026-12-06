@@ -1,0 +1,104 @@
+{
+  "id": "pattern_role_type",
+  "expected": [
+    "C093_PATTERN_ROLE_TYPE"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/pattern_role_type/input.strat",
+  "sha256": "be6e0980e61ae7d0aee8ff8912c54dae16bb5345ddf8f97762e7cf25f6750f54",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C093_PATTERN_ROLE_TYPE",
+          "message": "pattern role 'decoy' expects Force, got Asset from 'real'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C093_PATTERN_ROLE_TYPE",
+            "message": "pattern role 'decoy' expects Force, got Asset from 'real'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C093_PATTERN_ROLE_TYPE",
+          "message": "pattern role 'decoy' expects Force, got Asset from 'real'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C093_PATTERN_ROLE_TYPE",
+            "message": "pattern role 'decoy' expects Force, got Asset from 'real'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C093_PATTERN_ROLE_TYPE",
+          "message": "pattern role 'decoy' expects Force, got Asset from 'real'",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C093_PATTERN_ROLE_TYPE",
+            "message": "pattern role 'decoy' expects Force, got Asset from 'real'",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004199512302875519
+}

@@ -1,0 +1,6 @@
+loose no-error NOT CHECKED
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+strict no-error NOT CHECKED
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+pipeline no-error NOT CHECKED
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Feint' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.

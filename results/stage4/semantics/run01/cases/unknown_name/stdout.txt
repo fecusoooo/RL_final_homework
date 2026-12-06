@@ -1,0 +1,12 @@
+loose error NONE
+[ERROR] T001_UNKNOWN_NAME: unknown name 'ghost' in transition go.when: alive
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Any), expected (Entity)
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+strict error NONE
+[ERROR] T001_UNKNOWN_NAME: unknown name 'ghost' in transition go.when: alive
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Any), expected (Entity)
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any
+pipeline error NONE
+[ERROR] T001_UNKNOWN_NAME: unknown name 'ghost' in transition go.when: alive
+[ERROR] T061_ARGUMENT_TYPES: function 'alive' got (Any), expected (Entity)
+[ERROR] T070_BOOL_CONTEXT: transition go.when must be Bool, got Any

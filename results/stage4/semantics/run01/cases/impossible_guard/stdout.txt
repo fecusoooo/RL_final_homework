@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E004_IMPOSSIBLE_GUARD: go: guard is contradictory or outside the statically bound roster capacity
+pipeline error NONE
+[ERROR] E004_IMPOSSIBLE_GUARD: go: guard is contradictory or outside the statically bound roster capacity

@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T111_MEMORY_KIND: memory key "x" is used as ['flag', 'number']; one key holds one kind
+strict error NONE
+[ERROR] T111_MEMORY_KIND: memory key "x" is used as ['flag', 'number']; one key holds one kind
+pipeline error NONE
+[ERROR] T111_MEMORY_KIND: memory key "x" is used as ['flag', 'number']; one key holds one kind

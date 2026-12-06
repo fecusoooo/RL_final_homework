@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch_plain" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch_plain</text>
+    </name>
+    <page id="plan">
+      <place id="p_a">
+        <name>
+          <text>a</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_a_">
+        <name>
+          <text>a^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="a" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_b">
+        <name>
+          <text>b</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="b" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_b_">
+        <name>
+          <text>b^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="b" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_in_ta">
+        <name>
+          <text>j_in_ta</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="resource" origin="j_in_ta" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_in_ta_">
+        <name>
+          <text>j_in_ta~</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="j_in_ta" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j">
+        <name>
+          <text>j</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="join" origin="j" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_">
+        <name>
+          <text>j^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="j" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_done">
+        <name>
+          <text>done</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="done" once="false" capacity="" terminal="success" />
+        </toolspecific>
+      </place>
+      <place id="p_done_">
+        <name>
+          <text>done^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="done" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_in_ta">
+        <name>
+          <text>j.in.ta</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="join_input" origin="j" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_in_ta_">
+        <name>
+          <text>j.in.ta^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="j" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_in_tb">
+        <name>
+          <text>j.in.tb</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="join_input" origin="j" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_j_in_tb_">
+        <name>
+          <text>j.in.tb^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="j" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_halt">
+        <name>
+          <text>halt</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_ta_f">
+        <name>
+          <text>ta#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_a" target="t_ta_f" />
+      <arc id="a2" source="p_j_in_ta_" target="t_ta_f" />
+      <arc id="a3" source="p_halt" target="t_ta_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a4" source="t_ta_f" target="p_j_in_ta" />
+      <transition id="t_ta_s">
+        <name>
+          <text>ta#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a5" source="p_a" target="t_ta_s" />
+      <arc id="a6" source="p_j_in_ta_" target="t_ta_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a7" source="p_halt" target="t_ta_s">
+        <type value="inhibitor" />
+      </arc>
+      <transition id="t_tb_f">
+        <name>
+          <text>tb#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="2" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a8" source="p_b" target="t_tb_f" />
+      <arc id="a9" source="p_j_in_tb_" target="t_tb_f" />
+      <arc id="a10" source="p_halt" target="t_tb_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a11" source="t_tb_f" target="p_j_in_tb" />
+      <transition id="t_tb_s">
+        <name>
+          <text>tb#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="2" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a12" source="p_b" target="t_tb_s" />
+      <arc id="a13" source="p_j_in_tb_" target="t_tb_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a14" source="p_halt" target="t_tb_s">
+        <type value="inhibitor" />
+      </arc>
+      <transition id="t_release_f">
+        <name>
+          <text>release#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="immediate" priority="10" order="3" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a15" source="p_j" target="t_release_f" />
+      <arc id="a16" source="p_done_" target="t_release_f" />
+      <arc id="a17" source="p_halt" target="t_release_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a18" source="t_release_f" target="p_done" />
+      <arc id="a19" source="t_release_f" target="p_halt" />
+      <transition id="t_release_s">
+        <name>
+          <text>release#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="immediate" priority="10" order="3" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a20" source="p_j" target="t_release_s" />
+      <arc id="a21" source="p_done_" target="t_release_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a22" source="p_halt" target="t_release_s">
+        <type value="inhibitor" />
+      </arc>
+      <transition id="t_j_sync_f">
+        <name>
+          <text>j.sync#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="immediate" priority="-1" order="4" silent="true" />
+        </toolspecific>
+      </transition>
+      <arc id="a23" source="p_j_in_ta" target="t_j_sync_f" />
+      <arc id="a24" source="p_j_in_tb" target="t_j_sync_f" />
+      <arc id="a25" source="p_j_" target="t_j_sync_f" />
+      <arc id="a26" source="p_halt" target="t_j_sync_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a27" source="t_j_sync_f" target="p_j" />
+      <transition id="t_j_sync_s">
+        <name>
+          <text>j.sync#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="immediate" priority="-1" order="4" silent="true" />
+        </toolspecific>
+      </transition>
+      <arc id="a28" source="p_j_in_ta" target="t_j_sync_s" />
+      <arc id="a29" source="p_j_in_tb" target="t_j_sync_s" />
+      <arc id="a30" source="p_j_" target="t_j_sync_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a31" source="p_halt" target="t_j_sync_s">
+        <type value="inhibitor" />
+      </arc>
+    </page>
+  </net>
+</pnml>

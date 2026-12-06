@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T080_EVENT_CONTEXT: event_amount(...) in intent.primary has no event; use one of ['damage_absorbed', 'property_changed', 'unit_damaged', 'unit_healed', 'upgrade_changed', 'vital_changed']
+strict error NONE
+[ERROR] T080_EVENT_CONTEXT: event_amount(...) in intent.primary has no event; use one of ['damage_absorbed', 'property_changed', 'unit_damaged', 'unit_healed', 'upgrade_changed', 'vital_changed']
+pipeline error NONE
+[ERROR] T080_EVENT_CONTEXT: event_amount(...) in intent.primary has no event; use one of ['damage_absorbed', 'property_changed', 'unit_damaged', 'unit_healed', 'upgrade_changed', 'vital_changed']

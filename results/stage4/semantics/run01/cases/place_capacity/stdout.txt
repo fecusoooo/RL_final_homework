@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P050_PLACE_CAPACITY: place 'p' starts with 2 tokens but its capacity is 1
+strict error NONE
+[ERROR] P050_PLACE_CAPACITY: place 'p' starts with 2 tokens but its capacity is 1
+pipeline error NONE
+[ERROR] P050_PLACE_CAPACITY: place 'p' starts with 2 tokens but its capacity is 1

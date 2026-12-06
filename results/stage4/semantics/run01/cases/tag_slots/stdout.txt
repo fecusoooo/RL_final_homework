@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T112_TAG_SLOTS: 65 tag slots used; at most 64
+strict error NONE
+[ERROR] T112_TAG_SLOTS: 65 tag slots used; at most 64
+pipeline error NONE
+[ERROR] T112_TAG_SLOTS: 65 tag slots used; at most 64

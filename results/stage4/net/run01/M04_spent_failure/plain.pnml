@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="BoundedRetryPowerRaid_plain" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>BoundedRetryPowerRaid_plain</text>
+    </name>
+    <page id="plan">
+      <place id="p_budget">
+        <name>
+          <text>budget</text>
+        </name>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="resource" origin="budget" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_budget_">
+        <name>
+          <text>budget~</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="budget" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_signals">
+        <name>
+          <text>signals</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="resource" origin="signals" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_signals_">
+        <name>
+          <text>signals~</text>
+        </name>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="signals" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_prepare">
+        <name>
+          <text>prepare</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="prepare" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_prepare_">
+        <name>
+          <text>prepare^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="prepare" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_feint">
+        <name>
+          <text>feint</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="feint" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_feint_">
+        <name>
+          <text>feint~</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="feint" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_return_leg">
+        <name>
+          <text>return_leg</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="return_leg" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_return_leg_">
+        <name>
+          <text>return_leg~</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="return_leg" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_spent">
+        <name>
+          <text>spent</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="spent" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_spent_">
+        <name>
+          <text>spent^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="spent" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_wait_strike">
+        <name>
+          <text>wait_strike</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="wait_strike" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_wait_strike_">
+        <name>
+          <text>wait_strike^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="wait_strike" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_strike">
+        <name>
+          <text>strike</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="strike" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_strike_">
+        <name>
+          <text>strike^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="strike" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_win">
+        <name>
+          <text>win</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="win" once="false" capacity="" terminal="success" />
+        </toolspecific>
+      </place>
+      <place id="p_win_">
+        <name>
+          <text>win^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="win" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_fail_watch">
+        <name>
+          <text>fail_watch</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="fail_watch" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_fail_watch_">
+        <name>
+          <text>fail_watch^</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="fail_watch" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_loss">
+        <name>
+          <text>loss</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="loss" once="false" capacity="" terminal="failure" />
+        </toolspecific>
+      </place>
+      <place id="p_loss_">
+        <name>
+          <text>loss^</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="loss" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_halt">
+        <name>
+          <text>halt</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="control" origin="" once="false" capacity="" terminal="" />
+        </toolspecific>
+      </place>
+      <transition id="t_begin">
+        <name>
+          <text>begin</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="1" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_prepare" target="t_begin" />
+      <arc id="a2" source="p_feint_" target="t_begin" />
+      <arc id="a3" source="p_halt" target="t_begin">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a4" source="t_begin" target="p_feint" />
+      <transition id="t_induce">
+        <name>
+          <text>induce</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="2" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a5" source="p_feint" target="t_induce" />
+      <arc id="a6" source="p_budget" target="t_induce" />
+      <arc id="a7" source="p_return_leg_" target="t_induce" />
+      <arc id="a8" source="p_signals_" target="t_induce" />
+      <arc id="a9" source="p_halt" target="t_induce">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a10" source="t_induce" target="p_feint_" />
+      <arc id="a11" source="t_induce" target="p_budget_" />
+      <arc id="a12" source="t_induce" target="p_return_leg" />
+      <arc id="a13" source="t_induce" target="p_signals" />
+      <transition id="t_again">
+        <name>
+          <text>again</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="3" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a14" source="p_return_leg" target="t_again" />
+      <arc id="a15" source="p_budget" target="t_again">
+        <type value="test" />
+      </arc>
+      <arc id="a16" source="p_feint_" target="t_again" />
+      <arc id="a17" source="p_halt" target="t_again">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a18" source="t_again" target="p_return_leg_" />
+      <arc id="a19" source="t_again" target="p_feint" />
+      <transition id="t_exhausted_f">
+        <name>
+          <text>exhausted#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="20" order="4" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a20" source="p_return_leg" target="t_exhausted_f" />
+      <arc id="a21" source="p_budget" target="t_exhausted_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a22" source="p_spent_" target="t_exhausted_f" />
+      <arc id="a23" source="p_halt" target="t_exhausted_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a24" source="t_exhausted_f" target="p_return_leg_" />
+      <arc id="a25" source="t_exhausted_f" target="p_spent" />
+      <transition id="t_exhausted_s">
+        <name>
+          <text>exhausted#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="20" order="4" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a26" source="p_return_leg" target="t_exhausted_s" />
+      <arc id="a27" source="p_budget" target="t_exhausted_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a28" source="p_spent_" target="t_exhausted_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a29" source="p_halt" target="t_exhausted_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a30" source="t_exhausted_s" target="p_return_leg_" />
+      <transition id="t_exploit_f">
+        <name>
+          <text>exploit#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="5" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a31" source="p_wait_strike" target="t_exploit_f" />
+      <arc id="a32" source="p_signals" target="t_exploit_f">
+        <inscription>
+          <text>2</text>
+        </inscription>
+        <type value="test" />
+      </arc>
+      <arc id="a33" source="p_strike_" target="t_exploit_f" />
+      <arc id="a34" source="p_halt" target="t_exploit_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a35" source="t_exploit_f" target="p_strike" />
+      <transition id="t_exploit_s">
+        <name>
+          <text>exploit#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="5" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a36" source="p_wait_strike" target="t_exploit_s" />
+      <arc id="a37" source="p_signals" target="t_exploit_s">
+        <inscription>
+          <text>2</text>
+        </inscription>
+        <type value="test" />
+      </arc>
+      <arc id="a38" source="p_strike_" target="t_exploit_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a39" source="p_halt" target="t_exploit_s">
+        <type value="inhibitor" />
+      </arc>
+      <transition id="t_finish_f">
+        <name>
+          <text>finish#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="6" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a40" source="p_strike" target="t_finish_f" />
+      <arc id="a41" source="p_win_" target="t_finish_f" />
+      <arc id="a42" source="p_halt" target="t_finish_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a43" source="t_finish_f" target="p_win" />
+      <arc id="a44" source="t_finish_f" target="p_halt" />
+      <transition id="t_finish_s">
+        <name>
+          <text>finish#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="10" order="6" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a45" source="p_strike" target="t_finish_s" />
+      <arc id="a46" source="p_win_" target="t_finish_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a47" source="p_halt" target="t_finish_s">
+        <type value="inhibitor" />
+      </arc>
+      <transition id="t_lose_f">
+        <name>
+          <text>lose#f</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="0" order="7" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a48" source="p_fail_watch" target="t_lose_f" />
+      <arc id="a49" source="p_loss_" target="t_lose_f" />
+      <arc id="a50" source="p_halt" target="t_lose_f">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a51" source="t_lose_f" target="p_loss" />
+      <arc id="a52" source="t_lose_f" target="p_halt" />
+      <transition id="t_lose_s">
+        <name>
+          <text>lose#s</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="polled" priority="0" order="7" silent="false" />
+        </toolspecific>
+      </transition>
+      <arc id="a53" source="p_fail_watch" target="t_lose_s" />
+      <arc id="a54" source="p_loss_" target="t_lose_s">
+        <type value="inhibitor" />
+      </arc>
+      <arc id="a55" source="p_halt" target="t_lose_s">
+        <type value="inhibitor" />
+      </arc>
+    </page>
+  </net>
+</pnml>

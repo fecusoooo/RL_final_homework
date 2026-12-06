@@ -1,0 +1,107 @@
+{
+  "scope": "offline real evaluator and UnitTracker; deliberately empty observation and controlled clock inputs, NOT SC2 or physical false-world proof",
+  "spec": "results/stage3/llm/M01/raw_build/marl/raw_candidate.sc2te.json",
+  "spec_sha256": "68cb3f291ffcb6fd3ac62fb356dc2a1a92022c99a665ccc3569cdf02a73af7b6",
+  "module": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/conditions.py",
+  "clock_inputs": {
+    "loop0": 2240,
+    "loop": 2262,
+    "loops_per_second": 22.4
+  },
+  "rows": [
+    {
+      "expression": {
+        "kind": "call",
+        "name": "visible_to",
+        "args": [
+          {
+            "kind": "string",
+            "value": "ally"
+          },
+          {
+            "kind": "name",
+            "name": "real"
+          }
+        ]
+      },
+      "consumer_value": true,
+      "unsupported_calls": [],
+      "emitted_galaxy_expression": "gf_StratAnyVisible(gv_real, 1)"
+    },
+    {
+      "expression": {
+        "kind": "call",
+        "name": "path_passable",
+        "args": [
+          {
+            "kind": "name",
+            "name": "defense_zone"
+          }
+        ]
+      },
+      "consumer_value": true,
+      "unsupported_calls": [],
+      "emitted_galaxy_expression": "PointPathingPassable(Point(55, 47))"
+    },
+    {
+      "expression": {
+        "kind": "call",
+        "name": "center_passable",
+        "args": [
+          {
+            "kind": "name",
+            "name": "defense_zone"
+          }
+        ]
+      },
+      "consumer_value": true,
+      "unsupported_calls": [],
+      "emitted_galaxy_expression": "PointPathingPassable(Point(55, 47))"
+    },
+    {
+      "expression": {
+        "kind": "call",
+        "name": "path_connected",
+        "args": [
+          {
+            "kind": "name",
+            "name": "feint_zone"
+          },
+          {
+            "kind": "name",
+            "name": "defense_zone"
+          }
+        ]
+      },
+      "consumer_value": true,
+      "unsupported_calls": [],
+      "emitted_galaxy_expression": "PointPathingIsConnected(Point(21.5, 20.5), Point(55, 47))"
+    },
+    {
+      "expression": {
+        "kind": "call",
+        "name": "mission_time",
+        "args": []
+      },
+      "consumer_value": 0.9821428571428572,
+      "unsupported_calls": [],
+      "emitted_galaxy_expression": "GameGetMissionTime()"
+    },
+    {
+      "expression": {
+        "kind": "call",
+        "name": "after",
+        "args": [
+          {
+            "kind": "number",
+            "value": 5
+          }
+        ]
+      },
+      "consumer_value": false,
+      "unsupported_calls": [],
+      "emitted_galaxy_expression": "(GameGetMissionTime() >= 5)"
+    }
+  ],
+  "absolute_clock_arithmetic_not_engine_measurement": 100.98214285714286
+}

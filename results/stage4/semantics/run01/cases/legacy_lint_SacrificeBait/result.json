@@ -1,0 +1,102 @@
+{
+  "id": "legacy_lint_SacrificeBait",
+  "expected": [
+    "C030_SACRIFICE_NO_LOSS_TRIGGER",
+    "C031_SACRIFICE_NO_COMPENSATION"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/legacy_lint_SacrificeBait/input.strat",
+  "sha256": "3c47b27d76260ad65bbb0cb6f2aac1be9ffa816742979712ae4357b2a5d75315",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C030_SACRIFICE_NO_LOSS_TRIGGER",
+          "message": "SacrificeBait should explicitly observe bounded bait losses",
+          "severity": "warning"
+        },
+        {
+          "code": "C031_SACRIFICE_NO_COMPENSATION",
+          "message": "SacrificeBait needs a compensating enemy mode/position change or exploit",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "SacrificeBait",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'SacrificeBait' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C030_SACRIFICE_NO_LOSS_TRIGGER",
+          "message": "SacrificeBait should explicitly observe bounded bait losses",
+          "severity": "warning"
+        },
+        {
+          "code": "C031_SACRIFICE_NO_COMPENSATION",
+          "message": "SacrificeBait needs a compensating enemy mode/position change or exploit",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "SacrificeBait",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'SacrificeBait' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C030_SACRIFICE_NO_LOSS_TRIGGER",
+          "message": "SacrificeBait should explicitly observe bounded bait losses",
+          "severity": "warning"
+        },
+        {
+          "code": "C031_SACRIFICE_NO_COMPENSATION",
+          "message": "SacrificeBait needs a compensating enemy mode/position change or exploit",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "SacrificeBait",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'SacrificeBait' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.003014717251062393
+}

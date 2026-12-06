@@ -1,0 +1,90 @@
+{
+  "id": "rewrite_success",
+  "expected": [
+    "E122_REWRITE_SUCCESS"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/rewrite_success/input.strat",
+  "sha256": "7b49a2c757bff3302484975ef1c6f52e8707dffcdfdec1f03b9c9d9a5943d68c",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W110_REWRITE",
+          "message": "win: force_kill(...) rewrites game state outside causal attribution; add setup(allow_rewrite=true) to acknowledge",
+          "severity": "warning"
+        },
+        {
+          "code": "E122_REWRITE_SUCCESS",
+          "message": "win: force_kill(...) on a direct path into terminal success would manufacture the result",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W110_REWRITE",
+          "message": "win: force_kill(...) rewrites game state outside causal attribution; add setup(allow_rewrite=true) to acknowledge",
+          "severity": "warning"
+        },
+        {
+          "code": "E122_REWRITE_SUCCESS",
+          "message": "win: force_kill(...) on a direct path into terminal success would manufacture the result",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.002849869430065155
+}

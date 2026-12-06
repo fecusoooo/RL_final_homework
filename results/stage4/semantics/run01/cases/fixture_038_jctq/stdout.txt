@@ -1,0 +1,10 @@
+loose no-error NOT CHECKED
+[WARNING] W110_LEGACY_API: path_passable is a compatibility alias for center_passable; center point only, no path
+strict error NOT CHECKED
+[WARNING] W110_LEGACY_API: path_passable is a compatibility alias for center_passable; center point only, no path
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E008_SUCCESS_FAILURE_RACE: conceal_and_escape: success must exclude intent.failure in the same observation
+pipeline error NOT CHECKED
+[WARNING] W110_LEGACY_API: path_passable is a compatibility alias for center_passable; center point only, no path
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E008_SUCCESS_FAILURE_RACE: conceal_and_escape: success must exclude intent.failure in the same observation

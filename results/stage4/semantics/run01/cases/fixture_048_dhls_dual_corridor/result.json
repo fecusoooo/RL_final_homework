@@ -1,0 +1,157 @@
+{
+  "id": "fixture_048_dhls_dual_corridor",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/variants/dhls_dual_corridor.strat",
+  "golden_key": "tests/fixtures/variants/dhls_dual_corridor.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_048_dhls_dual_corridor/input.strat",
+  "sha256": "3aa7cc929da741ebab494d04a52a6d45b52976153b467ff26ac4c8142806b7f5",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        },
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "left_committed: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "left_committed: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "right_committed: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "right_committed: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C090_PATTERN_UNBOUND",
+          "message": "pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+          "severity": "warning"
+        },
+        {
+          "code": "E001_TERMINAL_POLICY",
+          "message": "strict SC2 plans require setup(terminal_policy=\"first_wins\") to stop competing branches after a terminal result",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "left_committed: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "left_committed: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        },
+        {
+          "code": "E007_UNCONFIRMED_SUCCESS",
+          "message": "right_committed: terminal success must explicitly require intent.success",
+          "severity": "error"
+        },
+        {
+          "code": "E008_SUCCESS_FAILURE_RACE",
+          "message": "right_committed: success must exclude intent.failure in the same observation",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Lure",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C090_PATTERN_UNBOUND",
+            "message": "pattern 'Lure' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "no role bindings",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004005743190646172
+}

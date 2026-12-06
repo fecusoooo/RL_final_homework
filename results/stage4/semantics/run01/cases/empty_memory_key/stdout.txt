@@ -1,0 +1,9 @@
+loose error NONE
+[ERROR] T110_MEMORY_KEY: marked(...) key must be a non-empty string literal
+[WARNING] W111_MEMORY_UNWRITTEN: marked("") reads a key nothing writes; it always sees the default
+strict error NONE
+[ERROR] T110_MEMORY_KEY: marked(...) key must be a non-empty string literal
+[WARNING] W111_MEMORY_UNWRITTEN: marked("") reads a key nothing writes; it always sees the default
+pipeline error NONE
+[ERROR] T110_MEMORY_KEY: marked(...) key must be a non-empty string literal
+[WARNING] W111_MEMORY_UNWRITTEN: marked("") reads a key nothing writes; it always sees the default

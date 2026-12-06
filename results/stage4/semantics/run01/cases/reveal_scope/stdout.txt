@@ -1,0 +1,7 @@
+loose no-error NONE
+strict error NONE
+[WARNING] W103_VISIBILITY_WITHOUT_FOG: go: reveal_while(...) has no effect while fog of war is disabled; add setup(fog=true)
+[ERROR] E123_REVEAL_SCOPE: go: reveal_while(...) belongs in a phase do-block (it is withdrawn when the phase ends)
+pipeline error NONE
+[WARNING] W103_VISIBILITY_WITHOUT_FOG: go: reveal_while(...) has no effect while fog of war is disabled; add setup(fog=true)
+[ERROR] E123_REVEAL_SCOPE: go: reveal_while(...) belongs in a phase do-block (it is withdrawn when the phase ends)

@@ -1,0 +1,17 @@
+{
+  "strategy": "BoundedRetryPowerRaid",
+  "steps": 145,
+  "fired": 10,
+  "resets": 6,
+  "mismatches": [],
+  "triggers": 3,
+  "covered": [
+    "again",
+    "begin",
+    "exhausted",
+    "exploit",
+    "finish",
+    "induce",
+    "lose"
+  ]
+}

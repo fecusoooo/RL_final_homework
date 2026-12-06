@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="NetResearch" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>NetResearch</text>
+    </name>
+    <page id="plan">
+      <place id="p_halt">
+        <name>
+          <text>halt</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="halt" once="true" capacity="1" terminal="" />
+        </toolspecific>
+      </place>
+      <place id="p_done">
+        <name>
+          <text>done</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <place kind="phase" origin="done" once="true" capacity="1" terminal="success" />
+        </toolspecific>
+      </place>
+      <transition id="t_go">
+        <name>
+          <text>go</text>
+        </name>
+        <toolspecific tool="StratagemDSL" version="0.6">
+          <transition dispatch="event" priority="10" order="1" silent="false" event="enter(f, r)" />
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p_halt" target="t_go" />
+      <arc id="a2" source="t_go" target="p_done" />
+    </page>
+  </net>
+</pnml>

@@ -1,0 +1,52 @@
+{
+  "case": "priority_10_0",
+  "purpose": "Lower numeric priority wins; equal priority uses declaration order",
+  "exceptions": [],
+  "mismatches": [],
+  "hand_check_failures": [],
+  "analysis": {
+    "net": {
+      "places": 3,
+      "transitions": 2,
+      "arcs": 4,
+      "silent": 0,
+      "dispatch": {
+        "event": 2
+      },
+      "halting": true
+    },
+    "components": 1,
+    "states": 2,
+    "complete": true,
+    "dead_transitions": [
+      "lose"
+    ],
+    "never_marked": [
+      "bad"
+    ],
+    "bounds": {
+      "a": 1,
+      "good": 1,
+      "bad": 0
+    },
+    "terminals_reachable": [
+      "good"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "truncated_choices": false,
+  "pnml_roundtrip_equal": true,
+  "pnml_duplicate_ids": [],
+  "snakes": {
+    "ok": true,
+    "ours": 3,
+    "snakes": 3,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "trace_steps": 2
+}

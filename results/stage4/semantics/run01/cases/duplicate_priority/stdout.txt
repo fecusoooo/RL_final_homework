@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P009_DUP_PRIORITY: source 's' has duplicate priority 10
+strict error NONE
+[ERROR] P009_DUP_PRIORITY: source 's' has duplicate priority 10
+pipeline error NONE
+[ERROR] P009_DUP_PRIORITY: source 's' has duplicate priority 10

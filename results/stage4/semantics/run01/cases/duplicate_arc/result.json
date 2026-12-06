@@ -1,0 +1,89 @@
+{
+  "id": "duplicate_arc",
+  "expected": [
+    "P043_DUP_ARC"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/duplicate_arc/input.strat",
+  "sha256": "f8b9de278771fd77b0619e80c5476d775686cf5ef3a1c480d8b8f027c2dfca9b",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P043_DUP_ARC",
+          "message": "transition 'go' lists input 's' twice",
+          "severity": "error"
+        },
+        {
+          "code": "P009_DUP_PRIORITY",
+          "message": "source 's' has duplicate priority 10",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P043_DUP_ARC",
+          "message": "transition 'go' lists input 's' twice",
+          "severity": "error"
+        },
+        {
+          "code": "P009_DUP_PRIORITY",
+          "message": "source 's' has duplicate priority 10",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P043_DUP_ARC",
+          "message": "transition 'go' lists input 's' twice",
+          "severity": "error"
+        },
+        {
+          "code": "P009_DUP_PRIORITY",
+          "message": "source 's' has duplicate priority 10",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.001965869218111038
+}

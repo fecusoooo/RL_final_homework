@@ -1,0 +1,5 @@
+Pattern: IndirectRelief
+Status : NOT CHECKED
+Reason : no role bindings; no causal obligation was checked.
+Diagnostics:
+  [WARNING] C090_PATTERN_UNBOUND: pattern 'IndirectRelief' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.

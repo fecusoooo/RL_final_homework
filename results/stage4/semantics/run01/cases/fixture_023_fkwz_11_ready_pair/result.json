@@ -1,0 +1,71 @@
+{
+  "id": "fixture_023_fkwz_11_ready_pair",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/corpus/fkwz_11_ready_pair.strat",
+  "golden_key": "tests/fixtures/corpus/fkwz_11_ready_pair.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_023_fkwz_11_ready_pair/input.strat",
+  "sha256": "3fb711aff24eeeb8237aec9383f21c1ae980839fc543d1d62c5f8c338ca4f044",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ForwardDeployment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ForwardDeployment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 24,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ForwardDeployment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ForwardDeployment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 24,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "ForwardDeployment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'ForwardDeployment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 24,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.012763604521751404
+}

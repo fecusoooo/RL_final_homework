@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P031_CYCLE: plan cycle scout -> report -> scout only passes once-per-round phases, so it can never repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase
+strict error NONE
+[ERROR] P031_CYCLE: plan cycle scout -> report -> scout only passes once-per-round phases, so it can never repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase
+pipeline error NONE
+[ERROR] P031_CYCLE: plan cycle scout -> report -> scout only passes once-per-round phases, so it can never repeat; mark a phase on it `repeatable` (v0.6) or use backend repetition inside a phase

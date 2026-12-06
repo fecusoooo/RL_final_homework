@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] N030_IMMEDIATE_CYCLE: immediate transitions form a cycle through ping -> pong -> ping; the token game would never settle -- give one transition an event or a live guard
+strict error NONE
+[ERROR] N030_IMMEDIATE_CYCLE: immediate transitions form a cycle through ping -> pong -> ping; the token game would never settle -- give one transition an event or a live guard
+pipeline error NONE
+[ERROR] N030_IMMEDIATE_CYCLE: immediate transitions form a cycle through ping -> pong -> ping; the token game would never settle -- give one transition an event or a live guard

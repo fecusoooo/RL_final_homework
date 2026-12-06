@@ -1,0 +1,9 @@
+loose no-error NOT CHECKED
+[WARNING] C040_BORROW_NO_CONTROL: BorrowedWeapon requires a control/capability-capture action
+[WARNING] C041_BORROW_NO_REDIRECT: BorrowedWeapon should redirect captured power against another target
+strict no-error NOT CHECKED
+[WARNING] C040_BORROW_NO_CONTROL: BorrowedWeapon requires a control/capability-capture action
+[WARNING] C041_BORROW_NO_REDIRECT: BorrowedWeapon should redirect captured power against another target
+pipeline no-error NOT CHECKED
+[WARNING] C040_BORROW_NO_CONTROL: BorrowedWeapon requires a control/capability-capture action
+[WARNING] C041_BORROW_NO_REDIRECT: BorrowedWeapon should redirect captured power against another target

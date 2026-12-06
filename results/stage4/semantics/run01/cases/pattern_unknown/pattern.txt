@@ -1,0 +1,5 @@
+Pattern: FeintTypo
+Status : NOT CHECKED
+Reason : unknown pattern 'FeintTypo'; no causal obligation was checked.
+Diagnostics:
+  [WARNING] C096_PATTERN_UNKNOWN: unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap

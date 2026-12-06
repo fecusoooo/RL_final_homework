@@ -1,0 +1,14 @@
+{
+  "id": "S4-REF-002",
+  "stage": 4,
+  "kind": "OBS/REF, static source rereading; not a game or training experiment",
+  "goal": "Re-read all extractable text of P1/P2 and substantive H1 body plus embedded/dynamic data, verify prior summaries, map Q01-Q11 coverage and reproducibility gaps.",
+  "seed": null,
+  "seed_reason": "Deterministic hash/text inspection; no stochastic experiment",
+  "budget": {"pdf_pages": 85, "html_files": 1, "course_question_files": 1, "game_episodes": 0, "training_steps": 0, "paid_calls": 0},
+  "commands": ["sha256sum reference/*", "pdfinfo reference/<P1-or-P2>.pdf", "pdftotext -f <page> -l <page> -layout reference/<P1-or-P2>.pdf -", "Python standard-library HTMLParser/json static extraction; never execute page JavaScript", "functions.read original PDFs and H1 source ranges; extracted text held only in session/local scratch, not committed"],
+  "success_criteria": ["Current source hashes agree or mismatch explicitly recorded", "85 physical PDF pages individually extracted and accounted for", "All extractable paper text and H1 substantive/static/dynamic sections read", "Chinese report locates claims by physical PDF page or original HTML line/block", "All Q01-Q11 have reference coverage and explicit local evidence gaps", "AI/engineering attribution, version ambiguities, missing logs/config/checkpoints and training protocol constraints disclosed"],
+  "failure_criteria": ["Extraction errors or empty pages unaccounted for", "Only summaries read instead of underlying materials", "Reference results presented as this project's results", "Copied original PDFs/HTML or raw full source into tracked outputs"],
+  "retention": "Store metadata, counts, hash verification, commands, stdout/stderr/return codes and original analysis only under results/stage4/references and research/stage4/references. Do not redistribute papers or HTML.",
+  "limitations": ["Text-only PDF reading; figures not visually inspected", "No HTML browser interaction", "No author code/config/checkpoint fetch or execution", "No compiler changes, game or training"]
+}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Guard value is snapshotted, structural enabling rechecked, disjoint candidates both fire",
+  "steps": [
+    {
+      "transition_trigger": "aq",
+      "guards": {},
+      "expected_marking_subset": {
+        "q": 1,
+        "c": 1
+      },
+      "expected_fired": [
+        "aq",
+        "bc"
+      ]
+    }
+  ]
+}

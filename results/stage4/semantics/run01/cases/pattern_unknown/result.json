@@ -1,0 +1,104 @@
+{
+  "id": "pattern_unknown",
+  "expected": [
+    "C096_PATTERN_UNKNOWN"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/pattern_unknown/input.strat",
+  "sha256": "26fe5decce887f7e60516c6c7a4c935da00b0b9d5a314c592bd3bf41dcb4f67a",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C096_PATTERN_UNKNOWN",
+          "message": "unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "FeintTypo",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C096_PATTERN_UNKNOWN",
+            "message": "unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "unknown pattern 'FeintTypo'",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C096_PATTERN_UNKNOWN",
+          "message": "unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "FeintTypo",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C096_PATTERN_UNKNOWN",
+            "message": "unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "unknown pattern 'FeintTypo'",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C096_PATTERN_UNKNOWN",
+          "message": "unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "FeintTypo",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C096_PATTERN_UNKNOWN",
+            "message": "unknown pattern 'FeintTypo'; no pattern check runs. Did you mean 'Feint'? Known patterns: ApparentStrengthDeception, AssetSubstitution, BorrowedWeapon, CovertBypass, EscapeConcealment, Feint, ForwardDeployment, IndirectRelief, Lure, SacrificeBait, Trap",
+            "severity": "warning"
+          }
+        ],
+        "checked": false,
+        "reason": "unknown pattern 'FeintTypo'",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 8,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.005112346261739731
+}

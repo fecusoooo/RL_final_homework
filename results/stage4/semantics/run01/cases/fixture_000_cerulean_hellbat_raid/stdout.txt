@@ -1,0 +1,3 @@
+loose no-error NONE
+strict no-error NONE
+pipeline no-error NONE

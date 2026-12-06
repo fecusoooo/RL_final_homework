@@ -1,0 +1,167 @@
+{
+  "id": "fixture_028_sdjx_wrong_relocation",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/pattern_negative/sdjx_wrong_relocation.strat",
+  "golden_key": "tests/fixtures/pattern_negative/sdjx_wrong_relocation.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_028_sdjx_wrong_relocation/input.strat",
+  "sha256": "8a19e7be6d14c6e6a9102a4397d0bf4a1fdfd054e1131b28a8c9e0d2fb6e7559",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C101_FEINT_THREAT_TO_RELOCATION",
+          "message": "Feint requires the fake threat to causally induce defender relocation. missing source fact Threat('feint_force', 'enemy_main'); missing target fact Relocate('defenders', 'enemy_main')",
+          "severity": "error"
+        },
+        {
+          "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+          "message": "Feint requires defender relocation to create a weakened real objective. missing source fact Relocate('defenders', 'enemy_main'); missing target fact DefenseWeakened('enemy_expansion',)",
+          "severity": "error"
+        },
+        {
+          "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+          "message": "Feint requires the weakened real objective to be exploited by the main force. missing source fact DefenseWeakened('enemy_expansion',)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C101_FEINT_THREAT_TO_RELOCATION",
+            "message": "Feint requires the fake threat to causally induce defender relocation. missing source fact Threat('feint_force', 'enemy_main'); missing target fact Relocate('defenders', 'enemy_main')",
+            "severity": "error"
+          },
+          {
+            "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+            "message": "Feint requires defender relocation to create a weakened real objective. missing source fact Relocate('defenders', 'enemy_main'); missing target fact DefenseWeakened('enemy_expansion',)",
+            "severity": "error"
+          },
+          {
+            "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+            "message": "Feint requires the weakened real objective to be exploited by the main force. missing source fact DefenseWeakened('enemy_expansion',)",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C101_FEINT_THREAT_TO_RELOCATION",
+          "message": "Feint requires the fake threat to causally induce defender relocation. missing source fact Threat('feint_force', 'enemy_main'); missing target fact Relocate('defenders', 'enemy_main')",
+          "severity": "error"
+        },
+        {
+          "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+          "message": "Feint requires defender relocation to create a weakened real objective. missing source fact Relocate('defenders', 'enemy_main'); missing target fact DefenseWeakened('enemy_expansion',)",
+          "severity": "error"
+        },
+        {
+          "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+          "message": "Feint requires the weakened real objective to be exploited by the main force. missing source fact DefenseWeakened('enemy_expansion',)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C101_FEINT_THREAT_TO_RELOCATION",
+            "message": "Feint requires the fake threat to causally induce defender relocation. missing source fact Threat('feint_force', 'enemy_main'); missing target fact Relocate('defenders', 'enemy_main')",
+            "severity": "error"
+          },
+          {
+            "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+            "message": "Feint requires defender relocation to create a weakened real objective. missing source fact Relocate('defenders', 'enemy_main'); missing target fact DefenseWeakened('enemy_expansion',)",
+            "severity": "error"
+          },
+          {
+            "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+            "message": "Feint requires the weakened real objective to be exploited by the main force. missing source fact DefenseWeakened('enemy_expansion',)",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C101_FEINT_THREAT_TO_RELOCATION",
+          "message": "Feint requires the fake threat to causally induce defender relocation. missing source fact Threat('feint_force', 'enemy_main'); missing target fact Relocate('defenders', 'enemy_main')",
+          "severity": "error"
+        },
+        {
+          "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+          "message": "Feint requires defender relocation to create a weakened real objective. missing source fact Relocate('defenders', 'enemy_main'); missing target fact DefenseWeakened('enemy_expansion',)",
+          "severity": "error"
+        },
+        {
+          "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+          "message": "Feint requires the weakened real objective to be exploited by the main force. missing source fact DefenseWeakened('enemy_expansion',)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Feint",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C101_FEINT_THREAT_TO_RELOCATION",
+            "message": "Feint requires the fake threat to causally induce defender relocation. missing source fact Threat('feint_force', 'enemy_main'); missing target fact Relocate('defenders', 'enemy_main')",
+            "severity": "error"
+          },
+          {
+            "code": "C102_FEINT_RELOCATION_TO_WEAKENING",
+            "message": "Feint requires defender relocation to create a weakened real objective. missing source fact Relocate('defenders', 'enemy_main'); missing target fact DefenseWeakened('enemy_expansion',)",
+            "severity": "error"
+          },
+          {
+            "code": "C103_FEINT_WEAKENING_TO_EXPLOIT",
+            "message": "Feint requires the weakened real objective to be exploited by the main force. missing source fact DefenseWeakened('enemy_expansion',)",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004670534282922745
+}

@@ -1,0 +1,74 @@
+{
+  "id": "weighted_phase",
+  "expected": [
+    "P042_ARC_WEIGHT"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/weighted_phase/input.strat",
+  "sha256": "93388175985713dc0d5110270cf1e5e34b3a9d516d4195952979995cccc6025b",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "P042_ARC_WEIGHT",
+          "message": "transition 'go' arc 's': phases and joins hold one token, use weight 1",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "P042_ARC_WEIGHT",
+          "message": "transition 'go' arc 's': phases and joins hold one token, use weight 1",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "P042_ARC_WEIGHT",
+          "message": "transition 'go' arc 's': phases and joins hold one token, use weight 1",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0020902547985315323
+}

@@ -1,0 +1,79 @@
+{
+  "actual": {
+    "places": {
+      "a": 1,
+      "good": 0,
+      "bad": 0
+    },
+    "transitions": [
+      "win",
+      "lose"
+    ],
+    "arcs": [
+      [
+        "a",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "win",
+        "good",
+        1,
+        "normal"
+      ],
+      [
+        "a",
+        "lose",
+        1,
+        "normal"
+      ],
+      [
+        "lose",
+        "bad",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "expected": {
+    "places": {
+      "a": 1,
+      "good": 0,
+      "bad": 0
+    },
+    "transitions": [
+      "win",
+      "lose"
+    ],
+    "arcs": [
+      [
+        "a",
+        "win",
+        1,
+        "normal"
+      ],
+      [
+        "a",
+        "lose",
+        1,
+        "normal"
+      ],
+      [
+        "win",
+        "good",
+        1,
+        "normal"
+      ],
+      [
+        "lose",
+        "bad",
+        1,
+        "normal"
+      ]
+    ]
+  },
+  "equal": true,
+  "duplicate_xml_ids": [],
+  "boundary": "from_pnml returns structure only, not a runnable restored Strategy/PetriNet"
+}

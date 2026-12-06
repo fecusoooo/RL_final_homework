@@ -1,0 +1,994 @@
+[
+  {
+    "step": 0,
+    "input": "boot",
+    "formal": {
+      "marking": {
+        "budget": 3,
+        "signals": 0,
+        "prepare": 1,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [
+        "budget",
+        "prepare",
+        "wait_strike",
+        "fail_watch"
+      ],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 3,
+        "signals": 0,
+        "prepare": 1,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "begin",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 1,
+    "input": {
+      "transition_trigger": "begin",
+      "guards": {
+        "begin": true
+      },
+      "expected_marking_subset": {
+        "budget": 3,
+        "feint": 1
+      },
+      "expected_fired": [
+        "begin"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 3,
+        "signals": 0,
+        "prepare": 0,
+        "feint": 1,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "begin"
+      ],
+      "entered": [
+        "feint"
+      ],
+      "left": [
+        "prepare"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 3,
+        "signals": 0,
+        "prepare": 0,
+        "feint": 1,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "begin"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "induce",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 2,
+    "input": {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 1
+      },
+      "expected_fired": [
+        "induce"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 2,
+        "signals": 1,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "induce"
+      ],
+      "entered": [
+        "return_leg",
+        "signals"
+      ],
+      "left": [
+        "feint"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 2,
+        "signals": 1,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "induce"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "again",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 3,
+    "input": {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 2,
+        "signals": 1
+      },
+      "expected_fired": []
+    },
+    "formal": {
+      "marking": {
+        "budget": 2,
+        "signals": 1,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 2,
+        "signals": 1,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "again",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 4,
+    "input": {
+      "transition_trigger": "again",
+      "guards": {
+        "again": true,
+        "exhausted": true
+      },
+      "expected_marking_subset": {
+        "feint": 1
+      },
+      "expected_fired": [
+        "again"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 2,
+        "signals": 1,
+        "prepare": 0,
+        "feint": 1,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "again"
+      ],
+      "entered": [
+        "feint"
+      ],
+      "left": [
+        "return_leg"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 2,
+        "signals": 1,
+        "prepare": 0,
+        "feint": 1,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "again"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "induce",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 5,
+    "input": {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 1,
+        "signals": 2
+      },
+      "expected_fired": [
+        "induce"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 1,
+        "signals": 2,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "induce"
+      ],
+      "entered": [
+        "return_leg"
+      ],
+      "left": [
+        "feint"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 1,
+        "signals": 2,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 1,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": false,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "induce"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "again",
+      "exploit",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 6,
+    "input": {
+      "transition_trigger": "exploit",
+      "guards": {
+        "exploit": true
+      },
+      "expected_marking_subset": {
+        "strike": 1,
+        "signals": 2
+      },
+      "expected_fired": [
+        "exploit"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 1,
+        "signals": 2,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "exploit"
+      ],
+      "entered": [
+        "strike"
+      ],
+      "left": [
+        "wait_strike"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 1,
+        "signals": 2,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "exploit"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "again",
+      "finish",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 7,
+    "input": {
+      "transition_trigger": "again",
+      "guards": {
+        "again": true,
+        "exhausted": true
+      },
+      "expected_marking_subset": {
+        "feint": 1
+      },
+      "expected_fired": [
+        "again"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 1,
+        "signals": 2,
+        "prepare": 0,
+        "feint": 1,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "again"
+      ],
+      "entered": [
+        "feint"
+      ],
+      "left": [
+        "return_leg"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 1,
+        "signals": 2,
+        "prepare": 0,
+        "feint": 1,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "again"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "induce",
+      "finish",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 8,
+    "input": {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 0,
+        "signals": 3
+      },
+      "expected_fired": [
+        "induce"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 0,
+        "signals": 3,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "induce"
+      ],
+      "entered": [
+        "return_leg"
+      ],
+      "left": [
+        "feint",
+        "budget"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 0,
+        "signals": 3,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 1,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": false,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "induce"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "exhausted",
+      "finish",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 9,
+    "input": {
+      "transition_trigger": "again",
+      "guards": {
+        "again": true,
+        "exhausted": true
+      },
+      "expected_marking_subset": {
+        "spent": 1,
+        "strike": 1
+      },
+      "expected_fired": [
+        "exhausted"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 0,
+        "signals": 3,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 1,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": true,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "exhausted"
+      ],
+      "entered": [
+        "spent"
+      ],
+      "left": [
+        "return_leg"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 0,
+        "signals": 3,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 1,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": true,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [
+        "exhausted"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "finish",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 10,
+    "input": {
+      "transition_trigger": "induce",
+      "guards": {
+        "induce": true
+      },
+      "expected_marking_subset": {
+        "budget": 0,
+        "signals": 3
+      },
+      "expected_fired": []
+    },
+    "formal": {
+      "marking": {
+        "budget": 0,
+        "signals": 3,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 1,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": true,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": [],
+      "entered": [],
+      "left": [],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 0,
+        "signals": 3,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 1,
+        "wait_strike": 0,
+        "strike": 1,
+        "win": 0,
+        "fail_watch": 1,
+        "loss": 0
+      },
+      "seen": {
+        "prepare": true,
+        "spent": true,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": false
+      },
+      "outcome": 0,
+      "fired": []
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [
+      "finish",
+      "lose"
+    ],
+    "equal": true
+  },
+  {
+    "step": 11,
+    "input": {
+      "transition_trigger": "lose",
+      "guards": {
+        "lose": true
+      },
+      "expected_marking_subset": {
+        "loss": 1,
+        "spent": 0
+      },
+      "expected_fired": [
+        "lose"
+      ]
+    },
+    "formal": {
+      "marking": {
+        "budget": 0,
+        "signals": 0,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 0,
+        "loss": 1
+      },
+      "seen": {
+        "prepare": true,
+        "spent": true,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": true
+      },
+      "outcome": 2,
+      "fired": [
+        "lose"
+      ],
+      "entered": [
+        "loss"
+      ],
+      "left": [
+        "fail_watch",
+        "signals",
+        "spent",
+        "strike"
+      ],
+      "discarded": []
+    },
+    "galaxy_vm": {
+      "marking": {
+        "budget": 0,
+        "signals": 0,
+        "prepare": 0,
+        "feint": 0,
+        "return_leg": 0,
+        "spent": 0,
+        "wait_strike": 0,
+        "strike": 0,
+        "win": 0,
+        "fail_watch": 0,
+        "loss": 1
+      },
+      "seen": {
+        "prepare": true,
+        "spent": true,
+        "wait_strike": true,
+        "strike": true,
+        "win": false,
+        "fail_watch": true,
+        "loss": true
+      },
+      "outcome": 2,
+      "fired": [
+        "lose"
+      ]
+    },
+    "abstract_stuck": false,
+    "structurally_enabled": [],
+    "equal": true
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "id": "minus_bool",
+  "expected": [
+    "T011_EXPECT_NUMBER"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/minus_bool/input.strat",
+  "sha256": "373f127f8a002e6ba236f9cea1d3a1c1c93a901383abbd92564ce1d583b81ce7",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T011_EXPECT_NUMBER",
+          "message": "unary '-' expects numeric, got Bool",
+          "severity": "error"
+        },
+        {
+          "code": "T021_COMPARE_TYPES",
+          "message": "operator '>' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T011_EXPECT_NUMBER",
+          "message": "unary '-' expects numeric, got Bool",
+          "severity": "error"
+        },
+        {
+          "code": "T021_COMPARE_TYPES",
+          "message": "operator '>' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T011_EXPECT_NUMBER",
+          "message": "unary '-' expects numeric, got Bool",
+          "severity": "error"
+        },
+        {
+          "code": "T021_COMPARE_TYPES",
+          "message": "operator '>' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0024431347846984863
+}

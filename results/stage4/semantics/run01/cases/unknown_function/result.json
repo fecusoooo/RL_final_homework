@@ -1,0 +1,101 @@
+{
+  "id": "unknown_function",
+  "expected": [
+    "T030_UNKNOWN_FUNCTION"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/unknown_function/input.strat",
+  "sha256": "c7c19fc6bc8a9966bca26870f451a2a9106640850f851e477524b6527760fc34",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T030_UNKNOWN_FUNCTION",
+          "message": "unknown predicate/metric 'unregistered' in transition go.when",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T030_UNKNOWN_FUNCTION",
+          "message": "unknown predicate/metric 'unregistered' in transition go.when",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T030_UNKNOWN_FUNCTION",
+          "message": "unknown predicate/metric 'unregistered' in transition go.when",
+          "severity": "error"
+        },
+        {
+          "code": "T070_BOOL_CONTEXT",
+          "message": "transition go.when must be Bool, got Any",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0023964066058397293
+}

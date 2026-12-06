@@ -1,0 +1,86 @@
+{
+  "id": "arithmetic_type",
+  "expected": [
+    "T020_ARITH_TYPES"
+  ],
+  "origin": "deterministic minimal source mutation",
+  "input": "results/stage4/semantics/run01/cases/arithmetic_type/input.strat",
+  "sha256": "4f3dd7ed6b5e6023da009a7c74eb964554979f2da98f419bd8fce86cf1fe13ca",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "T020_ARITH_TYPES",
+          "message": "operator '+' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "T020_ARITH_TYPES",
+          "message": "operator '+' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "T020_ARITH_TYPES",
+          "message": "operator '+' expects numeric operands, got Bool and Int",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "",
+        "status": "NONE"
+      },
+      "net_summary": {
+        "states": 6,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0024156030267477036
+}

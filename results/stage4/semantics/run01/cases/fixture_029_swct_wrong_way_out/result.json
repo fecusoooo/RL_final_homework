@@ -1,0 +1,137 @@
+{
+  "id": "fixture_029_swct_wrong_way_out",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/pattern_negative/swct_wrong_way_out.strat",
+  "golden_key": "tests/fixtures/pattern_negative/swct_wrong_way_out.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_029_swct_wrong_way_out/input.strat",
+  "sha256": "b687862c05abf53cd4a2420f2ec1b633f3184b0241e2c71f3e1ba4e5fc6e6872",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+          "message": "Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)",
+          "severity": "error"
+        },
+        {
+          "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+          "message": "Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "message": "Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)",
+            "severity": "error"
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "message": "Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+          "message": "Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)",
+          "severity": "error"
+        },
+        {
+          "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+          "message": "Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "message": "Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)",
+            "severity": "error"
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "message": "Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+          "message": "Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)",
+          "severity": "error"
+        },
+        {
+          "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+          "message": "Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)",
+          "severity": "error"
+        }
+      ],
+      "has_errors": true,
+      "api_status": 1,
+      "pattern": {
+        "pattern": "Trap",
+        "passed": false,
+        "witnesses": [],
+        "diagnostics": [
+          {
+            "code": "C141_TRAP_COMMIT_TO_CLOSURE",
+            "message": "Trap requires the way out to be closed after the enemy commits. missing target fact Isolated('enemy_defenders',)",
+            "severity": "error"
+          },
+          {
+            "code": "C142_TRAP_CLOSURE_TO_EXPLOIT",
+            "message": "Trap requires the cut-off enemy to be exploited. missing source fact Isolated('enemy_defenders',)",
+            "severity": "error"
+          }
+        ],
+        "checked": true,
+        "reason": "",
+        "status": "FAIL"
+      },
+      "net_summary": {
+        "states": 5,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.004396239295601845
+}

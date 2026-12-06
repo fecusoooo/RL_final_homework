@@ -1,0 +1,89 @@
+{
+  "id": "fixture_015_jctq_18_enter_signal",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/stratagems/jctq_18_enter_signal.strat",
+  "golden_key": "examples/stratagems/jctq_18_enter_signal.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_015_jctq_18_enter_signal/input.strat",
+  "sha256": "add809e60a860517d74e4a120206da2c7965a4d9fd6620482eb8c6b00ce5ee6b",
+  "profiles": {
+    "loose": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [
+        {
+          "code": "W110_LEGACY_API",
+          "message": "path_passable is a compatibility alias for center_passable; center point only, no path",
+          "severity": "warning"
+        }
+      ],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.005973275750875473
+}

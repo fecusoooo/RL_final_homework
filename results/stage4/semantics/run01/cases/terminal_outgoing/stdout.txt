@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] P015_TERMINAL_OUTGOING: terminal phase 's' must not have outgoing transitions
+strict error NONE
+[ERROR] P015_TERMINAL_OUTGOING: terminal phase 's' must not have outgoing transitions
+pipeline error NONE
+[ERROR] P015_TERMINAL_OUTGOING: terminal phase 's' must not have outgoing transitions

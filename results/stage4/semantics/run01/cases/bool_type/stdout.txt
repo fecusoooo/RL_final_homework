@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T023_BOOL_TYPES: operator 'and' expects Bool operands, got Int and Bool
+strict error NONE
+[ERROR] T023_BOOL_TYPES: operator 'and' expects Bool operands, got Int and Bool
+pipeline error NONE
+[ERROR] T023_BOOL_TYPES: operator 'and' expects Bool operands, got Int and Bool

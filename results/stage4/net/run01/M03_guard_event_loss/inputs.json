@@ -1,0 +1,45 @@
+{
+  "purpose": "A false event guard is not queued; later poll does not replay that occurrence",
+  "steps": [
+    {
+      "transition_trigger": "first_signal",
+      "guards": {},
+      "expected_marking_subset": {
+        "signal_decoy": 1
+      },
+      "expected_fired": []
+    },
+    {
+      "transition_trigger": "joined",
+      "guards": {
+        "first_signal": true,
+        "joined": true
+      },
+      "expected_marking_subset": {
+        "signal_decoy": 1
+      },
+      "expected_fired": []
+    },
+    {
+      "transition_trigger": "first_signal",
+      "guards": {
+        "first_signal": true
+      },
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "first_signal"
+      ]
+    },
+    {
+      "transition_trigger": "second_signal",
+      "guards": {
+        "second_signal": true
+      },
+      "expected_marking_subset": null,
+      "expected_fired": [
+        "second_signal",
+        "rendezvous.sync"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+loose error NONE
+[ERROR] T081_PHASE_REFERENCE: active(...) argument 1 must name an existing plan node
+[WARNING] N011_NEVER_MARKED: plan node 'mid' is structurally reachable but no run of the plan net marks it
+[WARNING] N011_NEVER_MARKED: plan node 'win' is structurally reachable but no run of the plan net marks it
+[WARNING] N010_DEAD_TRANSITION: transition 'go' can never fire: its input places are never marked together, or a higher-ranked transition always takes the token first
+[WARNING] N050_NO_SUCCESS_PATH: no run of the plan net reaches a success terminal
+strict error NONE
+[ERROR] T081_PHASE_REFERENCE: active(...) argument 1 must name an existing plan node
+[WARNING] N011_NEVER_MARKED: plan node 'mid' is structurally reachable but no run of the plan net marks it
+[WARNING] N011_NEVER_MARKED: plan node 'win' is structurally reachable but no run of the plan net marks it
+[WARNING] N010_DEAD_TRANSITION: transition 'go' can never fire: its input places are never marked together, or a higher-ranked transition always takes the token first
+[WARNING] N050_NO_SUCCESS_PATH: no run of the plan net reaches a success terminal
+pipeline error NONE
+[ERROR] T081_PHASE_REFERENCE: active(...) argument 1 must name an existing plan node
+[WARNING] N011_NEVER_MARKED: plan node 'mid' is structurally reachable but no run of the plan net marks it
+[WARNING] N011_NEVER_MARKED: plan node 'win' is structurally reachable but no run of the plan net marks it
+[WARNING] N010_DEAD_TRANSITION: transition 'go' can never fire: its input places are never marked together, or a higher-ranked transition always takes the token first
+[WARNING] N050_NO_SUCCESS_PATH: no run of the plan net reaches a success terminal

@@ -1,0 +1,71 @@
+{
+  "id": "fixture_026_jctq_talv_queue_timeout",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/tests/fixtures/demos/jctq_talv_queue_timeout.strat",
+  "golden_key": "tests/fixtures/demos/jctq_talv_queue_timeout.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_026_jctq_talv_queue_timeout/input.strat",
+  "sha256": "0b44fe681f41621df3e54d0f30d25cac510e1d725afb2efea6d30c476eabade2",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "EscapeConcealment",
+        "passed": true,
+        "witnesses": [],
+        "diagnostics": [],
+        "checked": false,
+        "reason": "pattern 'EscapeConcealment' has no causal definition yet",
+        "status": "NOT CHECKED"
+      },
+      "net_summary": {
+        "states": 10,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.007605047896504402
+}

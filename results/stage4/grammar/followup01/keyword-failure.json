@@ -1,0 +1,113 @@
+{
+  "asts": {
+    "antlr": null,
+    "lark": {
+      "__type__": "Strategy",
+      "backend": null,
+      "bindings": [],
+      "derived": [],
+      "initial": [],
+      "intent": {
+        "__type__": "Intent",
+        "failure": {
+          "__type__": "UnaryExpr",
+          "op": "not",
+          "operand": {
+            "__type__": "NameExpr",
+            "name": "x"
+          }
+        },
+        "pattern": null,
+        "pattern_bindings": {},
+        "primary": {
+          "__type__": "BoolExpr",
+          "value": true
+        },
+        "secondary": null,
+        "success": {
+          "__type__": "BoolExpr",
+          "value": true
+        }
+      },
+      "name": "s",
+      "plan": {
+        "__type__": "Plan",
+        "nodes": [
+          {
+            "__type__": "Join",
+            "id": "j",
+            "policy": "all",
+            "quorum": null
+          }
+        ],
+        "start": [],
+        "transitions": []
+      },
+      "world": []
+    }
+  },
+  "id": "keyword-failure",
+  "issues": [
+    "syntax_acceptance",
+    "ast_acceptance"
+  ],
+  "minimality": "\u7ed3\u6784\u5316\u77ed\u53cd\u4f8b\uff1b\u4e0d\u5ba3\u79f0\u5168\u5c40\u6700\u5c0f",
+  "parsers": {
+    "antlr": {
+      "ast_ok": false,
+      "error": {
+        "class": "builtins.SyntaxError",
+        "message": "1:51: missing 'failure' at 'failurenot'\n1:62: extraneous input 'x' expecting ';'",
+        "root_class": "builtins.SyntaxError",
+        "root_message": "1:51: missing 'failure' at 'failurenot'\n1:62: extraneous input 'x' expecting ';'"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": false
+    },
+    "lark": {
+      "ast_ok": true,
+      "ast_sha256": "897189ce33524936b086c7b4d91ea4ec8fa3619bd802f400d70b78cb3f42f68d",
+      "primary": {
+        "__type__": "BoolExpr",
+        "value": true
+      },
+      "roundtrip": {
+        "parsers": {
+          "antlr": {
+            "ast_ok": true,
+            "ast_sha256": "897189ce33524936b086c7b4d91ea4ec8fa3619bd802f400d70b78cb3f42f68d",
+            "equal": true,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          },
+          "lark": {
+            "ast_ok": true,
+            "ast_sha256": "897189ce33524936b086c7b4d91ea4ec8fa3619bd802f400d70b78cb3f42f68d",
+            "equal": true,
+            "primary": {
+              "__type__": "BoolExpr",
+              "value": true
+            },
+            "stderr": "",
+            "stdout": "",
+            "syntax_ok": true
+          }
+        },
+        "source": "strategy s {\n  world {\n  }\n  intent {\n    primary true;\n    success true;\n    failure not (x);\n  }\n  plan {\n    start [];\n    join j all;\n  }\n}",
+        "source_sha256": "0d90dfd56c5f7eb583317be73418bc29e94ea95def42a7138c3ea01933323f6c"
+      },
+      "stderr": "",
+      "stdout": "",
+      "syntax_ok": true
+    }
+  },
+  "reason": "mutation/1085\u7684\u7ed3\u6784\u5316\u7f29\u51cf",
+  "source": "strategy s{world{}intent{primary true;success true;failurenot x;}plan{start[];join j all;}}",
+  "source_sha256": "54559f067c5b765340a6d53669f1df780c5468edd7f6d000d9ddaf515c3e1ee4"
+}

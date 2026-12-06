@@ -1,0 +1,14 @@
+{
+  "id": "S4-SEM-001",
+  "questions": ["Q03", "Q08", "Q09"],
+  "goal": "固定版本静态语义、strict与Pattern职责及真实诊断覆盖；H01/H02消费者离线调查，不修复源码、不启动SC2",
+  "seed": 20261206,
+  "engine": "RUN-OFFLINE; reuse historical RUN-SC2 evidence only",
+  "versions": {"StratagemDSL-RL": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71", "StratagemDSL-MARL": "8a9801f815eda776becd7192e3d1b2bd44073684"},
+  "budget": {"wall_seconds": 600, "processes": 1, "source_cases_max": 250, "profiles": ["loose", "strict", "pipeline"], "sc2_runs": 0, "paid_calls": 0},
+  "command": "/bin/bash -lc 'source env/activate-sc2.sh; python tools/research_semantics.py --output results/stage4/semantics/run01 > results/stage4/semantics/run01.stdout.txt 2> results/stage4/semantics/run01.stderr.txt; code=$?; printf \"%s\\n\" \"$code\" > results/stage4/semantics/run01.exit.txt; exit \"$code\"'",
+  "inputs": "existing tests/golden/diagnostics.json and shipped referenced fixtures, all five original maps read-only, G3 raw_candidate.strat read-only, deterministic new minimal source mutations",
+  "success": ["Every scoped source diagnostic definition catalogued with code, severity, actual definition line, message/branch trigger and remediation; source inventory is NOT a behavioral test", "Every executed input, source hash, structured diagnostics, stdout/stderr and API status retained", "Legal/missing-role/broken-order/NOT CHECKED/G3-bad-candidate Pattern cases executed", "Expected targeted diagnostics observed; any collector/parser failures preserved and explained", "No claims of new SC2 or physical reachability proof"],
+  "failure": ["Collector exception or unexpected missing targeted code", "Unexplained mismatch to shipped golden observations", "Missing raw evidence or silently skipped input"],
+  "coverage_policy": "Coverage counts distinct diagnostic codes, not every branch or source line; never-executed codes remain SRC. Historical golden missing fixture paths are separately listed, not counted as executed passes."
+}

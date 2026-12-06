@@ -377,3 +377,25 @@ S5/S6此时尚未执行。训练规模待真实smoke吞吐后冻结，M05不进�
 逐图M01/M03/M04：`python tools/research_runtime.py build --map <Mxx> --output results/stage4/runtime/<Mxx>-build`，再`python tools/research_runtime.py run --build results/stage4/runtime/<Mxx>-build --output results/stage4/runtime/<Mxx>-run --episodes 2 --seed 406`；均在activate-sc2环境。每步先写protocol.json；6进程总墙钟20.50秒，所有退出0。三个派生map严格编译打包，6局真SC2，6份回放哈希可定位。
 
 完整state比较503帧，491相等/12不等；内部状态在形式可达集合外0帧。每一不等保留，不以完成实验冒称完全等价。M01/M03/M04全网可达状态为7/15/18，脚本结果各2局success，非训练。外部intent结束后最多32loops观察尾部，另存且不计入503；原始图/30局/网页不改，详见F22。
+
+S4中途VCS：通过选择性commit保存M01与遥测证据，提交8ceba379a0；`GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10 -o ConnectionAttempts=1' git push origin main`实际5.44秒成功。只选主助手已完成范围，未将其他进行中的研究或用户无关文件纳入。
+
+S4-READ：独立材料任务重新读取P1全部48页、P2全部37页和H1正文/动态字段；85次逐页提取均退出0，四原文件SHA与冻结指纹相同。协议/命令/逐页stdout哈希与长度/stderr见results/stage4/references/；没有新增游戏/训练，图形未视觉核验。中文引用与阶段⑥12项协议约束见research/stage4/references/source_review.md。
+
+### S4-003：双前端系统差分与中文注释（已执行）
+
+`source env/activate-sc2.sh; python tools/research_grammar.py --seed 406 --mutations 1200 --budget-seconds 540 --output results/stage4/grammar/run01`，实际1414输入/1200变异、21.539秒、退出0。另`--followup --output results/stage4/grammar/followup01`完成12例机制保持的短反例，退出0；protocol、命令、stdout/stderr/exit-code、全部input/错误/AST均保存。首轮collector快照保留；ddmin可改变根因的限制及17个提取字符串中1个未完成helper片段明确登记，未删失败或作假样本。两份注释文法剥离新增注释后逐字节等于源；没有替换或重新生成compiler。
+
+### S4-004：语义/Pattern/消费者研究（已执行）
+
+`source env/activate-sc2.sh; python tools/research_semantics.py --output results/stage4/semantics/run01`，2.077秒、退出0，158输入/474 profiles、135诊断码/113触发，golden偏差0、采集异常0；全部案例输入hash、诊断、Pattern文本、部分fact graph与22个SRC码保留。目录渲染仅读已有记录，没有重复行为运行。主助手随后对全部已存结果做独立hash/矩阵/catalog计数核对，errors=[]；只读复核不是新增compiler或SC2实验。入口results/stage4/semantics/acceptance.json。
+
+runtime独立审查已完成，无核心阻断；按RUNTIME-R1仅修改研究解释，将8 raw loops/step、观察器22.4换算与Galaxy c_timeGame明确分开，补明raw字段摘录及tail缺原资源整数，不补造旧数据、不重复成功游戏。
+
+### S4-005：形式网/生成VM/PNML/SNAKES（已执行）
+
+`python tools/research_net.py --output results/stage4/net/run01`执行当时20例/92配对行，exit0；地图额外随机/见证差分M03 143步、M04 145步，12次reset，差异0。随后run02仅`--case pnml_identifier_collision`，3行、exit0但真实PNML读弧错连；run03仅`--case plain_halt_collision`，2行、exit1，真实SNAKES ConstraintError。普通静态非strict检查无诊断；各轮协议/完整命令/输出/异常/源码hash在各目录，不用exit0替代语义一致性。
+
+run03的旧summary漏计已写2行，保留原值与failure_classification；最后采集器修订后，主助手预登记并只执行run04相同单例验证改动过的记账路径（非重确认上游缺陷）：0.265秒，研究exit1符合预期，summary/文件都2行，本方plain集合已保存，上游异常仍1，wrapper验收exit0/passed=true。未重跑20例或原始SC2。原研究配对行97，记账复核另2行。
+
+GrammarReview发现属性/绑定溢出未存重解析完整AST，已收窄文句为原AST+unparse+重解析指纹/primary，并具体注明参考FF/CR归属；不补造旧快照、不重跑差分。原审查incorrect结论作为历史保留，G4接受须依据修正后的证据声明。

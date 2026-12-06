@@ -1,0 +1,77 @@
+{
+  "case": "M03_decoy_first",
+  "purpose": "Two independent arrivals, then explicit world-guard polls",
+  "exceptions": [],
+  "mismatches": [],
+  "hand_check_failures": [],
+  "analysis": {
+    "net": {
+      "places": 11,
+      "transitions": 8,
+      "arcs": 17,
+      "silent": 1,
+      "dispatch": {
+        "event": 3,
+        "polled": 4,
+        "immediate": 1
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 16,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "signal_decoy": 1,
+      "signal_relay": 1,
+      "rendezvous": 1,
+      "feint": 1,
+      "observe": 1,
+      "strike": 1,
+      "win": 1,
+      "rendezvous.in.first_signal": 1,
+      "rendezvous.in.second_signal": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "truncated_choices": false,
+  "pnml_roundtrip_equal": true,
+  "pnml_duplicate_ids": [],
+  "snakes": {
+    "ok": true,
+    "ours": 17,
+    "snakes": 17,
+    "only_ours": [],
+    "only_snakes": [],
+    "skipped": ""
+  },
+  "upstream_diff": {
+    "strategy": "TwoSignalPowerRaid",
+    "steps": 143,
+    "fired": 19,
+    "resets": 6,
+    "mismatches": [],
+    "triggers": 4,
+    "covered": [
+      "exploit",
+      "finish",
+      "first_signal",
+      "induce",
+      "joined",
+      "lose",
+      "rendezvous.sync",
+      "second_signal"
+    ]
+  },
+  "trace_steps": 7
+}

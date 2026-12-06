@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E011_ELAPSED_SCOPE: go: elapsed(mid) is only defined while that node is active; use elapsed(s) in transitions leaving s
+pipeline error NONE
+[ERROR] E011_ELAPSED_SCOPE: go: elapsed(mid) is only defined while that node is active; use elapsed(s) in transitions leaving s

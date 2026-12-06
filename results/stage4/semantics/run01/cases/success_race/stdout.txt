@@ -1,0 +1,5 @@
+loose no-error NONE
+strict error NONE
+[ERROR] E008_SUCCESS_FAILURE_RACE: finish: success must exclude intent.failure in the same observation
+pipeline error NONE
+[ERROR] E008_SUCCESS_FAILURE_RACE: finish: success must exclude intent.failure in the same observation

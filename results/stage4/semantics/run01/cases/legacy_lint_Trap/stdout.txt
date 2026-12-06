@@ -1,0 +1,12 @@
+loose no-error NOT CHECKED
+[WARNING] C010_TRAP_NO_CLOSURE: Trap should contain an explicit closure/mobility-denial action
+[WARNING] C011_TRAP_NO_COMMIT: Trap should observe enemy commitment before closure
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+strict no-error NOT CHECKED
+[WARNING] C010_TRAP_NO_CLOSURE: Trap should contain an explicit closure/mobility-denial action
+[WARNING] C011_TRAP_NO_COMMIT: Trap should observe enemy commitment before closure
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.
+pipeline no-error NOT CHECKED
+[WARNING] C010_TRAP_NO_CLOSURE: Trap should contain an explicit closure/mobility-denial action
+[WARNING] C011_TRAP_NO_COMMIT: Trap should observe enemy commitment before closure
+[WARNING] C090_PATTERN_UNBOUND: pattern 'Trap' uses legacy unbound syntax; causal proof skipped. Add explicit role bindings.

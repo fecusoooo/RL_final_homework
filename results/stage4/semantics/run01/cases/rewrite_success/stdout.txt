@@ -1,0 +1,7 @@
+loose no-error NONE
+strict error NONE
+[WARNING] W110_REWRITE: win: force_kill(...) rewrites game state outside causal attribution; add setup(allow_rewrite=true) to acknowledge
+[ERROR] E122_REWRITE_SUCCESS: win: force_kill(...) on a direct path into terminal success would manufacture the result
+pipeline error NONE
+[WARNING] W110_REWRITE: win: force_kill(...) rewrites game state outside causal attribution; add setup(allow_rewrite=true) to acknowledge
+[ERROR] E122_REWRITE_SUCCESS: win: force_kill(...) on a direct path into terminal success would manufacture the result

@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T050_UNKNOWN_ACTION: unknown action 'unregistered'
+strict error NONE
+[ERROR] T050_UNKNOWN_ACTION: unknown action 'unregistered'
+pipeline error NONE
+[ERROR] T050_UNKNOWN_ACTION: unknown action 'unregistered'

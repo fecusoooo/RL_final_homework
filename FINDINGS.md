@@ -296,3 +296,21 @@ S4-M01-CHAIN实际parse/check/lower/compile/pack全部passed，80个call/return�
 ### F22：观测估计不是内部token，即使关闭迷雾（RUN-SC2 / SRC）
 
 独立派生遥测地图M01/M03/M04各2局、seed406、真实Base75689：503帧中491完整State相等、12不等，所有真实内部State属于同网全局可达集。资源计数仅作内部state输出，不给policy/reward/termination；原图/原30局不变。具体不等包括默认1秒Galaxy poll与每step估计的超前，以及敌Pylon消失时保守count=None令估计未终止。后者在fog=false仍存在，是⑤候选消费者风险；目前未修。全网halting可达数7/15/18与分组件乘积8/16/28不是同一量。全部输入/输出/6份回放、局限见results/stage4/runtime/comparison.json与research/stage4/runtime.md。
+
+本轮参考复核已完成：research/stage4/references/source_review.md及results/stage4/references/source_audit.json。85页逐页可提取文本重读、原四文件SHA不变；网页正文/动态研究字段重新核对，未逐图视觉阅读或认证参考轨迹。确认参考已报告词法空白/裸CR差分、轮询/计时/除法及unit_attacked等方向，⑤不得将这些笼统重命名为首次发现；PNML/SNAKES消费者证据是参考明显缺口。仍不复制参考的代码/数据/布局。
+
+### F23：双前端接受性及往返合同存在实际差异（RUN-OFFLINE）
+
+固定seed406，1414输入含1200变异，21.539秒；58份磁盘语料全部双AST/往返通过。16个差异输入并集包括11个语法接受性差异、5个往返失真，5个AST构造成功性差异属于前者；216个双方AST成功输入未发现规范化AST差异。短反例包括Lark把primarytrue拆为关键字+布尔而ANTLR拒绝、309位十进制溢出inf后重解析成NameExpr、空binding丢backend；非法字符串/FF/CR另有边界。FF/CR已见参考材料，不宣称首次发现。完整注释保留原文法、M01 trace Lark2592/ANTLR2157事件；research/stage4/grammar/Q01-Q02-Q07.md与results/stage4/grammar/。此时未改core或声称这些输入可打包运行。
+
+### F24：诊断目录、Pattern和strict入口有可核验边界（RUN-OFFLINE / SRC）
+
+158源×loose/裸strict/pipeline=474检查，135诊断code中113触发、22保持SRC；51个golden源无缺失/偏差，采集异常0。region_id(1)通过裸Validator strict但pipeline真实E010，说明能力probe注入不同；Pattern未绑定/未定义/未知均可passed但NOT CHECKED，缺角色时checked也可true，不能用一个布尔代替实际检查状态。G3坏模型候选再查仍零诊断/三witness PASS；其旧真实超时不重跑。表和答案research/stage4/semantics/，主助手独立存档复核无阻断，未声称全分支覆盖。
+
+H01本轮增证：四个visibility/pathing谓词在真实MARL求值器上无条件True且标SUPPORTED；影响intent终止/奖励的调用链已读，尚未做真实物理False场景，不能说四次与SC2不等。H02消费者0.982142857与after(5)=False受控输入已实测，Galaxy仅生成mission-time文本；依然是上游已知限制，不冒充双回合真机验证。
+
+### F25：PNML与plain辅助节点存在两类确认的命名损坏（RUN-OFFLINE）
+
+NET-01：合法用户j_in_ta与join辅助j.in.ta经_sid都成p_j_in_ta，真实PNML读回将资源read弧改接辅助节点；direct-IR SNAKES6=6并不能检查这条XML路径。NET-02：合法用户halt被plain辅助halt覆盖，初始1变0，同一transition同时normal/inhibit引用它，SNAKES真实ConstraintError退出1。原网/VM仍可成功。普通Validator零诊断不冒称strict真机通过；未执行第三方PNML工具。证据results/stage4/net/run02、run03，分析research/stage4/net/Q05_Q11.md；已查参考和相关测试未见对应覆盖，不宣称全球首次。
+
+M03/M04及小网原研究97行完整State/fired配对无VM差异；上游差分另覆盖M03 143步、M04 145步与12次reset。M04spent耗尽后既可finish也可lose，P016不是全局死锁；any/atleast按到达token而非不同来源计数，是已实跑的现有语义，不擅自称bug。run03采集器漏计2行已单独纠正，run04仅验证记账修订不增加独立机制覆盖。

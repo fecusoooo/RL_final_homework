@@ -1,0 +1,1035 @@
+{
+  "__type__": "Strategy",
+  "backend": "sc2",
+  "bindings": [
+    {
+      "__type__": "Binding",
+      "name": "decoy",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "unit_type",
+            "value": "Medivac"
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "count",
+            "value": 1.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "spawn",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 17.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 50.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          }
+        ],
+        "name": "unit_group"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "relay",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "unit_type",
+            "value": "Medivac"
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "count",
+            "value": 1.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "spawn",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 19.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 51.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          }
+        ],
+        "name": "unit_group"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "main",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "owner",
+            "value": 1.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "unit_type",
+            "value": "Marine"
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "count",
+            "value": 4.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "spawn",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 29.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 54.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          }
+        ],
+        "name": "unit_group"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "defenders",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "unit_type",
+            "value": "Stalker"
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "count",
+            "value": 6.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "spawn",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 54.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 50.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          }
+        ],
+        "name": "unit_group"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "fake",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "unit_type",
+            "value": "Nexus"
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "at",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 21.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 20.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          }
+        ],
+        "name": "unit"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "real",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "owner",
+            "value": 2.0
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "unit_type",
+            "value": "Pylon"
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "at",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 55.0
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 47.0
+                }
+              ],
+              "name": "point_xy"
+            }
+          }
+        ],
+        "name": "unit"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "feint_zone",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "center",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 21.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 20.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "radius",
+            "value": 12.0
+          }
+        ],
+        "name": "circle"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "rally_zone",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "center",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 31.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 55.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "radius",
+            "value": 3.0
+          }
+        ],
+        "name": "circle"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "escape_zone",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "center",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 39.5
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 12.5
+                }
+              ],
+              "name": "point_xy"
+            }
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "radius",
+            "value": 3.0
+          }
+        ],
+        "name": "circle"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "defense_zone",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "center",
+            "value": {
+              "__type__": "BindingCall",
+              "args": [
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 55.0
+                },
+                {
+                  "__type__": "BindingArg",
+                  "name": null,
+                  "value": 47.0
+                }
+              ],
+              "name": "point_xy"
+            }
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "radius",
+            "value": 22.0
+          }
+        ],
+        "name": "circle"
+      }
+    },
+    {
+      "__type__": "Binding",
+      "name": "__setup__",
+      "value": {
+        "__type__": "BindingCall",
+        "args": [
+          {
+            "__type__": "BindingArg",
+            "name": "terminal_policy",
+            "value": "first_wins"
+          },
+          {
+            "__type__": "BindingArg",
+            "name": "fog",
+            "value": false
+          }
+        ],
+        "name": "setup"
+      }
+    }
+  ],
+  "derived": [
+    {
+      "__type__": "DerivedFact",
+      "expr": {
+        "__type__": "BinaryExpr",
+        "left": {
+          "__type__": "BinaryExpr",
+          "left": {
+            "__type__": "CallExpr",
+            "args": [
+              {
+                "__type__": "NameExpr",
+                "name": "defenders"
+              }
+            ],
+            "name": "count"
+          },
+          "op": "==",
+          "right": {
+            "__type__": "NumberExpr",
+            "value": 6.0
+          }
+        },
+        "op": "and",
+        "right": {
+          "__type__": "BinaryExpr",
+          "left": {
+            "__type__": "CallExpr",
+            "args": [
+              {
+                "__type__": "NameExpr",
+                "name": "defenders"
+              },
+              {
+                "__type__": "NameExpr",
+                "name": "defense_zone"
+              }
+            ],
+            "name": "count_in"
+          },
+          "op": "==",
+          "right": {
+            "__type__": "NumberExpr",
+            "value": 0.0
+          }
+        }
+      },
+      "name": "exposed"
+    }
+  ],
+  "initial": [],
+  "intent": {
+    "__type__": "Intent",
+    "failure": {
+      "__type__": "UnaryExpr",
+      "op": "not",
+      "operand": {
+        "__type__": "CallExpr",
+        "args": [
+          {
+            "__type__": "NameExpr",
+            "name": "main"
+          }
+        ],
+        "name": "alive"
+      }
+    },
+    "pattern": "Feint",
+    "pattern_bindings": {
+      "decoy": "decoy",
+      "defenders": "defenders",
+      "fake_target": "fake",
+      "main_force": "main",
+      "real_target": "real"
+    },
+    "primary": {
+      "__type__": "CallExpr",
+      "args": [
+        {
+          "__type__": "NameExpr",
+          "name": "real"
+        }
+      ],
+      "name": "destroyed"
+    },
+    "secondary": null,
+    "success": {
+      "__type__": "CallExpr",
+      "args": [
+        {
+          "__type__": "NameExpr",
+          "name": "real"
+        }
+      ],
+      "name": "destroyed"
+    }
+  },
+  "name": "DualLanePowerRaid",
+  "plan": {
+    "__type__": "Plan",
+    "nodes": [
+      {
+        "__type__": "Phase",
+        "actions": {
+          "__type__": "ActionBlock",
+          "actions": [
+            {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "defenders"
+                }
+              ],
+              "name": "hold"
+            },
+            {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "decoy"
+                },
+                {
+                  "__type__": "NameExpr",
+                  "name": "feint_zone"
+                }
+              ],
+              "name": "move"
+            },
+            {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "relay"
+                },
+                {
+                  "__type__": "NameExpr",
+                  "name": "rally_zone"
+                }
+              ],
+              "name": "move"
+            }
+          ],
+          "mode": "parallel"
+        },
+        "actors": [
+          "decoy",
+          "relay",
+          "defenders"
+        ],
+        "entry": null,
+        "exit": null,
+        "focus": [
+          "fake"
+        ],
+        "id": "feint",
+        "invariant": null,
+        "purpose": "Draw the mobile guard away from the northeastern power node",
+        "repeatable": false,
+        "terminal": null
+      },
+      {
+        "__type__": "Phase",
+        "actions": {
+          "__type__": "ActionBlock",
+          "actions": [
+            {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "decoy"
+                },
+                {
+                  "__type__": "NameExpr",
+                  "name": "escape_zone"
+                }
+              ],
+              "name": "move"
+            },
+            {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "relay"
+                }
+              ],
+              "name": "hold"
+            }
+          ],
+          "mode": "sequence"
+        },
+        "actors": [
+          "decoy",
+          "relay"
+        ],
+        "entry": null,
+        "exit": null,
+        "focus": [
+          "real"
+        ],
+        "id": "observe",
+        "invariant": null,
+        "purpose": "Withdraw the decoy and wait for every intact guard to leave coverage",
+        "repeatable": false,
+        "terminal": null
+      },
+      {
+        "__type__": "Phase",
+        "actions": {
+          "__type__": "ActionBlock",
+          "actions": [
+            {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "main"
+                },
+                {
+                  "__type__": "NameExpr",
+                  "name": "real"
+                }
+              ],
+              "name": "attack"
+            }
+          ],
+          "mode": "sequence"
+        },
+        "actors": [
+          "main"
+        ],
+        "entry": null,
+        "exit": null,
+        "focus": [
+          "real"
+        ],
+        "id": "strike",
+        "invariant": null,
+        "purpose": "The reserve takes the northern ramp and destroys the power node",
+        "repeatable": false,
+        "terminal": null
+      },
+      {
+        "__type__": "Phase",
+        "actions": null,
+        "actors": [],
+        "entry": null,
+        "exit": null,
+        "focus": [],
+        "id": "win",
+        "invariant": null,
+        "purpose": "Confirm physical destruction while the strike force survives",
+        "repeatable": false,
+        "terminal": "success"
+      },
+      {
+        "__type__": "Phase",
+        "actions": null,
+        "actors": [],
+        "entry": null,
+        "exit": null,
+        "focus": [],
+        "id": "fail_watch",
+        "invariant": null,
+        "purpose": "Monitor loss of the strike force independently",
+        "repeatable": false,
+        "terminal": null
+      },
+      {
+        "__type__": "Phase",
+        "actions": null,
+        "actors": [],
+        "entry": null,
+        "exit": null,
+        "focus": [],
+        "id": "loss",
+        "invariant": null,
+        "purpose": "Record strike-force defeat",
+        "repeatable": false,
+        "terminal": "failure"
+      }
+    ],
+    "start": [
+      "feint",
+      "fail_watch"
+    ],
+    "transitions": [
+      {
+        "__type__": "Transition",
+        "actions": {
+          "__type__": "ActionBlock",
+          "actions": [
+            {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "defenders"
+                },
+                {
+                  "__type__": "NameExpr",
+                  "name": "fake"
+                }
+              ],
+              "name": "retarget"
+            }
+          ],
+          "mode": "sequence"
+        },
+        "event": {
+          "__type__": "CallExpr",
+          "args": [
+            {
+              "__type__": "NameExpr",
+              "name": "decoy"
+            },
+            {
+              "__type__": "NameExpr",
+              "name": "feint_zone"
+            }
+          ],
+          "name": "enter"
+        },
+        "guard": {
+          "__type__": "BinaryExpr",
+          "left": {
+            "__type__": "CallExpr",
+            "args": [
+              {
+                "__type__": "NameExpr",
+                "name": "main"
+              }
+            ],
+            "name": "alive"
+          },
+          "op": "and",
+          "right": {
+            "__type__": "BinaryExpr",
+            "left": {
+              "__type__": "CallExpr",
+              "args": [
+                {
+                  "__type__": "NameExpr",
+                  "name": "defenders"
+                }
+              ],
+              "name": "count"
+            },
+            "op": "==",
+            "right": {
+              "__type__": "NumberExpr",
+              "value": 6.0
+            }
+          }
+        },
+        "id": "induce",
+        "inputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "feint",
+            "weight": 1
+          }
+        ],
+        "outputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "observe",
+            "weight": 1
+          }
+        ],
+        "priority": 10,
+        "source": "feint",
+        "target": "observe"
+      },
+      {
+        "__type__": "Transition",
+        "actions": null,
+        "event": null,
+        "guard": {
+          "__type__": "BinaryExpr",
+          "left": {
+            "__type__": "NameExpr",
+            "name": "exposed"
+          },
+          "op": "and",
+          "right": {
+            "__type__": "CallExpr",
+            "args": [
+              {
+                "__type__": "NameExpr",
+                "name": "main"
+              }
+            ],
+            "name": "alive"
+          }
+        },
+        "id": "exploit",
+        "inputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "observe",
+            "weight": 1
+          }
+        ],
+        "outputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "strike",
+            "weight": 1
+          }
+        ],
+        "priority": 10,
+        "source": "observe",
+        "target": "strike"
+      },
+      {
+        "__type__": "Transition",
+        "actions": null,
+        "event": null,
+        "guard": {
+          "__type__": "BinaryExpr",
+          "left": {
+            "__type__": "CallExpr",
+            "args": [
+              {
+                "__type__": "NameExpr",
+                "name": "real"
+              }
+            ],
+            "name": "destroyed"
+          },
+          "op": "and",
+          "right": {
+            "__type__": "UnaryExpr",
+            "op": "not",
+            "operand": {
+              "__type__": "UnaryExpr",
+              "op": "not",
+              "operand": {
+                "__type__": "CallExpr",
+                "args": [
+                  {
+                    "__type__": "NameExpr",
+                    "name": "main"
+                  }
+                ],
+                "name": "alive"
+              }
+            }
+          }
+        },
+        "id": "finish",
+        "inputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "strike",
+            "weight": 1
+          }
+        ],
+        "outputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "win",
+            "weight": 1
+          }
+        ],
+        "priority": 10,
+        "source": "strike",
+        "target": "win"
+      },
+      {
+        "__type__": "Transition",
+        "actions": null,
+        "event": null,
+        "guard": {
+          "__type__": "UnaryExpr",
+          "op": "not",
+          "operand": {
+            "__type__": "CallExpr",
+            "args": [
+              {
+                "__type__": "NameExpr",
+                "name": "main"
+              }
+            ],
+            "name": "alive"
+          }
+        },
+        "id": "lose",
+        "inputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "fail_watch",
+            "weight": 1
+          }
+        ],
+        "outputs": [
+          {
+            "__type__": "Arc",
+            "kind": "normal",
+            "place": "loss",
+            "weight": 1
+          }
+        ],
+        "priority": 0,
+        "source": "fail_watch",
+        "target": "loss"
+      }
+    ]
+  },
+  "world": [
+    {
+      "__type__": "EntityDecl",
+      "kind": "force",
+      "name": "decoy",
+      "properties": {
+        "role": "decoy",
+        "side": "ally"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "force",
+      "name": "relay",
+      "properties": {
+        "role": "reserve_scout",
+        "side": "ally"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "force",
+      "name": "main",
+      "properties": {
+        "role": "main_attack",
+        "side": "ally"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "force",
+      "name": "defenders",
+      "properties": {
+        "role": "mobile_defense",
+        "side": "enemy"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "asset",
+      "name": "fake",
+      "properties": {
+        "role": "fake_target",
+        "side": "enemy"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "asset",
+      "name": "real",
+      "properties": {
+        "role": "real_target",
+        "side": "enemy"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "region",
+      "name": "feint_zone",
+      "properties": {
+        "role": "stimulus"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "region",
+      "name": "rally_zone",
+      "properties": {
+        "role": "staging"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "region",
+      "name": "escape_zone",
+      "properties": {
+        "role": "withdrawal"
+      }
+    },
+    {
+      "__type__": "EntityDecl",
+      "kind": "region",
+      "name": "defense_zone",
+      "properties": {
+        "role": "coverage"
+      }
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "id": "fixture_020_wwjz_18_enter_signal",
+  "expected": [],
+  "origin": "work/repos/StratagemDSL-RL/examples/stratagems/wwjz_18_enter_signal.strat",
+  "golden_key": "examples/stratagems/wwjz_18_enter_signal.strat",
+  "input": "results/stage4/semantics/run01/cases/fixture_020_wwjz_18_enter_signal/input.strat",
+  "sha256": "aca78f77ebf26710068d6b23052ee1a608fefe11eed5f75937b18ec77041b786",
+  "profiles": {
+    "loose": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "IndirectRelief",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C121_RELIEF_THREAT_TO_REDIRECT",
+            "source": {
+              "id": "F0006",
+              "kind": "Threat",
+              "args": [
+                "relief_force",
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "rear entry threatens the bound diversion target"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "Relocate",
+              "args": [
+                "enemy_siege_force",
+                "relief_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "retarget action"
+            },
+            "path": [
+              {
+                "id": "F0006",
+                "kind": "Threat",
+                "args": [
+                  "relief_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "rear entry threatens the bound diversion target"
+              },
+              {
+                "id": "F0005",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_siege_force",
+                  "relief_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "retarget action"
+              }
+            ]
+          },
+          {
+            "code": "C122_RELIEF_REDIRECT_TO_RELIEF",
+            "source": {
+              "id": "F0005",
+              "kind": "Relocate",
+              "args": [
+                "enemy_siege_force",
+                "relief_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "retarget action"
+            },
+            "target": {
+              "id": "F0007",
+              "kind": "PressureReduced",
+              "args": [
+                "besieged_base"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "pressure force retargets away from the protected target"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_siege_force",
+                  "relief_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "retarget action"
+              },
+              {
+                "id": "F0007",
+                "kind": "PressureReduced",
+                "args": [
+                  "besieged_base"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "pressure force retargets away from the protected target"
+              }
+            ]
+          },
+          {
+            "code": "C123_RELIEF_TO_INTERCEPT",
+            "source": {
+              "id": "F0007",
+              "kind": "PressureReduced",
+              "args": [
+                "besieged_base"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "pressure force retargets away from the protected target"
+            },
+            "target": {
+              "id": "F0003",
+              "kind": "Attack",
+              "args": [
+                "relief_force",
+                "enemy_siege_force"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "intercept",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "PressureReduced",
+                "args": [
+                  "besieged_base"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "pressure force retargets away from the protected target"
+              },
+              {
+                "id": "F0003",
+                "kind": "Attack",
+                "args": [
+                  "relief_force",
+                  "enemy_siege_force"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "intercept",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "strict": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "IndirectRelief",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C121_RELIEF_THREAT_TO_REDIRECT",
+            "source": {
+              "id": "F0006",
+              "kind": "Threat",
+              "args": [
+                "relief_force",
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "rear entry threatens the bound diversion target"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "Relocate",
+              "args": [
+                "enemy_siege_force",
+                "relief_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "retarget action"
+            },
+            "path": [
+              {
+                "id": "F0006",
+                "kind": "Threat",
+                "args": [
+                  "relief_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "rear entry threatens the bound diversion target"
+              },
+              {
+                "id": "F0005",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_siege_force",
+                  "relief_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "retarget action"
+              }
+            ]
+          },
+          {
+            "code": "C122_RELIEF_REDIRECT_TO_RELIEF",
+            "source": {
+              "id": "F0005",
+              "kind": "Relocate",
+              "args": [
+                "enemy_siege_force",
+                "relief_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "retarget action"
+            },
+            "target": {
+              "id": "F0007",
+              "kind": "PressureReduced",
+              "args": [
+                "besieged_base"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "pressure force retargets away from the protected target"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_siege_force",
+                  "relief_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "retarget action"
+              },
+              {
+                "id": "F0007",
+                "kind": "PressureReduced",
+                "args": [
+                  "besieged_base"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "pressure force retargets away from the protected target"
+              }
+            ]
+          },
+          {
+            "code": "C123_RELIEF_TO_INTERCEPT",
+            "source": {
+              "id": "F0007",
+              "kind": "PressureReduced",
+              "args": [
+                "besieged_base"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "pressure force retargets away from the protected target"
+            },
+            "target": {
+              "id": "F0003",
+              "kind": "Attack",
+              "args": [
+                "relief_force",
+                "enemy_siege_force"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "intercept",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "PressureReduced",
+                "args": [
+                  "besieged_base"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "pressure force retargets away from the protected target"
+              },
+              {
+                "id": "F0003",
+                "kind": "Attack",
+                "args": [
+                  "relief_force",
+                  "enemy_siege_force"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "intercept",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      },
+      "golden_classic_match": true,
+      "golden_net_match": true
+    },
+    "pipeline": {
+      "diagnostics": [],
+      "has_errors": false,
+      "api_status": 0,
+      "pattern": {
+        "pattern": "IndirectRelief",
+        "passed": true,
+        "witnesses": [
+          {
+            "code": "C121_RELIEF_THREAT_TO_REDIRECT",
+            "source": {
+              "id": "F0006",
+              "kind": "Threat",
+              "args": [
+                "relief_force",
+                "enemy_home"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "rear entry threatens the bound diversion target"
+            },
+            "target": {
+              "id": "F0005",
+              "kind": "Relocate",
+              "args": [
+                "enemy_siege_force",
+                "relief_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "retarget action"
+            },
+            "path": [
+              {
+                "id": "F0006",
+                "kind": "Threat",
+                "args": [
+                  "relief_force",
+                  "enemy_home"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "rear entry threatens the bound diversion target"
+              },
+              {
+                "id": "F0005",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_siege_force",
+                  "relief_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "retarget action"
+              }
+            ]
+          },
+          {
+            "code": "C122_RELIEF_REDIRECT_TO_RELIEF",
+            "source": {
+              "id": "F0005",
+              "kind": "Relocate",
+              "args": [
+                "enemy_siege_force",
+                "relief_force"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "retarget action"
+            },
+            "target": {
+              "id": "F0007",
+              "kind": "PressureReduced",
+              "args": [
+                "besieged_base"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "pressure force retargets away from the protected target"
+            },
+            "path": [
+              {
+                "id": "F0005",
+                "kind": "Relocate",
+                "args": [
+                  "enemy_siege_force",
+                  "relief_force"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "retarget action"
+              },
+              {
+                "id": "F0007",
+                "kind": "PressureReduced",
+                "args": [
+                  "besieged_base"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "pressure force retargets away from the protected target"
+              }
+            ]
+          },
+          {
+            "code": "C123_RELIEF_TO_INTERCEPT",
+            "source": {
+              "id": "F0007",
+              "kind": "PressureReduced",
+              "args": [
+                "besieged_base"
+              ],
+              "origin_kind": "transition",
+              "origin_id": "rear_threat_causes_retarget",
+              "evidence": "pressure force retargets away from the protected target"
+            },
+            "target": {
+              "id": "F0003",
+              "kind": "Attack",
+              "args": [
+                "relief_force",
+                "enemy_siege_force"
+              ],
+              "origin_kind": "phase",
+              "origin_id": "intercept",
+              "evidence": "attack action"
+            },
+            "path": [
+              {
+                "id": "F0007",
+                "kind": "PressureReduced",
+                "args": [
+                  "besieged_base"
+                ],
+                "origin_kind": "transition",
+                "origin_id": "rear_threat_causes_retarget",
+                "evidence": "pressure force retargets away from the protected target"
+              },
+              {
+                "id": "F0003",
+                "kind": "Attack",
+                "args": [
+                  "relief_force",
+                  "enemy_siege_force"
+                ],
+                "origin_kind": "phase",
+                "origin_id": "intercept",
+                "evidence": "attack action"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "checked": true,
+        "reason": "",
+        "status": "PASS"
+      },
+      "net_summary": {
+        "states": 12,
+        "complete": true
+      }
+    }
+  },
+  "missing_expected": [],
+  "status": "recorded",
+  "wall_seconds": 0.0067762453109025955
+}

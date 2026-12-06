@@ -1,0 +1,558 @@
+{
+  "summary": {
+    "net": {
+      "places": 11,
+      "transitions": 7,
+      "arcs": 19,
+      "silent": 0,
+      "dispatch": {
+        "polled": 4,
+        "event": 3
+      },
+      "halting": true
+    },
+    "components": 2,
+    "states": 28,
+    "complete": true,
+    "dead_transitions": [],
+    "never_marked": [],
+    "bounds": {
+      "budget": 3,
+      "signals": 3,
+      "prepare": 1,
+      "feint": 1,
+      "return_leg": 1,
+      "spent": 1,
+      "wait_strike": 1,
+      "strike": 1,
+      "win": 1,
+      "fail_watch": 1,
+      "loss": 1
+    },
+    "terminals_reachable": [
+      "loss",
+      "win"
+    ],
+    "global_stuck": null,
+    "immediate_cycles": [],
+    "unbounded": [],
+    "capacity_blocked": []
+  },
+  "components": [
+    {
+      "places": [
+        "budget",
+        "signals",
+        "prepare",
+        "feint",
+        "return_leg",
+        "spent",
+        "wait_strike",
+        "strike",
+        "win"
+      ],
+      "transitions": [
+        "begin",
+        "induce",
+        "again",
+        "exhausted",
+        "exploit",
+        "finish"
+      ],
+      "states": 14,
+      "edges": 18,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": [
+        "again",
+        "begin",
+        "exhausted",
+        "exploit",
+        "finish",
+        "induce"
+      ],
+      "marked": [
+        "budget",
+        "feint",
+        "prepare",
+        "return_leg",
+        "signals",
+        "spent",
+        "strike",
+        "wait_strike",
+        "win"
+      ],
+      "bound": {
+        "budget": 3,
+        "signals": 3,
+        "prepare": 1,
+        "feint": 1,
+        "return_leg": 1,
+        "spent": 1,
+        "wait_strike": 1,
+        "strike": 1,
+        "win": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "win": [
+          "begin",
+          "induce",
+          "again",
+          "induce",
+          "exploit",
+          "finish"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "begin": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "begin"
+            ]
+          ]
+        ],
+        "induce": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "begin"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ]
+        ],
+        "again": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "begin"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "again"
+            ]
+          ]
+        ],
+        "exploit": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "begin"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "again"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "exploit"
+            ]
+          ]
+        ],
+        "finish": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "begin"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "again"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "exploit"
+            ]
+          ],
+          [
+            [
+              "poll"
+            ],
+            [
+              "finish"
+            ]
+          ]
+        ],
+        "exhausted": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "begin"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "again"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "again"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "feint_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "induce"
+            ]
+          ],
+          [
+            [
+              "event",
+              [
+                "enter",
+                [
+                  [
+                    "name",
+                    "decoy"
+                  ],
+                  [
+                    "name",
+                    "rally_zone"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "exhausted"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "places": [
+        "fail_watch",
+        "loss"
+      ],
+      "transitions": [
+        "lose"
+      ],
+      "states": 2,
+      "edges": 1,
+      "complete": true,
+      "truncated_choices": false,
+      "fired": [
+        "lose"
+      ],
+      "marked": [
+        "fail_watch",
+        "loss"
+      ],
+      "bound": {
+        "fail_watch": 1,
+        "loss": 1
+      },
+      "blocked": {},
+      "stuck": null,
+      "terminals": {
+        "loss": [
+          "lose"
+        ]
+      },
+      "unbounded": {},
+      "zeno": null,
+      "witness": {
+        "lose": [
+          [
+            [
+              "poll"
+            ],
+            [
+              "lose"
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T022_EQUALITY_TYPES: cannot compare Force and Region with '=='
+strict error NONE
+[ERROR] T022_EQUALITY_TYPES: cannot compare Force and Region with '=='
+pipeline error NONE
+[ERROR] T022_EQUALITY_TYPES: cannot compare Force and Region with '=='

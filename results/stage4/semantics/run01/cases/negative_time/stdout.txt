@@ -1,0 +1,6 @@
+loose error NONE
+[ERROR] T080_NEGATIVE_TIME: after(seconds) requires a nonnegative mission-time threshold
+strict error NONE
+[ERROR] T080_NEGATIVE_TIME: after(seconds) requires a nonnegative mission-time threshold
+pipeline error NONE
+[ERROR] T080_NEGATIVE_TIME: after(seconds) requires a nonnegative mission-time threshold

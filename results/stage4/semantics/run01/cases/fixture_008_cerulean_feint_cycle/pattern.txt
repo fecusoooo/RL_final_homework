@@ -1,0 +1,13 @@
+Pattern: Feint
+Status : PASS
+Evidence: static plan witnesses; an issued order or inferred fact does not prove a runtime effect.
+Witnesses:
+  [C101_FEINT_THREAT_TO_RELOCATION]
+       Threat(feint_force, enemy_main) @ transition:threat [decoy entry directly triggers defender response]
+    -> Relocate(defenders, enemy_main) @ transition:threat [retarget action]
+  [C102_FEINT_RELOCATION_TO_WEAKENING]
+       Relocate(defenders, enemy_main) @ transition:threat [retarget action]
+    -> DefenseWeakened(enemy_expansion) @ transition:threat [pattern interpretation: defenders relocated away from real target]
+  [C103_FEINT_WEAKENING_TO_EXPLOIT]
+       DefenseWeakened(enemy_expansion) @ transition:threat [pattern interpretation: defenders relocated away from real target]
+    -> Attack(main_force, enemy_expansion) @ phase:strike [attack action]

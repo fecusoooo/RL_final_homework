@@ -1,0 +1,5 @@
+loose no-error NONE
+strict no-error NONE
+[WARNING] W112_NO_FLY: s: no_fly(...) only biases air pathing; units can still be ordered into the zone
+pipeline no-error NONE
+[WARNING] W112_NO_FLY: s: no_fly(...) only biases air pathing; units can still be ordered into the zone

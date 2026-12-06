@@ -1,0 +1,32 @@
+{
+  "purpose": "Weighted inhibitor is m(q)<2, not q==0",
+  "steps": [
+    {
+      "transition_trigger": "below",
+      "guards": {},
+      "expected_marking_subset": {
+        "q": 1,
+        "done": 1
+      },
+      "expected_fired": [
+        "below"
+      ]
+    },
+    {
+      "transition_trigger": "inc",
+      "guards": {},
+      "expected_marking_subset": {
+        "q": 2
+      },
+      "expected_fired": [
+        "inc"
+      ]
+    },
+    {
+      "transition_trigger": "below",
+      "guards": {},
+      "expected_marking_subset": null,
+      "expected_fired": []
+    }
+  ]
+}

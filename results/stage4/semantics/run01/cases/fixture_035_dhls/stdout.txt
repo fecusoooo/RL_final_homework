@@ -1,0 +1,29 @@
+loose no-error PASS
+strict error PASS
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E005_EMPTY_DISTANCE: lure_via_nydus: distance(enemy_guard_force, ...) requires an explicit alive(enemy_guard_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_nydus: distance(enemy_home, ...) requires an explicit alive(enemy_home) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_mainway: distance(enemy_guard_force, ...) requires an explicit alive(enemy_guard_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_mainway: distance(enemy_home, ...) requires an explicit alive(enemy_home) conjunct
+[ERROR] E007_UNCONFIRMED_SUCCESS: lure_via_mainway: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: lure_via_mainway: success must exclude intent.failure in the same observation
+[ERROR] E005_EMPTY_DISTANCE: lure_via_pathway: distance(enemy_guard_force, ...) requires an explicit alive(enemy_guard_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_pathway: distance(enemy_home, ...) requires an explicit alive(enemy_home) conjunct
+[ERROR] E007_UNCONFIRMED_SUCCESS: nydus_reaches_redirect: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: nydus_reaches_redirect: success must exclude intent.failure in the same observation
+[ERROR] E007_UNCONFIRMED_SUCCESS: pathway_reaches_midpoint: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: pathway_reaches_midpoint: success must exclude intent.failure in the same observation
+pipeline error PASS
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+[ERROR] E005_EMPTY_DISTANCE: lure_via_nydus: distance(enemy_guard_force, ...) requires an explicit alive(enemy_guard_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_nydus: distance(enemy_home, ...) requires an explicit alive(enemy_home) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_mainway: distance(enemy_guard_force, ...) requires an explicit alive(enemy_guard_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_mainway: distance(enemy_home, ...) requires an explicit alive(enemy_home) conjunct
+[ERROR] E007_UNCONFIRMED_SUCCESS: lure_via_mainway: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: lure_via_mainway: success must exclude intent.failure in the same observation
+[ERROR] E005_EMPTY_DISTANCE: lure_via_pathway: distance(enemy_guard_force, ...) requires an explicit alive(enemy_guard_force) conjunct
+[ERROR] E005_EMPTY_DISTANCE: lure_via_pathway: distance(enemy_home, ...) requires an explicit alive(enemy_home) conjunct
+[ERROR] E007_UNCONFIRMED_SUCCESS: nydus_reaches_redirect: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: nydus_reaches_redirect: success must exclude intent.failure in the same observation
+[ERROR] E007_UNCONFIRMED_SUCCESS: pathway_reaches_midpoint: terminal success must explicitly require intent.success
+[ERROR] E008_SUCCESS_FAILURE_RACE: pathway_reaches_midpoint: success must exclude intent.failure in the same observation

@@ -1,0 +1,27 @@
+strategy SemanticsProbe {
+ world {
+  force f { side = ally; }
+  force e { side = enemy; }
+  asset a { side = enemy; }
+  region r { }
+ }
+ intent { primary destroyed(a); success destroyed(a); failure not alive(f); }
+ plan {
+  start [s, watch];
+  phase s { purpose "Observe stimulus"; actors [f]; focus [a]; do { tag(f, "k0", 1); tag(f, "k1", 1); tag(f, "k2", 1); tag(f, "k3", 1); tag(f, "k4", 1); tag(f, "k5", 1); tag(f, "k6", 1); tag(f, "k7", 1); tag(f, "k8", 1); tag(f, "k9", 1); tag(f, "k10", 1); tag(f, "k11", 1); tag(f, "k12", 1); tag(f, "k13", 1); tag(f, "k14", 1); tag(f, "k15", 1); tag(f, "k16", 1); tag(f, "k17", 1); tag(f, "k18", 1); tag(f, "k19", 1); tag(f, "k20", 1); tag(f, "k21", 1); tag(f, "k22", 1); tag(f, "k23", 1); tag(f, "k24", 1); tag(f, "k25", 1); tag(f, "k26", 1); tag(f, "k27", 1); tag(f, "k28", 1); tag(f, "k29", 1); tag(f, "k30", 1); tag(f, "k31", 1); tag(f, "k32", 1); tag(f, "k33", 1); tag(f, "k34", 1); tag(f, "k35", 1); tag(f, "k36", 1); tag(f, "k37", 1); tag(f, "k38", 1); tag(f, "k39", 1); tag(f, "k40", 1); tag(f, "k41", 1); tag(f, "k42", 1); tag(f, "k43", 1); tag(f, "k44", 1); tag(f, "k45", 1); tag(f, "k46", 1); tag(f, "k47", 1); tag(f, "k48", 1); tag(f, "k49", 1); tag(f, "k50", 1); tag(f, "k51", 1); tag(f, "k52", 1); tag(f, "k53", 1); tag(f, "k54", 1); tag(f, "k55", 1); tag(f, "k56", 1); tag(f, "k57", 1); tag(f, "k58", 1); tag(f, "k59", 1); tag(f, "k60", 1); tag(f, "k61", 1); tag(f, "k62", 1); tag(f, "k63", 1); tag(f, "k64", 1); } }
+  phase mid { purpose "Exploit"; do { attack(f, a); } }
+  phase win { purpose "Confirmed success"; terminal success; }
+  phase watch { purpose "Independent failure monitor"; }
+  phase loss { purpose "Confirmed failure"; terminal failure; }
+  transition go: s -> mid { on enter(f, r); when alive(f); do { retarget(e, a); } priority 10; }
+  transition finish: mid -> win { when destroyed(a) and not (not alive(f)); priority 10; }
+  transition lose: watch -> loss { when not alive(f); priority 0; }
+ }
+ binding sc2 {
+  f = unit_group(owner=1, unit_type="Marine", count=1, spawn=point_xy(10,10));
+  e = unit_group(owner=2, unit_type="Marine", count=1, spawn=point_xy(20,20));
+  a = unit(owner=2, unit_type="Pylon", at=point_xy(25,25));
+  r = circle(center=point_xy(15,15), radius=3);
+  __setup__ = setup(terminal_policy="first_wins", fog=false);
+ }
+}

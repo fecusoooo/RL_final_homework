@@ -1,0 +1,3 @@
+Pattern: SacrificeBait
+Status : NOT CHECKED
+Reason : pattern 'SacrificeBait' has no causal definition yet; no causal obligation was checked.

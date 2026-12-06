@@ -1,0 +1,334 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "kind": "Attack",
+      "args": [
+        "allied_force",
+        "enemy_home"
+      ],
+      "origin_kind": "phase",
+      "origin_id": "base_assault",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0002",
+      "kind": "Enter",
+      "args": [
+        "allied_force",
+        "nydus_lure_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_nydus",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0003",
+      "kind": "Relocate",
+      "args": [
+        "enemy_guard_force",
+        "nydus_enemy_target"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_nydus",
+      "evidence": "move action"
+    },
+    {
+      "id": "F0004",
+      "kind": "Stimulus",
+      "args": [
+        "allied_force",
+        "enemy_guard_force"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_nydus",
+      "evidence": "bait entry directly triggers enemy movement"
+    },
+    {
+      "id": "F0005",
+      "kind": "DefenseWeakened",
+      "args": [
+        "enemy_home"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_nydus",
+      "evidence": "bound defender leaves its stronghold for the lure target"
+    },
+    {
+      "id": "F0006",
+      "kind": "Enter",
+      "args": [
+        "allied_force",
+        "mainway_lure_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_mainway",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0007",
+      "kind": "Attack",
+      "args": [
+        "enemy_guard_force",
+        "allied_home"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_mainway",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0008",
+      "kind": "Enter",
+      "args": [
+        "allied_force",
+        "pathway_lure_zone"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_pathway",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0009",
+      "kind": "Relocate",
+      "args": [
+        "enemy_guard_force",
+        "pathway_midpoint"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "lure_via_pathway",
+      "evidence": "move action"
+    },
+    {
+      "id": "F0010",
+      "kind": "Enter",
+      "args": [
+        "enemy_guard_force",
+        "nydus_enemy_target"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "nydus_reaches_redirect",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0011",
+      "kind": "Attack",
+      "args": [
+        "enemy_guard_force",
+        "allied_home"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "nydus_reaches_redirect",
+      "evidence": "attack action"
+    },
+    {
+      "id": "F0012",
+      "kind": "Enter",
+      "args": [
+        "enemy_guard_force",
+        "pathway_midpoint"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "pathway_reaches_midpoint",
+      "evidence": "enter event"
+    },
+    {
+      "id": "F0013",
+      "kind": "Attack",
+      "args": [
+        "enemy_guard_force",
+        "allied_home"
+      ],
+      "origin_kind": "transition",
+      "origin_id": "pathway_reaches_midpoint",
+      "evidence": "attack action"
+    }
+  ],
+  "edges": [
+    {
+      "source": "F0002",
+      "target": "F0003",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0004",
+      "target": "F0003",
+      "evidence": "bait stimulus -> induced response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0003",
+      "target": "F0005",
+      "evidence": "relocation -> loss of local defense",
+      "strength": "semantic"
+    },
+    {
+      "source": "F0006",
+      "target": "F0007",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0008",
+      "target": "F0009",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0010",
+      "target": "F0011",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0012",
+      "target": "F0013",
+      "evidence": "same-transition event -> response",
+      "strength": "strong"
+    },
+    {
+      "source": "F0002",
+      "target": "F0010",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0003",
+      "target": "F0010",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0003",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0004",
+      "target": "F0010",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0004",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0010",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0011",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0002",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0003",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0004",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0005",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0006",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0007",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0012",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0013",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0008",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0009",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0010",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0011",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0012",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    },
+    {
+      "source": "F0013",
+      "target": "F0001",
+      "evidence": "PlanGraph control-flow precedence",
+      "strength": "ordering"
+    }
+  ]
+}

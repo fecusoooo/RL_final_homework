@@ -1,0 +1,8 @@
+loose no-error NONE
+[WARNING] B001_NO_BACKEND: no binding section; strategy is analyzable but not executable
+strict error NONE
+[WARNING] B001_NO_BACKEND: no binding section; strategy is analyzable but not executable
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
+pipeline error NONE
+[WARNING] B001_NO_BACKEND: no binding section; strategy is analyzable but not executable
+[ERROR] E001_TERMINAL_POLICY: strict SC2 plans require setup(terminal_policy="first_wins") to stop competing branches after a terminal result
