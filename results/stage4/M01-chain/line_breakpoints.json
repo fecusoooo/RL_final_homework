@@ -1,0 +1,360 @@
+[
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 157,
+    "stage": "parse",
+    "completed": {},
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": null
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 161,
+    "stage": "check",
+    "completed": {
+      "parse": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 179,
+    "stage": "check",
+    "completed": {
+      "parse": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 165,
+    "stage": "lower",
+    "completed": {
+      "parse": "passed",
+      "check": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 179,
+    "stage": "lower",
+    "completed": {
+      "parse": "passed",
+      "check": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 167,
+    "stage": "compile",
+    "completed": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 179,
+    "stage": "compile",
+    "completed": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 177,
+    "stage": "pack",
+    "completed": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 177,
+    "stage": "pack",
+    "completed": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 179,
+    "stage": "pack",
+    "completed": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  },
+  {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 184,
+    "stage": "pack",
+    "completed": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed",
+      "pack": "passed"
+    },
+    "locals": {
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "source": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      }
+    },
+    "ast_entities": 10
+  }
+]

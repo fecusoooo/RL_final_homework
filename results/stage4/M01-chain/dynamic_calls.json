@@ -1,0 +1,1004 @@
+[
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 34,
+    "function": "parse",
+    "inputs": {
+      "path": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 4,
+        "preview": "lark"
+      },
+      "check_agreement": {
+        "type": "builtins.bool",
+        "value": true
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 33,
+    "function": "parse_file",
+    "inputs": {
+      "path": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 4,
+        "preview": "lark"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 19,
+    "function": "parse_source",
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 3364,
+        "preview": "// Original M01: separated air feint and ground strike lanes on yqgz_te terrain.\n// Terrain is a provided base asset; units, goals, geometry and logic below are"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 4,
+        "preview": "lark"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py",
+    "line": 331,
+    "function": "parse_source",
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 3364,
+        "preview": "// Original M01: separated air feint and ground strike lanes on yqgz_te terrain.\n// Terrain is a provided base asset; units, goals, geometry and logic below are"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py",
+    "line": 336,
+    "function": "parse_source",
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 30,
+    "function": "parse_source",
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 34,
+    "function": "parse_file",
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 33,
+    "function": "parse_file",
+    "inputs": {
+      "path": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/maps/m01_dual_lane.strat"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 5,
+        "preview": "antlr"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 19,
+    "function": "parse_source",
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 3364,
+        "preview": "// Original M01: separated air feint and ground strike lanes on yqgz_te terrain.\n// Terrain is a provided base asset; units, goals, geometry and logic below are"
+      },
+      "frontend": {
+        "type": "builtins.str",
+        "length": 5,
+        "preview": "antlr"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py",
+    "line": 86,
+    "function": "parse_source",
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 3364,
+        "preview": "// Original M01: separated air feint and ground strike lanes on yqgz_te terrain.\n// Terrain is a provided base asset; units, goals, geometry and logic below are"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py",
+    "line": 325,
+    "function": "parse_source",
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 25,
+    "function": "parse_source",
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py",
+    "line": 34,
+    "function": "parse_file",
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 42,
+    "function": "parse",
+    "output": {
+      "type": "stratagemdsl.core.model.Strategy",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 45,
+    "function": "validate",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      },
+      "strict": {
+        "type": "builtins.bool",
+        "value": true
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 39,
+    "function": "validate",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.semantics.validator.Validator"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "function": "build_net",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "function": "build_net",
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 291,
+    "function": "analyze",
+    "inputs": {
+      "net": {
+        "type": "stratagemdsl.net.model.PetriNet",
+        "name": "DualLanePowerRaid"
+      },
+      "limit": {
+        "type": "builtins.int",
+        "value": 50000
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 293,
+    "function": "analyze",
+    "output": {
+      "type": "stratagemdsl.net.analysis.NetReport"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "function": "build_net",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "function": "build_net",
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 319,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 17,
+      "preview": "Point(17.5, 50.5)"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 17,
+      "preview": "Point(19.5, 51.5)"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 17,
+      "preview": "Point(29.5, 54.5)"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 17,
+      "preview": "Point(54.5, 50.5)"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 17,
+      "preview": "Point(21.5, 20.5)"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 13,
+      "preview": "Point(55, 47)"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 17,
+      "preview": "Point(21.5, 20.5)"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 73,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.bindings.PointRef"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/bindings.py",
+    "line": 78,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 17,
+      "preview": "Point(31.5, 55.5)"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 552,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 8959,
+      "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 49,
+    "function": "validate",
+    "output": {
+      "type": "stratagemdsl.core.diagnostics.DiagnosticBag"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 61,
+    "function": "validate",
+    "output": {
+      "type": "stratagemdsl.semantics.validator.Validator"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 64,
+    "function": "lower",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      },
+      "oracle": {
+        "type": "builtins.bool",
+        "value": false
+      },
+      "gameover": {
+        "type": "builtins.bool",
+        "value": false
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "function": "build_net",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "function": "build_net",
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 319,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 552,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 8959,
+      "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 77,
+    "function": "lower",
+    "output": {
+      "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 80,
+    "function": "compile_galaxy",
+    "inputs": {
+      "galaxy": {
+        "type": "builtins.str",
+        "length": 8959,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+      },
+      "compiler_root": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "source_path": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/__init__.py",
+    "line": 47,
+    "function": "compile_galaxy_source",
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 8959,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+      },
+      "compiler_root": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "source_path": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "backends": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/galaxycc_adapter.py",
+    "line": 36,
+    "function": "compile_galaxy_source",
+    "inputs": {
+      "source": {
+        "type": "builtins.str",
+        "length": 8959,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+      },
+      "compiler_root": {
+        "type": "builtins.NoneType",
+        "value": null
+      },
+      "source_path": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/galaxycc_adapter.py",
+    "line": 95,
+    "function": "compile_galaxy_source",
+    "output": {
+      "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/compiler/__init__.py",
+    "line": 78,
+    "function": "compile_galaxy_source",
+    "output": {
+      "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 89,
+    "function": "compile_galaxy",
+    "output": {
+      "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 92,
+    "function": "pack",
+    "inputs": {
+      "galaxy": {
+        "type": "builtins.str",
+        "length": 8959,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+      },
+      "compiled": {
+        "type": "stratagemdsl.compiler.galaxycc_adapter.GalaxyCompileResult"
+      },
+      "out_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/results/stage4/M01-chain/compiler/m01_dual_lane.SC2Map"
+      },
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      },
+      "stormlib": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/mpq.py",
+    "line": 161,
+    "function": "pack_and_verify",
+    "inputs": {
+      "base_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map"
+      },
+      "out_map": {
+        "type": "pathlib.PosixPath",
+        "value": "/home/dyt/RL_hw/results/stage4/M01-chain/compiler/m01_dual_lane.SC2Map"
+      },
+      "galaxy": {
+        "type": "builtins.str",
+        "length": 8959,
+        "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+      },
+      "trigger_xml": {
+        "type": "builtins.str",
+        "length": 145318,
+        "preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<TriggerData>\n    <Root>\n        <Item Type=\"Variable\" Id=\"FFFF0001\"/>\n        <Item Type=\"Variable\" Id=\"FFFF0002\"/>\n    "
+      },
+      "objects_xml": {
+        "type": "builtins.str",
+        "length": 1134,
+        "preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PlacedObjects Version=\"27\">\n    <ObjectPoint Id=\"1000000055\" Position=\"21.5,20.5,0\" Scale=\"1,1,1\" Type=\"Normal\" Name=\"Po"
+      },
+      "library": {
+        "type": "builtins.NoneType",
+        "value": null
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/mpq.py",
+    "line": 189,
+    "function": "pack_and_verify",
+    "output": {
+      "type": "builtins.dict",
+      "length": 9
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/pipeline.py",
+    "line": 94,
+    "function": "pack",
+    "output": {
+      "type": "builtins.dict",
+      "length": 9
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 103,
+    "function": "build_graph_model",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 39,
+    "function": "validate",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.semantics.validator.Validator"
+      }
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "function": "build_net",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "function": "build_net",
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 291,
+    "function": "analyze",
+    "inputs": {
+      "net": {
+        "type": "stratagemdsl.net.model.PetriNet",
+        "name": "DualLanePowerRaid"
+      },
+      "limit": {
+        "type": "builtins.int",
+        "value": 50000
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "line": 293,
+    "function": "analyze",
+    "output": {
+      "type": "stratagemdsl.net.analysis.NetReport"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py",
+    "line": 49,
+    "function": "validate",
+    "output": {
+      "type": "stratagemdsl.core.diagnostics.DiagnosticBag"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "function": "build_net",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "function": "build_net",
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 319,
+    "function": "emit",
+    "inputs": {
+      "self": {
+        "type": "stratagemdsl.backend.galaxy.lowerer.GalaxyLowerer"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/program.py",
+    "line": 552,
+    "function": "emit",
+    "output": {
+      "type": "builtins.str",
+      "length": 8959,
+      "preview": "include \"TriggerLibs/NativeLib\"\n\n// Generated by StratagemDSL v0.6: the plan runs as a Petri-net token game.\n// net: 6 places, 4 transitions\n\nvoid InitLibs () {"
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 154,
+    "function": "build_graph_model",
+    "output": {
+      "type": "stratagemdsl.views.plangraph.GraphModel",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 262,
+    "function": "to_dot",
+    "inputs": {
+      "model": {
+        "type": "stratagemdsl.views.plangraph.GraphModel",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 304,
+    "function": "to_dot",
+    "output": {
+      "type": "builtins.str",
+      "length": 1413,
+      "preview": "digraph PlanGraph {\n  rankdir=\"LR\";\n  node [fontname=\"Helvetica\", fontsize=11];\n  edge [fontname=\"Helvetica\", fontsize=9];\n  \"__start__\" [shape=point];\n  \"__sta"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 213,
+    "function": "to_net_dot",
+    "inputs": {
+      "model": {
+        "type": "stratagemdsl.views.plangraph.GraphModel",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 242,
+    "function": "to_net_dot",
+    "output": {
+      "type": "builtins.str",
+      "length": 1581,
+      "preview": "digraph \"DualLanePowerRaid\" {\n  rankdir=\"LR\";\n  node [fontname=\"Helvetica\", fontsize=10];\n  edge [fontname=\"Helvetica\", fontsize=9];\n  \"p:feint\" [shape=circle, "
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 72,
+    "function": "build_net",
+    "inputs": {
+      "strategy": {
+        "type": "stratagemdsl.core.model.Strategy",
+        "name": "DualLanePowerRaid"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "line": 183,
+    "function": "build_net",
+    "output": {
+      "type": "stratagemdsl.net.model.PetriNet",
+      "name": "DualLanePowerRaid"
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 367,
+    "function": "render_svg",
+    "inputs": {
+      "dot_text": {
+        "type": "builtins.str",
+        "length": 1413,
+        "preview": "digraph PlanGraph {\n  rankdir=\"LR\";\n  node [fontname=\"Helvetica\", fontsize=11];\n  edge [fontname=\"Helvetica\", fontsize=9];\n  \"__start__\" [shape=point];\n  \"__sta"
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 378,
+    "function": "render_svg",
+    "output": {
+      "type": "builtins.str",
+      "length": 8347,
+      "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\"\n \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<!-- "
+    }
+  },
+  {
+    "event": "call",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 367,
+    "function": "render_svg",
+    "inputs": {
+      "dot_text": {
+        "type": "builtins.str",
+        "length": 1581,
+        "preview": "digraph \"DualLanePowerRaid\" {\n  rankdir=\"LR\";\n  node [fontname=\"Helvetica\", fontsize=10];\n  edge [fontname=\"Helvetica\", fontsize=9];\n  \"p:feint\" [shape=circle, "
+      }
+    }
+  },
+  {
+    "event": "return",
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/views/plangraph.py",
+    "line": 378,
+    "function": "render_svg",
+    "output": {
+      "type": "builtins.str",
+      "length": 8164,
+      "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\"\n \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<!-- "
+    }
+  }
+]

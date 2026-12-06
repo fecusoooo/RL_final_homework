@@ -1,0 +1,55 @@
+{
+  "places": [
+    {
+      "id": "feint",
+      "radix": 2,
+      "weight": 1,
+      "global": "gv_net_m_feint",
+      "once": true,
+      "seen_global": "gv_net_seen_feint"
+    },
+    {
+      "id": "observe",
+      "radix": 2,
+      "weight": 2,
+      "global": "gv_net_m_observe",
+      "once": true,
+      "seen_global": "gv_net_seen_observe"
+    },
+    {
+      "id": "strike",
+      "radix": 2,
+      "weight": 4,
+      "global": "gv_net_m_strike",
+      "once": true,
+      "seen_global": "gv_net_seen_strike"
+    },
+    {
+      "id": "win",
+      "radix": 2,
+      "weight": 8,
+      "global": "gv_net_m_win",
+      "once": true,
+      "seen_global": "gv_net_seen_win"
+    },
+    {
+      "id": "fail_watch",
+      "radix": 2,
+      "weight": 16,
+      "global": "gv_net_m_fail_watch",
+      "once": true,
+      "seen_global": "gv_net_seen_fail_watch"
+    },
+    {
+      "id": "loss",
+      "radix": 2,
+      "weight": 32,
+      "global": "gv_net_m_loss",
+      "once": true,
+      "seen_global": "gv_net_seen_loss"
+    }
+  ],
+  "marking_radix_product": 64,
+  "outcome_weight": 64,
+  "channel": "player_common.minerals=marking mixed-radix; vespene=once flags + outcome*2^n"
+}

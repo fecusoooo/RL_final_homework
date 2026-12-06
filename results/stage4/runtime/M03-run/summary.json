@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "engine": "sc2",
+  "game_version": "4.10.0.75689",
+  "base_build": 75689,
+  "episodes": [
+    {
+      "episode": 0,
+      "samples": 76,
+      "equal": 75,
+      "mismatch_steps": [
+        9
+      ],
+      "unreachable_steps": [],
+      "outcome": "success",
+      "steps": 75,
+      "first_loop": 0,
+      "final_loop": 600,
+      "terminal_tail": [
+        {
+          "game_loop": 608,
+          "internal_state": {
+            "marking": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "seen": 1791,
+            "outcome": 1
+          },
+          "internal_in_formal_reachability": true,
+          "observer_not_updated_after_termination": true
+        }
+      ],
+      "replay": "/home/dyt/RL_hw/results/stage4/runtime/M03-run/replays/telemetry_ep0_2026-12-06-07-00-43.SC2Replay",
+      "replay_sha256": "64aa70665910f468a6659e9183166c40825ca9c67001b5f5ce08389e536c97d4"
+    },
+    {
+      "episode": 1,
+      "samples": 77,
+      "equal": 73,
+      "mismatch_steps": [
+        9,
+        32,
+        33,
+        76
+      ],
+      "unreachable_steps": [],
+      "outcome": "success",
+      "steps": 76,
+      "first_loop": 610,
+      "final_loop": 1218,
+      "terminal_tail": [],
+      "replay": "/home/dyt/RL_hw/results/stage4/runtime/M03-run/replays/telemetry_ep1_2026-12-06-07-00-43.SC2Replay",
+      "replay_sha256": "3dfc4d48d1c0db2744908444738742fe31cf762498d88c9bbfffd504ecbdc273"
+    }
+  ],
+  "spec_sha256": "75c499fdba52cd2bd124cd814a1afc773fe7ef3f36bae42ae83102ff3417f2f4",
+  "telemetry_build": "results/stage4/runtime/M03-build",
+  "limits": [
+    "Sparse state sampling, not every intermediate firing.",
+    "Formal reachability over-approximates world guards, not physical behavior.",
+    "Observer runs once per agent step; Galaxy uses events and a periodic poll.",
+    "Diagnostic resource channel not part of any learned-policy experiment."
+  ],
+  "exit_code": 0,
+  "wall_seconds": 5.463972674682736
+}

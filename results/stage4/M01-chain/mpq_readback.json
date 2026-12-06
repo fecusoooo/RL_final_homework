@@ -1,0 +1,12 @@
+{
+  "MapScript.galaxy": {
+    "exact_equal": true,
+    "bytes": 8959,
+    "sha256": "745fccd118088c6ed0b00dde51a2b3d68cd32a8eb5e890c5925335e963fde5ae"
+  },
+  "Triggers": {
+    "exact_equal": true,
+    "bytes": 145318,
+    "sha256": "7ac2908a7f288f27e2dec36b02c6b4875900240f38cc8ddb58915beeec58e8ae"
+  }
+}

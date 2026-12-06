@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "source": {
+    "id": "M03",
+    "title": "Two independent scouts must produce distinct region-entry signals joined with all before the decoy makes the final credible feint; losing one signal must not release the next stage.",
+    "source": "maps/m03_two_signals.strat",
+    "source_sha256": "47ed635b7d63d57ac36d55e0ced021bc47b9425788b6a944b85a380ef1bd4a16",
+    "source_snapshot": "results/stage3/M03/build-v3/m03_two_signals.strat",
+    "design_card": "maps/M03.design.json",
+    "acceptance": "results/stage3/M03/acceptance.json",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/wwjz_te.SC2Map",
+    "base_map_sha256": "2cc0c3b99779e28b48a9aa0b48d74d82f9bbef43dea68205344ff299d68f86e8",
+    "build": "results/stage3/M03/build-v3/build.json",
+    "map": "results/stage3/M03/build-v3/marl/m03_two_signals.SC2Map",
+    "map_sha256": "f7612300b7b635b49c51293cb8447295e443f47e8414af909d6eb5cc240f49d0",
+    "marl_spec": "results/stage3/M03/build-v3/marl/m03_two_signals.sc2te.json",
+    "marl_spec_sha256": "97fc199aaeb09fcfb5e440a939fbf26fa2c35542b1f79fced56ea68debd9972c",
+    "llm_map": "results/stage3/M03/build-v3/llm/m03_two_signals.SC2Map",
+    "llm_map_sha256": "a99da7ff701f5ddc31cbcdd88cf9ceb5fb8e01e61b260e8b997fd18548433145",
+    "llm_bundle": "results/stage3/M03/build-v3/llm/m03_two_signals.llm_pysc2.json",
+    "llm_bundle_sha256": "1172a26449df5ef9378a573ebe1241498fc93ee6eb53ae8845035aa9f97da3e9",
+    "llm_runtime_tested_on_this_map": false,
+    "plan_summary": "results/stage3/M03/plan-v3/summary.json",
+    "direct_summary": "results/stage3/M03/direct-v3/summary.json",
+    "raw_mechanism_evidence": "results/stage3/M03/plan-v3/trajectory-analysis.json",
+    "plan_wins": 3,
+    "plan_episodes": 3,
+    "direct_wins": 0,
+    "direct_episodes": 3,
+    "net_states": 16,
+    "diagnostics": [],
+    "replays": [
+      "results/stage3/M03/plan-v3/replays/m03_two_signals_plan_ep0_2026-12-05-12-09-16.SC2Replay",
+      "results/stage3/M03/plan-v3/replays/m03_two_signals_plan_ep1_2026-12-05-12-09-16.SC2Replay",
+      "results/stage3/M03/plan-v3/replays/m03_two_signals_plan_ep2_2026-12-05-12-09-16.SC2Replay",
+      "results/stage3/M03/direct-v3/replays/m03_two_signals_direct_ep0_2026-12-05-12-09-22.SC2Replay",
+      "results/stage3/M03/direct-v3/replays/m03_two_signals_direct_ep1_2026-12-05-12-09-22.SC2Replay",
+      "results/stage3/M03/direct-v3/replays/m03_two_signals_direct_ep2_2026-12-05-12-09-22.SC2Replay"
+    ]
+  },
+  "spec": "results/stage4/runtime/M03-build/m03_two_signals_telemetry.sc2te.json",
+  "encoding": {
+    "places": [
+      {
+        "id": "signal_decoy",
+        "radix": 2,
+        "weight": 1,
+        "global": "gv_net_m_signal_decoy",
+        "once": true,
+        "seen_global": "gv_net_seen_signal_decoy"
+      },
+      {
+        "id": "signal_relay",
+        "radix": 2,
+        "weight": 2,
+        "global": "gv_net_m_signal_relay",
+        "once": true,
+        "seen_global": "gv_net_seen_signal_relay"
+      },
+      {
+        "id": "rendezvous",
+        "radix": 2,
+        "weight": 4,
+        "global": "gv_net_m_rendezvous",
+        "once": true,
+        "seen_global": "gv_net_seen_rendezvous"
+      },
+      {
+        "id": "feint",
+        "radix": 2,
+        "weight": 8,
+        "global": "gv_net_m_feint",
+        "once": true,
+        "seen_global": "gv_net_seen_feint"
+      },
+      {
+        "id": "observe",
+        "radix": 2,
+        "weight": 16,
+        "global": "gv_net_m_observe",
+        "once": true,
+        "seen_global": "gv_net_seen_observe"
+      },
+      {
+        "id": "strike",
+        "radix": 2,
+        "weight": 32,
+        "global": "gv_net_m_strike",
+        "once": true,
+        "seen_global": "gv_net_seen_strike"
+      },
+      {
+        "id": "win",
+        "radix": 2,
+        "weight": 64,
+        "global": "gv_net_m_win",
+        "once": true,
+        "seen_global": "gv_net_seen_win"
+      },
+      {
+        "id": "fail_watch",
+        "radix": 2,
+        "weight": 128,
+        "global": "gv_net_m_fail_watch",
+        "once": true,
+        "seen_global": "gv_net_seen_fail_watch"
+      },
+      {
+        "id": "loss",
+        "radix": 2,
+        "weight": 256,
+        "global": "gv_net_m_loss",
+        "once": true,
+        "seen_global": "gv_net_seen_loss"
+      },
+      {
+        "id": "rendezvous.in.first_signal",
+        "radix": 2,
+        "weight": 512,
+        "global": "gv_net_m_rendezvous_in_first_signal",
+        "once": true,
+        "seen_global": "gv_net_seen_rendezvous_in_first_signal"
+      },
+      {
+        "id": "rendezvous.in.second_signal",
+        "radix": 2,
+        "weight": 1024,
+        "global": "gv_net_m_rendezvous_in_second_signal",
+        "once": true,
+        "seen_global": "gv_net_seen_rendezvous_in_second_signal"
+      }
+    ],
+    "marking_radix_product": 2048,
+    "outcome_weight": 2048,
+    "channel": "player_common.minerals=marking mixed-radix; vespene=once flags + outcome*2^n"
+  },
+  "formal_complete_states": 15,
+  "pack": {
+    "status": "passed",
+    "backend": "stormlib",
+    "point_references": 0,
+    "added_objects": 8,
+    "preserved_members": 34,
+    "objects_preserved_exactly": false,
+    "replaced_members": [
+      "MapScript.galaxy",
+      "Triggers",
+      "Objects"
+    ],
+    "map_sha256": "1cad67824ba414af78c78809ac905a85f8ab202f4e66893f4ac5541cf494aea1",
+    "bytes": 177813
+  },
+  "map_sha256": "1cad67824ba414af78c78809ac905a85f8ab202f4e66893f4ac5541cf494aea1",
+  "galaxy_sha256": "156019a9ec29e431eda0782b73ea2465cdbc4ee3f830cc6e1729488f12c61edc",
+  "strict_diagnostics": [],
+  "instrumentation_boundary": "Separate derivative; two resource counters overwritten after settle. No telemetry consumed by policy/reward/termination. This does not establish equivalence for arbitrary resource-dependent agents."
+}

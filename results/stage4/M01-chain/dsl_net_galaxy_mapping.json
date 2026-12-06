@@ -1,0 +1,591 @@
+{
+  "entities": [
+    {
+      "dsl": "decoy",
+      "galaxy_global": "gv_decoy",
+      "lines": [
+        23,
+        48,
+        157,
+        159,
+        224
+      ]
+    },
+    {
+      "dsl": "relay",
+      "galaxy_global": "gv_relay",
+      "lines": [
+        24,
+        49,
+        160,
+        162
+      ]
+    },
+    {
+      "dsl": "main",
+      "galaxy_global": "gv_main",
+      "lines": [
+        25,
+        50,
+        163,
+        165,
+        231,
+        251,
+        252,
+        253
+      ]
+    },
+    {
+      "dsl": "defenders",
+      "galaxy_global": "gv_defenders",
+      "lines": [
+        26,
+        51,
+        78,
+        166,
+        168,
+        187,
+        209,
+        231,
+        252
+      ]
+    },
+    {
+      "dsl": "fake",
+      "galaxy_global": "gv_fake",
+      "lines": [
+        27,
+        52,
+        169,
+        171
+      ]
+    },
+    {
+      "dsl": "real",
+      "galaxy_global": "gv_real",
+      "lines": [
+        28,
+        53,
+        172,
+        174,
+        253
+      ]
+    },
+    {
+      "dsl": "feint_zone",
+      "galaxy_global": "gv_feint_zone",
+      "lines": [
+        29,
+        54,
+        241
+      ]
+    },
+    {
+      "dsl": "rally_zone",
+      "galaxy_global": "gv_rally_zone",
+      "lines": [
+        30,
+        55
+      ]
+    },
+    {
+      "dsl": "escape_zone",
+      "galaxy_global": "gv_escape_zone",
+      "lines": [
+        31,
+        56
+      ]
+    },
+    {
+      "dsl": "defense_zone",
+      "galaxy_global": "gv_defense_zone",
+      "lines": [
+        32,
+        57,
+        252
+      ]
+    }
+  ],
+  "places": [
+    {
+      "place": "feint",
+      "global": "gv_net_m_feint",
+      "lines": [
+        11,
+        36,
+        61,
+        77,
+        104,
+        119,
+        133
+      ]
+    },
+    {
+      "place": "observe",
+      "global": "gv_net_m_observe",
+      "lines": [
+        13,
+        38,
+        65,
+        81,
+        89,
+        105,
+        120,
+        136
+      ]
+    },
+    {
+      "place": "strike",
+      "global": "gv_net_m_strike",
+      "lines": [
+        15,
+        40,
+        69,
+        92,
+        99,
+        106,
+        121,
+        138
+      ]
+    },
+    {
+      "place": "win",
+      "global": "gv_net_m_win",
+      "lines": [
+        17,
+        42,
+        102,
+        122,
+        140
+      ]
+    },
+    {
+      "place": "fail_watch",
+      "global": "gv_net_m_fail_watch",
+      "lines": [
+        19,
+        44,
+        73,
+        107,
+        114,
+        123,
+        142
+      ]
+    },
+    {
+      "place": "loss",
+      "global": "gv_net_m_loss",
+      "lines": [
+        21,
+        46,
+        108,
+        117,
+        145
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "transition": "induce",
+      "net": {
+        "id": "induce",
+        "origin": "induce",
+        "dispatch": "event",
+        "inputs": [
+          {
+            "place": "feint",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "observe",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "priority": 10,
+        "order": 1,
+        "event": {
+          "name": "enter",
+          "args": [
+            {
+              "name": "decoy"
+            },
+            {
+              "name": "feint_zone"
+            }
+          ]
+        },
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main"
+              }
+            ]
+          },
+          "right": {
+            "op": "==",
+            "left": {
+              "name": "count",
+              "args": [
+                {
+                  "name": "defenders"
+                }
+              ]
+            },
+            "right": {
+              "value": 6.0
+            }
+          }
+        },
+        "actions": {
+          "mode": "sequence",
+          "actions": [
+            {
+              "name": "retarget",
+              "args": [
+                {
+                  "name": "defenders"
+                },
+                {
+                  "name": "fake"
+                }
+              ]
+            }
+          ]
+        },
+        "silent": false,
+        "trigger": [
+          "event",
+          [
+            "enter",
+            [
+              [
+                "name",
+                "decoy"
+              ],
+              [
+                "name",
+                "feint_zone"
+              ]
+            ]
+          ]
+        ],
+        "guard_static": null,
+        "marking_guard": false,
+        "note": ""
+      },
+      "classification": {
+        "kind": "event",
+        "trigger": "gt_induce"
+      },
+      "enabling_lines": [
+        60,
+        231,
+        232
+      ],
+      "firing_lines": [
+        76,
+        233
+      ]
+    },
+    {
+      "transition": "exploit",
+      "net": {
+        "id": "exploit",
+        "origin": "exploit",
+        "dispatch": "polled",
+        "inputs": [
+          {
+            "place": "observe",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "priority": 10,
+        "order": 2,
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "exposed"
+          },
+          "right": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main"
+              }
+            ]
+          }
+        },
+        "actions": null,
+        "silent": false,
+        "trigger": [
+          "poll"
+        ],
+        "guard_static": null,
+        "marking_guard": false,
+        "note": ""
+      },
+      "classification": {
+        "kind": "polled",
+        "trigger": "gt_net_tick"
+      },
+      "enabling_lines": [
+        64,
+        252,
+        257
+      ],
+      "firing_lines": [
+        88,
+        258
+      ]
+    },
+    {
+      "transition": "finish",
+      "net": {
+        "id": "finish",
+        "origin": "finish",
+        "dispatch": "polled",
+        "inputs": [
+          {
+            "place": "strike",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "win",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "priority": 10,
+        "order": 3,
+        "event": null,
+        "guard": {
+          "op": "and",
+          "left": {
+            "name": "destroyed",
+            "args": [
+              {
+                "name": "real"
+              }
+            ]
+          },
+          "right": {
+            "op": "not",
+            "operand": {
+              "op": "not",
+              "operand": {
+                "name": "alive",
+                "args": [
+                  {
+                    "name": "main"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "actions": null,
+        "silent": false,
+        "trigger": [
+          "poll"
+        ],
+        "guard_static": null,
+        "marking_guard": false,
+        "note": ""
+      },
+      "classification": {
+        "kind": "polled",
+        "trigger": "gt_net_tick"
+      },
+      "enabling_lines": [
+        68,
+        253,
+        260
+      ],
+      "firing_lines": [
+        98,
+        261
+      ]
+    },
+    {
+      "transition": "lose",
+      "net": {
+        "id": "lose",
+        "origin": "lose",
+        "dispatch": "polled",
+        "inputs": [
+          {
+            "place": "fail_watch",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "outputs": [
+          {
+            "place": "loss",
+            "weight": 1,
+            "kind": "normal"
+          }
+        ],
+        "priority": 0,
+        "order": 4,
+        "event": null,
+        "guard": {
+          "op": "not",
+          "operand": {
+            "name": "alive",
+            "args": [
+              {
+                "name": "main"
+              }
+            ]
+          }
+        },
+        "actions": null,
+        "silent": false,
+        "trigger": [
+          "poll"
+        ],
+        "guard_static": null,
+        "marking_guard": false,
+        "note": ""
+      },
+      "classification": {
+        "kind": "polled",
+        "trigger": "gt_net_tick"
+      },
+      "enabling_lines": [
+        72,
+        251,
+        254
+      ],
+      "firing_lines": [
+        113,
+        255
+      ]
+    }
+  ],
+  "control": [
+    {
+      "site": "feint",
+      "action": {
+        "name": "hold",
+        "args": [
+          {
+            "name": "defenders"
+          }
+        ]
+      },
+      "environment_issues": true
+    },
+    {
+      "site": "feint",
+      "action": {
+        "name": "move",
+        "args": [
+          {
+            "name": "decoy"
+          },
+          {
+            "name": "feint_zone"
+          }
+        ]
+      },
+      "environment_issues": false
+    },
+    {
+      "site": "feint",
+      "action": {
+        "name": "move",
+        "args": [
+          {
+            "name": "relay"
+          },
+          {
+            "name": "rally_zone"
+          }
+        ]
+      },
+      "environment_issues": false
+    },
+    {
+      "site": "observe",
+      "action": {
+        "name": "move",
+        "args": [
+          {
+            "name": "decoy"
+          },
+          {
+            "name": "escape_zone"
+          }
+        ]
+      },
+      "environment_issues": false
+    },
+    {
+      "site": "observe",
+      "action": {
+        "name": "hold",
+        "args": [
+          {
+            "name": "relay"
+          }
+        ]
+      },
+      "environment_issues": false
+    },
+    {
+      "site": "strike",
+      "action": {
+        "name": "attack",
+        "args": [
+          {
+            "name": "main"
+          },
+          {
+            "name": "real"
+          }
+        ]
+      },
+      "environment_issues": false
+    },
+    {
+      "site": "induce",
+      "action": {
+        "name": "retarget",
+        "args": [
+          {
+            "name": "defenders"
+          },
+          {
+            "name": "fake"
+          }
+        ]
+      },
+      "environment_issues": true
+    }
+  ],
+  "control_source": {
+    "file": "work/repos/StratagemDSL-RL/src/stratagemdsl/backend/galaxy/actions.py",
+    "line": 22
+  }
+}

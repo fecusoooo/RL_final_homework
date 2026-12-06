@@ -1,0 +1,95 @@
+{
+  "places": [
+    {
+      "id": "budget",
+      "radix": 4,
+      "weight": 1,
+      "global": "gv_net_m_budget",
+      "once": false,
+      "seen_global": null
+    },
+    {
+      "id": "signals",
+      "radix": 4,
+      "weight": 4,
+      "global": "gv_net_m_signals",
+      "once": false,
+      "seen_global": null
+    },
+    {
+      "id": "prepare",
+      "radix": 2,
+      "weight": 16,
+      "global": "gv_net_m_prepare",
+      "once": true,
+      "seen_global": "gv_net_seen_prepare"
+    },
+    {
+      "id": "feint",
+      "radix": 2,
+      "weight": 32,
+      "global": "gv_net_m_feint",
+      "once": false,
+      "seen_global": null
+    },
+    {
+      "id": "return_leg",
+      "radix": 2,
+      "weight": 64,
+      "global": "gv_net_m_return_leg",
+      "once": false,
+      "seen_global": null
+    },
+    {
+      "id": "spent",
+      "radix": 2,
+      "weight": 128,
+      "global": "gv_net_m_spent",
+      "once": true,
+      "seen_global": "gv_net_seen_spent"
+    },
+    {
+      "id": "wait_strike",
+      "radix": 2,
+      "weight": 256,
+      "global": "gv_net_m_wait_strike",
+      "once": true,
+      "seen_global": "gv_net_seen_wait_strike"
+    },
+    {
+      "id": "strike",
+      "radix": 2,
+      "weight": 512,
+      "global": "gv_net_m_strike",
+      "once": true,
+      "seen_global": "gv_net_seen_strike"
+    },
+    {
+      "id": "win",
+      "radix": 2,
+      "weight": 1024,
+      "global": "gv_net_m_win",
+      "once": true,
+      "seen_global": "gv_net_seen_win"
+    },
+    {
+      "id": "fail_watch",
+      "radix": 2,
+      "weight": 2048,
+      "global": "gv_net_m_fail_watch",
+      "once": true,
+      "seen_global": "gv_net_seen_fail_watch"
+    },
+    {
+      "id": "loss",
+      "radix": 2,
+      "weight": 4096,
+      "global": "gv_net_m_loss",
+      "once": true,
+      "seen_global": "gv_net_seen_loss"
+    }
+  ],
+  "marking_radix_product": 8192,
+  "outcome_weight": 2048,
+  "channel": "player_common.minerals=marking mixed-radix; vespene=once flags + outcome*2^n"
+}

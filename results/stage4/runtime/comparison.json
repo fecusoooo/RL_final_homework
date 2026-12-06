@@ -1,0 +1,26 @@
+{
+  "experiment": "S4-INTERNAL-STATE",
+  "status": "completed_with_observed_disagreements",
+  "engine": "sc2",
+  "base_build": 75689,
+  "seed": 406,
+  "episodes_per_map": 2,
+  "total_samples": 503,
+  "exact_state_matches": 491,
+  "exact_state_mismatches": 12,
+  "internal_states_outside_full_net_reachability": 0,
+  "maps": [
+    {"id": "M01", "samples": 219, "matches": 217, "full_halting_net_states": 7, "component_analysis_product": 8, "mismatches": [[0,108],[1,47]], "evidence": "results/stage4/runtime/M01-run/steps.jsonl"},
+    {"id": "M03", "samples": 153, "matches": 148, "full_halting_net_states": 15, "component_analysis_product": 16, "mismatches": [[0,9],[1,9],[1,32],[1,33],[1,76]], "evidence": "results/stage4/runtime/M03-run/steps.jsonl"},
+    {"id": "M04", "samples": 131, "matches": 126, "full_halting_net_states": 18, "component_analysis_product": 28, "mismatches": [[0,0],[0,1],[0,64],[1,0],[1,1]], "evidence": "results/stage4/runtime/M04-run/steps.jsonl"}
+  ],
+  "channel": "Separate derived maps write complete mixed-radix marking to player-one minerals and once-seen/outcome bits to vespene after gf_net_settle; policy uses neither resource field.",
+  "bounds": [
+    "Frozen G3 maps and data remain unchanged; these are six diagnostic games, not new RL scores.",
+    "Exact state includes marking, once-seen bits and terminal outcome.",
+    "Sampled at agent-step boundaries, not every intermediate SC2 firing.",
+    "Reachability membership abstracts all world guards and is weaker than a timed execution equivalence proof.",
+    "One seed and two reset rounds cannot establish general statistical reliability.",
+    "Tail observations after intent termination have no observer update and are excluded from the 503 comparisons."
+  ]
+}

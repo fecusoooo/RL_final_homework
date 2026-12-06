@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "engine": "sc2",
+  "game_version": "4.10.0.75689",
+  "base_build": 75689,
+  "episodes": [
+    {
+      "episode": 0,
+      "samples": 109,
+      "equal": 108,
+      "mismatch_steps": [
+        108
+      ],
+      "unreachable_steps": [],
+      "outcome": "success",
+      "steps": 108,
+      "first_loop": 0,
+      "final_loop": 864,
+      "terminal_tail": [],
+      "replay": "/home/dyt/RL_hw/results/stage4/runtime/M01-run/replays/telemetry_ep0_2026-12-06-07-00-35.SC2Replay",
+      "replay_sha256": "0449710f4f484b18180d107a4e2717d8f2b263fc8b3ee35acb192f0ddc981aaa"
+    },
+    {
+      "episode": 1,
+      "samples": 110,
+      "equal": 109,
+      "mismatch_steps": [
+        47
+      ],
+      "unreachable_steps": [],
+      "outcome": "success",
+      "steps": 109,
+      "first_loop": 866,
+      "final_loop": 1738,
+      "terminal_tail": [
+        {
+          "game_loop": 1746,
+          "internal_state": {
+            "marking": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "seen": 31,
+            "outcome": 1
+          },
+          "internal_in_formal_reachability": true,
+          "observer_not_updated_after_termination": true
+        }
+      ],
+      "replay": "/home/dyt/RL_hw/results/stage4/runtime/M01-run/replays/telemetry_ep1_2026-12-06-07-00-36.SC2Replay",
+      "replay_sha256": "acac61769089d55c3158e822701638d26072f2e8b6f9476809c3fb8a2c4c6c7e"
+    }
+  ],
+  "spec_sha256": "f51bd12e1dc56f5b4ddc416c6691d96535b3ed8b3078769241bcbc87105257eb",
+  "telemetry_build": "results/stage4/runtime/M01-build",
+  "limits": [
+    "Sparse state sampling, not every intermediate firing.",
+    "Formal reachability over-approximates world guards, not physical behavior.",
+    "Observer runs once per agent step; Galaxy uses events and a periodic poll.",
+    "Diagnostic resource channel not part of any learned-policy experiment."
+  ],
+  "exit_code": 0,
+  "wall_seconds": 5.315774632617831
+}

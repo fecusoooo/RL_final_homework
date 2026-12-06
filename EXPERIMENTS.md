@@ -1,6 +1,6 @@
 # 实验与执行记录
 
-最后维护：2026-12-06。阶段①②③已验收，原最终五图30个真实脚本回合及失败记录不变。新增工作仅是HTML可视化与浏览器检查，不重跑SC2；正式RL训练和项目付费推理调用仍为0。
+最后维护：2026-12-06。G1–G3、原30个真实脚本回合及失败/展示记录冻结保留。本轮授权④⑤⑥，先离线源码研究，逐阶段验收后才做修复和受控真实RL；以下新批次另记，历史未执行声明仅属于当时范围。
 
 计划中的实验方案见 TASKS.md；本文件只把实际执行的操作写入“已执行”，预注册模板不代表运行成功。
 
@@ -359,3 +359,21 @@ VIS-001执行完成：以`/bin/bash -lc 'source env/activate-sc2.sh; python tool
 工具使用失败保留：检查参考页面时曾误把函数传给只接受选择器的browser.waitFor，得到“Browser selector must be a string; got a function”；随后先读取实际页面状态，再使用控件及tab.run内page.waitForFunction检查。未改参考页面或应用状态来伪造通过。参考仅用于了解播放/拖动用途，不作为本项目实验数据。
 
 本轮没有新SC2、RL或模型推理调用，未修改任何G3源/原始轨迹/验收。只新增展示源、可重建工具、单文件HTML及浏览器证据；完成后保存并停止，不启动完整阶段⑦或其他后续阶段。
+
+## 14. S456连续授权与预登记
+
+2026-12-06：④源码探索→⑤基于真实发现修复→⑥真实RL及场景实验连续获授权；每阶段独立审查、验收、保存后自动继续，综合审查后停G6。原五图/30局/失败日志/查看器不覆盖，参考材料不上传。内部研究放research/，原始新结果放results/stage4至stage6。
+
+S4预登记：固定R1/R2/R3和G3地图；M01编译动态追踪、双前端系统差分/边界/随机变异、Pattern与诊断负例、M03/M04形式网和生成Galaxy执行比较。小实验各自先保存协议/命令/seed；不以抽象VM替代SC2。必要新增仪表地图使用独立派生包，不改原始图。通过标准为Q01–Q11有源码和可复现证据、实际差异/未覆盖范围如实公开，独立复核；失败全部保留。
+
+S5/S6此时尚未执行。训练规模待真实smoke吞吐后冻结，M05不进入训练/选择；禁止付费和无界任务。
+
+### S4-001：M01链路与图产物（已执行）
+
+`/bin/bash -lc 'source env/activate-sc2.sh; python tools/research_chain.py --output results/stage4/M01-chain'`，实际9.499秒、退出0；五阶段passed、80调用事件/11行断点；完整协议、stdout、MPQ读回及SVG在输出目录。Map SHA等于原G3 M01；没有覆盖原输出。PlanGraph/PetriNet SVG实际渲染查看；详见F21。
+
+### S4-002：真实内部状态与估计对照（已执行）
+
+逐图M01/M03/M04：`python tools/research_runtime.py build --map <Mxx> --output results/stage4/runtime/<Mxx>-build`，再`python tools/research_runtime.py run --build results/stage4/runtime/<Mxx>-build --output results/stage4/runtime/<Mxx>-run --episodes 2 --seed 406`；均在activate-sc2环境。每步先写protocol.json；6进程总墙钟20.50秒，所有退出0。三个派生map严格编译打包，6局真SC2，6份回放哈希可定位。
+
+完整state比较503帧，491相等/12不等；内部状态在形式可达集合外0帧。每一不等保留，不以完成实验冒称完全等价。M01/M03/M04全网可达状态为7/15/18，脚本结果各2局success，非训练。外部intent结束后最多32loops观察尾部，另存且不计入503；原始图/30局/网页不改，详见F22。

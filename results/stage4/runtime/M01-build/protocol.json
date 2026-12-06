@@ -1,0 +1,23 @@
+{
+  "id": "S4-INTERNAL-STATE",
+  "mode": "build",
+  "map": "M01",
+  "seed": 406,
+  "created_at": "2026-12-06T07:00:29.927903+00:00",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/research_runtime.py",
+    "build",
+    "--map",
+    "M01",
+    "--output",
+    "results/stage4/runtime/M01-build"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "episodes": 2,
+  "budget": "600 env steps/episode; 32 tail game loops; <=2 episodes per map",
+  "hypothesis": "Observer state may differ due to periodic poll cadence and sampled event reconstruction; SC2 tokens should belong to formal reachable states",
+  "criterion": "Preserve every comparison and all mismatches; no equality required to call the diagnostic experiment completed",
+  "engine": "offline compiler",
+  "frozen_maps_modified": false
+}

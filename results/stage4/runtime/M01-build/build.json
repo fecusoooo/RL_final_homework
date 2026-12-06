@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "source": {
+    "id": "M01",
+    "title": "双线错位供能点突袭",
+    "source": "maps/m01_dual_lane.strat",
+    "source_sha256": "5cdd02e55b407a1a90738ca9d907e1de79cfbf3f48ce3f0ce52ddce53d0346ec",
+    "source_snapshot": "results/stage3/M01/build_v02/m01_dual_lane.strat",
+    "design_card": "maps/M01.design.json",
+    "acceptance": "results/stage3/M01/acceptance.json",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map",
+    "base_map_sha256": "27efd7bfe47d1f2f64c5212d129b303cf1ae99b8777682096c764df15e61a2ff",
+    "build": "results/stage3/M01/build_v02/build.json",
+    "map": "results/stage3/M01/build_v02/marl/m01_dual_lane.SC2Map",
+    "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+    "marl_spec": "results/stage3/M01/build_v02/marl/m01_dual_lane.sc2te.json",
+    "marl_spec_sha256": "9ff0c5c62d3e877a3db6a2766f19ce7bfa66d360418d5c48b11140a76b9f68b6",
+    "llm_map": "results/stage3/M01/build_v02/llm/m01_dual_lane.SC2Map",
+    "llm_map_sha256": "374fc2a01cdb8b66352d45d293975fe0a09c6910bd8351121e6c9f99d93ab635",
+    "llm_bundle": "results/stage3/M01/build_v02/llm/m01_dual_lane.llm_pysc2.json",
+    "llm_bundle_sha256": "619f6d46afce01302c23a63b8150be6ddaa0b1ac6234a563d4fc59893dc1a0cd",
+    "llm_runtime_tested_on_this_map": false,
+    "plan_summary": "results/stage3/M01/plan_v02/summary.json",
+    "direct_summary": "results/stage3/M01/direct_v02/summary.json",
+    "raw_mechanism_evidence": "results/stage3/M01/plan-evidence.json",
+    "plan_wins": 3,
+    "plan_episodes": 3,
+    "direct_wins": 0,
+    "direct_episodes": 3,
+    "net_states": 8,
+    "diagnostics": [],
+    "replays": [
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep0_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep1_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep2_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep0_2026-12-05-11-40-33.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep1_2026-12-05-11-40-33.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep2_2026-12-05-11-40-33.SC2Replay"
+    ]
+  },
+  "spec": "results/stage4/runtime/M01-build/m01_dual_lane_telemetry.sc2te.json",
+  "encoding": {
+    "places": [
+      {
+        "id": "feint",
+        "radix": 2,
+        "weight": 1,
+        "global": "gv_net_m_feint",
+        "once": true,
+        "seen_global": "gv_net_seen_feint"
+      },
+      {
+        "id": "observe",
+        "radix": 2,
+        "weight": 2,
+        "global": "gv_net_m_observe",
+        "once": true,
+        "seen_global": "gv_net_seen_observe"
+      },
+      {
+        "id": "strike",
+        "radix": 2,
+        "weight": 4,
+        "global": "gv_net_m_strike",
+        "once": true,
+        "seen_global": "gv_net_seen_strike"
+      },
+      {
+        "id": "win",
+        "radix": 2,
+        "weight": 8,
+        "global": "gv_net_m_win",
+        "once": true,
+        "seen_global": "gv_net_seen_win"
+      },
+      {
+        "id": "fail_watch",
+        "radix": 2,
+        "weight": 16,
+        "global": "gv_net_m_fail_watch",
+        "once": true,
+        "seen_global": "gv_net_seen_fail_watch"
+      },
+      {
+        "id": "loss",
+        "radix": 2,
+        "weight": 32,
+        "global": "gv_net_m_loss",
+        "once": true,
+        "seen_global": "gv_net_seen_loss"
+      }
+    ],
+    "marking_radix_product": 64,
+    "outcome_weight": 64,
+    "channel": "player_common.minerals=marking mixed-radix; vespene=once flags + outcome*2^n"
+  },
+  "formal_complete_states": 7,
+  "pack": {
+    "status": "passed",
+    "backend": "stormlib",
+    "point_references": 0,
+    "added_objects": 8,
+    "preserved_members": 30,
+    "objects_preserved_exactly": false,
+    "replaced_members": [
+      "MapScript.galaxy",
+      "Triggers",
+      "Objects"
+    ],
+    "map_sha256": "2b12ef4c704f1653f7c37f0a5fc0dd40732da9396e390545f4fea9f6eb816ef5",
+    "bytes": 52987
+  },
+  "map_sha256": "2b12ef4c704f1653f7c37f0a5fc0dd40732da9396e390545f4fea9f6eb816ef5",
+  "galaxy_sha256": "cfbaa837718538c9af217fa287056d0fc8287e66f3019ede932fe5aaf2126fa2",
+  "strict_diagnostics": [],
+  "instrumentation_boundary": "Separate derivative; two resource counters overwritten after settle. No telemetry consumed by policy/reward/termination. This does not establish equivalence for arbitrary resource-dependent agents."
+}

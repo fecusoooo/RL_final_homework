@@ -1,6 +1,6 @@
 # 研究发现、来源与证据索引
 
-最后维护：2026-12-06。阶段①–③证据已归档；本轮只将既有五图和真实轨迹可视化，不产生新SC2/RL结论。SRC、REF、OBS、HYP及运行证据严格分开。标记规则见AGENTS.md，执行记录见EXPERIMENTS.md。
+最后维护：2026-12-06。阶段①–③与查看器证据冻结保留；④⑤⑥已连续授权，当前开展④。新发现另编号，不把SRC/REF升级成未经执行的运行事实；标记规则见AGENTS.md。
 
 ## 1. 固定来源
 
@@ -284,3 +284,15 @@ results/stage3/verify_delivery.py实际核对五个当前源与冻结快照、�
 tools/build_map_viewer.py从最终manifest读取5图/10条策略运行/30回合，保留全部1751离散帧、真实坐标/生命/Tag以及原有事件/估计标记；地形从对应底图崖层网格提取。页面无插值或新状态模拟，标明非游戏视频、非RL；静态网初始圆点与当前估计高亮区分，敌方未提供的命令不被伪造。模板、布局、样式与脚本独立实现，未复制样例代码/数据。
 
 实际Chromium检查覆盖30种地图/策略/回合选择与末帧结局，M04 step17估计budget=1/signals=2、末帧0/3；播放/暂停、鼠标拖至M01 step60、单位选择/画布点击、图层、Petri节点、源码/警告、下载均通过。离线重载只观察到本地file请求，页面HTTP请求0，JS错误0；390px视口无页面横向溢出。下载M04源码SHA与冻结源一致。证据results/visualization/acceptance.json；这只证明展示接口，不增加任何SC2/RL科学结论。
+
+## 12. 本轮④⑤⑥研究入口
+
+2026-12-06：已恢复F01–F20、H01–H04、原始材料SHA与Q01–Q11索引。当前尚无本轮新缺陷或学习结果；M04 P016/局部死端、真实内部token与观测估计差异是需取证的研究问题。全部新证据另存results/stage4至stage6，内部分析放research/，不覆盖历史。
+
+### F21：M01严格全链路的动态取证（RUN-OFFLINE）
+
+S4-M01-CHAIN实际parse/check/lower/compile/pack全部passed，80个call/return与11个逐行断点，MapScript/Triggers MPQ读回精确相等。新map SHA与G3冻结M01一致；3份SVG生成，两份计划/网图实际渲染查看。Q04/Q06/Q10答案research/stage4/chain.md，证据results/stage4/M01-chain/；不是SC2/RL结果。
+
+### F22：观测估计不是内部token，即使关闭迷雾（RUN-SC2 / SRC）
+
+独立派生遥测地图M01/M03/M04各2局、seed406、真实Base75689：503帧中491完整State相等、12不等，所有真实内部State属于同网全局可达集。资源计数仅作内部state输出，不给policy/reward/termination；原图/原30局不变。具体不等包括默认1秒Galaxy poll与每step估计的超前，以及敌Pylon消失时保守count=None令估计未终止。后者在fog=false仍存在，是⑤候选消费者风险；目前未修。全网halting可达数7/15/18与分组件乘积8/16/28不是同一量。全部输入/输出/6份回放、局限见results/stage4/runtime/comparison.json与research/stage4/runtime.md。

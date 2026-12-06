@@ -1,0 +1,35 @@
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/dyt/RL_hw/work/runtime/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 37345 -dataDir /home/dyt/RL_hw/work/runtime/StarCraftII/ -tempDir /tmp/sc-2a9b9cm5/ -dataVersion B89B5D6FA7CBF6452E721311BFBC6CB2'
+Starting up...
+Startup Phase 1 complete
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:37345
+Startup Phase 3 complete. Ready for commands.
+ConnectHandler: Request from 127.0.0.1:45950 accepted
+ReadyHandler: 127.0.0.1:45950 ready
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Game has started.
+Using default stable ids, none found at: /home/dyt/RL_hw/work/runtime/StarCraftII/stableid.json
+Successfully loaded stable ids: GameData\stableid.json
+Sending ResponseJoinGame
+{"episode": 0, "samples": 76, "equal": 75, "mismatch_steps": [9], "unreachable_steps": [], "outcome": "success", "steps": 75, "first_loop": 0, "final_loop": 600, "terminal_tail": [{"game_loop": 608, "internal_state": {"marking": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "seen": 1791, "outcome": 1}, "internal_in_formal_reachability": true, "observer_not_updated_after_termination": true}], "replay": "/home/dyt/RL_hw/results/stage4/runtime/M03-run/replays/telemetry_ep0_2026-12-06-07-00-43.SC2Replay", "replay_sha256": "64aa70665910f468a6659e9183166c40825ca9c67001b5f5ce08389e536c97d4"}
+{"episode": 1, "samples": 77, "equal": 73, "mismatch_steps": [9, 32, 33, 76], "unreachable_steps": [], "outcome": "success", "steps": 76, "first_loop": 610, "final_loop": 1218, "terminal_tail": [], "replay": "/home/dyt/RL_hw/results/stage4/runtime/M03-run/replays/telemetry_ep1_2026-12-06-07-00-43.SC2Replay", "replay_sha256": "3dfc4d48d1c0db2744908444738742fe31cf762498d88c9bbfffd504ecbdc273"}
+RequestQuit command received.
+Closing Application...
+DataHandler: unable to parse websocket frame.
+CloseHandler: 127.0.0.1:45950 disconnected

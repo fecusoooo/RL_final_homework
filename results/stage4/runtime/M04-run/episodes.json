@@ -1,0 +1,60 @@
+[
+  {
+    "episode": 0,
+    "samples": 65,
+    "equal": 62,
+    "mismatch_steps": [
+      0,
+      1,
+      64
+    ],
+    "unreachable_steps": [],
+    "outcome": "success",
+    "steps": 64,
+    "first_loop": 0,
+    "final_loop": 512,
+    "terminal_tail": [],
+    "replay": "/home/dyt/RL_hw/results/stage4/runtime/M04-run/replays/telemetry_ep0_2026-12-06-07-00-50.SC2Replay",
+    "replay_sha256": "cca61cccf1c8e3063f22f0003ec879f79b778f048f71ea9306811a8f4547cc3d"
+  },
+  {
+    "episode": 1,
+    "samples": 66,
+    "equal": 64,
+    "mismatch_steps": [
+      0,
+      1
+    ],
+    "unreachable_steps": [],
+    "outcome": "success",
+    "steps": 65,
+    "first_loop": 514,
+    "final_loop": 1034,
+    "terminal_tail": [
+      {
+        "game_loop": 1042,
+        "internal_state": {
+          "marking": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "seen": 996,
+          "outcome": 1
+        },
+        "internal_in_formal_reachability": true,
+        "observer_not_updated_after_termination": true
+      }
+    ],
+    "replay": "/home/dyt/RL_hw/results/stage4/runtime/M04-run/replays/telemetry_ep1_2026-12-06-07-00-50.SC2Replay",
+    "replay_sha256": "621b59ec8afa0c4a7869807cb89583db205f91ae6d0de10bbb96db3df014ac67"
+  }
+]

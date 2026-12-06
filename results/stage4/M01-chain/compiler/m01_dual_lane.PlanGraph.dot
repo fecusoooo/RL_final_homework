@@ -1,0 +1,18 @@
+digraph PlanGraph {
+  rankdir="LR";
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  "__start__" [shape=point];
+  "__start__" -> "feint";
+  "__start__" -> "fail_watch";
+  "feint" [shape=box, label="feint\nDraw the mobile guard away from the northeastern…"];
+  "observe" [shape=box, label="observe\nWithdraw the decoy and wait for every intact gua…"];
+  "strike" [shape=box, label="strike\nThe reserve takes the northern ramp and destroys…"];
+  "win" [shape=box, peripheries=2, color="#2e7d32", label="win\nConfirm physical destruction while the strike fo…"];
+  "fail_watch" [shape=box, label="fail_watch\nMonitor loss of the strike force independently"];
+  "loss" [shape=box, peripheries=2, color="#c62828", label="loss\nRecord strike-force defeat"];
+  "feint" -> "observe" [label="induce\non enter(decoy, feint_zone)\nwhen (alive(main) and (count(defenders) == 6))\np=10\n[event trigger]", color="black", style="solid", penwidth=1.6];
+  "observe" -> "strike" [label="exploit\nwhen (exposed and alive(main))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "strike" -> "win" [label="finish\nwhen (destroyed(real) and not (not (alive(main))))\np=10\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+  "fail_watch" -> "loss" [label="lose\nwhen not (alive(main))\np=0\n[periodic poll]", color="#e65100", style="solid", penwidth=1.6];
+}

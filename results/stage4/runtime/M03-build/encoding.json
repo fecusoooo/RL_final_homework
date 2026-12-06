@@ -1,0 +1,95 @@
+{
+  "places": [
+    {
+      "id": "signal_decoy",
+      "radix": 2,
+      "weight": 1,
+      "global": "gv_net_m_signal_decoy",
+      "once": true,
+      "seen_global": "gv_net_seen_signal_decoy"
+    },
+    {
+      "id": "signal_relay",
+      "radix": 2,
+      "weight": 2,
+      "global": "gv_net_m_signal_relay",
+      "once": true,
+      "seen_global": "gv_net_seen_signal_relay"
+    },
+    {
+      "id": "rendezvous",
+      "radix": 2,
+      "weight": 4,
+      "global": "gv_net_m_rendezvous",
+      "once": true,
+      "seen_global": "gv_net_seen_rendezvous"
+    },
+    {
+      "id": "feint",
+      "radix": 2,
+      "weight": 8,
+      "global": "gv_net_m_feint",
+      "once": true,
+      "seen_global": "gv_net_seen_feint"
+    },
+    {
+      "id": "observe",
+      "radix": 2,
+      "weight": 16,
+      "global": "gv_net_m_observe",
+      "once": true,
+      "seen_global": "gv_net_seen_observe"
+    },
+    {
+      "id": "strike",
+      "radix": 2,
+      "weight": 32,
+      "global": "gv_net_m_strike",
+      "once": true,
+      "seen_global": "gv_net_seen_strike"
+    },
+    {
+      "id": "win",
+      "radix": 2,
+      "weight": 64,
+      "global": "gv_net_m_win",
+      "once": true,
+      "seen_global": "gv_net_seen_win"
+    },
+    {
+      "id": "fail_watch",
+      "radix": 2,
+      "weight": 128,
+      "global": "gv_net_m_fail_watch",
+      "once": true,
+      "seen_global": "gv_net_seen_fail_watch"
+    },
+    {
+      "id": "loss",
+      "radix": 2,
+      "weight": 256,
+      "global": "gv_net_m_loss",
+      "once": true,
+      "seen_global": "gv_net_seen_loss"
+    },
+    {
+      "id": "rendezvous.in.first_signal",
+      "radix": 2,
+      "weight": 512,
+      "global": "gv_net_m_rendezvous_in_first_signal",
+      "once": true,
+      "seen_global": "gv_net_seen_rendezvous_in_first_signal"
+    },
+    {
+      "id": "rendezvous.in.second_signal",
+      "radix": 2,
+      "weight": 1024,
+      "global": "gv_net_m_rendezvous_in_second_signal",
+      "once": true,
+      "seen_global": "gv_net_seen_rendezvous_in_second_signal"
+    }
+  ],
+  "marking_radix_product": 2048,
+  "outcome_weight": 2048,
+  "channel": "player_common.minerals=marking mixed-radix; vespene=once flags + outcome*2^n"
+}

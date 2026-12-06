@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "source": "/home/dyt/RL_hw/maps/m01_dual_lane.strat",
+    "until": "pack",
+    "ok": true,
+    "stages": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed",
+      "pack": "passed"
+    },
+    "diagnostics": [],
+    "notes": [
+      "agent-side action not emitted: attack",
+      "agent-side action not emitted: hold",
+      "agent-side action not emitted: move"
+    ],
+    "net": {
+      "places": 6,
+      "transitions": 4,
+      "arcs": 8,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "polled": 3
+      },
+      "halting": true,
+      "states": 8,
+      "complete": true,
+      "dead_transitions": []
+    },
+    "galaxy_checker": "galaxycc",
+    "map": {
+      "status": "passed",
+      "backend": "stormlib",
+      "point_references": 0,
+      "added_objects": 8,
+      "preserved_members": 30,
+      "objects_preserved_exactly": false,
+      "replaced_members": [
+        "MapScript.galaxy",
+        "Triggers",
+        "Objects"
+      ],
+      "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+      "bytes": 50853
+    },
+    "routes": {
+      "legs": 5,
+      "status": {
+        "air": 3,
+        "ok": 2
+      },
+      "warnings": [],
+      "files": [
+        "m01_dual_lane.routes.json",
+        "m01_dual_lane.routes.svg",
+        "m01_dual_lane.routes.png"
+      ]
+    }
+  },
+  "traceback": null
+}
