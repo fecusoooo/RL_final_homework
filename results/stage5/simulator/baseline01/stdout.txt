@@ -1,0 +1,24 @@
+{'delivered_deaths': [], 'kill_counter': 0, 'expected_counter': 2}
+F
+=================================== FAILURES ===================================
+_____________ test_debug_deaths_across_advances_reach_counter_once _____________
+
+    def test_debug_deaths_across_advances_reach_counter_once():
+        ctrl, plan = controller()
+        tags = [ctrl._ext(u.tag) for u in guards(ctrl)[:2]]
+        kill(ctrl, tags[:1])
+        ctrl.step(1)
+        kill(ctrl, tags[1:])
+        ctrl.step(1)  # latest Frame is empty; the ledger must retain both deaths
+        response = deliver(ctrl, plan)
+        print({"delivered_deaths": list(response.observation.raw_data.event.dead_units),
+               "kill_counter": count(plan), "expected_counter": 2})
+>       assert count(plan) == 2
+E       assert 0 == 2
+E        +  where 0 = count(<fake_death_evidence_marl.plan.PlanProgress object at 0x734e17ae3370>)
+
+work/repos/StratagemDSL-MARL/tests/test_fake_death_evidence.py:100: AssertionError
+=========================== short test summary info ============================
+FAILED work/repos/StratagemDSL-MARL/tests/test_fake_death_evidence.py::test_debug_deaths_across_advances_reach_counter_once - assert 0 == 2
+ +  where 0 = count(<fake_death_evidence_marl.plan.PlanProgress object at 0x734e17ae3370>)
+1 failed, 4 deselected, 100 warnings in 0.27s

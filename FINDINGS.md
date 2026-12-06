@@ -1,6 +1,6 @@
 # 研究发现、来源与证据索引
 
-最后维护：2026-12-06。G1–G4已验收，原五图/数据/查看器冻结；④⑤⑥连续授权，G4保存后进入⑤。新发现按SRC/REF/OBS/RUN分级，失败与未验证范围保留，不升级未经执行的事实。
+最后维护：2026-12-07。G1–G4已验收，原五图/数据/查看器冻结；G5正处理独立审查中的provider回归。新发现按SRC/REF/OBS/RUN分级，失败与未验证范围保留，正式RL尚未开始。
 
 ## 1. 固定来源
 
@@ -338,3 +338,7 @@ R1/R2新证据通道让同响应death tags进入观察器，封闭且完整已�
 ### F29：过滤部分隐藏成员可能制造假区域事件，已构造并修复（RUN-OFFLINE）
 
 独立逻辑review F1随后由真实Frame→ForceTracker→PlanTracker最小输入确认：A在zone内/B在外，A隐藏后同位置重见，原observer补丁错误产生leave/enter并提前win。Main保留每tag最后region知识用于事件差分，但公共regions仍表示当前可见成员；不把隐身旧位置当当前事实。同一输入SHA48b49342...修后phase轨迹seen/seen/seen/seen/win，旧版seen/seen/win/win/win；真实离开再进入未被禁用。6项窄consumer回归通过。证据observer-followup/regions-before、regions-after、regions-tests与research/stage5/region-memory.md；这不是新真机或一般事件等价证明，F2/provider修复仍待完成。
+
+### F30：模拟提供者必须显式传递已知死亡，不能让观察器猜消失（RUN-OFFLINE）
+
+PlanSim新增按实际死亡/当前玩家可观察性追加的observed_deaths账本，reset原地清空；Frame给当前advance区间，各fake controller独立游标。R2沿原serial/tag命名空间输出protobuf。原19c fake transport配相同当前producer/consumer的隔离基线实际不发death、lesson04 kills=0（预期2）；修后真实consumer=2，10项覆盖战斗、debug、多advance/observe、fog、同时死亡观察者、restart/respawn与旧tag隔离。不是完整旧checkout对照，不是真实SC2；源码/失败/输入快照见results/stage5/simulator/。clean补丁重建同10项通过；未宣称全Env.step/reward/terminal路径或原event_in乐观语义已解决。

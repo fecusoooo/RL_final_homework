@@ -39,3 +39,9 @@ python tools/research_pnml_fix.py --repo "$NEW_R1" --output results/stage5/pnml/
 独立review F1的跟进，依次在0001/0002之后应用；core commit`c647cdb3cae3bef61cc0775eb828319f094d7ef6`，补丁SHA-256 `27bd15122c774c39c34c1f7db1481d72e4d5ad70306ec036613bb6e4a60ac620`。R1 ForceTracker保留每个隐藏成员最后的区域知识用于事件差分，公共regions在有可见成员时仍是当前可见位置摘要；防止部分隐藏/同位置重见变成虚假的第二次enter，不关闭真正移动事件。
 
 固定五帧consumer输入的修前/修后/clean结果见results/stage5/observer-followup/regions-{before,after,clean}；输入SHA相同，原来提前win、修后保持seen直到真正移出再进入。新回归加五个相关既有consumer共6项通过。clean检出实际apply后也通过同输入probe（0.193秒、exit0）。本补丁未消除F2提供者缺口，整体G5门禁仍需后续完成。
+
+## 0004-simulated-death-evidence.patch
+
+core commit`d57e06a38d1bf96d8053f056f4b5653501d9e07c`，SHA-256 `2977b9f423c0650a21796946abe9e7e87afc91f5954285e95fbc187ddb8873a3`。在原PlanSim实际death处理处记录当前玩家可观察的tag，按回合保留append-only observed_deaths账本并于reset清空；Frame承载当前advance区间，不根据消失猜死亡。直接Frame和R2 fake传递的10项consumer回归见results/stage5/simulator/；皆RUN-OFFLINE，不作为SC2替代。
+
+按顺序应用本补丁与R2的0002后，Main在clean两检出实际跑同10项，10 passed/100条旧protobuf弃用warning，0.57秒；命令/环境及完整日志见results/stage5/simulator/reconstruction/。本方与先前基线比较只隔离fake transport，不把它称为完整原版系统重放。

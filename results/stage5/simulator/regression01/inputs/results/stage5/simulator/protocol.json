@@ -1,0 +1,11 @@
+{
+  "id": "S5-F2-SIMULATOR-DEATH-EVIDENCE",
+  "label": "RUN-OFFLINE",
+  "basis": "research/stage5/review-observer-code.md F2 and R1 PlanSim provider gap; original review remains immutable",
+  "baseline": {"R1_initial": "248b69888b76726b6ae0adbf23da4d926771adc7", "R1_current_parent": "c647cdb3cae3bef61cc0775eb828319f094d7ef6", "R2": "19c48063fc735824d7021e95a8c2cad94ed02098"},
+  "input": "Unmodified R1 examples/learning/04_petri_sync_counter.strat (upstream lesson, not original research map); deterministic seed 7; terrain inputs and all executed source hashes retained per run",
+  "criteria": ["PlanSim Frames drive original count_kill consumer after actual combat death", "ledger retains deaths across advances while Frame contains only latest advance", "fog hides unobserved deaths, not own or simultaneous visible deaths", "FakeController debug and combat events reach PlanProgress counter through actual protobuf", "observe consumes events exactly once; restart and automatic respawn discard old tags and reset cursor", "no events for movement or ownership change"],
+  "comparison": "Original baseline provider loaded from recorded git source in separate module, paired with unchanged current consumers; same deterministic inputs and assertions. Preserve expected baseline failures separately. No re-running old SC2 failures.",
+  "execution": "One focused offline pytest invocation after edits; additional runs only to diagnose/fix failures, all logs and exit codes retained. tools/research_simulator_evidence.py records commands, snapshots, hashes, stdout/stderr, status.",
+  "limits": ["No SC2 launch, training, model or paid API calls", "Fake numerical/pathing/vision behavior is not SC2 acceptance", "event_in uses existing optimistic event semantics; counter tests are not proof of region guard precision", "No global clock or unrelated simulator changes"]
+}

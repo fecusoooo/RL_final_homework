@@ -1,0 +1,10 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL",
+    "show",
+    "19c48063fc735824d7021e95a8c2cad94ed02098:sc2_tactics/stratagem/fake_sc2.py"
+  ],
+  "exit_code": 0
+}

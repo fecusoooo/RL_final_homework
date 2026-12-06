@@ -1,0 +1,60 @@
+{
+  "id": "S5-F2-SIMULATOR-DEATH-EVIDENCE",
+  "label": "RUN-OFFLINE",
+  "status": "assigned provider migration and focused consumer regressions completed; not a G5 approval",
+  "source_changes": [
+    "work/repos/StratagemDSL-RL/src/stratagemdsl/play/plansim.py",
+    "work/repos/StratagemDSL-RL/tests/play/test_plansim_death_evidence.py",
+    "work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/fake_sc2.py",
+    "work/repos/StratagemDSL-MARL/tests/test_fake_death_evidence.py",
+    "work/repos/StratagemDSL-MARL/README.md",
+    "tools/research_simulator_evidence.py"
+  ],
+  "contract": {
+    "producer": "PlanSim.observed_deaths list[int] stores internal tags, append-only during each round, cleared in place on reset. Only actual death processing appends. With fog, visibility is evaluated after movement/combat and before any dying unit is removed, preserving simultaneous dying observers. No disappearance or owner-change inference.",
+    "frame": "Frame.dead_tags tuple[int,...] is the latest advance's observed death interval, empty after reset or an advance with no death. Re-reading a Frame preserves its contents; downstream tracker deduplicates tags.",
+    "fake": "Each observe drains the unread ledger interval through the existing serial * TAG_STRIDE namespace, retaining events over several advance/debug calls. Restart and automatic both-player-empty respawn clear cursor/ledger and increase serial. Pending old-round events are intentionally discarded rather than attached to new-round units.",
+    "bridge": "Stable producer contract was delivered to BridgeEvidence; R3 implementation and verification belong to that owner."
+  },
+  "evidence": {
+    "protocol": "results/stage5/simulator/protocol.json",
+    "baseline": {
+      "directory": "results/stage5/simulator/baseline01",
+      "provider_commit": "19c48063fc735824d7021e95a8c2cad94ed02098",
+      "configuration": "Actual pre-fix R2 fake_sc2.py obtained with recorded git show, loaded alongside current PlanSim and identical current consumer/test input. This isolates missing transport; it is not a complete old-checkout replay.",
+      "exit_code": 1,
+      "pytest": "1 failed, 4 deselected, 100 warnings",
+      "observed": {"delivered_deaths": [], "kill_counter": 0, "expected_counter": 2},
+      "interpretation": "Preserved expected provider failure confirms original count_kill consumer does not advance without transport. Original static review and previous SC2 records were not rewritten or rerun."
+    },
+    "regression": {
+      "directory": "results/stage5/simulator/regression01",
+      "exit_code": 0,
+      "pytest": "10 passed, 100 warnings in 0.50s",
+      "observed": {"delivered_deaths": [73015492609, 73015754753], "kill_counter": 2, "expected_counter": 2},
+      "coverage": [
+        "R1 real combat _fire -> actual death removal -> Frame -> PlanTracker original kills place increments once",
+        "R1 multiple advances, current Frame interval, ledger retention, duplicate Frame consumer deduplication, in-place reset clearing",
+        "Previously seen enemy moves out of fog, then actually dies: no observed tag and no kill-counter increment",
+        "Simultaneous own observer and visible enemy deaths retain both death tags and count enemy once",
+        "Movement/ownership changes produce no death tags",
+        "R2 real FakeController debug kill across intervening advances -> protobuf -> PlanProgress original kills place reaches two",
+        "Repeated observe and repeated kill of removed tags produce no duplicate events",
+        "R2 actual simulated combat death reaches the same consumer",
+        "Restart discards pending old deaths, rejects stale external kill tags, and new-round death counts",
+        "Automatic debug-kill-all respawn has disjoint external tags and clears pending deaths/cursor; new-round death counts"
+      ]
+    },
+    "provenance": "Both run directories contain immutable command.json, manifest.json with SHA256, source/input snapshots, stdout.txt, stderr.txt and result.json. baseline01 also retains baseline provider bytes and git-show command/status/stderr. R1 parent includes Main's c647cdb3cae3bef61cc0775eb828319f094d7ef6 F1 fix; it was not rolled back or edited by this assignment."
+  },
+  "input_attribution": "Unmodified upstream examples/learning/04_petri_sync_counter.strat, explicitly lesson 04, not an original research graph. R1 uses a synthetic flat profile; R2 loads existing arid_plateau terrain without modifying it. Seed 7. Combat cases position one attacker/target and set target hp=0.1/shield=0 before the actual combat tick; this is controlled simulator evidence, not a natural SC2 trajectory.",
+  "limits": [
+    "No SC2, training, paid API or model call; no real-game death behavior acceptance",
+    "Counters are real PlanTracker/PlanProgress marking consumers; this slice does not execute full Env.step, Env._outcome, reward/state concatenation or terminal phase bonuses",
+    "Original event_in(gate) retains optimistic event handling; these counter tests do not prove spatial-event guard precision",
+    "R2 fake remains fog=False as before; fog non-leakage is validated at the underlying PlanSim Frame consumer",
+    "Simulator approximate combat/pathing/vision is not SC2 semantics; global clock and unrelated lifecycle behavior were not changed",
+    "R1 bare PlanTracker.reset does not rebuild ForceTracker; tests construct a fresh direct consumer after simulator reset, consistent with runner lifecycle",
+    "No broad build/lint/formatter or regression suite was run; no commit/push performed"
+  ]
+}

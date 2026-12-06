@@ -1,0 +1,405 @@
+.....{'delivered_deaths': [73015492609, 73015754753], 'kill_counter': 2, 'expected_counter': 2}
+.....
+=============================== warnings summary ===============================
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:19
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:19: DeprecationWarning: Call to deprecated create function FileDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    DESCRIPTOR = _descriptor.FileDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:32
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:32: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:36
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:36: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:40
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:40: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:44
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:44: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:48
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:48: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:26
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:26: DeprecationWarning: Call to deprecated create function EnumDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _RACE = _descriptor.EnumDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:76
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:76: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:83
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:83: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:69
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:69: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _AVAILABLEABILITY = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:114
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:114: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:121
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:121: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:128
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:128: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:107
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:107: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _IMAGEDATA = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:159
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:159: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:166
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:166: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:152
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:152: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _POINTI = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:197
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:197: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:204
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:204: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:190
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:190: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _RECTANGLEI = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:235
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:235: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:242
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:242: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:228
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:228: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _POINT2D = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:273
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:273: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:280
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:280: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:287
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:287: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:266
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:266: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _POINT = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:318
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:318: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:325
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:325: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:311
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/common_pb2.py:311: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _SIZE2DI = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:20
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:20: DeprecationWarning: Call to deprecated create function FileDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    DESCRIPTOR = _descriptor.FileDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:34
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:34: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:38
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:38: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:42
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:42: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:46
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:46: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:50
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:50: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:54
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:54: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:58
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:58: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:62
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:62: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:66
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:66: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:70
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:70: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:74
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:74: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:78
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:78: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:28
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:28: DeprecationWarning: Call to deprecated create function EnumDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGGAMESTATE = _descriptor.EnumDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:111
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:111: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:115
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:115: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:119
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:119: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:105
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:105: DeprecationWarning: Call to deprecated create function EnumDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGTESTPROCESS_TEST = _descriptor.EnumDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:137
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:137: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:141
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:141: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:131
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:131: DeprecationWarning: Call to deprecated create function EnumDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGENDGAME_ENDRESULT = _descriptor.EnumDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:159
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:159: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:163
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:163: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:167
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:167: DeprecationWarning: Call to deprecated create function EnumValueDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.EnumValueDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:153
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:153: DeprecationWarning: Call to deprecated create function EnumDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGSETUNITVALUE_UNITVALUE = _descriptor.EnumDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:187
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:187: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:194
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:194: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:201
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:201: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:208
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:208: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:215
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:215: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:222
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:222: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:229
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:229: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:236
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:236: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:254
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:254: DeprecationWarning: Call to deprecated create function OneofDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.OneofDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:180
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:180: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGCOMMAND = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:270
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:270: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:277
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:277: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:284
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:284: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:291
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:291: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:263
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:263: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGDRAW = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:322
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:322: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:329
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:329: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:315
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:315: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _LINE = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:360
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:360: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:367
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:367: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:374
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:374: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:353
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:353: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _COLOR = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:405
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:405: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:412
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:412: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:419
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:419: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:426
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:426: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:433
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:433: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:398
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:398: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGTEXT = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:464
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:464: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:471
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:471: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:457
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:457: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGLINE = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:502
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:502: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:509
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:509: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:516
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:516: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:495
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:495: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGBOX = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:547
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:547: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:554
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:554: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:561
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:561: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:540
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:540: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGSPHERE = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:592
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:592: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:599
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:599: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:606
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:606: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:613
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:613: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:585
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:585: DeprecationWarning: Call to deprecated create function Descriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _DEBUGCREATEUNIT = _descriptor.Descriptor(
+
+.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:644
+  /home/dyt/RL_hw/.conda/sc2/lib/python3.10/site-packages/s2clientprotocol/debug_pb2.py:644: DeprecationWarning: Call to deprecated create function FieldDescriptor(). Note: Create unlinked descriptors is going to go away. Please use get/find descriptors from generated code or query the descriptor_pool.
+    _descriptor.FieldDescriptor(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 100 warnings in 0.57s

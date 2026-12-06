@@ -1,0 +1,193 @@
+From d57e06a38d1bf96d8053f056f4b5653501d9e07c Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Sun, 6 Dec 2026 23:52:34 +0800
+Subject: [PATCH] fix: expose authoritative observed simulator deaths
+
+- Record actual visible death tags in an episode-local append-only ledger.
+- Carry the latest advance interval in Frame without inferring deaths from disappearance.
+- Preserve fog non-leakage, simultaneous dying observers and reset lifecycle.
+- Verify real PlanSim combat and plan-counter consumers in focused offline regressions.
+---
+ src/stratagemdsl/play/plansim.py          |  16 +++-
+ tests/play/test_plansim_death_evidence.py | 108 ++++++++++++++++++++++
+ 2 files changed, 123 insertions(+), 1 deletion(-)
+ create mode 100644 tests/play/test_plansim_death_evidence.py
+
+diff --git a/src/stratagemdsl/play/plansim.py b/src/stratagemdsl/play/plansim.py
+index 464bb6f..76fcef6 100644
+--- a/src/stratagemdsl/play/plansim.py
++++ b/src/stratagemdsl/play/plansim.py
+@@ -19,6 +19,12 @@ The world is deliberately simple:
+   (no detection);
+ * vision: a unit sees `sight` cells; `visible_tags(player)` gives what a
+   player sees (the frame for agents is filtered by it when ``fog=True``).
++* observed deaths: ``observed_deaths`` is an append-only ledger of internal
++  tags for the current round, cleared by ``reset``. Death visibility is sampled
++  after movement/combat, before removing any dying units (including observers).
++  With fog disabled all actual deaths are observable; with fog enabled only
++  own or currently visible units qualify. ``Frame.dead_tags`` contains only
++  the latest advance's events; protocol adapters keep their own ledger cursor.
+ 
+ Events fed to the net: enter/leave (per unit crossing a circular region),
+ unit_died, unit_attacked (target, attacker; once per pair and tick),
+@@ -131,10 +137,14 @@ class PlanSim:
+             if bad:
+                 self.notes.add(f"guard of {t.origin or t.id} uses {sorted(bad)}: treated as unknown (false)")
+         self.units: list[SimUnit] = []
++        self.observed_deaths: list[int] = []
++        self._death_start = 0
+ 
+     # ================================================================ setup
+     def reset(self) -> Frame:
+         self.loop = 0
++        self.observed_deaths.clear()
++        self._death_start = 0
+         self.units, self.by_tag = [], {}
+         self.events: list[dict] = []          # world events (enter/leave/died/attacked/ability)
+         self.history: list[dict] = []         # net activity: fired transitions, entered/left places, orders
+@@ -263,6 +273,7 @@ class PlanSim:
+ 
+     # ============================================================= the world
+     def advance(self, loops: int) -> None:
++        self._death_start = len(self.observed_deaths)
+         if self.done:
+             return
+         dt = loops / LOOPS_PER_SECOND
+@@ -271,8 +282,11 @@ class PlanSim:
+             self._act(u, dt)
+         self.loop += loops
+         # deaths
++        visible = self.visible_tags(self.player_id) if self.fog else None
+         for u in alive:
+             if u.alive and u.hp <= 0:
++                if visible is None or u.tag in visible:
++                    self.observed_deaths.append(u.tag)
+                 u.alive = False
+                 regs = self._regions_of(u)
+                 for r in regs:
+@@ -668,7 +682,7 @@ class PlanSim:
+         units = [Unit(u.tag, u.unit_type, u.owner, u.x, u.y, max(0.0, u.hp), max(0.0, u.shield),
+                       max(0.0, u.hp) / u.stats.hp if u.stats.hp else 1.0, structure=u.structure)
+                  for u in self.units if u.alive and u.tag in tags]
+-        f = Frame(self.loop, units, self.player_id)
++        f = Frame(self.loop, units, self.player_id, dead_tags=tuple(self.observed_deaths[self._death_start:]))
+         res = self.result()
+         if res is not None:
+             f.done, f.result = True, res
+diff --git a/tests/play/test_plansim_death_evidence.py b/tests/play/test_plansim_death_evidence.py
+new file mode 100644
+index 0000000..f32c248
+--- /dev/null
++++ b/tests/play/test_plansim_death_evidence.py
+@@ -0,0 +1,108 @@
++"""RUN-OFFLINE: real PlanSim -> Frame -> PlanTracker, not SC2 evidence."""
++from pathlib import Path
++
++from stratagemdsl.frontend import parse_file
++from stratagemdsl.packaging.terrain import MapProfile
++from stratagemdsl.play.game import Order
++from stratagemdsl.play.plansim import PlanSim
++from stratagemdsl.play.plantracker import PlanTracker
++
++
++EXAMPLE = Path(__file__).resolve().parents[2] / "examples/learning/04_petri_sync_counter.strat"
++
++
++def simulator(fog=False):
++    # Unmodified upstream lesson on a synthetic flat terrain, not a new map.
++    profile = MapProfile(Path("offline-flat"), 96, 96, "", (0, 0, 96, 96),
++                         [[1] * 96 for _ in range(96)], [], [])
++    sim = PlanSim(parse_file(EXAMPLE), profile, fog=fog, seed=7)
++    sim.reset()
++    return sim
++
++
++def counter(pt):
++    return pt.game.marking_dict(pt.state)["kills"]
++
++
++def consumer(sim):
++    pt = PlanTracker(sim.strategy, sim.sc)
++    pt.update(sim._frame(), update_tracker=True)
++    return pt
++
++
++def test_combat_frame_drives_original_counter():
++    sim = simulator()
++    attacker = next(u for u in sim.units if u.force == "allies")
++    target = next(u for u in sim.units if u.force == "guards")
++    attacker.x, attacker.y = 45, 47
++    target.x, target.y, target.hp, target.shield = 47, 47, 0.1, 0
++    pt = consumer(sim)
++    frame = sim.step([Order("attack_unit", [attacker.tag], target_tag=target.tag)])
++    assert target.tag not in sim.by_tag  # actual _fire -> death processing
++    assert frame.dead_tags == (target.tag,)
++    pt.update(frame, update_tracker=True)
++    assert counter(pt) == 1
++    pt.update(frame, update_tracker=True)
++    assert counter(pt) == 1
++    assert sim.observed_deaths == [target.tag]
++
++
++def test_multiple_advances_frames_and_reset():
++    sim = simulator()
++    pt = consumer(sim)
++    targets = [u for u in sim.units if u.force == "guards"]
++    for index, target in enumerate(targets[:2], 1):
++        target.hp = 0
++        sim.advance(0)
++        assert sim._frame().dead_tags == (target.tag,)
++        pt.update(sim._frame(), update_tracker=True)
++        assert counter(pt) == index
++    assert sim.observed_deaths == [u.tag for u in targets[:2]]
++    sim.advance(0)
++    assert sim._frame().dead_tags == ()
++    ledger = sim.observed_deaths
++    assert sim.reset().dead_tags == ()
++    assert sim.observed_deaths is ledger and ledger == []
++    assert counter(consumer(sim)) == 0
++
++
++def test_fog_hidden_death_is_not_observed_or_counted():
++    sim = simulator(fog=True)
++    target = next(u for u in sim.units if u.force == "guards")
++    ally = next(u for u in sim.units if u.force == "allies")
++    target.x, target.y = ally.x + 3, ally.y
++    pt = consumer(sim)  # identity was observed before it disappears
++    target.x, target.y = 90, 90
++    sim.advance(0)
++    pt.update(sim._frame(), update_tracker=True)
++    target.hp = 0
++    sim.advance(0)
++    assert target.tag not in sim.by_tag
++    assert sim.observed_deaths == [] and sim._frame().dead_tags == ()
++    pt.update(sim._frame(), update_tracker=True)
++    assert counter(pt) == 0
++
++
++def test_simultaneous_visible_deaths_include_dying_observer():
++    sim = simulator(fog=True)
++    allies = [u for u in sim.units if u.force == "allies"]
++    target = next(u for u in sim.units if u.force == "guards")
++    target.x, target.y = 80, 80
++    allies[0].x, allies[0].y = 79, 80
++    pt = consumer(sim)
++    allies[0].hp = target.hp = 0
++    sim.advance(0)
++    assert set(sim._frame().dead_tags) == {allies[0].tag, target.tag}
++    pt.update(sim._frame(), update_tracker=True)
++    assert counter(pt) == 1
++
++
++def test_movement_and_owner_change_do_not_produce_deaths():
++    sim = simulator(fog=True)
++    target = next(u for u in sim.units if u.force == "guards")
++    target.x, target.y = 90, 90
++    target.owner = 1
++    sim.advance(0)
++    target.owner = 2
++    sim.advance(0)
++    assert sim.observed_deaths == [] and sim._frame().dead_tags == ()
+-- 
+2.34.1
+

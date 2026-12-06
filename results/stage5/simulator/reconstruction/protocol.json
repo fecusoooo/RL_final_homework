@@ -1,0 +1,13 @@
+{
+  "id": "S5-F2-CLEAN-RECONSTRUCTION",
+  "goal": "Apply the two simulator/provider patches to the fixed clean R1/R2 trees, then exercise actual PlanSim/FakeController/plan consumers from those trees.",
+  "r1_commit": "d57e06a38d1bf96d8053f056f4b5653501d9e07c",
+  "r2_commit": "13fe6400b6648f27679065869abe38d79ddbe201",
+  "patches": ["patches/StratagemDSL-RL/0004-simulated-death-evidence.patch", "patches/StratagemDSL-MARL/0002-simulated-death-transport.patch"],
+  "tests": ["tests/play/test_plansim_death_evidence.py", "tests/test_fake_death_evidence.py"],
+  "engine": "RUN-OFFLINE; simulator/protocol consumer tests, not SC2",
+  "budget_seconds": 120,
+  "criterion": "Ten focused cases pass from reconstructed source; preserve command, imports, outputs and exit. No rerun of the already observed failing baseline.",
+  "new_sc2_runs": 0,
+  "new_rl_runs": 0
+}

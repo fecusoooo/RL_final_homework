@@ -26,3 +26,9 @@ python -B tools/research_observed_death.py replay --version modified \
 上面M01命令是重放入口；本次另对M03/M04执行相同模式，实际完整命令/环境/退出码在`results/stage5/observer/reconstruction/execution.json`。当前完整19项通过；三图503行consumer/state与先前修改版结果逐行相等，实际模块路径均来自clean源码，证据`reconstruction/summary.json`。这不是新增SC2或RL运行，也不是重新安装了一套依赖环境。
 
 `--source-root`仅用于replay，拒绝被其他mode默默忽略。新增入口前的实际执行脚本保存在`results/stage5/observer/executed-runner.py`，SHA见对应旧protocol；该快照仅留证，ROOT按原tools位置定义，不应直接从归档目录执行。
+
+## 0002-simulated-death-transport.patch
+
+依赖R1的0004 producer；R2工作提交`13fe6400b6648f27679065869abe38d79ddbe201`，补丁SHA-256 `802d3b59cdbde93106ccce475919cdbe4b3c78c31e9ce1507a4dcb409ac9b482`。FakeController独立observe游标取PlanSim可观察死亡区间，并按现有serial×TAG_STRIDE转换外部tag；多次advance/debug不丢事件，重复observe不重发，restart/自动respawn清旧回合证据。
+
+旧transport实际不发death，原lesson04计数0而应为2；修后计数2。原失败和同输入记录见results/stage5/simulator/baseline01与regression01。两仓clean检出再过10项producer/consumer回归；没有新增SC2、RL或模型调用，不以模拟通过代替真实引擎验收。

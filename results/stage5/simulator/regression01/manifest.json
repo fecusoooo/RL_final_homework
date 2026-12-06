@@ -1,0 +1,98 @@
+[
+  {
+    "path": "tools/research_simulator_evidence.py",
+    "sha256": "eb0bb6a161118747383f464bfb9e0f4ac598c6402e99498fbfe60514efeabdb4"
+  },
+  {
+    "path": "results/stage5/simulator/protocol.json",
+    "sha256": "f64debe7b4419774096e610fb9fb80fec6b54650c3007fc16fd22c9db0a98e99"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/tests/play/test_plansim_death_evidence.py",
+    "sha256": "4551d0d7d71953d62ee5e7426c147bdf9d001564bc1c606899b120a54052fb91"
+  },
+  {
+    "path": "work/repos/StratagemDSL-MARL/tests/test_fake_death_evidence.py",
+    "sha256": "4852474d69006c15cdb36167faa304fe2fa14250dc066dde712b62160341e7f6"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/examples/learning/04_petri_sync_counter.strat",
+    "sha256": "f5b94d070cbe60368d7d5a9d8cd961ee9d99b662271670c4a7ced0c1b1effea6"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/assets/base_maps/arid_plateau.SC2Map",
+    "sha256": "fb2df68c61fa67477d3551d4abd3f057db06532a4368201a9565b188f10d2be7"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/play/plansim.py",
+    "sha256": "182d970e8e545e1eec13ef2d2d034debc300fbb34559a05fc1eb64848b2c3fee"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/play/game.py",
+    "sha256": "740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py",
+    "sha256": "ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py",
+    "sha256": "0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/play/unitdata.py",
+    "sha256": "b86c46c5b19e3c6d414af0df84c7213b43c6c169fa6d3545de6122c9f1d1cea1"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/__init__.py",
+    "sha256": "57370b053daf1f99b70a89598a3f79367712c99c26286dae8883fbde2dba66db"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/__main__.py",
+    "sha256": "19dd7fe69ab8f292892b34cef8e21c902a2967717bb85cbf5a82bb93876b79c6"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py",
+    "sha256": "f61af44954383f4ff4745bd2798179262090112fd7d7c47cd6a99cc1d7cc886f"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py",
+    "sha256": "4f3cff47d08d328a848a7cc974f7607a2f4e31c457b66d3f895cc1caa236550c"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/guards.py",
+    "sha256": "b1fd8dcbc3c54e657785329219ca1ba86143b85de895ce18ab54822d0bdb6339"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/model.py",
+    "sha256": "0b40ae73593f3b2d9cde91cb7c1d307fd025468bdce7f8eef2eb6b6606358897"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/pnml.py",
+    "sha256": "0d130ef07b571df41b6fed2d2b5fc90ff2c59279b7060d8d5fbc64231cc7fffd"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/semantics.py",
+    "sha256": "da87f2f3fd76f32d4ed007f1859b6a603d5932792bd0375c9d47ff9651cd88a1"
+  },
+  {
+    "path": "work/repos/StratagemDSL-RL/src/stratagemdsl/net/snakes_bridge.py",
+    "sha256": "b9c45b9d37b629f05f9a6d0b93ac94783b5c71fc5e5819efdd68a6007fc3870d"
+  },
+  {
+    "path": "work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/fake_sc2.py",
+    "sha256": "bd5fe9c0c6deb8b145294e210d155c7dccc6397c5f7d9576ce2b71d8222b273f"
+  },
+  {
+    "path": "work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py",
+    "sha256": "4bca9fde65083650f86e7f3d486f15739d103d8acd035ae11ed6f47e12795607"
+  },
+  {
+    "path": "work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/env.py",
+    "sha256": "2b19069514650e7b79a3b5e742bbc7bd9c774c6ecc647119ed347b4d612c3b33"
+  },
+  {
+    "path": "work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/spec.py",
+    "sha256": "979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e"
+  }
+]

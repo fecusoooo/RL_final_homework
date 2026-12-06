@@ -1,6 +1,6 @@
 # 实验与执行记录
 
-最后维护：2026-12-06。G1–G3、原30个真实脚本回合及失败/展示记录冻结保留。本轮授权④⑤⑥，先离线源码研究，逐阶段验收后才做修复和受控真实RL；以下新批次另记，历史未执行声明仅属于当时范围。
+最后维护：2026-12-07。原五图/30局及全部历史失败冻结保留；④已验收，⑤正闭合独立review的provider回归，⑥真实训练尚未启动。以下新增批次分别编号，历史未执行声明仅属于当时范围。
 
 计划中的实验方案见 TASKS.md；本文件只把实际执行的操作写入“已执行”，预注册模板不代表运行成功。
 
@@ -451,3 +451,11 @@ Main将R1每成员最后region知识与当前可见regions摘要分离，明确�
 会话恢复后依次重读五文件；eval kernel不存在，未假定旧变量保留。SimulatorEvidence/BridgeEvidence原任务为parked，history确认仅完成读取、无实现或验证；已通过agent消息恢复原任务，未重复创建新任务或覆盖其内容。
 
 F1 clean重建：对已有固定基线R1+0001/0002实际apply --check/apply根0003，再执行research_region_memory.py --repo work/repos/stage5-clean/StratagemDSL-RL --output results/stage5/observer-followup/regions-clean --expect fixed，exit0、0.193秒、同输入SHA48b49342...，无提前win且真实移动仍完成计划。补丁SHA为27bd15122c774c39c34c1f7db1481d72e4d5ad70306ec036613bb6e4a60ac620，未重跑旧失败或真机。
+
+### S5-F2：模拟死亡producer与fake传递（已执行）
+
+SimulatorEvidence按observer-followup协议实现PlanSim真实模拟死亡账本/Frame区间和R2 observe独立游标，声明不从消失、转移owner或离开视野推断死亡。以未改动上游lesson04为输入（非原创），baseline01实际加载19c旧fake provider配当前相同producer/consumer，1 failed/4 deselected，真实kills=0而预期2；修后regression01为10 passed、100条依赖弃用warning、0.50秒，consumer kills=2。原命令、源码/输入快照、SHA、stdout/stderr及失败全保留。没有SC2、训练、模型调用。
+
+R1选择性commit d57e06a38d1bf96d8053f056f4b5653501d9e07c，R2 commit13fe6400b6648f27679065869abe38d79ddbe201；根0004/0002补丁分别SHA2977b9f423c0650a21796946abe9e7e87afc91f5954285e95fbc187ddb8873a3、802d3b59cdbde93106ccce475919cdbe4b3c78c31e9ce1507a4dcb409ac9b482。Main在clean两检出apply后运行两份相同consumer测试，10 passed/100 warnings、0.57秒；完整warning内容保存reconstruction/stdout.log，未压掉异常、无skip。当前独立followup review未收齐。
+
+BridgeEvidence报告.conda/llm无pytest，run01在import阶段失败且未运行consumer。Main准许只补装固定pytest及缺失测试依赖，要求不升级已存运行依赖、不重装源码wheel/不改base，先记录包清单/解析计划与安装日志；结果仍待该任务实际回传。该限制不影响其他已完成证据。

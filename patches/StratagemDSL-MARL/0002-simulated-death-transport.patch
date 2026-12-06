@@ -1,0 +1,240 @@
+From 13fe6400b6648f27679065869abe38d79ddbe201 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Sun, 6 Dec 2026 23:52:34 +0800
+Subject: [PATCH] fix: deliver simulator death events through fake protocol
+ observations
+
+- Drain observed-death ledger intervals through existing external tag namespaces.
+- Preserve events across advances/debug calls and clear them at restart or respawn.
+- Retain the failing pre-fix transport comparison and verify the original lesson kill counter.
+- Ten focused producer and consumer regressions pass; no SC2 or RL claim.
+---
+ README.md                         |  12 +++
+ sc2_tactics/stratagem/fake_sc2.py |   5 +
+ tests/test_fake_death_evidence.py | 171 ++++++++++++++++++++++++++++++
+ 3 files changed, 188 insertions(+)
+ create mode 100644 tests/test_fake_death_evidence.py
+
+diff --git a/README.md b/README.md
+index 864bfb9..643af48 100644
+--- a/README.md
++++ b/README.md
+@@ -349,3 +349,15 @@ STRAT_SPECS=build/sc2te python -m pytest -q ../StratagemDSL-MARL/tests/test_offl
+ 
+ 计划跟随基线在 fake 引擎上的结果（每图 2 局）可以用来判断“这张图在当前动作空间里是否可赢”：例如 `dhls`（调虎离山）、`adcc`（暗渡陈仓）
+ 全胜；依赖技能的计策（`jctq` 钻地、`jdsr` 神经寄生、`swct` 装载、`tlhz` 造建筑等）只靠移动/攻击赢不了，是加技能动作的信号。
++
++## 8. fake provider 的明确死亡证据（RUN-OFFLINE）
++
++`PlanSim.observed_deaths` 是每回合 append-only 的内部 tag 账本，仅实际死亡处理写入；
++`Frame.dead_tags` 提供当前一次 advance 的可观察死亡。R2 fake 默认关闭 fog，
++`observe()` 将上次 observe 之后所有 advance/debug kill 的死亡按当前 `serial * TAG_STRIDE`
++转换成 `raw_data.event.dead_units`；重复 observe 不重复发送。离开视野、消失或换 owner 不生成死亡。
++PlanSim 开启 fog 时仅记录死亡处理时己方或视野内的单位，不泄露未观察到的敌军死亡。
++
++restart 和 debug 杀光双方导致的自动 respawn 都建立新回合：清空账本和读取游标、递增 serial，
++不将旧回合待发送死亡混入新单位的响应。消费者同时应按现有 reset 生命周期重建计划跟踪器。
++这些语义由真实 PlanSim/FakeController 到计划消费者的离线测试覆盖，不能代替 SC2 真机死亡行为验收。
+diff --git a/sc2_tactics/stratagem/fake_sc2.py b/sc2_tactics/stratagem/fake_sc2.py
+index 90f831c..c9f824c 100644
+--- a/sc2_tactics/stratagem/fake_sc2.py
++++ b/sc2_tactics/stratagem/fake_sc2.py
+@@ -95,6 +95,7 @@ class FakeController:
+     def _new_round(self):
+         self.serial += 1
+         self.sim.reset()
++        self._death_cursor = 0
+         self._ended_result = None
+         self._loop_offset = getattr(self, "_loop_offset", 0) + (self.sim.loop if self.serial > 1 else 0)
+ 
+@@ -248,6 +249,10 @@ class FakeController:
+                     uo.target_unit_tag = self._ext(od.target_tag)
+                 elif od.point is not None:
+                     uo.target_world_space_pos.x, uo.target_world_space_pos.y = od.point
++        # Observe consumes this controller's unread events, not just the last
++        # advance's Frame: several steps/debug calls can precede one response.
++        raw.event.dead_units.extend(self._ext(tag) for tag in self.sim.observed_deaths[self._death_cursor:])
++        self._death_cursor = len(self.sim.observed_deaths)
+         if self._ended_result is not None:
+             pr = obs.player_result.add()
+             pr.player_id, pr.result = self.spec.ally_player, self._ended_result
+diff --git a/tests/test_fake_death_evidence.py b/tests/test_fake_death_evidence.py
+new file mode 100644
+index 0000000..4e59353
+--- /dev/null
++++ b/tests/test_fake_death_evidence.py
+@@ -0,0 +1,171 @@
++"""RUN-OFFLINE: real FakeController/PlanProgress with upstream lesson 04.
++
++F2_BASELINE_PROVIDER optionally selects a saved pre-fix fake_sc2.py for the
++paired baseline run. Consumers and assertions are identical in both runs.
++"""
++import importlib
++import importlib.util
++import os
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++
++from s2clientprotocol import debug_pb2
++from stratagemdsl import paths
++from stratagemdsl.core.model import Phase
++from stratagemdsl.frontend import parse_file
++from stratagemdsl.packaging.terrain import load_profile
++from stratagemdsl.play.game import Order
++from stratagemdsl.play.scenario import build_scenario
++
++
++R1 = Path(__file__).resolve().parents[2] / "StratagemDSL-RL"
++EXAMPLE = R1 / "examples/learning/04_petri_sync_counter.strat"
++
++
++def package():
++    name = "fake_death_evidence_marl"
++    if name not in sys.modules:
++        root = Path(__file__).resolve().parents[1] / "sc2_tactics/stratagem"
++        spec = importlib.util.spec_from_file_location(name, root / "__init__.py",
++                                                      submodule_search_locations=[str(root)])
++        mod = importlib.util.module_from_spec(spec)
++        sys.modules[name] = mod
++        spec.loader.exec_module(mod)
++    return sys.modules[name]
++
++
++def controller():
++    pkg = package()
++    sm = importlib.import_module(pkg.__name__ + ".spec")
++    fm = importlib.import_module(pkg.__name__ + ".fake_sc2")
++    baseline = os.environ.get("F2_BASELINE_PROVIDER")
++    if baseline:
++        name = pkg.__name__ + ".baseline_fake_sc2"
++        spec = importlib.util.spec_from_file_location(name, baseline)
++        fm = importlib.util.module_from_spec(spec)
++        sys.modules[name] = fm
++        spec.loader.exec_module(fm)
++    map_path = paths.base_maps_dir() / "arid_plateau.SC2Map"
++    strategy = parse_file(EXAMPLE)
++    sc = build_scenario(strategy, load_profile(map_path))
++    forces = [sm.ForceSpec(f.name, f.kind, f.side, f.owner, f.role, f.composition,
++                          f.count, f.unit_types, f.spawn, True, f.side == "ally", False)
++              for f in sc.forces.values()]
++    regions = [sm.RegionSpec(n, "", (r.x, r.y), r.radius) for n, r in sc.regions.items()]
++    phases = [p.id for p in strategy.plan.nodes if isinstance(p, Phase)]
++    spec = SimpleNamespace(strategy_source=EXAMPLE.read_text(), map_path=map_path,
++                           raw={"map": {}}, gameover=False, game_version=None,
++                           ally_player=1, enemy_player=2, forces=forces, regions=regions,
++                           phase_ids=phases, plan={"phases": []}, unit_stats={},
++                           type_ids={t: sm.resolve_unit_type(t) for f in forces for t in f.unit_types})
++    ctrl = fm.FakeController(spec, seed=7)
++    ctrl.join_game(None)
++    plan = importlib.import_module(pkg.__name__ + ".plan").PlanProgress(spec)
++    deliver(ctrl, plan)
++    return ctrl, plan
++
++
++def deliver(ctrl, plan):
++    response = ctrl.observe()
++    o = response.observation
++    plan.update(o.raw_data.units, o.game_loop, o.raw_data.event.dead_units)
++    return response
++
++
++def count(plan):
++    return plan.pt.game.marking_dict(plan.pt.state)["kills"]
++
++
++def kill(ctrl, tags):
++    command = debug_pb2.DebugCommand()
++    command.kill_unit.tag.extend(tags)
++    ctrl.debug(command)
++
++
++def guards(ctrl):
++    return [u for u in ctrl.sim.units if u.force == "guards"]
++
++
++def test_debug_deaths_across_advances_reach_counter_once():
++    ctrl, plan = controller()
++    tags = [ctrl._ext(u.tag) for u in guards(ctrl)[:2]]
++    kill(ctrl, tags[:1])
++    ctrl.step(1)
++    kill(ctrl, tags[1:])
++    ctrl.step(1)  # latest Frame is empty; the ledger must retain both deaths
++    response = deliver(ctrl, plan)
++    print({"delivered_deaths": list(response.observation.raw_data.event.dead_units),
++           "kill_counter": count(plan), "expected_counter": 2})
++    assert count(plan) == 2
++    assert list(response.observation.raw_data.event.dead_units) == tags
++    assert not deliver(ctrl, plan).observation.raw_data.event.dead_units
++    assert count(plan) == 2
++    kill(ctrl, tags)  # already dead tags do not create events
++    assert not deliver(ctrl, plan).observation.raw_data.event.dead_units
++    assert count(plan) == 2
++
++
++def test_real_combat_death_reaches_counter():
++    ctrl, plan = controller()
++    target = guards(ctrl)[0]
++    ally = next(u for u in ctrl.sim.units if u.force == "allies")
++    ally.x, ally.y = 45, 47
++    target.x, target.y, target.hp, target.shield = 47, 47, 0.1, 0
++    deliver(ctrl, plan)
++    ctrl.sim.issue([Order("attack_unit", [ally.tag], target_tag=target.tag)])
++    ctrl.step(8)
++    assert target.tag not in ctrl.sim.by_tag
++    response = deliver(ctrl, plan)
++    assert list(response.observation.raw_data.event.dead_units) == [ctrl._ext(target.tag)]
++    assert count(plan) == 1
++
++
++def test_restart_discards_pending_deaths_and_old_tags():
++    ctrl, plan = controller()
++    old_tag = ctrl._ext(guards(ctrl)[0].tag)
++    kill(ctrl, [old_tag])  # pending death must not leak into the new round
++    old_serial = ctrl.serial
++    ctrl.restart()
++    plan.reset(0)
++    assert ctrl.serial == old_serial + 1
++    assert ctrl.sim.observed_deaths == []
++    assert not deliver(ctrl, plan).observation.raw_data.event.dead_units
++    kill(ctrl, [old_tag])
++    assert not deliver(ctrl, plan).observation.raw_data.event.dead_units
++    assert count(plan) == 0
++    new_tag = ctrl._ext(guards(ctrl)[0].tag)
++    assert new_tag != old_tag
++    kill(ctrl, [new_tag])
++    assert list(deliver(ctrl, plan).observation.raw_data.event.dead_units) == [new_tag]
++    assert count(plan) == 1
++
++
++def test_automatic_respawn_is_new_round_without_old_deaths():
++    ctrl, plan = controller()
++    old_tags = [ctrl._ext(u.tag) for u in ctrl.sim.units]
++    old_serial = ctrl.serial
++    kill(ctrl, old_tags)
++    assert ctrl.serial == old_serial + 1
++    assert ctrl.sim.observed_deaths == []
++    plan.reset(0)
++    response = deliver(ctrl, plan)
++    assert not response.observation.raw_data.event.dead_units
++    assert set(u.tag for u in response.observation.raw_data.units).isdisjoint(old_tags)
++    assert count(plan) == 0
++    kill(ctrl, [ctrl._ext(guards(ctrl)[0].tag)])
++    deliver(ctrl, plan)
++    assert count(plan) == 1
++
++
++def test_owner_changes_do_not_create_deaths():
++    ctrl, plan = controller()
++    target = guards(ctrl)[0]
++    target.owner = 3
++    ctrl.step(0)
++    assert not deliver(ctrl, plan).observation.raw_data.event.dead_units
++    assert count(plan) == 0
++    target.owner = 2
++    ctrl.step(0)
++    assert not deliver(ctrl, plan).observation.raw_data.event.dead_units
++    assert count(plan) == 0
+-- 
+2.34.1
+

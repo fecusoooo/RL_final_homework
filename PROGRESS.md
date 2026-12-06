@@ -1,13 +1,13 @@
 # 当前进度与交接
 
-最后维护：2026-12-06。
+最后维护：2026-12-07。
 
 ## 1. 当前状态
 
 - **当前状态：G5进行中；G4完整验收已提交并推送34ce87b702。** 十一问入口research/stage4/README.md；原图/30局/查看器不变。
 - **授权边界：每阶段独立审查、修复、验收保存后自动继续，完成G6综合审查后停止。** 允许受控真实训练，不允许付费、凭证变更、无关破坏性操作或阶段⑦正式整理。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：F1已修复、窄回归与clean重建通过；继续闭合F2模拟器和R3桥接提供者，G5仍不验收/训练。** Main的R1修正commit c647cdb3ca已保存，SimulatorEvidence/BridgeEvidence已恢复原任务。既有六局/503输入证据不被当作未覆盖提供者的证明。
+- **当前步骤：F1/F2修复及clean重建已通过，独立跟进review与R3桥接仍进行中，G5不提前验收/训练。** R1最新commit d57e06a38d，R2 13fe6400b6；BridgeEvidence遇独立llm环境缺pytest，已授权最小固定测试依赖补装，不更改运行依赖或原资料。
 
 ## 2. 首次规划已完成
 
@@ -122,3 +122,5 @@ G5干预设计已持久化：random、plan、取消诱敌direct、early_main，M
 独立ObserverEvidenceReview接受六局/503完整输入证据；ObserverCodeReview判incorrect并指出两个P2集成回归：R1部分隐藏成员造成假leave/enter，FakeController漏传已知模拟death。报告均原文保存。按相同API的全caller迁移要求，也处理LLM桥接provider；R3工作分支已切course/stages-4-6，原20a8f4de只读基线不动。跟进协议results/stage5/observer-followup/protocol.json；不通过降级或改写旧数据越过G5。
 
 F1当前已实际复现并修正：同输入下重见不再导致虚假第二次进入/提前win，真实移动仍可推进；6项新旧消费者检查通过，core commit c647cdb3ca及根0003补丁已保存。SimulatorEvidence与BridgeEvidence在会话恢复后从parked状态恢复原任务，继续补齐模拟与桥接provider；仍不验收G5或启动⑥。
+
+F2已完成：PlanSim实际可观察死亡账本→Frame/R2 fake protobuf→原lesson04 kills库所，隔离旧transport基线真实0而预期2，修后2；10项窄consumer测试通过，clean两检出应用补丁后同10项再通过。100条旧s2clientprotocol描述符弃用warning完整留存。R1/R2追加0004/0002补丁；RegionReview/SimulatorReview独立跟进进行中。R3的pytest导入失败未运行consumer，失败保留后补齐缺失测试依赖。

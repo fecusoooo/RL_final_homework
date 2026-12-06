@@ -8,11 +8,12 @@
       "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-RL.git",
       "revision": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
       "path": "work/repos/StratagemDSL-RL",
-      "working_revision": "c647cdb3cae3bef61cc0775eb828319f094d7ef6",
+      "working_revision": "d57e06a38d1bf96d8053f056f4b5653501d9e07c",
       "patches": [
         "patches/StratagemDSL-RL/0001-pnml-node-identity.patch",
         "patches/StratagemDSL-RL/0002-observed-death-evidence.patch",
-        "patches/StratagemDSL-RL/0003-hidden-member-region-history.patch"
+        "patches/StratagemDSL-RL/0003-hidden-member-region-history.patch",
+        "patches/StratagemDSL-RL/0004-simulated-death-evidence.patch"
       ]
     },
     {
@@ -20,8 +21,11 @@
       "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-MARL.git",
       "revision": "8a9801f815eda776becd7192e3d1b2bd44073684",
       "path": "work/repos/StratagemDSL-MARL",
-      "working_revision": "19c48063fc735824d7021e95a8c2cad94ed02098",
-      "patches": ["patches/StratagemDSL-MARL/0001-observed-death-transport.patch"]
+      "working_revision": "13fe6400b6648f27679065869abe38d79ddbe201",
+      "patches": [
+        "patches/StratagemDSL-MARL/0001-observed-death-transport.patch",
+        "patches/StratagemDSL-MARL/0002-simulated-death-transport.patch"
+      ]
     },
     {
       "name": "LLM-PySC2",

@@ -1,0 +1,24 @@
+{
+  "label": "RUN-OFFLINE",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-s",
+    "--disable-warnings",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/tests/test_fake_death_evidence.py",
+    "-k",
+    "debug_deaths_across_advances"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "environment": {
+    "PYTHONPATH": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src",
+    "PYTHONNOUSERSITE": "1",
+    "STRAT_BASE_MAPS": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/base_maps",
+    "STORMLIB_PATH": "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/assets/native/libstorm.so",
+    "PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION": "python"
+  },
+  "baseline_provider": "/home/dyt/RL_hw/results/stage5/simulator/baseline01/baseline_fake_sc2.py",
+  "expected_failure": true
+}
