@@ -11,7 +11,7 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\artifact}[1]{\par\smallskip{\footnotesize 数据与实现：\path{#1}}\par}
 \title{从计策描述到多智能体学习\\StratagemDSL的跨层语义与五场景实验}
-\author{强化学习课程研究}
+\author{丁语瞳 2400013224}
 \date{2026年12月}
 \begin{document}
 \maketitle
@@ -24,8 +24,6 @@
 StratagemDSL用世界对象、任务意图和阶段计划描述战术，再生成Galaxy脚本及可运行地图。本文关注三个问题：描述经过编译后保留了什么；游戏观测能够恢复哪些计划事实；学习策略是否按照设计者期待的方式完成任务。
 
 SMAC-AST研究从Galaxy程序生成可编辑场景并接入多智能体训练\cite{smacast}；HLSMAC将技能、地形和敌方响应引入高层战略任务\cite{hlsmac}。前者启发了分层构建与运行检查，后者启发了胜率之外的行为度量。本研究采用课程提供的固定稿件：SMAC-AST为48页匿名稿；HLSMAC为37页文件，其主文与匿名附录带有不同版本信息。两篇论文常用的百万步训练规模与本文每次48,000步不同，本文不进行跨论文胜率排名。
-
-胡思成同学的课程展示\cite{coursehtml}提供了同一案例跨层追踪、轨迹与计划联动的组织思路。本文的DSL场景、坐标、程序修改、实验数据和展示实现独立完成；底图、编译框架与学习算法来自上游项目。贡献集中在可复现反例、两条修复主线及五场景的行为分析，而非提出新的QMIX或VDN算法。
 
 \section{系统与实验环境}
 \subsection{从源程序到游戏}
