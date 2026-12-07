@@ -4,10 +4,10 @@
 
 ## 1. 当前状态
 
-- **当前状态：G1–G6已验收，④⑤⑥连续任务与内部综合审查完成，当前保存推送收尾。** G4入口research/stage4/README.md，G5入口research/stage5/README.md，G6入口research/stage6/README.md；原图/30局/查看器不变。
+- **当前状态：G1–G6已验收，④⑤⑥连续任务与内部综合审查已完成、提交并推送。** G4入口research/stage4/README.md，G5入口research/stage5/README.md，G6入口research/stage6/README.md；原图/30局/查看器不变。
 - **授权边界：完成G6综合审查后停止。** 不再追加训练/调参/评测，不进入⑦正式整理；后续阶段需新授权，付费、凭证及原始资料保护约束不变。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：G6门禁与综合报告已闭合，准备选择性提交及普通push。** results/stage6/acceptance.json记录完整证据；60训练共288万步/23195更新、1920主评测、M05 480局、时距240局、固定复评32局及全部控制组完成。四份最终独立审查无剩余阻断；结果research/stage6/results.md，综合research/review-456.md。验收不等于稳健学习。
+- **当前停点：G6已保存推送，停止，不进入⑦。** 成果提交01a645327c，普通SSH push成功。门禁results/stage6/acceptance.json；60训练共288万步/23195更新、1920主评测、M05 480局、时距240局、固定复评32局及全部控制组完成。四份最终独立审查无剩余阻断；结果research/stage6/results.md，综合research/review-456.md。验收不等于稳健学习。
 
 ## 2. 首次规划已完成
 
@@ -36,7 +36,7 @@
 | ③ 五张原创地图 | 已验收 | 五原创源/设计卡、两类导出、真实最终30局/30回放、局部模型生成与失败、统一manifest与哈希 | 保留M04预期P016警告；未做正式RL或五图LLM-PySC2逐图对局 |
 | ④ 十一问探索 | 已验收 | 完整注释、差分/调试/135码目录、M01链路、M03/M04、6局真实遥测和独立审查 | 有限范围/未决问题明确保留；不是无缺陷证明 |
 | ⑤ 原创研究/修复 | 已验收 | PNML两命名缺陷、显式死亡/provider/区域历史修复，真实对照、独立review、三仓patch clean重建 | 原有时序/身份/optimistic与未选语法/H01/H02边界保留 |
-| ⑥ RL/场景实验 | 已验收，保存推送收尾 | 60真实训练/288万步、QMIX 2×2与VDN、独立主/留出/时距/复评、129脚本/15oracle、原始合同及四份最终审查 | 无当前G6阻断；小预算/三种子、采样与信息边界、负结果及本地归档限制保留 |
+| ⑥ RL/场景实验 | 已验收、提交并推送，当前停止 | 60真实训练/288万步、QMIX 2×2与VDN、独立主/留出/时距/复评、129脚本/15oracle、原始合同及四份最终审查 | 无当前G6阻断；小预算/三种子、采样与信息边界、负结果及本地归档限制保留 |
 | ⑦ 报告/HTML/答辩 | 仅地图展示补充完成；完整G7未授权 | 离线五图HTML及真实浏览器验收 | 最终报告、十一问/训练结果的完整交互整合、答辩与完整G7 |
 
 ## 5. 风险与条件缺口
@@ -170,3 +170,5 @@ G6最终科学审查已收齐：主数据与次级数据均限定correct，学�
 最终入口：results/stage6/acceptance.json、research/stage6/results.md、research/stage6/reproduce.md、research/review-456.md。待本轮选择性提交/普通push结果后补记保存状态；不再执行实验或⑦。
 
 收尾核验通过：results/stage6/closure-document-check.json记录五组文档/门禁合同检查，exit0；它不是重跑151-run验收器或新增实验。当前完整G6门禁与公开逐seed结果可交付，最终commit/push结果将在实际完成后记录。
+
+G6最终保存：选择性成果提交01a645327c（555个路径）已实际推送，返回a2eada8→01a6453、exit0、5.735秒。证据results/stage6/g6-final-push-execution.json；未force-push，未纳入工具标示的无关剩余路径。本文保存状态与推送记录随最后收尾文档提交保存，其普通push结果以最终命令输出为准。

@@ -561,3 +561,5 @@ closure-protocol.json登记最终证据整合：不再运行已通过验收器�
 S6-CLOSURE-DOCUMENT-CHECK实际执行：以`.conda/sc2/bin/python -B -`运行只读标准库文档/门禁核验（完整内联命令另存closure-document-check-command.txt），5组PASS、exit0、0.010256938636302948秒。核对G6九项要求和四份审查/前置门禁引用、acceptance指纹、主数据与既有run合同记账、独立次级/控制分母、维护文档和本地Markdown链接及G7未完成状态。结构化结果results/stage6/closure-document-check.json；未运行项目验收器、测试、游戏或训练。记录中的文档SHA指核验时文本，后加本维护/保存记录不伪称相同输入字节。
 
 选择性提交边界：工具识别到review-learned-behavior.md在转存后被未归属改动重写；该工作区文件保留、不纳入本轮提交。已将agent完整210行原文另存review-learned-behavior-original.md（17165 bytes，SHA bf3519918643634d87cf161ac4ced46a610559f3c060103169009dc97cd7c86b），正式链接/验收绑定原文。复现表与时距解释按已完成证据更新，未改变实验。此前Main导出的R2 0003补丁SHA与已记载clean重建一致，作为已生成成果选择性纳入；不暂存其他未归属内容。
+
+G6-VCS实际保存：选择性commit生成01a645327c，主题`research: accept bounded G6 experiments and independent reviews`，555个成果路径；没有运行git status/diff来重验源码。随后以`GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10 -o ConnectionAttempts=1' GIT_TERMINAL_PROMPT=0 git push origin main`普通推送，实际exit0、5.73524840734899秒，输出`a2eada8..01a6453 main -> main`。完整命令环境及stdout/stderr在results/stage6/g6-final-push-execution.json。本保存记录随收尾文档commit，最终推送输出另见交付终端；不为写回自引用提交号反复改门禁。
