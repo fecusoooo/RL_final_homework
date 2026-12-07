@@ -4,88 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="StratagemDSL编译器、五张原创地图与真实强化学习实验的交互式研究展示。">
-<title>从计策描述到多智能体学习 · 研究观测台</title>
+<title>赢得游戏，是否就学会了声东击西？</title>
 <style>/*__STYLE__*/</style>
 </head>
 <body>
 <header class="site-header">
-  <div><p class="eyebrow">FEINT / LANGUAGE TO LEARNING</p><h1>从计策描述 <span class="title-rest">到多智能体学习</span></h1>
-    <p class="subtitle">编译器研究 · 五张地图 · 真实学习与行为分析</p></div>
-  <div class="header-aside"><span class="pill">离线单文件</span><span class="pill evidence-pill">真实实验记录</span>
-    <p id="dataset-size"></p></div>
+  <div><h1>赢得游戏，是否就学会了声东击西？</h1>
+  <p class="subtitle">StratagemDSL、五张地图与一次小规模强化学习实验</p>
+  <p id="dataset-size" hidden></p></div>
 </header>
 <main>
   <!--__RESEARCH__-->
-  <div class="boundary-note"><strong>本观测台展示计划脚本与直接进攻记录。</strong> 位置与生命来自SC2采样，计划状态来自观测侧估计；播放只切换保存帧。</div>
-  <nav id="map-tabs" class="map-tabs" aria-label="选择地图"></nav>
-  <section class="scene-header" aria-labelledby="map-title">
-    <div><div class="scene-kicker"><span id="map-code"></span><span id="map-version"></span><span id="heldout-label" class="pill" hidden>留出布局 · 未训练</span></div>
-      <h2 id="map-title"></h2><p id="map-mechanism"></p></div>
-    <div class="scene-score"><span>已记录脚本结果</span><strong id="map-score"></strong><small id="run-protocol"></small></div>
-  </section>
-  <section class="control-bar" aria-label="回放选择">
-    <label>记录策略<select id="policy-select"><option value="plan">计划跟随脚本</option><option value="direct">主力直接进攻</option></select></label>
-    <label>回合<select id="episode-select"></select></label>
-    <label>播放速度<select id="speed-select"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
-    <p id="record-result" class="result-label"></p>
-  </section>
-  <div class="workspace">
-    <section class="map-card" aria-label="地形与单位轨迹">
-      <div class="map-toolbar"><strong>战场 / 实测离散帧</strong><div class="layer-controls">
-        <label><input id="show-regions" type="checkbox" checked> 区域</label>
-        <label><input id="show-trails" type="checkbox" checked> 轨迹</label>
-        <label><input id="show-labels" type="checkbox" checked> 标签</label></div></div>
-      <div id="map-wrap" class="map-wrap"><canvas id="map-canvas" tabindex="0" role="img" aria-label="当前地图的地形和实测单位位置"></canvas></div>
-      <div id="force-legend" class="force-legend" aria-label="单位图例"></div>
-      <div class="terrain-legend"><span><i class="terrain-low"></i>低地</span><span><i class="terrain-high"></i>高地</span><span><i class="terrain-ramp"></i>坡道</span><span><i class="terrain-void"></i>不可通行</span><small>底图静态网格，不含动态碰撞</small></div>
-      <div class="transport">
-        <button id="restart" type="button" title="回到起点">起点</button><button id="back" type="button" aria-label="上一帧">上帧</button>
-        <button id="play" type="button" class="primary-button">播放</button><button id="forward" type="button" aria-label="下一帧">下帧</button>
-        <label class="timeline-label"><span class="sr-only">记录帧位置</span><input id="timeline" type="range" min="0" max="0" step="1" value="0" aria-label="记录帧位置"></label>
-      </div>
-      <div class="time-row"><output id="time-label" for="timeline"></output><span id="frame-outcome"></span></div>
-      <div id="checkpoint-list" class="checkpoint-list" aria-label="跳转到关键记录帧"></div>
-      <p class="map-footnote">播放只切换已记录帧，不插值、不生成新状态。轨迹线连接历史位置；可点击单位查看记录值。</p>
-    </section>
-    <aside class="inspector" aria-label="当前记录详情">
-      <section class="inspector-card"><div class="card-heading"><h3>部队状态</h3><span class="badge raw-badge">源自 SC2 单位记录</span></div><div id="force-status"></div></section>
-      <section class="inspector-card"><div class="card-heading"><h3>计划进度</h3><span class="badge estimate-badge">估计</span></div>
-        <div id="phase-status" class="phase-status"></div><div id="budget-status"></div>
-        <p class="fine-print">计划状态由观测推断，可能与游戏内的轮询时刻不同。</p></section>
-      <section class="inspector-card"><label class="unit-picker">单位检查<select id="unit-select" aria-label="选择单位"><option value="">选择单位或点击地图</option></select></label><div id="unit-detail" class="unit-detail"></div></section>
-    </aside>
-  </div>
-  <section class="evidence-section" aria-label="事件、计划与证据">
-    <div class="detail-tabs" role="tablist" aria-label="查看详细证据">
-      <button type="button" role="tab" id="tab-events" data-panel="events" aria-controls="panel-events" aria-selected="true">事件时间线</button>
-      <button type="button" role="tab" id="tab-plan" data-panel="plan" aria-controls="panel-plan" aria-selected="false">计划与 Petri 网</button>
-      <button type="button" role="tab" id="tab-source" data-panel="source" aria-controls="panel-source" aria-selected="false">地图源码</button>
-      <button type="button" role="tab" id="tab-evidence" data-panel="evidence" aria-controls="panel-evidence" aria-selected="false">来源与边界</button>
-    </div>
-    <section id="panel-events" class="detail-panel" role="tabpanel" aria-labelledby="tab-events">
-      <div class="panel-heading"><div><h3>沿记录检查发生了什么</h3><p>实体事件由真实观测派生；虚线标签表示计划跟踪器估计的转移。点击任一条定位到对应帧。</p></div></div>
-      <ol id="event-list" class="event-list"></ol><p id="event-empty" hidden>这份记录没有区域、阵亡或估计转移事件。</p>
-    </section>
-    <section id="panel-plan" class="detail-panel" role="tabpanel" aria-labelledby="tab-plan" hidden>
-      <div class="panel-heading"><div><h3>编译产物与当前估计高亮</h3><p>原图的圆点是初始标记；彩色轮廓仅标识当前估计活跃节点。当前资源值见上方“计划进度”。</p></div>
-        <div class="graph-controls"><label>图形<select id="graph-kind"><option value="plan">PlanGraph</option><option value="petri">Petri Net</option></select></label><label>显示<select id="graph-zoom"><option value="fit">适应宽度</option><option value="1">原始大小</option><option value="1.5">150%</option></select></label></div></div>
-      <div id="graph-view" class="graph-view"></div><p id="graph-detail" class="graph-detail">选择图中节点可查看它的结构说明。</p>
-    </section>
-    <section id="panel-source" class="detail-panel" role="tabpanel" aria-labelledby="tab-source" hidden>
-      <div class="panel-heading"><div><h3>实际运行版本的 .strat 快照</h3><p id="source-path" class="path-text"></p></div><button id="download-source" type="button">下载当前源码</button></div>
-      <pre id="source-code" class="source-code"></pre>
-    </section>
-    <section id="panel-evidence" class="detail-panel" role="tabpanel" aria-labelledby="tab-evidence" hidden>
-      <div class="panel-heading"><div><h3>数据从哪里来</h3><p>所有 30 个最终回合均可选择，没有只挑选展示局。仓库链接用于查证，离线查看本页不需要它们。</p></div><button id="export-data" type="button">下载内嵌数据 JSON</button></div>
-      <div id="warnings" class="warning-box" hidden></div><dl id="evidence-list" class="evidence-list"></dl>
-      <ul class="limits"><li>单个种子、每种脚本三个重刷回合，不能推广为学习算法或普遍必要性结论。</li><li>PlanFollower 使用计划信息，是脚本参考；oracle=false 只说明地图没有接管己方。</li><li>M04 的预算约束计划推进，不是禁止任意外部策略提前攻击的动作屏障。</li><li>五图 gameover 版已导出，尚未逐图在 LLM-PySC2 对战；这里展示的是已验证的 MARL 轨迹。</li><li>地形是对应底图的静态提取；单位是实际采样位置，不是游戏视频或完整碰撞模型。</li></ul>
-      <p class="fine-print">保留五图开发时的全部30局。底图来自上游资源，DSL布局、轨迹数据与查看器实现独立完成；AI辅助方式见上方材料说明。</p>
-    </section>
-  </section>
-  <p id="load-status" role="status" class="load-status">正在读取内嵌记录…</p>
+
   <noscript><p class="warning-box">该查看器需要启用 JavaScript；数据已包含在这个文件中，不需要联网或运行 SC2。</p></noscript>
 </main>
-<footer class="site-footer"><span>FEINT / RESEARCH OBSERVATORY</span><span>既有实验 · 离线阅读 · 无外部脚本依赖</span></footer>
+<footer class="site-footer">文中图表与回放来自仓库保存的实验记录。</footer>
 <script id="viewer-data" type="application/json">__VIEWER_DATA__</script>
 <script>/*__APP__*/</script>
 </body>
