@@ -29,3 +29,5 @@ __pycache__/
 /results/stage6/main-v3/*/train/
 /results/stage6/main-v3/*/evaluation/
 /results/stage6/main-v3/*/*-command/*.log
+# Full per-episode analysis retained locally; main-public.json preserves all per-seed rows.
+/results/stage6/main-analysis-v3/summary.json

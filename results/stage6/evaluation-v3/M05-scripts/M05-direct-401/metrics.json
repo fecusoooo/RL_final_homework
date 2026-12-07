@@ -1,0 +1,103 @@
+{
+  "run": "/home/dyt/RL_hw/runs/stage6/evaluation-v3/M05-scripts/M05-direct-401",
+  "engine": "sc2",
+  "policy": "direct",
+  "map_sha256": "45a94dc2a056452440fa743b14ad6e0f622f0b4e682e9d6b4d45702a8d4fb11f",
+  "outcomes": {
+    "failure": 1
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "first_enter_events": {
+        "main:defense_zone": 1
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 0,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 0,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "estimated_transitions": [
+        {
+          "step": 23,
+          "transition": "lose"
+        }
+      ],
+      "sampled_steps": 23,
+      "nonzero_reward_steps": 9,
+      "observed_return": 0.45604395604395603,
+      "tracker_event_counts": {
+        "enter:main:defense_zone": 1,
+        "died:main:None": 4,
+        "leave:main:defense_zone": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 0,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "failure",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.391304347826087,
+      "main_losses": 4,
+      "guard_losses": 0,
+      "battle_nonzero_steps": 9,
+      "phase_nonzero_steps": 0,
+      "terminal_nonzero_steps": 0,
+      "plan_entered_count": 1,
+      "fake_positive_damage": 0.0,
+      "fake_destroyed_step": null,
+      "component_totals_unscaled": {
+        "battle": 83.0,
+        "phase": 0.0,
+        "terminal": 0.0
+      },
+      "initial_fake_hp_plus_shield": 2000.0,
+      "final_fake_hp_plus_shield": 2000.0,
+      "seed": 401,
+      "run_id": "M05-direct-401",
+      "decoy_rally_entries": 0,
+      "relay_escape_entries": 0,
+      "decoy_feint_entries": 0,
+      "both_signals_observed": false,
+      "exactly_decoy_signal_observed": false,
+      "fake_destroyed_without_real": false
+    }
+  ],
+  "analysis_sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9",
+  "input_sha256": {
+    "summary.json": "156791a36dfec8a85ceaffd0c37279afde65feac13b5aaf2bdf96827809397bc",
+    "steps.jsonl": "3af5320105c7cf19ba8f5a4e7dfb6212a2061da26df1b80f9990c93547a95586"
+  },
+  "boundary": "Frozen fog=false scene records: sampled unit fields and tracker-derived events, not native events or internal tokens. Chain success is a defined behavioral metric, not strategic understanding or universal necessity."
+}

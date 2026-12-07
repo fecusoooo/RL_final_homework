@@ -1,0 +1,12 @@
+{
+  "original_path": "runs/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37/steps.jsonl",
+  "original_sha256": "5db9d205a48a89f1fb22b75106912808ff160a3dc1ebbd7b682e42e1dfc0256f",
+  "original_bytes": 123795555,
+  "archive_path": "runs/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37/steps.jsonl.gz",
+  "archive_sha256": "b89b692d8e2b3de339d3a3b4ece93b196bd446c91d0755aa04ac5e527213ffc6",
+  "archive_bytes": 2939856,
+  "decoded_sha256_verified": "5db9d205a48a89f1fb22b75106912808ff160a3dc1ebbd7b682e42e1dfc0256f",
+  "restore": "gzip -dc runs/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37/steps.jsonl.gz > <new-scratch-directory>/steps.jsonl",
+  "analysis": "analyze_scene.analyze_run reads this gzip directly and retains original decoded input SHA",
+  "scope": "Only this newly created run; no pre-existing experiment data removed"
+}

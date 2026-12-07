@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/run_oracle_control.py",
+    "run",
+    "--map",
+    "M05",
+    "--build",
+    "/home/dyt/RL_hw/results/stage6/evaluation-v3/M05-oracle-build",
+    "--seed",
+    "401",
+    "--held-out-release",
+    "/home/dyt/RL_hw/results/stage6/heldout-release.json",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/evaluation-v3/M05-oracle-401"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "timeout_seconds": 180,
+  "started_at": "2026-12-07T01:06:20.936071+00:00",
+  "interrupted": false
+}

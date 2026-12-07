@@ -1,0 +1,21 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+No module named 'gfootball'
+{"episode": 0, "steps": 110, "optimizer_steps": 0, "outcome": "success", "elapsed": 5.121616387739778}
+{"episode": 1, "steps": 510, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 5.826832666993141}
+{"episode": 2, "steps": 620, "optimizer_steps": 0, "outcome": "success", "elapsed": 6.0979664623737335}
+{"episode": 3, "steps": 730, "optimizer_steps": 0, "outcome": "success", "elapsed": 6.375128459185362}
+{"episode": 4, "steps": 841, "optimizer_steps": 0, "outcome": "success", "elapsed": 6.652579760178924}
+{"episode": 5, "steps": 950, "optimizer_steps": 0, "outcome": "success", "elapsed": 6.945736210793257}
+{"episode": 6, "steps": 1060, "optimizer_steps": 0, "outcome": "success", "elapsed": 7.215233771130443}
+{"episode": 7, "steps": 1169, "optimizer_steps": 0, "outcome": "success", "elapsed": 7.482875838875771}
+{"episode": 8, "steps": 1278, "optimizer_steps": 0, "outcome": "success", "elapsed": 7.751889614388347}
+{"episode": 9, "steps": 1388, "optimizer_steps": 0, "outcome": "success", "elapsed": 8.032795250415802}
+{"episode": 10, "steps": 1497, "optimizer_steps": 0, "outcome": "success", "elapsed": 8.300041791051626}
+{"episode": 11, "steps": 1608, "optimizer_steps": 0, "outcome": "success", "elapsed": 8.601335002109408}
+{"episode": 12, "steps": 1717, "optimizer_steps": 0, "outcome": "success", "elapsed": 8.884573770686984}
+{"episode": 13, "steps": 1826, "optimizer_steps": 0, "outcome": "success", "elapsed": 9.161066673696041}
+{"episode": 14, "steps": 1935, "optimizer_steps": 0, "outcome": "success", "elapsed": 9.432241011410952}
+{"episode": 15, "steps": 2045, "optimizer_steps": 0, "outcome": "success", "elapsed": 9.707473047077656}
+{"stage": "artifact_index", "environment_steps": 2045}
+{"status": "completed", "exit_code": 0, "environment_steps": 2045, "optimizer_steps": 0, "wall_seconds": 9.83802985586226}

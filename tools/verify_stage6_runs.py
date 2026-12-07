@@ -190,7 +190,7 @@ def check_run(folder, mode, expected_config, training_config, config_path, raw, 
     for physical, episode in zip(analysis["episodes"], report["episodes"]):
         if physical["episode"] != episode["episode"] or not math.isclose(physical["observed_return"], episode["reward"], abs_tol=1e-7, rel_tol=1e-9):
             raise ValueError(f"Raw return/episode mismatch: {folder}")
-    return {"directory": str(folder.relative_to(ROOT)), "mode": mode, "map_id": report["map_id"],
+    return {"directory": str(folder.resolve().relative_to(ROOT)), "mode": mode, "map_id": report["map_id"],
             "environment_steps": n, "optimizer_steps": report["optimizer_steps"], "episodes": len(report["episodes"]),
             "outcomes": report["outcomes"], **check_artifacts(folder, raw)}
 

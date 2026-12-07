@@ -1,0 +1,123 @@
+{
+  "status": "completed",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_oracle_control.py",
+    "build",
+    "--map",
+    "M05",
+    "--held-out-release",
+    "/home/dyt/RL_hw/results/stage6/heldout-release.json",
+    "--output",
+    "/home/dyt/RL_hw/results/stage6/evaluation-v3/M05-oracle-build"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "map_id": "M05",
+  "oracle": true,
+  "gameover": false,
+  "source_sha256": "a14bb99cfd74db924ef6c687223d8508ceca2d01a6305124317807211a852e02",
+  "base_map_sha256": "ec9d2eadc5250a23f0ef56b86e2d896a96a0d2847589fa0b186d2e03fa15b4ed",
+  "source_manifest_entry": {
+    "id": "M05",
+    "title": "西北供能点与东南佯动的留出布局",
+    "source": "maps/m05_heldout_turn.strat",
+    "source_sha256": "a14bb99cfd74db924ef6c687223d8508ceca2d01a6305124317807211a852e02",
+    "source_snapshot": "results/stage3/M05/build_v02/m05_heldout_turn.strat",
+    "design_card": "maps/M05.design.json",
+    "acceptance": "results/stage3/M05/acceptance.json",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/dhls_te.SC2Map",
+    "base_map_sha256": "ec9d2eadc5250a23f0ef56b86e2d896a96a0d2847589fa0b186d2e03fa15b4ed",
+    "build": "results/stage3/M05/build_v02/build.json",
+    "map": "results/stage3/M05/build_v02/marl/m05_heldout_turn.SC2Map",
+    "map_sha256": "45a94dc2a056452440fa743b14ad6e0f622f0b4e682e9d6b4d45702a8d4fb11f",
+    "marl_spec": "results/stage3/M05/build_v02/marl/m05_heldout_turn.sc2te.json",
+    "marl_spec_sha256": "8e42dd73e28b035523c1120673ac66f969fd943f33f21a2797186192aa47c2c1",
+    "llm_map": "results/stage3/M05/build_v02/llm/m05_heldout_turn.SC2Map",
+    "llm_map_sha256": "756e62b1662425e4bb9ddff35e6562e62e7cda52f6aa8eac784c42873f2f7fc4",
+    "llm_bundle": "results/stage3/M05/build_v02/llm/m05_heldout_turn.llm_pysc2.json",
+    "llm_bundle_sha256": "603982e3af8dfbc96694102b6f16c8f9dedf4e5a1a9421885359816b0a4aeec6",
+    "llm_runtime_tested_on_this_map": false,
+    "plan_summary": "results/stage3/M05/plan_v02/summary.json",
+    "direct_summary": "results/stage3/M05/direct_v02/summary.json",
+    "raw_mechanism_evidence": "results/stage3/M05/plan-evidence.json",
+    "plan_wins": 3,
+    "plan_episodes": 3,
+    "direct_wins": 0,
+    "direct_episodes": 3,
+    "net_states": 8,
+    "diagnostics": [],
+    "replays": [
+      "results/stage3/M05/plan_v02/replays/m05_heldout_turn_plan_ep0_2026-12-05-11-40-39.SC2Replay",
+      "results/stage3/M05/plan_v02/replays/m05_heldout_turn_plan_ep1_2026-12-05-11-40-39.SC2Replay",
+      "results/stage3/M05/plan_v02/replays/m05_heldout_turn_plan_ep2_2026-12-05-11-40-39.SC2Replay",
+      "results/stage3/M05/direct_v02/replays/m05_heldout_turn_direct_ep0_2026-12-05-11-40-45.SC2Replay",
+      "results/stage3/M05/direct_v02/replays/m05_heldout_turn_direct_ep1_2026-12-05-11-40-45.SC2Replay",
+      "results/stage3/M05/direct_v02/replays/m05_heldout_turn_direct_ep2_2026-12-05-11-40-45.SC2Replay"
+    ]
+  },
+  "pipeline": {
+    "source": "/home/dyt/RL_hw/results/stage6/evaluation-v3/M05-oracle-build/m05_heldout_turn_oracle.strat",
+    "until": "pack",
+    "ok": true,
+    "stages": {
+      "parse": "passed",
+      "check": "passed",
+      "lower": "passed",
+      "compile": "passed",
+      "pack": "passed"
+    },
+    "diagnostics": [],
+    "notes": [
+      "oracle: allied order actions are emitted as Galaxy orders"
+    ],
+    "net": {
+      "places": 6,
+      "transitions": 4,
+      "arcs": 8,
+      "silent": 0,
+      "dispatch": {
+        "event": 1,
+        "polled": 3
+      },
+      "halting": true,
+      "states": 8,
+      "complete": true,
+      "dead_transitions": []
+    },
+    "galaxy_checker": "galaxycc",
+    "map": {
+      "status": "passed",
+      "backend": "stormlib",
+      "point_references": 0,
+      "added_objects": 8,
+      "preserved_members": 32,
+      "objects_preserved_exactly": false,
+      "replaced_members": [
+        "MapScript.galaxy",
+        "Triggers",
+        "Objects"
+      ],
+      "map_sha256": "66a24363dc5d2247fd06341410c84ddbffec4e1f4286fd19af4b11026d4b1535",
+      "bytes": 74513
+    },
+    "routes": {
+      "legs": 5,
+      "status": {
+        "air": 3,
+        "ok": 2
+      },
+      "warnings": [],
+      "files": [
+        "m05_heldout_turn_oracle.routes.json",
+        "m05_heldout_turn_oracle.routes.svg",
+        "m05_heldout_turn_oracle.routes.png"
+      ]
+    }
+  },
+  "scenario": "/home/dyt/RL_hw/results/stage6/evaluation-v3/M05-oracle-build/marl/m05_heldout_turn_oracle.sc2te.json",
+  "map_sha256": "66a24363dc5d2247fd06341410c84ddbffec4e1f4286fd19af4b11026d4b1535",
+  "spec_sha256": "0c62d76b0c1ec31081fb42ce4822286dd04ea0aa27f23b236899729bede827b4",
+  "runner_sha256": "336008d1ede0645343a915c1e9bfc3b47466432de31b37b9087636b21200f5bd",
+  "exporter_sha256": "bed2347293169fe0d9032d77b224aa1dd88a8a5080d985cd59dee6cd22e95272",
+  "wall_seconds": 1.7077885270118713
+}

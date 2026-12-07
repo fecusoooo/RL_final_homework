@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/run_rl.py",
+    "eval",
+    "--config",
+    "/home/dyt/RL_hw/results/stage6/evaluation-v3/configs/fixed-reproduction.json",
+    "--checkpoint",
+    "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s11/train/checkpoint",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/evaluation-v3/fixed-reproduction",
+    "--results",
+    "/home/dyt/RL_hw/results/stage6/evaluation-v3/fixed-reproduction"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "timeout_seconds": 600,
+  "started_at": "2026-12-07T01:03:51.487542+00:00",
+  "interrupted": false
+}

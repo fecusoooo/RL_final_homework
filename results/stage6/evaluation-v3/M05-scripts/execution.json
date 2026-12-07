@@ -1,0 +1,134 @@
+{
+  "status": "completed",
+  "wall_seconds": 94.14177001826465,
+  "planned_episodes": 24,
+  "completed_episodes": 24,
+  "streams": [
+    {
+      "id": "M05-random-401",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 2,
+        "failure": 2
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-random-409",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 2,
+        "failure": 2
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-random-419",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 3,
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-plan-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-plan-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-plan-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-direct-401",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-direct-409",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-direct-419",
+      "status": "completed",
+      "outcomes": {
+        "failure": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-early_main-401",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-early_main-409",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-early_main-419",
+      "status": "completed",
+      "outcomes": {
+        "success": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-false_target-401",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-false_target-409",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    },
+    {
+      "id": "M05-false_target-419",
+      "status": "completed",
+      "outcomes": {
+        "timeout": 1
+      },
+      "failures": []
+    }
+  ],
+  "not_started": [],
+  "reward_recombination_checks": 8659,
+  "maximum_recombination_error": 0.0
+}

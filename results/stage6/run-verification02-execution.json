@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/verify_stage6_runs.py",
+    "--protocol",
+    "configs/stage6/main-v3.json",
+    "--matrix",
+    "results/stage6/main-v3",
+    "--evaluation",
+    "results/stage6/evaluation-v3",
+    "--output",
+    "results/stage6/run-verification.json"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "exit_code": 0,
+  "wall_seconds": 3.8277550041675568
+}

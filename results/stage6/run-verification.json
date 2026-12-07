@@ -1,0 +1,2339 @@
+{
+  "status": "passed_run_contracts",
+  "scope": "No stage-wide scientific approval; independent review and final research gate remain separate",
+  "protocol_sha256": "6dfb5c8c4b5517fd91eb1d0c85f9a8e3c4eedf460f890fcf6403f0d4740c727d",
+  "real_training_steps": 2880000,
+  "main_training_runs": 60,
+  "frozen_M01_models": 15,
+  "runs": [
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 110,
+      "episodes": 113,
+      "outcomes": {
+        "timeout": 53,
+        "failure": 54,
+        "success": 5,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 145,
+      "episodes": 148,
+      "outcomes": {
+        "failure": 88,
+        "timeout": 56,
+        "success": 3,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 130,
+      "episodes": 133,
+      "outcomes": {
+        "failure": 71,
+        "timeout": 57,
+        "success": 4,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 3476,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r10-s11/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 136,
+      "episodes": 139,
+      "outcomes": {
+        "timeout": 41,
+        "failure": 95,
+        "success": 2,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 15221,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 23,
+        "failure": 9
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r10-s23/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 143,
+      "episodes": 146,
+      "outcomes": {
+        "failure": 53,
+        "timeout": 46,
+        "success": 46,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r10-s37/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 125,
+      "episodes": 128,
+      "outcomes": {
+        "failure": 55,
+        "timeout": 57,
+        "success": 15,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o0_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r0-s11/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 116,
+      "episodes": 119,
+      "outcomes": {
+        "failure": 52,
+        "timeout": 54,
+        "success": 12,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 18842,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 31,
+        "success": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r0-s23/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 142,
+      "episodes": 145,
+      "outcomes": {
+        "timeout": 39,
+        "failure": 104,
+        "success": 1,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 18510,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 30,
+        "success": 2
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r0-s37/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 83,
+      "episodes": 86,
+      "outcomes": {
+        "timeout": 75,
+        "failure": 10,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 18726,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 31,
+        "failure": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r10-s11/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 133,
+      "episodes": 136,
+      "outcomes": {
+        "failure": 60,
+        "timeout": 43,
+        "success": 32,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r10-s23/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 121,
+      "episodes": 124,
+      "outcomes": {
+        "timeout": 46,
+        "failure": 77,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 17967,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 29,
+        "failure": 3
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r10-s37/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 80,
+      "episodes": 83,
+      "outcomes": {
+        "timeout": 74,
+        "failure": 8,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-qmix_o1_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-vdn_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 116,
+      "episodes": 119,
+      "outcomes": {
+        "timeout": 49,
+        "failure": 67,
+        "success": 2,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-vdn_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-vdn_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 131,
+      "episodes": 134,
+      "outcomes": {
+        "failure": 46,
+        "timeout": 48,
+        "success": 39,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-vdn_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 16850,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 27,
+        "success": 2,
+        "failure": 3
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-vdn_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M01",
+      "environment_steps": 48000,
+      "optimizer_steps": 114,
+      "episodes": 117,
+      "outcomes": {
+        "failure": 58,
+        "timeout": 58,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M01-vdn_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 18893,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 31,
+        "failure": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 206,
+      "episodes": 209,
+      "outcomes": {
+        "failure": 160,
+        "timeout": 48,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 666,
+      "episodes": 669,
+      "outcomes": {
+        "failure": 647,
+        "timeout": 21,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 957,
+      "episodes": 960,
+      "outcomes": {
+        "failure": 958,
+        "timeout": 1,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 1218,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r10-s11/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 212,
+      "episodes": 215,
+      "outcomes": {
+        "failure": 171,
+        "timeout": 43,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r10-s23/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 386,
+      "episodes": 389,
+      "outcomes": {
+        "failure": 355,
+        "timeout": 33,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 17650,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 3,
+        "timeout": 29
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r10-s37/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 350,
+      "episodes": 353,
+      "outcomes": {
+        "failure": 300,
+        "success": 12,
+        "timeout": 40,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o0_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r0-s11/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 234,
+      "episodes": 237,
+      "outcomes": {
+        "failure": 188,
+        "timeout": 44,
+        "success": 4,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r0-s23/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 339,
+      "episodes": 342,
+      "outcomes": {
+        "failure": 312,
+        "timeout": 29,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r0-s37/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 173,
+      "episodes": 176,
+      "outcomes": {
+        "failure": 118,
+        "timeout": 55,
+        "success": 2,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r10-s11/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 250,
+      "episodes": 253,
+      "outcomes": {
+        "failure": 173,
+        "timeout": 35,
+        "success": 44,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 18242,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 2,
+        "timeout": 30
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r10-s23/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 304,
+      "episodes": 307,
+      "outcomes": {
+        "failure": 279,
+        "timeout": 27,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 18843,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 31,
+        "failure": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r10-s37/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 175,
+      "episodes": 178,
+      "outcomes": {
+        "failure": 116,
+        "timeout": 51,
+        "success": 10,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-qmix_o1_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-vdn_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 249,
+      "episodes": 252,
+      "outcomes": {
+        "failure": 210,
+        "timeout": 40,
+        "success": 1,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-vdn_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-vdn_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 306,
+      "episodes": 309,
+      "outcomes": {
+        "failure": 276,
+        "timeout": 32,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-vdn_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-vdn_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M02",
+      "environment_steps": 48000,
+      "optimizer_steps": 337,
+      "episodes": 340,
+      "outcomes": {
+        "failure": 313,
+        "timeout": 26,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M02-vdn_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M02",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 299,
+      "episodes": 302,
+      "outcomes": {
+        "failure": 251,
+        "timeout": 50,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 13562,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 20,
+        "timeout": 12
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 1536,
+      "episodes": 1539,
+      "outcomes": {
+        "failure": 1532,
+        "timeout": 3,
+        "success": 3,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 917,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 1474,
+      "episodes": 1477,
+      "outcomes": {
+        "failure": 1467,
+        "timeout": 8,
+        "success": 1,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 885,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r10-s11/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 294,
+      "episodes": 297,
+      "outcomes": {
+        "failure": 241,
+        "timeout": 55,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r10-s23/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 1059,
+      "episodes": 1062,
+      "outcomes": {
+        "failure": 990,
+        "success": 63,
+        "timeout": 8,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 17310,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 27,
+        "failure": 5
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r10-s37/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 1204,
+      "episodes": 1207,
+      "outcomes": {
+        "failure": 1189,
+        "timeout": 17,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o0_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 945,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r0-s11/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 606,
+      "episodes": 609,
+      "outcomes": {
+        "failure": 565,
+        "timeout": 43,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 826,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r0-s23/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 1475,
+      "episodes": 1478,
+      "outcomes": {
+        "failure": 1464,
+        "success": 13,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 859,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r0-s37/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 1187,
+      "episodes": 1190,
+      "outcomes": {
+        "failure": 1168,
+        "timeout": 21,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 859,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r10-s11/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 372,
+      "episodes": 375,
+      "outcomes": {
+        "failure": 323,
+        "timeout": 51,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 15511,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 24,
+        "failure": 8
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r10-s23/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 718,
+      "episodes": 721,
+      "outcomes": {
+        "failure": 697,
+        "success": 3,
+        "timeout": 20,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 16370,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 26,
+        "failure": 6
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r10-s37/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 554,
+      "episodes": 557,
+      "outcomes": {
+        "failure": 505,
+        "timeout": 50,
+        "success": 1,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-qmix_o1_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-vdn_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 364,
+      "episodes": 367,
+      "outcomes": {
+        "failure": 318,
+        "timeout": 48,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-vdn_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-vdn_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 399,
+      "episodes": 402,
+      "outcomes": {
+        "failure": 347,
+        "timeout": 54,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-vdn_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-vdn_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M03",
+      "environment_steps": 48000,
+      "optimizer_steps": 461,
+      "episodes": 464,
+      "outcomes": {
+        "failure": 418,
+        "timeout": 45,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M03-vdn_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M03",
+      "environment_steps": 11214,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 14,
+        "timeout": 18
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 421,
+      "episodes": 424,
+      "outcomes": {
+        "failure": 151,
+        "timeout": 14,
+        "success": 258,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 1802,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 264,
+      "episodes": 267,
+      "outcomes": {
+        "failure": 65,
+        "timeout": 26,
+        "success": 175,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 1595,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 539,
+      "episodes": 542,
+      "outcomes": {
+        "failure": 163,
+        "success": 375,
+        "timeout": 3,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 1658,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r10-s11/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 576,
+      "episodes": 579,
+      "outcomes": {
+        "failure": 109,
+        "timeout": 6,
+        "success": 463,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 1523,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r10-s23/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 282,
+      "episodes": 285,
+      "outcomes": {
+        "failure": 66,
+        "timeout": 22,
+        "success": 196,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r10-s37/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 348,
+      "episodes": 351,
+      "outcomes": {
+        "failure": 104,
+        "timeout": 28,
+        "success": 218,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o0_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 1504,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r0-s11/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 143,
+      "episodes": 146,
+      "outcomes": {
+        "failure": 84,
+        "timeout": 49,
+        "success": 12,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 16550,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 26,
+        "failure": 5,
+        "success": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r0-s23/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 251,
+      "episodes": 254,
+      "outcomes": {
+        "failure": 98,
+        "timeout": 35,
+        "success": 120,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 1583,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r0-s37/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 177,
+      "episodes": 180,
+      "outcomes": {
+        "failure": 151,
+        "timeout": 21,
+        "success": 7,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 11502,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 30,
+        "timeout": 2
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r10-s11/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 129,
+      "episodes": 132,
+      "outcomes": {
+        "failure": 63,
+        "timeout": 50,
+        "success": 18,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r10-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 17232,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 28,
+        "failure": 4
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r10-s23/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 161,
+      "episodes": 164,
+      "outcomes": {
+        "failure": 54,
+        "timeout": 39,
+        "success": 70,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r10-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r10-s37/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 182,
+      "episodes": 185,
+      "outcomes": {
+        "failure": 148,
+        "timeout": 34,
+        "success": 2,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-qmix_o1_r10-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-vdn_o0_r0-s11/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 338,
+      "episodes": 341,
+      "outcomes": {
+        "failure": 93,
+        "success": 224,
+        "timeout": 23,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-vdn_o0_r0-s11/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 1819,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-vdn_o0_r0-s23/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 272,
+      "episodes": 275,
+      "outcomes": {
+        "failure": 109,
+        "timeout": 22,
+        "success": 143,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-vdn_o0_r0-s23/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-vdn_o0_r0-s37/train",
+      "mode": "train",
+      "map_id": "M04",
+      "environment_steps": 48000,
+      "optimizer_steps": 141,
+      "episodes": 144,
+      "outcomes": {
+        "failure": 75,
+        "timeout": 50,
+        "success": 18,
+        "budget_truncated": 1
+      },
+      "indexed_files_checked": 12,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/main-v3/M04-vdn_o0_r0-s37/evaluation",
+      "mode": "eval",
+      "map_id": "M04",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/fixed-reproduction",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o0_r0-s11",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 7873,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 20,
+        "timeout": 12
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o0_r0-s23",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o0_r0-s37",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 4513,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o0_r10-s11",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 2988,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 29,
+        "timeout": 3
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o0_r10-s23",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o0_r10-s37",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 17743,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 29,
+        "failure": 3
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o1_r0-s11",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o1_r0-s23",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o1_r0-s37",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o1_r10-s11",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 9408,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "success": 31,
+        "timeout": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o1_r10-s23",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-qmix_o1_r10-s37",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-vdn_o0_r0-s11",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-vdn_o0_r0-s23",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 11824,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "failure": 20,
+        "timeout": 10,
+        "success": 2
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/held_out-M01-vdn_o0_r0-s37",
+      "mode": "eval",
+      "map_id": "M05",
+      "environment_steps": 19200,
+      "optimizer_steps": 0,
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o0_r0-s11",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o0_r0-s23",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o0_r0-s37",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 2615,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "failure": 12,
+        "timeout": 4
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o0_r10-s11",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 4640,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 10,
+        "failure": 6
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o0_r10-s23",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o0_r10-s37",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s23",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 2045,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "success": 15,
+        "timeout": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s37",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o1_r10-s11",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o1_r10-s23",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 5577,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 13,
+        "failure": 3
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-qmix_o1_r10-s37",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s11",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6400,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 16
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s23",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 5341,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 12,
+        "success": 4
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    },
+    {
+      "directory": "results/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37",
+      "mode": "eval",
+      "map_id": "M01",
+      "environment_steps": 6163,
+      "optimizer_steps": 0,
+      "episodes": 16,
+      "outcomes": {
+        "timeout": 15,
+        "failure": 1
+      },
+      "indexed_files_checked": 8,
+      "lossless_trace_substitutions": 1,
+      "boundary": "Current archive SHA checked; decoded identity was measured by the archiver before original removal, not re-decoded here."
+    }
+  ],
+  "owned_scripts_and_oracles": [
+    {
+      "kind": "oracle",
+      "episodes": 1,
+      "seed": 401,
+      "checked_files": 5
+    },
+    {
+      "kind": "oracle",
+      "episodes": 1,
+      "seed": 409,
+      "checked_files": 5
+    },
+    {
+      "kind": "oracle",
+      "episodes": 1,
+      "seed": 419,
+      "checked_files": 5
+    },
+    {
+      "kind": "scripts",
+      "episodes": 24,
+      "streams": 15,
+      "checked_files": 130
+    }
+  ]
+}

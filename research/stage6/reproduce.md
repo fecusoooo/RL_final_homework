@@ -1,6 +1,6 @@
 # 阶段⑥复现与原始产物获取
 
-**当前主矩阵仍在执行。** 本文给出既有工具与冻结协议的复现合同，不声称下面的正式模型/留出步骤已在本轮完成。实际完成情况以各run及G6门禁为准；不要为查看进度重启矩阵。
+主矩阵、全部冻结模型集评测、统计、原始合同核验与最终独立科学审查均已完成，G6门禁为`results/stage6/acceptance.json`。具体结果见results.md和各运行索引，不能把下面的手动复现例子当成又执行了一轮实验。所有输出必须新目录，禁止覆盖旧证据或对M05重新调参；本轮已停在G6，不自行执行新的训练/评测或阶段⑦。
 
 ## 1. 来源与环境
 
@@ -20,8 +20,8 @@
 | 开发图脚本原始帧/full protobuf/回放 | `runs/stage6/scenes/attempt01/` | `results/stage6/scenes/attempt01/raw-hashes.json` |
 | 独立oracle机制对照 | `runs/stage6/oracle/` | `results/stage6/oracle/runs-execution.json`及各run artifacts |
 | 生命周期诊断 | `runs/stage6/interruption/` | `results/stage6/interruption/` |
-| 正式主矩阵 | `runs/stage6/main-v3/<job>/train`、`evaluation` | 对应`results/stage6/main-v3/<job>/` |
-| 后续冻结模型集评测 | `runs/stage6/evaluation-v3/` | 对应`results/stage6/evaluation-v3/`；尚待主矩阵完成 |
+| 正式主训练与末端评测 | `runs/stage6/main-v3/<job>/{train,evaluation}`；完整curated bundle留本机 | `results/stage6/main-archive-index.json`逐文件索引；`model-archive-index.json`列全部60个模型 |
+| 已完成的全部次级评测与分析 | `runs/stage6/evaluation-v3/`以及本机`results/stage6/{evaluation-v3,main-analysis-v3,evaluation-analysis-v3}/` | `results/stage6/completed-analysis-archive-index.json`及公共投影记录完整分析源SHA |
 
 获取方式：在原机器`/home/dyt/RL_hw`按索引复制所需相对目录；接收方核对文件SHA与大小。当前没有声称存在公开权重下载URL，也没有上传游戏安装包、论文、参考同学网页或密钥。需要迁移时保留完整配置、replay的game-loop区间、所有失败和checkpoint metadata，不能只拿`agent.th`或一张曲线图。
 
@@ -63,7 +63,7 @@ python -B tools/run_rl.py eval \
 
 `tools/run_stage6_evaluation.py`从完成的主矩阵收集**全部15个M01末端模型**，先验证候选release的protocol、完整job、实际训练地图/源/spec、完整配置、checkpoint路径和文件SHA，再发布正式release。随后才执行M05学习策略、24局固定脚本和三个fresh-game oracle。
 
-M05的32局/模型和seed`20500+training_seed`、M01时距扰动的16局与seed`30100+training_seed`均由生产消费者强制核对。后者仅将step_mul8/limit600改为12/400，其他特征/模型不变。旧`--allow-held-out`布尔绕过已删除。测试中的临时合同fixture已销毁，不是项目正式release。
+正式消费者强制M05每模型32局、seed`20500+training_seed`，时距每模型16局、seed`30100+training_seed`。时距使用step_mul12/limit400，主评测为8/600；虽保留4800 raw-loop上限和特征/模型，seed流与回合数也改变，故不是配对随机流下的单因素试验。旧`--allow-held-out`布尔绕过已删除；已销毁的临时合同fixture不能充作正式release。
 
 ## 6. 分析与科学解释
 

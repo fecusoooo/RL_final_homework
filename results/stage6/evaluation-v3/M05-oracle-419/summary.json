@@ -1,0 +1,367 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-07T01:06:32.582189+00:00",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_oracle_control.py",
+    "run",
+    "--map",
+    "M05",
+    "--build",
+    "/home/dyt/RL_hw/results/stage6/evaluation-v3/M05-oracle-build",
+    "--seed",
+    "419",
+    "--held-out-release",
+    "/home/dyt/RL_hw/results/stage6/heldout-release.json",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/evaluation-v3/M05-oracle-419"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "engine": "sc2",
+  "policy": "oracle_galaxy",
+  "map_id": "M05",
+  "seed": 419,
+  "oracle": true,
+  "formal_rl_training": false,
+  "scenario": "/home/dyt/RL_hw/results/stage6/evaluation-v3/M05-oracle-build/marl/m05_heldout_turn_oracle.sc2te.json",
+  "spec_sha256": "0c62d76b0c1ec31081fb42ce4822286dd04ea0aa27f23b236899729bede827b4",
+  "runner_sha256": "336008d1ede0645343a915c1e9bfc3b47466432de31b37b9087636b21200f5bd",
+  "episodes": [
+    {
+      "episode": 0,
+      "outcome": "success",
+      "steps": 77,
+      "reward": 3.3516483516483513,
+      "initial_game_loop": 0,
+      "final_game_loop": 616,
+      "reset_mode": "fresh_game_single_episode",
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            68.5,
+            42.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            66.5,
+            44.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            45.7,
+            65.5
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            24.7,
+            60.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            62.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.0,
+            61.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            70.5,
+            36.5
+          ],
+          "regions": [
+            "escape_zone"
+          ]
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            58.9,
+            54.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            27.2,
+            62.0
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            59.9,
+            22.7
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            62.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 0,
+          "slots": 1,
+          "spawned": 1,
+          "at": null,
+          "regions": []
+        }
+      },
+      "replay": "/home/dyt/RL_hw/runs/stage6/evaluation-v3/M05-oracle-419/replays/M05_oracle_2026-12-07-01-06-38.SC2Replay",
+      "replay_sha256": "3e3a32fc69a36747ab96fd2721a6c86ce3e455c74b2e9a087bf9a59d5ddcdf16",
+      "player_results": []
+    }
+  ],
+  "outcomes": {
+    "success": 1
+  },
+  "reset_mode": "fresh_game_single_episode",
+  "control": "Galaxy controls allies; driver only steps and observes, no Env.step or unit action requests",
+  "reward_source": "diagnostic reconstruction: real reward_battle + intent terminal bonus, no phase shaping; NOT Env.step return",
+  "comparison_boundary": "Separate mechanism control; fresh-game reset differs from respawn RL; never rank as a learned or equally informed policy",
+  "frozen_source_sha256": "a14bb99cfd74db924ef6c687223d8508ceca2d01a6305124317807211a852e02",
+  "source_manifest": {
+    "schema_version": 1,
+    "purpose": "Pinned source inputs and ordered replayable patches; original top-level checkouts stay read-only. working_branch is the branch for new checkouts.",
+    "working_branch": "course/stages-4-6",
+    "repositories": [
+      {
+        "name": "StratagemDSL-RL",
+        "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-RL.git",
+        "revision": "a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71",
+        "path": "work/repos/StratagemDSL-RL",
+        "working_revision": "d57e06a38d1bf96d8053f056f4b5653501d9e07c",
+        "patches": [
+          "patches/StratagemDSL-RL/0001-pnml-node-identity.patch",
+          "patches/StratagemDSL-RL/0002-observed-death-evidence.patch",
+          "patches/StratagemDSL-RL/0003-hidden-member-region-history.patch",
+          "patches/StratagemDSL-RL/0004-simulated-death-evidence.patch"
+        ]
+      },
+      {
+        "name": "StratagemDSL-MARL",
+        "url": "https://github.com/rlcourse-2026-sc2/StratagemDSL-MARL.git",
+        "revision": "8a9801f815eda776becd7192e3d1b2bd44073684",
+        "path": "work/repos/StratagemDSL-MARL",
+        "working_revision": "b3883656cb290807152bd456a7cdbbf14c284250",
+        "patches": [
+          "patches/StratagemDSL-MARL/0001-observed-death-transport.patch",
+          "patches/StratagemDSL-MARL/0002-simulated-death-transport.patch",
+          "patches/StratagemDSL-MARL/0003-learning-signal-diagnostics.patch"
+        ]
+      },
+      {
+        "name": "LLM-PySC2",
+        "url": "https://github.com/rlcourse-2026-sc2/LLM-PySC2.git",
+        "revision": "20a8f4debb2cf7b977f0f9340db97da9abce56f1",
+        "path": "work/repos/LLM-PySC2",
+        "working_revision": "ec7a707b70b3c9005aaa04decfabe6514488aa22",
+        "patches": [
+          "patches/LLM-PySC2/0001-observed-death-bridge.patch"
+        ]
+      },
+      {
+        "name": "smac",
+        "url": "https://github.com/oxwhirl/smac.git",
+        "revision": "d6aab33f76abc3849c50463a8592a84f59a5ef84",
+        "path": "work/repos/smac"
+      },
+      {
+        "name": "sc2te_env",
+        "url": "https://github.com/yungongWang/sc2te_env.git",
+        "revision": "c422ed9b892e27d17ae822e57373cafb809f2ef5",
+        "path": "work/repos/sc2te_env"
+      },
+      {
+        "name": "pymarl2",
+        "url": "https://github.com/hijkzzz/pymarl2.git",
+        "revision": "8ccac7c5aa134422a2e3009be735d23cdf8ce2f8",
+        "path": "work/repos/pymarl2",
+        "working_revision": "5bbdc24e110349309b2d29fe6568f887604f8309",
+        "patches": [
+          "patches/pymarl2/0001-sc2-environment-compat.patch"
+        ]
+      }
+    ]
+  },
+  "config": {
+    "step_mul": 8,
+    "episode_limit": 600,
+    "difficulty": "1",
+    "game_version": "4.10",
+    "termination": "intent",
+    "failure_first": true,
+    "reward_phase": 0.0,
+    "reward_tuple": false,
+    "plan_tracking": "on"
+  },
+  "map_sha256": "66a24363dc5d2247fd06341410c84ddbffec4e1f4286fd19af4b11026d4b1535",
+  "actual_game_version": "4.10.0.75689",
+  "actual_base_build": 75689,
+  "env_info": {
+    "state_shape": 252,
+    "obs_shape": 162,
+    "n_actions": 21,
+    "n_agents": 6,
+    "episode_limit": 600,
+    "agent_features": [
+      "health",
+      "energy/cooldown",
+      "rel_x",
+      "rel_y",
+      "type_0",
+      "type_1",
+      "type_2",
+      "type_3",
+      "type_4"
+    ],
+    "enemy_features": [
+      "health",
+      "rel_x",
+      "rel_y",
+      "shield",
+      "type_0",
+      "type_1",
+      "type_2",
+      "type_3",
+      "type_4"
+    ],
+    "n_enemies": 8,
+    "n_ally_assets": 0,
+    "n_regions": 4,
+    "action_names": [
+      "noop",
+      "stop",
+      "move_north",
+      "move_south",
+      "move_east",
+      "move_west",
+      "move_to:defense_zone",
+      "move_to:escape_zone",
+      "move_to:feint_zone",
+      "move_to:rally_zone",
+      "attack_force:defenders",
+      "attack_force:fake",
+      "attack_force:real",
+      "attack:enemy_0",
+      "attack:enemy_1",
+      "attack:enemy_2",
+      "attack:enemy_3",
+      "attack:enemy_4",
+      "attack:enemy_5",
+      "attack:enemy_6",
+      "attack:enemy_7"
+    ],
+    "unit_families": [
+      "Medivac",
+      "Marine",
+      "Stalker",
+      "Nexus",
+      "Pylon"
+    ],
+    "regions": [
+      "defense_zone",
+      "escape_zone",
+      "feint_zone",
+      "rally_zone"
+    ],
+    "phases": [
+      "feint",
+      "observe",
+      "strike",
+      "win",
+      "fail_watch",
+      "loss"
+    ],
+    "unit_dim": 9,
+    "n_allies": 5,
+    "state_ally_feats_size": 9,
+    "state_enemy_feats_size": 9,
+    "obs_component": [
+      4,
+      [
+        8,
+        11
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        4,
+        3
+      ],
+      8
+    ],
+    "state_component": [
+      54,
+      72,
+      126
+    ],
+    "map_type": "stratagem"
+  },
+  "environment_source": "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/env.py",
+  "environment_sha256": "07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33",
+  "controller_calls": {
+    "observe": 78,
+    "step": 77
+  },
+  "wall_seconds": 5.5890350472182035
+}

@@ -1,0 +1,25 @@
+{"id": "M05-random-401", "episode": 0, "outcome": "timeout", "steps": 600}
+{"id": "M05-random-401", "episode": 1, "outcome": "failure", "steps": 476}
+{"id": "M05-random-401", "episode": 2, "outcome": "failure", "steps": 496}
+{"id": "M05-random-401", "episode": 3, "outcome": "timeout", "steps": 600}
+{"id": "M05-random-409", "episode": 0, "outcome": "timeout", "steps": 600}
+{"id": "M05-random-409", "episode": 1, "outcome": "timeout", "steps": 600}
+{"id": "M05-random-409", "episode": 2, "outcome": "failure", "steps": 305}
+{"id": "M05-random-409", "episode": 3, "outcome": "failure", "steps": 345}
+{"id": "M05-random-419", "episode": 0, "outcome": "timeout", "steps": 600}
+{"id": "M05-random-419", "episode": 1, "outcome": "timeout", "steps": 600}
+{"id": "M05-random-419", "episode": 2, "outcome": "failure", "steps": 563}
+{"id": "M05-random-419", "episode": 3, "outcome": "timeout", "steps": 600}
+{"id": "M05-plan-401", "episode": 0, "outcome": "success", "steps": 75}
+{"id": "M05-plan-409", "episode": 0, "outcome": "success", "steps": 76}
+{"id": "M05-plan-419", "episode": 0, "outcome": "success", "steps": 76}
+{"id": "M05-direct-401", "episode": 0, "outcome": "failure", "steps": 23}
+{"id": "M05-direct-409", "episode": 0, "outcome": "failure", "steps": 25}
+{"id": "M05-direct-419", "episode": 0, "outcome": "failure", "steps": 25}
+{"id": "M05-early_main-401", "episode": 0, "outcome": "success", "steps": 57}
+{"id": "M05-early_main-409", "episode": 0, "outcome": "success", "steps": 59}
+{"id": "M05-early_main-419", "episode": 0, "outcome": "success", "steps": 58}
+{"id": "M05-false_target-401", "episode": 0, "outcome": "timeout", "steps": 600}
+{"id": "M05-false_target-409", "episode": 0, "outcome": "timeout", "steps": 600}
+{"id": "M05-false_target-419", "episode": 0, "outcome": "timeout", "steps": 600}
+{"status": "completed", "wall_seconds": 94.14177001826465, "planned_episodes": 24, "completed_episodes": 24, "streams": [{"id": "M05-random-401", "status": "completed", "outcomes": {"timeout": 2, "failure": 2}, "failures": []}, {"id": "M05-random-409", "status": "completed", "outcomes": {"timeout": 2, "failure": 2}, "failures": []}, {"id": "M05-random-419", "status": "completed", "outcomes": {"timeout": 3, "failure": 1}, "failures": []}, {"id": "M05-plan-401", "status": "completed", "outcomes": {"success": 1}, "failures": []}, {"id": "M05-plan-409", "status": "completed", "outcomes": {"success": 1}, "failures": []}, {"id": "M05-plan-419", "status": "completed", "outcomes": {"success": 1}, "failures": []}, {"id": "M05-direct-401", "status": "completed", "outcomes": {"failure": 1}, "failures": []}, {"id": "M05-direct-409", "status": "completed", "outcomes": {"failure": 1}, "failures": []}, {"id": "M05-direct-419", "status": "completed", "outcomes": {"failure": 1}, "failures": []}, {"id": "M05-early_main-401", "status": "completed", "outcomes": {"success": 1}, "failures": []}, {"id": "M05-early_main-409", "status": "completed", "outcomes": {"success": 1}, "failures": []}, {"id": "M05-early_main-419", "status": "completed", "outcomes": {"success": 1}, "failures": []}, {"id": "M05-false_target-401", "status": "completed", "outcomes": {"timeout": 1}, "failures": []}, {"id": "M05-false_target-409", "status": "completed", "outcomes": {"timeout": 1}, "failures": []}, {"id": "M05-false_target-419", "status": "completed", "outcomes": {"timeout": 1}, "failures": []}], "not_started": [], "reward_recombination_checks": 8659, "maximum_recombination_error": 0.0}

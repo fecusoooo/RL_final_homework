@@ -1,0 +1,104 @@
+.conda/sc2/bin/python -B - <<'PY'
+from pathlib import Path
+import hashlib, json, re, sys, time, traceback
+from datetime import datetime, timezone
+started = time.perf_counter()
+root = Path.cwd()
+out = root / 'results/stage6/closure-document-check.json'
+assert not out.exists(), 'Never overwrite an existing verification record'
+proof = {'id': 'S6-CLOSURE-DOCUMENT-CHECK', 'started_at': datetime.now(timezone.utc).isoformat(), 'cwd': str(root), 'interpreter': sys.executable, 'command': '.conda/sc2/bin/python -B - < inline standard-library final documentation/acceptance checker', 'scope': 'Final documentation references, acceptance fingerprints and accounting links only; no raw-run verifier, tests, SC2, training, or new scientific results', 'checks': [], 'new_sc2_games': 0, 'new_training_steps': 0}
+def load(path):
+    return json.loads((root / path).read_text())
+def passed(name):
+    proof['checks'].append(name)
+    print('PASS: ' + name)
+try:
+    gate = load('results/stage6/acceptance.json')
+    assert gate['gate'] == 'G6' and gate['status'] == 'accepted'
+    assert not gate['unresolved_blocking_review_findings']
+    assert len(gate['independent_reviews']) == 4
+    assert len(gate['acceptance_evidence']) == 9
+    assert gate['closure_new_sc2_games'] == gate['closure_new_training_runs'] == 0
+    assert gate['next'].startswith('STOP')
+    for entry in gate['acceptance_evidence']:
+        assert (root / entry['evidence']).is_file(), entry
+    for review in gate['independent_reviews']:
+        assert (root / review['path']).is_file(), review
+    for path in gate['prerequisites']:
+        assert load(path)['status'] == 'accepted', path
+    passed('G6 requirements, four scoped reviews, prerequisites and stop boundary resolve')
+    fingerprints = gate['evidence_fingerprints']
+    assert len({x['path'] for x in fingerprints}) == len(fingerprints)
+    for entry in fingerprints:
+        data = (root / entry['path']).read_bytes()
+        assert len(data) == entry['bytes'], entry['path']
+        assert hashlib.sha256(data).hexdigest() == entry['sha256'], entry['path']
+    proof['fingerprints_checked'] = len(fingerprints)
+    proof['acceptance_sha256'] = hashlib.sha256((root / 'results/stage6/acceptance.json').read_bytes()).hexdigest()
+    passed('Final acceptance fingerprints match linked evidence bytes')
+    verifier = load(gate['existing_run_verification']['result'])
+    main = load('results/stage6/main-public.json')
+    acc = main['accounting_only_not_pooled_algorithm_performance']
+    assert verifier['status'] == 'passed_run_contracts'
+    assert len(verifier['runs']) == gate['existing_run_verification']['learning_runs_total'] == 151
+    assert verifier['main_training_runs'] == gate['main_training']['runs'] == len(main['runs']) == 60
+    assert verifier['real_training_steps'] == gate['main_training']['environment_steps'] == acc['training_steps']
+    assert gate['main_training']['optimizer_steps'] == acc['optimizer_steps']
+    assert gate['main_training']['outcomes'] == acc['training_episode_outcomes_including_budget_cuts']
+    assert gate['main_evaluation']['outcomes_accounting_only'] == acc['evaluated_episode_outcomes_across_different_conditions']
+    assert gate['main_evaluation']['episodes'] == sum(gate['main_evaluation']['outcomes_accounting_only'].values())
+    assert gate['main_evaluation']['sampled_chain_successes'] == acc['strict_chain_episodes_across_conditions']
+    assert gate['main_evaluation']['wrong_target_episodes'] == acc['wrong_target_episodes_across_conditions']
+    passed('Main accounting agrees with completed public projection and existing run-contract result')
+    secondary = load('results/stage6/evaluation-public.json')
+    separate = secondary['separate_evaluation_accounting']
+    assert len(secondary['runs']) == gate['secondary']['model_evaluation_cases'] == 31
+    for key, public_key in [('heldout', 'held_out'), ('timing', 'timing')]:
+        declared = gate['secondary'][key]
+        actual = separate[public_key]
+        assert declared['models'] == actual['runs']
+        assert declared['episodes'] == sum(actual['outcomes'].values())
+        assert {name: declared[name] for name in ('success','failure','timeout')} == actual['outcomes']
+    assert separate['reproduction']['outcomes'] == {'timeout': gate['secondary']['reproduction']['timeouts']}
+    scenes = load('results/stage6/scene-public.json')
+    assert gate['scene_controls']['new_script_episodes'] == scenes['script_episodes']
+    assert gate['scene_controls']['script_outcomes'] == scenes['script_outcomes']
+    assert gate['scene_controls']['oracle_fresh_games'] == len(scenes['oracle_runs'])
+    assert not gate['secondary']['reproduction']['added_to_primary_denominator']
+    passed('Held-out, timing, reproduction and controls retain separate declared denominators')
+    documents = gate['maintenance_files'] + [gate['entry'], gate['integrated_report'], 'research/stage6/results.md', 'research/stage6/reproduce.md']
+    links = 0
+    proof['inspected_document_sha256'] = {}
+    for name in documents:
+        path = root / name
+        data = path.read_bytes()
+        text = data.decode('utf-8')
+        proof['inspected_document_sha256'][name] = hashlib.sha256(data).hexdigest()
+        assert text.startswith('# '), name
+        for target in re.findall(r'\]\(([^)]+)\)', text):
+            if '://' in target or target.startswith('#'):
+                continue
+            destination = target.split('#', 1)[0]
+            assert (path.parent / destination).exists(), (name, target)
+            links += 1
+    tasks = (root / 'TASKS.md').read_text()
+    assert all(re.search(r'^- \[x\] 6\.' + str(n) + r'\b', tasks, re.M) for n in range(1, 10))
+    assert not re.search(r'^- \[x\] 7\.\d', tasks, re.M)
+    proof['documents_checked'] = len(documents)
+    proof['markdown_links_checked'] = links
+    passed('Current handoff documents and local links resolve; G6 complete and G7 not marked complete')
+    proof['status'] = 'passed'
+    proof['exit_code'] = 0
+except Exception:
+    proof['status'] = 'failed'
+    proof['exit_code'] = 1
+    proof['error'] = traceback.format_exc()
+    print(proof['error'], file=sys.stderr)
+finally:
+    proof['wall_seconds'] = time.perf_counter() - started
+    with out.open('x') as stream:
+        json.dump(proof, stream, ensure_ascii=False, indent=2)
+        stream.write('\n')
+print(json.dumps({'status': proof['status'], 'checks': len(proof['checks']), 'wall_seconds': proof['wall_seconds'], 'record': str(out.relative_to(root))}))
+raise SystemExit(proof['exit_code'])
+PY

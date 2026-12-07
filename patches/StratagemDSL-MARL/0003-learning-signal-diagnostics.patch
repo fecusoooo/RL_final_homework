@@ -1,0 +1,100 @@
+From b3883656cb290807152bd456a7cdbbf14c284250 Mon Sep 17 00:00:00 2001
+From: Yutong Ding <2400013224@stu.pku.edu.cn>
+Date: Mon, 7 Dec 2026 03:15:49 +0800
+Subject: [PATCH] feat: expose actual phase entries and reward components
+
+- Record unchanged battle, one-time phase, terminal and scaling values in diagnostic detail.
+- Keep scalar learning reward, actions, state and termination behavior unchanged.
+- Verify recombination against 8400 actual real-SC2 pilot transitions; retain initial failed restore separately.
+---
+ README.md                    | 10 ++++++++++
+ sc2_tactics/stratagem/env.py | 25 ++++++++++++++++++++-----
+ 2 files changed, 30 insertions(+), 5 deletions(-)
+
+diff --git a/README.md b/README.md
+index 643af48..437c0a0 100644
+--- a/README.md
++++ b/README.md
+@@ -361,3 +361,13 @@ PlanSim 开启 fog 时仅记录死亡处理时己方或视野内的单位，不
+ restart 和 debug 杀光双方导致的自动 respawn 都建立新回合：清空账本和读取游标、递增 serial，
+ 不将旧回合待发送死亡混入新单位的响应。消费者同时应按现有 reset 生命周期重建计划跟踪器。
+ 这些语义由真实 PlanSim/FakeController 到计划消费者的离线测试覆盖，不能代替 SC2 真机死亡行为验收。
++
++## 9. 逐步学习信号诊断
++
++正常 `step` 的 `last_detail` 提供 `plan_entered`（仅启用计划跟踪时）和
++`reward_components`：`battle_unscaled`、`phase_unscaled`、`terminal_unscaled`、
++`scale_divisor`、最终 `total`。它们记录本次实际生产者值，不改变返回奖励或终止规则。
++`plan_entered` 是 update 结束时仍 active 且本回合首次出现的阶段，不是所有瞬时进入历史；
++阶段奖励仍只奖励非终态的一次性首次进入。初始 reset 没有 transition 奖励，技术 restart
++也不是普通学习样本。训练仍使用 `reward_tuple=False, info_detail=False`；诊断留在记录器，
++不得把它们或内部遥测偷偷追加为策略输入。稀疏模式的胜负奖励为 ±1，缩放除数为1。
+diff --git a/sc2_tactics/stratagem/env.py b/sc2_tactics/stratagem/env.py
+index 1e8ffa2..9822cbb 100644
+--- a/sc2_tactics/stratagem/env.py
++++ b/sc2_tactics/stratagem/env.py
+@@ -614,9 +614,12 @@ class StratagemTacticsEnv(SC2TacticsEnv):
+                                      self._obs.observation.raw_data.event.dead_units) if self.plan is not None else None
+         self._sync_units()
+ 
+-        reward = self.reward_battle()
++        battle_reward = self.reward_battle()
++        phase_reward = 0.0
++        reward = battle_reward
+         if plan_info and self.reward_phase and not self.reward_sparse:
+-            reward += self.reward_phase * sum(1 for p in plan_info["entered"] if not self.plan.is_terminal(p))
++            phase_reward = self.reward_phase * sum(1 for p in plan_info["entered"] if not self.plan.is_terminal(p))
++            reward += phase_reward
+         game_end_code = self._outcome()
+ 
+         info = {"battle_won": False,
+@@ -626,7 +629,9 @@ class StratagemTacticsEnv(SC2TacticsEnv):
+         if plan_info is not None:
+             detail["plan_phases"] = self.plan.active_phases()
+             detail["plan_fired"] = plan_info["fired"]
++            detail["plan_entered"] = plan_info["entered"]
+         terminated = False
++        terminal_reward = 0.0
+         if game_end_code is not None:
+             terminated = True
+             self.battles_game += 1
+@@ -636,10 +641,12 @@ class StratagemTacticsEnv(SC2TacticsEnv):
+                 self.battles_won += 1
+                 self.win_counted = True
+                 info["battle_won"] = True
+-                reward = 1 if self.reward_sparse else reward + self.reward_win
++                terminal_reward = 1 if self.reward_sparse else self.reward_win
++                reward = terminal_reward if self.reward_sparse else reward + terminal_reward
+             elif game_end_code == -1 and not self.defeat_counted:
+                 self.defeat_counted = True
+-                reward = -1 if self.reward_sparse else reward + self.reward_defeat
++                terminal_reward = -1 if self.reward_sparse else self.reward_defeat
++                reward = terminal_reward if self.reward_sparse else reward + terminal_reward
+         elif self._episode_steps >= self.episode_limit:
+             terminated = True
+             if self.continuing_episode:
+@@ -649,12 +656,20 @@ class StratagemTacticsEnv(SC2TacticsEnv):
+             detail["outcome"] = "timeout"
+         if terminated:
+             self._episode_count += 1
++        scale_divisor = self.max_reward / self.reward_scale_rate if self.reward_scale and not self.reward_sparse else 1.0
++        detail["reward_components"] = {
++            "battle_unscaled": battle_reward,
++            "phase_unscaled": phase_reward,
++            "terminal_unscaled": terminal_reward,
++            "scale_divisor": scale_divisor,
++        }
+         self.last_detail = detail
+         if self.info_detail:
+             info.update(detail)
+         if self.reward_scale and not self.reward_sparse:
+-            reward /= self.max_reward / self.reward_scale_rate
++            reward /= scale_divisor
+         self.reward = reward
++        detail["reward_components"]["total"] = reward
+         return self._pack_reward(reward), terminated, info
+ 
+     def _pack_reward(self, reward):
+-- 
+2.34.1
+

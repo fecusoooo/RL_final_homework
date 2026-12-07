@@ -1,0 +1,1905 @@
+{
+  "run": "/home/dyt/RL_hw/runs/stage6/evaluation-v3/held_out-M01-qmix_o1_r10-s23",
+  "engine": "sc2",
+  "policy": "qmix",
+  "map_sha256": "45a94dc2a056452440fa743b14ad6e0f622f0b4e682e9d6b4d45702a8d4fb11f",
+  "outcomes": {
+    "timeout": 32
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 277,
+      "observed_return": 11.043956043956019,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.46166666666666667,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 1,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 201,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.335,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 2,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 199,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.33166666666666667,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 3,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 192,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.32,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 4,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 193,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.32166666666666666,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 5,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 184,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.30666666666666664,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 6,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 273,
+      "observed_return": 11.04395604395602,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.455,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 7,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 199,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.33166666666666667,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 8,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 209,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.34833333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 9,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 278,
+      "observed_return": 11.043956043956019,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.4633333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 10,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 198,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.33,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 11,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 199,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.33166666666666667,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 12,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 186,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.31,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 13,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 188,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.31333333333333335,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 14,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 188,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.31333333333333335,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 15,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 249,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.415,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 16,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 204,
+      "observed_return": 11.043956043956024,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.34,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 17,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 185,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.30833333333333335,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 18,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 205,
+      "observed_return": 11.043956043956024,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.3416666666666667,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 19,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 197,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.3283333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 20,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 199,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.33166666666666667,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 21,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 204,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.34,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 22,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 251,
+      "observed_return": 11.043956043956024,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.41833333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 23,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 194,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.3233333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 24,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 192,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.32,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 25,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 185,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.30833333333333335,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 26,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 207,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.345,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 27,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 197,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.3283333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 28,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 201,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.335,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 29,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 200,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.3333333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 30,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 208,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.3466666666666667,
+      "main_losses": 0,
+      "guard_losses": 0
+    },
+    {
+      "episode": 31,
+      "first_enter_events": {
+        "main:feint_zone": 33
+      },
+      "first_intact_guard_clearance_step": null,
+      "first_real_damage_step": null,
+      "real_destroyed_step": null,
+      "first_damage_guard_state": null,
+      "estimated_marking_ranges": {
+        "feint": {
+          "min": 1,
+          "max": 1
+        },
+        "observe": {
+          "min": 0,
+          "max": 0
+        },
+        "strike": {
+          "min": 0,
+          "max": 0
+        },
+        "win": {
+          "min": 0,
+          "max": 0
+        },
+        "fail_watch": {
+          "min": 1,
+          "max": 1
+        },
+        "loss": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "estimated_transitions": [],
+      "sampled_steps": 600,
+      "nonzero_reward_steps": 203,
+      "observed_return": 11.043956043956022,
+      "tracker_event_counts": {
+        "enter:main:feint_zone": 1,
+        "died:fake:None": 1
+      },
+      "initial_real_hp_plus_shield": 400.0,
+      "initial_real_xy": [
+        21.0,
+        61.0
+      ],
+      "initial_main_alive": 4,
+      "final_main_alive": 4,
+      "final_guard_alive": 6,
+      "final_real_hp_plus_shield": 400.0,
+      "outcome": "timeout",
+      "hit_after_intact_clearance": false,
+      "sampled_feint_chain_success": false,
+      "nonzero_reward_fraction": 0.3383333333333333,
+      "main_losses": 0,
+      "guard_losses": 0
+    }
+  ],
+  "analysis_sha256": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9",
+  "input_sha256": {
+    "summary.json": "0ceacc120a29e980d375199acb80f65191f88b0a5cae6820ba94fd2a16d1fcb5",
+    "steps.jsonl": "d585b30324931d70ff418367955221e27d1f84059cb32c5b6944472b4bd67c58"
+  },
+  "boundary": "Frozen fog=false scene records: sampled unit fields and tracker-derived events, not native events or internal tokens. Chain success is a defined behavioral metric, not strategic understanding or universal necessity."
+}

@@ -1,0 +1,12 @@
+{
+  "original_path": "runs/stage6/evaluation-v3/held_out-M01-qmix_o0_r10-s37/steps.jsonl",
+  "original_sha256": "5afb4eca4eb7280928540e2e9b49b8bc6eaf69cebe94492672898b2c07f59258",
+  "original_bytes": 350081080,
+  "archive_path": "runs/stage6/evaluation-v3/held_out-M01-qmix_o0_r10-s37/steps.jsonl.gz",
+  "archive_sha256": "7e9aeec5aebc018a32779952d42114675fa0ec063b26a79817df954506acd6a2",
+  "archive_bytes": 8677130,
+  "decoded_sha256_verified": "5afb4eca4eb7280928540e2e9b49b8bc6eaf69cebe94492672898b2c07f59258",
+  "restore": "gzip -dc runs/stage6/evaluation-v3/held_out-M01-qmix_o0_r10-s37/steps.jsonl.gz > <new-scratch-directory>/steps.jsonl",
+  "analysis": "analyze_scene.analyze_run reads this gzip directly and retains original decoded input SHA",
+  "scope": "Only this newly created run; no pre-existing experiment data removed"
+}

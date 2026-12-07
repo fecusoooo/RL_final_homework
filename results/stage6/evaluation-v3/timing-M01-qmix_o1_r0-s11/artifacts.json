@@ -1,0 +1,47 @@
+{
+  "raw_directory": "/home/dyt/RL_hw/runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11",
+  "complete": true,
+  "files": [
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/episodes.jsonl",
+      "bytes": 29979,
+      "sha256": "c529f1d9ee6f93e42ff482753606acdf7b2eab0e509c0daf0957434448762f19"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/learning.jsonl",
+      "bytes": 30283,
+      "sha256": "fe7a4645917ff1c1a075a683e6db020585f99892cdd0f9829204bd956710f2c3"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/replays/M01_eval_2026-12-07-00-49-04.SC2Replay",
+      "bytes": 141685,
+      "sha256": "fa2f29a70c76bda22a6a0f050276659cdabdf7a68cab95ca2d93e1f7b5c71857"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/resolved-config.json",
+      "bytes": 2834,
+      "sha256": "d285406ba9e8ddfb75e7a51530dd77363c63ba9ef6203ea6d71f1fa1f173b889"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/resolved-learner-args.json",
+      "bytes": 1049,
+      "sha256": "d2a56af8109d4822738f6e1eb0d17731cd97e33d2f9f82d45f03ef4b1bc311a8"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/runner-source.py",
+      "bytes": 33803,
+      "sha256": "78cdcb73ea226f0a35f73cee5165222f63a2695eac79669571b37757f20fa9b1"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/steps.jsonl",
+      "bytes": 145030391,
+      "sha256": "7f88de55844df19d9267bf7cd78370736a629904119ef7987b2ced88df32079d"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/timing-M01-qmix_o1_r0-s11/summary.json",
+      "bytes": 87144,
+      "sha256": "0a3f039bc9f53958fd4dbd9d02ec5f5d7f67d9fb3450f7975f4e06828a8c1a92"
+    }
+  ],
+  "external_stdout_stderr": "The invocation log is outside this directory and separately indexed."
+}

@@ -1,0 +1,3252 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-07T01:03:30.392412+00:00",
+  "pid": 1672059,
+  "cwd": "/home/dyt/RL_hw",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_rl.py",
+    "eval",
+    "--config",
+    "/home/dyt/RL_hw/results/stage6/evaluation-v3/configs/timing-M01-vdn_o0_r0-s37.json",
+    "--checkpoint",
+    "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s37/train/checkpoint",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37",
+    "--results",
+    "/home/dyt/RL_hw/results/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37",
+    "--held-out-release",
+    "/home/dyt/RL_hw/results/stage6/heldout-release.json",
+    "--timing-perturbation"
+  ],
+  "command_shell": "/home/dyt/RL_hw/.conda/sc2/bin/python tools/run_rl.py eval --config /home/dyt/RL_hw/results/stage6/evaluation-v3/configs/timing-M01-vdn_o0_r0-s37.json --checkpoint /home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s37/train/checkpoint --output /home/dyt/RL_hw/runs/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37 --results /home/dyt/RL_hw/results/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37 --held-out-release /home/dyt/RL_hw/results/stage6/heldout-release.json --timing-perturbation",
+  "engine": "sc2",
+  "mode": "eval",
+  "policy": "vdn",
+  "seed": 30137,
+  "map_id": "M01",
+  "episodes": [
+    {
+      "episode": 0,
+      "steps": 400,
+      "reward": 0.7912087912087912,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 0,
+      "final_game_loop": 4800,
+      "reset_mode": "respawn",
+      "reset_seconds": 4.700362546369433,
+      "initial_tags": [
+        "4294967297",
+        "4295229441",
+        "4295491585",
+        "4295753729",
+        "4296015873",
+        "4296278017",
+        "4296540161",
+        "4296802305",
+        "4297064449",
+        "4297326593",
+        "4297588737",
+        "4297850881",
+        "4298113025",
+        "4298375169"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            16.8,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 0,
+          "slots": 1,
+          "spawned": 1,
+          "at": null,
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            44.3,
+            15.3
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            18.0,
+            22.1
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 400,
+      "elapsed_seconds": 5.667217876762152,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 1,
+        "battles_draw": 1,
+        "win_rate": 0.0,
+        "timeouts": 1,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 1,
+      "steps": 400,
+      "reward": 0.7877747252747253,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 4802,
+      "final_game_loop": 9602,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003849843516945839,
+      "initial_tags": [
+        "4295229446",
+        "4295491587",
+        "4295753741",
+        "4296015874",
+        "4298637315",
+        "4298899459",
+        "4299161602",
+        "4299423745",
+        "4299685889",
+        "4299948033",
+        "4300210177",
+        "4300472321",
+        "4300734465",
+        "4300996609"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            18.7,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            27.3,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            32.6,
+            15.1
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            18.7,
+            22.3
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 800,
+      "elapsed_seconds": 6.506421938538551,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 2,
+        "battles_draw": 2,
+        "win_rate": 0.0,
+        "timeouts": 2,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 2,
+      "steps": 400,
+      "reward": 0.6256868131868132,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 9604,
+      "final_game_loop": 14404,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003685159608721733,
+      "initial_tags": [
+        "4294967298",
+        "4295229449",
+        "4295753744",
+        "4296278018",
+        "4296540165",
+        "4296802306",
+        "4297064450",
+        "4297326594",
+        "4297588738",
+        "4297850882",
+        "4298113036",
+        "4298375170",
+        "4298637316",
+        "4301258753"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            36.6,
+            25.5
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            18.6,
+            23.2
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 1200,
+      "elapsed_seconds": 7.360990293323994,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 3,
+        "battles_draw": 3,
+        "win_rate": 0.0,
+        "timeouts": 3,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 3,
+      "steps": 400,
+      "reward": 0.5597527472527473,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 14406,
+      "final_game_loop": 19206,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.00370817631483078,
+      "initial_tags": [
+        "4295229454",
+        "4295491588",
+        "4295753747",
+        "4296015875",
+        "4297064451",
+        "4298899460",
+        "4299161603",
+        "4299423750",
+        "4299685890",
+        "4299948037",
+        "4300210178",
+        "4300472322",
+        "4300734466",
+        "4300996610"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.1,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            36.7,
+            23.9
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            19.7,
+            23.3
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 1600,
+      "elapsed_seconds": 8.202965864911675,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 4,
+        "battles_draw": 4,
+        "win_rate": 0.0,
+        "timeouts": 4,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 4,
+      "steps": 400,
+      "reward": 0.6923076923076923,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 19208,
+      "final_game_loop": 24008,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.0038010124117136,
+      "initial_tags": [
+        "4294967301",
+        "4295753750",
+        "4296278019",
+        "4296540166",
+        "4296802307",
+        "4297326595",
+        "4297588739",
+        "4297850883",
+        "4298113037",
+        "4298375180",
+        "4298637317",
+        "4298899461",
+        "4299423751",
+        "4301258754"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 2,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            40.8,
+            20.7
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            20.2,
+            23.4
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 2000,
+      "elapsed_seconds": 9.09872761182487,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 5,
+        "battles_draw": 5,
+        "win_rate": 0.0,
+        "timeouts": 5,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 5,
+      "steps": 400,
+      "reward": 0.7239010989010989,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 24010,
+      "final_game_loop": 28810,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003672651946544647,
+      "initial_tags": [
+        "4294967302",
+        "4295229455",
+        "4295491589",
+        "4296015881",
+        "4297064452",
+        "4299161606",
+        "4299423753",
+        "4299685891",
+        "4299948038",
+        "4300210179",
+        "4300472323",
+        "4300734467",
+        "4300996611",
+        "4301520897"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            44.2,
+            17.0
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            19.0,
+            22.5
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 2400,
+      "elapsed_seconds": 9.91147163696587,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 6,
+        "battles_draw": 6,
+        "win_rate": 0.0,
+        "timeouts": 6,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 6,
+      "steps": 400,
+      "reward": 0.6593406593406593,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 28812,
+      "final_game_loop": 33612,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003733862191438675,
+      "initial_tags": [
+        "4295753751",
+        "4296015888",
+        "4296278020",
+        "4296540167",
+        "4296802308",
+        "4297064453",
+        "4297588740",
+        "4297850888",
+        "4298113038",
+        "4298375181",
+        "4298637321",
+        "4298899462",
+        "4299423755",
+        "4301258755"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            18.0,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            24.9,
+            9.4
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            32.6,
+            21.4
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            19.6,
+            22.9
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 2800,
+      "elapsed_seconds": 10.73397659510374,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 7,
+        "battles_draw": 7,
+        "win_rate": 0.0,
+        "timeouts": 7,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 7,
+      "steps": 400,
+      "reward": 0.6593406593406593,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 33614,
+      "final_game_loop": 38414,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003675684332847595,
+      "initial_tags": [
+        "4294967303",
+        "4295229456",
+        "4295491597",
+        "4297064455",
+        "4297326596",
+        "4298637322",
+        "4299161607",
+        "4299423757",
+        "4299685892",
+        "4299948039",
+        "4300210180",
+        "4300472328",
+        "4300734468",
+        "4300996612"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            32.6,
+            17.0
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            19.7,
+            23.5
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 3200,
+      "elapsed_seconds": 11.548892352730036,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 8,
+        "battles_draw": 8,
+        "win_rate": 0.0,
+        "timeouts": 8,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 8,
+      "steps": 400,
+      "reward": 0.7582417582417582,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 38416,
+      "final_game_loop": 43216,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003710618242621422,
+      "initial_tags": [
+        "4295491601",
+        "4295753752",
+        "4296015889",
+        "4296278024",
+        "4296540168",
+        "4296802309",
+        "4297064457",
+        "4297588741",
+        "4297850889",
+        "4298113039",
+        "4298375188",
+        "4298899463",
+        "4299423758",
+        "4301258756"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            37.6,
+            23.0
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            19.4,
+            23.4
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 3600,
+      "elapsed_seconds": 12.370525931939483,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 9,
+        "battles_draw": 9,
+        "win_rate": 0.0,
+        "timeouts": 9,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 9,
+      "steps": 400,
+      "reward": 0.6909340659340659,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 43218,
+      "final_game_loop": 48018,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.0038856491446495056,
+      "initial_tags": [
+        "4294967304",
+        "4295229457",
+        "4295491602",
+        "4296278026",
+        "4297064459",
+        "4297326597",
+        "4298637332",
+        "4299161608",
+        "4299685893",
+        "4299948040",
+        "4300210181",
+        "4300472331",
+        "4300734469",
+        "4300996613"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            22.7,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 0,
+          "slots": 1,
+          "spawned": 1,
+          "at": null,
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            36.7,
+            23.9
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            18.7,
+            22.1
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 4000,
+      "elapsed_seconds": 13.163378274068236,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 10,
+        "battles_draw": 10,
+        "win_rate": 0.0,
+        "timeouts": 10,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 10,
+      "steps": 400,
+      "reward": 0.6263736263736264,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 48020,
+      "final_game_loop": 52820,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.0039131976664066315,
+      "initial_tags": [
+        "4295753753",
+        "4296015890",
+        "4296278027",
+        "4296540169",
+        "4296802313",
+        "4297064460",
+        "4297588752",
+        "4297850890",
+        "4298113040",
+        "4298375192",
+        "4298637334",
+        "4298899464",
+        "4299423767",
+        "4300210182"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 3,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            38.3,
+            21.3
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            17.5,
+            22.4
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 4400,
+      "elapsed_seconds": 14.124533390626311,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 11,
+        "battles_draw": 11,
+        "win_rate": 0.0,
+        "timeouts": 11,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 11,
+      "steps": 400,
+      "reward": 0.6593406593406593,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 52822,
+      "final_game_loop": 57622,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003717532381415367,
+      "initial_tags": [
+        "4294967308",
+        "4295229458",
+        "4295491604",
+        "4297326598",
+        "4298375193",
+        "4299161610",
+        "4299685894",
+        "4299948041",
+        "4300472332",
+        "4300734470",
+        "4300996614",
+        "4301258757",
+        "4301520898",
+        "4301783041"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            22.9,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 0,
+          "slots": 1,
+          "spawned": 1,
+          "at": null,
+          "regions": []
+        },
+        "main": {
+          "alive": 2,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            38.4,
+            17.6
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            19.6,
+            23.3
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 4800,
+      "elapsed_seconds": 14.970626095309854,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 12,
+        "battles_draw": 12,
+        "win_rate": 0.0,
+        "timeouts": 12,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 12,
+      "steps": 400,
+      "reward": 0.6263736263736264,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 57624,
+      "final_game_loop": 62424,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003723839297890663,
+      "initial_tags": [
+        "4294967313",
+        "4295491605",
+        "4295753754",
+        "4296015897",
+        "4296278028",
+        "4296540170",
+        "4296802314",
+        "4297064461",
+        "4297588753",
+        "4297850891",
+        "4298113041",
+        "4298375194",
+        "4298637345",
+        "4298899465"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 2,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            36.5,
+            25.2
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            18.3,
+            23.1
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 5200,
+      "elapsed_seconds": 15.852926567196846,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 13,
+        "battles_draw": 13,
+        "win_rate": 0.0,
+        "timeouts": 13,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 13,
+      "steps": 163,
+      "reward": 0.7912087912087912,
+      "outcome": "failure",
+      "env_terminated": true,
+      "env_timeout": false,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 62426,
+      "final_game_loop": 64382,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.004232453182339668,
+      "initial_tags": [
+        "4294967315",
+        "4295229463",
+        "4295491606",
+        "4297326602",
+        "4299161611",
+        "4299423768",
+        "4299685895",
+        "4299948042",
+        "4300210183",
+        "4300472333",
+        "4300734471",
+        "4300996615",
+        "4301258758",
+        "4301520899"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 0,
+          "slots": 1,
+          "spawned": 1,
+          "at": null,
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            36.5,
+            19.8
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 0,
+          "slots": 4,
+          "spawned": 4,
+          "at": null,
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            20.6,
+            23.0
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 5363,
+      "elapsed_seconds": 16.231421321630478,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 14,
+        "battles_draw": 13,
+        "win_rate": 0.0,
+        "timeouts": 13,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 14,
+      "steps": 400,
+      "reward": 0.6923076923076923,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 64384,
+      "final_game_loop": 69184,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.003547411412000656,
+      "initial_tags": [
+        "4294967323",
+        "4295491611",
+        "4296015898",
+        "4296278029",
+        "4296540178",
+        "4296802315",
+        "4297064462",
+        "4297326606",
+        "4297850892",
+        "4298113042",
+        "4298375200",
+        "4298637346",
+        "4299161612",
+        "4299423769"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 3,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            41.3,
+            18.2
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            19.3,
+            23.7
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 5763,
+      "elapsed_seconds": 17.17626610212028,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 15,
+        "battles_draw": 14,
+        "win_rate": 0.0,
+        "timeouts": 14,
+        "restarts": 0
+      }
+    },
+    {
+      "episode": 15,
+      "steps": 400,
+      "reward": 0.7582417582417582,
+      "outcome": "timeout",
+      "env_terminated": true,
+      "env_timeout": true,
+      "budget_truncated": false,
+      "learner_terminated": true,
+      "initial_game_loop": 69186,
+      "final_game_loop": 73986,
+      "reset_mode": "respawn",
+      "reset_seconds": 0.0038360897451639175,
+      "initial_tags": [
+        "4295229467",
+        "4295753756",
+        "4297588755",
+        "4298899466",
+        "4299423770",
+        "4299685896",
+        "4299948043",
+        "4300210184",
+        "4300472334",
+        "4300734472",
+        "4300996616",
+        "4301258759",
+        "4301520900",
+        "4301783042"
+      ],
+      "overlap_with_previous_initial_tags": [],
+      "initial_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            50.5
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            51.5
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 4,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            29.7,
+            54.5
+          ],
+          "regions": [
+            "rally_zone"
+          ]
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            54.7,
+            50.3
+          ],
+          "regions": [
+            "defense_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "final_forces": {
+        "decoy": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            17.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "relay": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            19.5,
+            8.0
+          ],
+          "regions": []
+        },
+        "main": {
+          "alive": 1,
+          "slots": 4,
+          "spawned": 4,
+          "at": [
+            43.9,
+            18.6
+          ],
+          "regions": []
+        },
+        "defenders": {
+          "alive": 6,
+          "slots": 6,
+          "spawned": 6,
+          "at": [
+            17.6,
+            19.9
+          ],
+          "regions": [
+            "feint_zone"
+          ]
+        },
+        "fake": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            21.5,
+            20.5
+          ],
+          "regions": []
+        },
+        "real": {
+          "alive": 1,
+          "slots": 1,
+          "spawned": 1,
+          "at": [
+            55.0,
+            47.0
+          ],
+          "regions": []
+        }
+      },
+      "environment_steps": 6163,
+      "elapsed_seconds": 18.08075254969299,
+      "epsilon": 0.0,
+      "env_stats": {
+        "battles_won": 0,
+        "battles_game": 16,
+        "battles_draw": 15,
+        "win_rate": 0.0,
+        "timeouts": 15,
+        "restarts": 0
+      }
+    }
+  ],
+  "environment_steps": 6163,
+  "optimizer_steps": 0,
+  "reward_component_checks": 6163,
+  "interface_checks": 6179,
+  "illegal_actions": 0,
+  "restart_failures": 0,
+  "torch_version": "2.5.1+cpu",
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+  "cpu_threads": 4,
+  "config": {
+    "schema_version": 1,
+    "map_id": "M01",
+    "manifest": "maps/manifest.json",
+    "seed": 37,
+    "evaluation_seed": 30137,
+    "evaluation_episodes": 16,
+    "environment_steps": 48000,
+    "wall_seconds_max": 1200,
+    "cpu_threads": 4,
+    "environment": {
+      "engine": "sc2",
+      "game_version": "4.10",
+      "difficulty": "1",
+      "step_mul": 12,
+      "episode_limit": 400,
+      "continuing_episode": false,
+      "termination": "intent",
+      "failure_first": true,
+      "defeat_on_army_loss": true,
+      "reward_sparse": false,
+      "reward_only_positive": true,
+      "reward_death_value": 10,
+      "reward_win": 200,
+      "reward_defeat": 0,
+      "reward_negative_scale": 0.5,
+      "reward_scale": true,
+      "reward_scale_rate": 20,
+      "reward_phase": 0,
+      "reward_tuple": false,
+      "info_detail": false,
+      "plan_tracking": "on",
+      "obs_plan_phase": false,
+      "state_plan_phase": false,
+      "region_actions": true,
+      "region_action": "move",
+      "force_actions": true,
+      "ability_actions": null,
+      "move_amount": 2,
+      "min_shoot_range": 6.0,
+      "obs_all_health": true,
+      "obs_own_health": true,
+      "obs_last_action": false,
+      "obs_pathing_grid": false,
+      "obs_terrain_height": false,
+      "obs_instead_of_state": false,
+      "obs_timestep_number": false,
+      "obs_own_position": true,
+      "obs_regions": true,
+      "state_last_action": true,
+      "state_timestep_number": false,
+      "install_map": true,
+      "max_reset_tries": 12,
+      "window_size_x": 1920,
+      "window_size_y": 1200,
+      "heuristic_ai": false,
+      "heuristic_rest": false,
+      "debug": false
+    },
+    "learner": {
+      "env": "sc2te_strat",
+      "mac": "n_mac",
+      "agent": "n_rnn",
+      "learner": "nq_learner",
+      "mixer": "vdn",
+      "runner": "episode",
+      "batch_size_run": 1,
+      "batch_size": 4,
+      "buffer_size": 32,
+      "buffer_cpu_only": true,
+      "rnn_hidden_dim": 64,
+      "mixing_embed_dim": 32,
+      "hypernet_embed": 64,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "gamma": 0.99,
+      "td_lambda": 0.6,
+      "q_lambda": false,
+      "target_update_interval": 20,
+      "grad_norm_clip": 10,
+      "action_selector": "epsilon_greedy",
+      "agent_output_type": "q",
+      "epsilon_start": 1.0,
+      "epsilon_finish": 0.05,
+      "epsilon_anneal_time": 38400,
+      "test_noise": 0.0,
+      "test_greedy": true,
+      "obs_agent_id": true,
+      "obs_last_action": true,
+      "use_layer_norm": false,
+      "use_orthogonal": false,
+      "gain": 0.01,
+      "use_per": false,
+      "return_priority": false,
+      "qmix_pos_func": "abs",
+      "use_cuda": false,
+      "device": "cpu",
+      "save_probs": false,
+      "learner_log_interval": 1,
+      "t_max": 48000
+    },
+    "experiment": {
+      "protocol": "configs/stage6/main-v3.json",
+      "protocol_sha256": "6dfb5c8c4b5517fd91eb1d0c85f9a8e3c4eedf460f890fcf6403f0d4740c727d",
+      "job_id": "M01-vdn_o0_r0-s37"
+    }
+  },
+  "config_sha256": "e3e8a8f2ca23aa8cd7d276511684ac47ded00eab649e5ad9fa1f36d312703454",
+  "checkpoint_contract": "evaluation restoration only; target networks/RNG/replay are not saved for bitwise train resume",
+  "replay_scope": "One cumulative game replay with recorded episode game-loop intervals; respawn rounds share an engine random stream",
+  "boundary": "Bounded real-SC2 optimization and independent evaluation; not by itself convergence or strategic understanding",
+  "evaluation_environment_overrides": {
+    "step_mul": 12,
+    "episode_limit": 400
+  },
+  "resolved_config_sha256": "53832bec95a87cfea5007522feba62864052a7b65d35aaf6996a82a55e646904",
+  "held_out_release": {
+    "path": "/home/dyt/RL_hw/results/stage6/heldout-release.json",
+    "sha256": "f3d2c176d7a351189b9585387e221c9aef2bc63f469de2aa63f94e81cecb4d69"
+  },
+  "manifest_sha256": "a0c33622c90b6ae125090f27ddd92b711d59a77529f420093af5d31811ca9946",
+  "map_entry": {
+    "id": "M01",
+    "title": "双线错位供能点突袭",
+    "source": "maps/m01_dual_lane.strat",
+    "source_sha256": "5cdd02e55b407a1a90738ca9d907e1de79cfbf3f48ce3f0ce52ddce53d0346ec",
+    "source_snapshot": "results/stage3/M01/build_v02/m01_dual_lane.strat",
+    "design_card": "maps/M01.design.json",
+    "acceptance": "results/stage3/M01/acceptance.json",
+    "base_map": "work/repos/StratagemDSL-RL/assets/base_maps/yqgz_te.SC2Map",
+    "base_map_sha256": "27efd7bfe47d1f2f64c5212d129b303cf1ae99b8777682096c764df15e61a2ff",
+    "build": "results/stage3/M01/build_v02/build.json",
+    "map": "results/stage3/M01/build_v02/marl/m01_dual_lane.SC2Map",
+    "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+    "marl_spec": "results/stage3/M01/build_v02/marl/m01_dual_lane.sc2te.json",
+    "marl_spec_sha256": "9ff0c5c62d3e877a3db6a2766f19ce7bfa66d360418d5c48b11140a76b9f68b6",
+    "llm_map": "results/stage3/M01/build_v02/llm/m01_dual_lane.SC2Map",
+    "llm_map_sha256": "374fc2a01cdb8b66352d45d293975fe0a09c6910bd8351121e6c9f99d93ab635",
+    "llm_bundle": "results/stage3/M01/build_v02/llm/m01_dual_lane.llm_pysc2.json",
+    "llm_bundle_sha256": "619f6d46afce01302c23a63b8150be6ddaa0b1ac6234a563d4fc59893dc1a0cd",
+    "llm_runtime_tested_on_this_map": false,
+    "plan_summary": "results/stage3/M01/plan_v02/summary.json",
+    "direct_summary": "results/stage3/M01/direct_v02/summary.json",
+    "raw_mechanism_evidence": "results/stage3/M01/plan-evidence.json",
+    "plan_wins": 3,
+    "plan_episodes": 3,
+    "direct_wins": 0,
+    "direct_episodes": 3,
+    "net_states": 8,
+    "diagnostics": [],
+    "replays": [
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep0_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep1_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/plan_v02/replays/m01_dual_lane_plan_ep2_2026-12-05-11-40-27.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep0_2026-12-05-11-40-33.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep1_2026-12-05-11-40-33.SC2Replay",
+      "results/stage3/M01/direct_v02/replays/m01_dual_lane_direct_ep2_2026-12-05-11-40-33.SC2Replay"
+    ]
+  },
+  "scenario": "/home/dyt/RL_hw/results/stage3/M01/build_v02/marl/m01_dual_lane.sc2te.json",
+  "map_sha256": "b34c0c33d99f4e704c515b8418155ee19495b10530f6f1667cf49274bf6857f7",
+  "spec_sha256": "9ff0c5c62d3e877a3db6a2766f19ce7bfa66d360418d5c48b11140a76b9f68b6",
+  "env_info": {
+    "state_shape": 252,
+    "obs_shape": 162,
+    "n_actions": 21,
+    "n_agents": 6,
+    "episode_limit": 400,
+    "agent_features": [
+      "health",
+      "energy/cooldown",
+      "rel_x",
+      "rel_y",
+      "type_0",
+      "type_1",
+      "type_2",
+      "type_3",
+      "type_4"
+    ],
+    "enemy_features": [
+      "health",
+      "rel_x",
+      "rel_y",
+      "shield",
+      "type_0",
+      "type_1",
+      "type_2",
+      "type_3",
+      "type_4"
+    ],
+    "n_enemies": 8,
+    "n_ally_assets": 0,
+    "n_regions": 4,
+    "action_names": [
+      "noop",
+      "stop",
+      "move_north",
+      "move_south",
+      "move_east",
+      "move_west",
+      "move_to:defense_zone",
+      "move_to:escape_zone",
+      "move_to:feint_zone",
+      "move_to:rally_zone",
+      "attack_force:defenders",
+      "attack_force:fake",
+      "attack_force:real",
+      "attack:enemy_0",
+      "attack:enemy_1",
+      "attack:enemy_2",
+      "attack:enemy_3",
+      "attack:enemy_4",
+      "attack:enemy_5",
+      "attack:enemy_6",
+      "attack:enemy_7"
+    ],
+    "unit_families": [
+      "Medivac",
+      "Marine",
+      "Stalker",
+      "Nexus",
+      "Pylon"
+    ],
+    "regions": [
+      "defense_zone",
+      "escape_zone",
+      "feint_zone",
+      "rally_zone"
+    ],
+    "phases": [
+      "feint",
+      "observe",
+      "strike",
+      "win",
+      "fail_watch",
+      "loss"
+    ],
+    "unit_dim": 9,
+    "n_allies": 5,
+    "state_ally_feats_size": 9,
+    "state_enemy_feats_size": 9,
+    "obs_component": [
+      4,
+      [
+        8,
+        11
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        4,
+        3
+      ],
+      8
+    ],
+    "state_component": [
+      54,
+      72,
+      126
+    ],
+    "map_type": "stratagem"
+  },
+  "action_names": [
+    "noop",
+    "stop",
+    "move_north",
+    "move_south",
+    "move_east",
+    "move_west",
+    "move_to:defense_zone",
+    "move_to:escape_zone",
+    "move_to:feint_zone",
+    "move_to:rally_zone",
+    "attack_force:defenders",
+    "attack_force:fake",
+    "attack_force:real",
+    "attack:enemy_0",
+    "attack:enemy_1",
+    "attack:enemy_2",
+    "attack:enemy_3",
+    "attack:enemy_4",
+    "attack:enemy_5",
+    "attack:enemy_6",
+    "attack:enemy_7"
+  ],
+  "oracle": false,
+  "gameover": false,
+  "restore": {
+    "checkpoint": "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s37/train/checkpoint",
+    "training_pid": 1598792,
+    "evaluation_pid": 1672059,
+    "actor_sha256": "b75a9f86dddd0d2a2f6fc85590ff33e92cc718facddd199b3e80a6a16551ce7b",
+    "checkpoint_hashes_before": {
+      "agent.th": "9da53e6a0c6f33999f4f58fe838c6e28dac953d5da588132e1f5730107723341",
+      "mixer.th": "df48a6a4fd8b111d27eecdd244c5ef6f86d851b1115c13be9b9b44a420b22f39",
+      "opt.th": "fa1abf81bd3cb4d460d2b01006e3fd3dc5e94f7a9ee72750cc5677ceb5e1f1dc",
+      "metadata.json": "62dcb5d9171e61f4fe50bc9a2479f2a7c6acb503c9855992f92e8a122b4077cc"
+    },
+    "interface_equal": false,
+    "feature_interface_equal": true,
+    "evaluation_overrides": {
+      "step_mul": 12,
+      "episode_limit": 400
+    },
+    "model_eval": true,
+    "test_noise": 0.0,
+    "checkpoint_hashes_after": {
+      "agent.th": "9da53e6a0c6f33999f4f58fe838c6e28dac953d5da588132e1f5730107723341",
+      "mixer.th": "df48a6a4fd8b111d27eecdd244c5ef6f86d851b1115c13be9b9b44a420b22f39",
+      "opt.th": "fa1abf81bd3cb4d460d2b01006e3fd3dc5e94f7a9ee72750cc5677ceb5e1f1dc",
+      "metadata.json": "62dcb5d9171e61f4fe50bc9a2479f2a7c6acb503c9855992f92e8a122b4077cc"
+    },
+    "files_unchanged": true,
+    "actor_unchanged": true,
+    "model_eval_at_end": true
+  },
+  "actor_sha256_before": "b75a9f86dddd0d2a2f6fc85590ff33e92cc718facddd199b3e80a6a16551ce7b",
+  "actor_parameters": 38485,
+  "loaded_source_sha256": {
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/components/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/components/segment_tree.py": "576d00311d8d500087f88bb12840bbff21c100be8e85ce21d14d8c9c72134d61",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/components/episode_buffer.py": "e5fb4d3fdbed9c88172c973184ae1f2d8e1dd3a9869c20b323c6ae72ccc9a98f",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/components/transforms.py": "0884dccb4d105a823c3487b09cfae0c47a09d5c1f044781f1d857cac3252157a",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/rnn_agent.py": "95890647ce6c5ff524f2964491cb4f1a55a3013aa9f45f970e5818b7fc0bd5a9",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/utils/th_utils.py": "aedd65d2fb12d581f49e4e35673022df3f8d00e1ae4828f6d047f00328229f80",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/n_rnn_agent.py": "6387c16475d32ce06e2d04ec8d3943ddd0a1e916b3396cadd0e17b077c34d7bc",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/rnn_ppo_agent.py": "afa5653a6f4800f59d81fab4310487c70d49b45cff5938f0b303fa50f3fa77db",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/conv_agent.py": "0e34f68a8212d806387eea7cb3627a9d5367a7937113f5b7ca31221b80b84f77",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/ff_agent.py": "040a4e997ce16dd8e14e186c517de9276dea7aef67bde0390fb66465aab5ff8b",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/central_rnn_agent.py": "e15c19fd12df4f2d489ed59256374d543b58d4d6988e19867f08d659bd277470",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/mlp_agent.py": "cc5860289b0a5bf9168b77648eb4ad1cb4ecd073f2b3784a5bca67fc8b429e21",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/layer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/layer/self_atten.py": "76fcf39bead4a097286cbbaa256bdfaf13595992b7c4e91e4823cf16050ba4cd",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/atten_rnn_agent.py": "e2cf60d9ce63a32ba5348024111e21840c61db2710cd5a55f7011b9317842cd0",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/utils/noisy_liner.py": "af3b2caa0d824e763a2d624fcd40212ec2b5b55648e8e1d7200bd0bf7387f231",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/noisy_agents.py": "3e0dd3b859de9a3dc898684092f9aea2a3a5b2da203c07ac126a5308c24590ac",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/agents/__init__.py": "70f7fcded1dfcea1caba52375b32539356f50bd7eb809eb043967c66a4e70287",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/components/epsilon_schedules.py": "5a9d9c5cac1cdc5ba78a4e1d3baf2082cafb88d1cc1293504b45024af7cad1a1",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/components/action_selectors.py": "9f9532ca2abce5f6b79d8e4ce27dfef02bc614577b5a26906ac1a84aa2ce85cc",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/basic_controller.py": "020225e849f537dd3cf6c27ca94d96f9e8cf77be0259d6773e3790fa171df992",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/utils/rl_utils.py": "70537033fb1ed6c99cadaf4413d9d5bf530d0ff5deacc3c66524cf1aa6fd88ba",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/n_controller.py": "7340ce8811da8ed45a072d5ef36695bbe1b912afc5ebc5ed028c75fd7e4283ec",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/ppo_controller.py": "4608e08a319895d1a09487ce04df516901a711ed56652f286ffe87e75ad30872",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/conv_controller.py": "440d96269047de314e6396fc65c41ebfd8039ecccd35d27b9fe0b3f1e97e11e5",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/basic_central_controller.py": "59d9b6596df4098f4075fe222d2ca5b070b6c3307367c8fefefcd1ff2b852a93",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/lica_controller.py": "a1e328d1af54d19f0da02e9533653835896fd595a92cad5c7e10a7736065b878",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/dop_controller.py": "ab92bd8d70a1c7a96afdc80f334f3fa4f3466130d1f9de1b18e8df204a53871b",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/controllers/__init__.py": "d07add8b859502df3e517c7d9bc84ab84a72861295ebbab9bd0d5d779a6c8f0b",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/vdn.py": "1681c32585cda8065fc82e66cb0670282334067eeb4f2162f28f39d7876b813a",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/qmix.py": "5bf4e48e840b30bdaf7ab1cbefbb874df8636b9273137f779ec1be79de7db984",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/multiagentenv.py": "59325d8f10be7c15beb8df1f0c912d2d623151979aac0acd30841dc113f8a2d8",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/starcraft/smac_maps.py": "c9bc452025770ab3e2851386c809db10911e899997a6d5ad3fc2822ed01b011a",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/starcraft/StarCraft2Env.py": "62d41fc3090e12c43938c1b37253aeebe1cf94fffb5ed79707d1c1a70ca6f00b",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/starcraft/__init__.py": "5c87e2237439ad914bafbf2d0a0c00a6131b113efb189e2d856b619c47ca32dd",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/utils/dict2namedtuple.py": "6f0ebf7235eaeadb95cdb100bbd3d67c93d421395ec7881e8f167b4056158364",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/matrix_game/one_step_matrix_game.py": "50879c0fe2b9966d2e8db67ea56156344480b660a8bc16dc1da3fdf74bb244be",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/matrix_game/__init__.py": "09a4d3ec57eb5f15fad62bc54f4cf59332cafce426f5dc35f86a9c369ebced1e",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/stag_hunt/stag_hunt.py": "ab9bb12a81a9df9484edc2306e6a8a0fe7119c1f37fd12e5fecfaa0f7cf349c8",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/stag_hunt/__init__.py": "70f2cc7a73b9b48de7bc47c23735c75a65d24264ce8d5c20412b091e9bfad2db",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/spec.py": "979216f7f6121c400fd8f42a957ff1a341d94b9ab29a188170a81f4cd8478d0e",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/conditions.py": "1d7d7fdb8ddb19cb492ec24d5a2786f970d1fadd6ac0ae51af788fc2fab6f960",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/maps.py": "65bca86b4761e02acee7c19a892ccc505684e6d0fb758476ab47c474fbc0680a",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/tracker.py": "6510ea9b243aeee51ccd5f85db8c81a4240b5aa25643941eacbb6089f18049b2",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/env.py": "07520cac57d0b7dd1c41d46b842a7d45dd12575eb3befb9314c359adaea2bc33",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/__init__.py": "b50e65a17e331fc8c89a0db93585ecdbc624c050806357acb291c4ab345f865f",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/envs/__init__.py": "d2b900be3ab068ce1119f18b843c56d37bb4dda7a2ae3d1938bcccf1ba1ead4c",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/q_learner.py": "5eac8ea7ea37bc9be3d93a9b91e381f5ce7fe287e71f9167e2c7b1e01bc16bad",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/critics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/critics/coma.py": "5a8f502cacea8d58f907bfd84ae62f79424f994afaae1e784dcb57835278be0e",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/coma_learner.py": "3003f8a3cca4e4f88ec3ff2a20426b9b133281bb176465136a98bb346948b820",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/qtran.py": "94b7250e5a2c3e875dacf6246bf6cde428d3b5bd87779c610a52ca2de278d4da",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/qtran_learner.py": "4cf3b4625952dee4d6045d9a8ea2b008283dcc9e2cd347c897cfa28f9567619f",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/utils/value_norm.py": "bc51170b0dc2b1cf40d6b525f737f0fc8dd51c3557aa3138e92767a11cc5ae58",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/ppo_learner.py": "3dda59adcb1aab6a6bd7c75abc610b718a81217343ab7970c057c65878777125",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/critics/lica.py": "ffcc57fcc360687cc2f1cbbeed841456b3e96f546460745c7ec1b0b26822ed03",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/lica_learner.py": "a341d93e16fdcf2f1bb2d272e1ef038f2ff174f2fab2f1ba6bf64f6c4b542f9d",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/nmix.py": "62f90fef1a44fb2b00bf73d4d0db496e063f341b18c357a61d8661bdb11596e6",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/qatten.py": "72e5342ab7389a8572794706a02ae38f6b9cf6a2ecbc285c01af7846e6aba1b0",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/nq_learner.py": "1cd829148699ea6dc20fde94fb6a55fdc154528217e82133e2033b0f46c376a4",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/policy_gradient_v2.py": "91a8c0f45eb6ffa3d163c078ba6bc271fd6a2ed755dbb406bdfca61a61999a32",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/qmix_central_no_hyper.py": "365b6fabc4d2b2313fac1d2db76a45ab4a92166b18fdd1b21e842e3229128f94",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/max_q_learner.py": "005579dc1de1751ced9e2545b81edc91114052ed3016cbd59fcf2f2bf65183cd",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/dmaq_si_weight.py": "158e0c69411d79a7ec18b8e651915871a1d11b5f40d89ec0b5e72bf212c7fbeb",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/mixers/dmaq_general.py": "d4aac8071fbf39ef2632845bd6fb8b589651114309ae0728d92dc281e3cfbd0a",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/dmaq_qatten_learner.py": "d6cbe983f70fb1d585a21aee299baf6c9f303be3dfe7a52903537f621bdc4d2c",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/critics/offpg.py": "88fba658154a9d280f359e5fca70a53451763b87990e2b506d3a3f95b4f387c8",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/offpg_learner.py": "004f204b0c0e95df2ef0fbbddb40155a308bc69b53c2dffa016a6c08231ab8f1",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/modules/critics/fmac_critic.py": "68b629db8c58f338e624005477548a977e2ec71a84cf086a4b844a5b41262ed7",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/fmac_learner.py": "9f4ecb949129f4803bc744ccf2cd2f6609397b4b01cce3ba5b6842bfbae41ad9",
+    "/home/dyt/RL_hw/work/repos/pymarl2/src/learners/__init__.py": "a914b98f505b16eafe2bb95ac23e2c0b3fe153381e5c947fe7b424110e868bc6",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-MARL/sc2_tactics/stratagem/plan.py": "4bca9fde65083650f86e7f3d486f15739d103d8acd035ae11ed6f47e12795607",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/__init__.py": "960c22dc9f3c243638a64aae9aadbd70119c6bec1fa3d94b40a490a4d4411b49",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/__init__.py": "b2b7ff9415fd3780dd052387eaaee523712710c61263901cff443c8779c6c94b",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/__init__.py": "f74da17e4b0f7fa4fa7335d68cd6004be292efb9606a220e3db3ec3e038f3d8a",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/model.py": "88cdafc7189bb1da62983b5595113ed121865d37d18776c9faf867aa4380bf88",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/guards.py": "b1fd8dcbc3c54e657785329219ca1ba86143b85de895ce18ab54822d0bdb6339",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/model.py": "0b40ae73593f3b2d9cde91cb7c1d307fd025468bdce7f8eef2eb6b6606358897",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/semantics.py": "da87f2f3fd76f32d4ed007f1859b6a603d5932792bd0375c9d47ff9651cd88a1",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/analysis.py": "f61af44954383f4ff4745bd2798179262090112fd7d7c47cd6a99cc1d7cc886f",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/ast_utils.py": "0ae348e6a45972c488a62c7e5c18e41b556e80cfd042f66e6d99025dd1bf6fb8",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/build.py": "4f3cff47d08d328a848a7cc974f7607a2f4e31c457b66d3f895cc1caa236550c",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/net/__init__.py": "57370b053daf1f99b70a89598a3f79367712c99c26286dae8883fbde2dba66db",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/game.py": "740d0a3f5a66c48d11a4c7f35282b409480f452f43362c61fe59d10d14e74faf",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/__init__.py": "71558feb681db94a9b75ecfb8b03478b7bdabb1960db3d39b840ddc12dc8fd02",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/unparse.py": "a28ad1663287ebcbb930ed9dd404a893385a9a233e1f79639f22b1b9d3bc22e6",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/paths.py": "e10d7c813844a1239e140445fc456d27acf3b0b7d8eab973c7d0c9050614f560",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/mpq.py": "86a15fec294d2347e143b32ec700f37de2a7d33dae215bae1d758f4e0f06c5ec",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/__init__.py": "16986e4ab6549afab195ffdf4a57a71635ae4a31f5441940c97062bbb49eae7c",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/packaging/terrain.py": "0d4986c5d081d00c21eebcffa278be3971afa1cbfeba81b4e857df368a3308c8",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/views/__init__.py": "edd9a095242e2eb647b45f9e46274267708283203031f8c8baeceba10c4366e4",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/views/routes.py": "c48d2cf84313b985b216ca56b555387d250bb5bf38dd787ba974a3b671c3a91f",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/scenario.py": "2dc98d3a3436c510cc32667d6b5e86dd2e267f9cc23e19acccacd0f6c64dd548",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/observe.py": "ed72f146316f3bd376dad3090075d700df4061fd45a6f72876a6616af5681354",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/worldguards.py": "f859af59a7619b7f43545e3661e2d13248b7d88a0fccd4509e53d7be6c8c654a",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/play/plantracker.py": "0f901c56d3198bd206a8f44d1fdec3263d1201ebb8f81d372579ec410dd0d9ca",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/antlr_parser.py": "f52c98a4a255947ad7a9be3c91cf6e8fa2e7860d3f6c35857b4b36776372598a",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLLexer.py": "8443922c59759208878373e46abed49a76d3ad5c9ccea2f697389bccc4c57335",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLParser.py": "329e40ad3c02899b9daf4fc85ef020780f2e0d721d595c948ceed8954d73e0b3",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/_generated/StratagemDSLVisitor.py": "7ce9c1447a705707d24ac36ee7b1850edb89e84d7d9c1fdc244fb76ad5625f1f",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/frontend/lark_parser.py": "dfd772e985996f258951a67b941fa7310c04145c016f29c7b374ea17aec8ab00",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/contracts.py": "de5b52d41d640fc605d33043d45dbc46cda20e63051c58b103cccb8cefa3b095",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/builtins.py": "119bc92e9a0b97cc84d079c0a46d2384a08c37a630fa21cf87de1f7a62f329ea",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/extensions.py": "44c4f662e8cfe055abed15d3b1baa84d173a8f85aaab69895b1cb32642bec7e1",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/registry/__init__.py": "2e51b51a9a6f904add75d764adb22dbeb282ed99abce421cbbd2a154a61a5116",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/core/diagnostics.py": "03c40db0ae3ce6fdfe9d8359fe263ab2188429d9b2a4b69518e302019725b212",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/execution.py": "fcb7f0f9bad779bec433d8ad2723e3853246dd6b00f8935f1ecb4bdfc8c7cd2f",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/__init__.py": "271d784f3c032a58ddb1aa8e964f691a216619f01fcccc1c4309c038fd31be1a",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/library.py": "827b67d8b15b0fedfabed98fd09f5dbe3ae85432deed81ff3e711de38dfeeb55",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/facts.py": "62c38c01ad207adb1435d1680a9443fbf0d989e50787193c6a28c73d5dcf08a3",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/patterns/checker.py": "985589bc0237477494c5e6c40615389c07f5726940aebea36f2b47fd7091dba5",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/validator.py": "ea5337fea11f536433517df6f6b0c86350e012521b86d2401982fc02d6ef9420",
+    "/home/dyt/RL_hw/work/repos/StratagemDSL-RL/src/stratagemdsl/semantics/__init__.py": "addb38e40cb46e919c268807bda5df37208374e1e984c2fd57c383cdd7470028",
+    "/home/dyt/RL_hw/tools/run_scene.py": "a988aefaa21cffa4c73220aa31f7c3011757c192344dade3a756343fa188d2f3",
+    "/home/dyt/RL_hw/tools/analyze_scene.py": "5ff54a294f94ff50af79e20c9edd5815dc5de6be1d2a3b0c0d9ca6610a4ba0b9"
+  },
+  "actual_game_version": "4.10.0.75689",
+  "actual_base_build": 75689,
+  "rollout_and_optimization_seconds": 17.933415684849024,
+  "environment_steps_per_second": 343.6601319182484,
+  "actor_sha256_after": "b75a9f86dddd0d2a2f6fc85590ff33e92cc718facddd199b3e80a6a16551ce7b",
+  "env_stats": {
+    "battles_won": 0,
+    "battles_game": 16,
+    "battles_draw": 15,
+    "win_rate": 0.0,
+    "timeouts": 15,
+    "restarts": 0
+  },
+  "replay": {
+    "path": "/home/dyt/RL_hw/runs/stage6/evaluation-v3/timing-M01-vdn_o0_r0-s37/replays/M01_eval_2026-12-07-01-03-48.SC2Replay",
+    "sha256": "c99d73110f1f654f341a0b53ee67dc17939e358181649a5bc999bf816e1dc56b"
+  },
+  "wall_seconds": 18.239687129855156,
+  "exit_code": 0,
+  "outcomes": {
+    "timeout": 15,
+    "failure": 1
+  }
+}

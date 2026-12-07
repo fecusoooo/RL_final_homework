@@ -1,0 +1,37 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+No module named 'gfootball'
+{"episode": 0, "steps": 600, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 6.383652066811919}
+{"episode": 1, "steps": 1200, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 7.644573358818889}
+{"episode": 2, "steps": 1800, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 8.958010593429208}
+{"episode": 3, "steps": 2400, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 10.214007411152124}
+{"episode": 4, "steps": 3000, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 11.301663244143128}
+{"episode": 5, "steps": 3600, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 12.550628088414669}
+{"episode": 6, "steps": 4200, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 13.640822412446141}
+{"episode": 7, "steps": 4800, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 14.987892994657159}
+{"episode": 8, "steps": 4912, "optimizer_steps": 0, "outcome": "failure", "elapsed": 15.264466708526015}
+{"episode": 9, "steps": 5512, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 16.421680299565196}
+{"episode": 10, "steps": 6112, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 17.50495388172567}
+{"episode": 11, "steps": 6712, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 18.80581771209836}
+{"episode": 12, "steps": 7312, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 19.964821306988597}
+{"episode": 13, "steps": 7912, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 21.2006565798074}
+{"episode": 14, "steps": 8512, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 22.42491117492318}
+{"episode": 15, "steps": 9112, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 23.5863523054868}
+{"episode": 16, "steps": 9712, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 24.79712383635342}
+{"episode": 17, "steps": 10312, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 26.064648183062673}
+{"episode": 18, "steps": 10912, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 27.140693886205554}
+{"episode": 19, "steps": 11018, "optimizer_steps": 0, "outcome": "failure", "elapsed": 27.39631643332541}
+{"episode": 20, "steps": 11618, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 28.561013648286462}
+{"episode": 21, "steps": 12218, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 29.71196426078677}
+{"episode": 22, "steps": 12818, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 30.806952079758048}
+{"episode": 23, "steps": 13418, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 31.92473808117211}
+{"episode": 24, "steps": 14018, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 33.03175491094589}
+{"episode": 25, "steps": 14618, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 34.16965067945421}
+{"episode": 26, "steps": 15218, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 35.225874438881874}
+{"episode": 27, "steps": 15818, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 36.281730968505144}
+{"episode": 28, "steps": 16418, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 37.328963562846184}
+{"episode": 29, "steps": 17018, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 38.530023600906134}
+{"episode": 30, "steps": 17143, "optimizer_steps": 0, "outcome": "failure", "elapsed": 38.83245207183063}
+{"episode": 31, "steps": 17743, "optimizer_steps": 0, "outcome": "timeout", "elapsed": 39.96686354652047}
+{"stage": "artifact_index", "environment_steps": 17743}
+{"status": "completed", "exit_code": 0, "environment_steps": 17743, "optimizer_steps": 0, "wall_seconds": 40.17823013663292}

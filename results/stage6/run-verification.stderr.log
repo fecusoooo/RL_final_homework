@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/dyt/RL_hw/tools/verify_stage6_runs.py", line 345, in <module>
+    main()
+  File "/home/dyt/RL_hw/tools/verify_stage6_runs.py", line 309, in main
+    rows.append(check_run(folder / "train", "train", config, config, config_path, main_raw / job["id"] / "train", checkpoint))
+  File "/home/dyt/RL_hw/tools/verify_stage6_runs.py", line 193, in check_run
+    return {"directory": str(folder.relative_to(ROOT)), "mode": mode, "map_id": report["map_id"],
+  File "/home/dyt/RL_hw/.conda/sc2/lib/python3.10/pathlib.py", line 818, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'results/stage6/main-v3/M01-qmix_o0_r0-s11/train' is not in the subpath of '/home/dyt/RL_hw' OR one path is relative and the other is absolute.

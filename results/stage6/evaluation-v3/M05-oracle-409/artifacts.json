@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "runs/stage6/evaluation-v3/M05-oracle-409/episodes.jsonl",
+      "bytes": 1490,
+      "sha256": "f33212df8eab2b76f51d738b16f5fcc28f69b9508dacab5e3861f88903947b90"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/M05-oracle-409/physical-metrics.json",
+      "bytes": 2817,
+      "sha256": "5b3114b1717eef0b9c5d4fad85b48c1abe5e43485b0465cc1c8b77913de86d23"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/M05-oracle-409/replays/M05_oracle_2026-12-07-01-06-32.SC2Replay",
+      "bytes": 7006,
+      "sha256": "fec3e7989dc2418e287f0d5197121a428baf8322e06bc2447a05426fe3c3b863"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/M05-oracle-409/steps.jsonl",
+      "bytes": 377798,
+      "sha256": "573e004d338e82bee4ae8616dca6ce3298128b81c873055ce4de4513932cf3bb"
+    },
+    {
+      "path": "runs/stage6/evaluation-v3/M05-oracle-409/summary.json",
+      "bytes": 9528,
+      "sha256": "a42b9ca8790b6a7362749edb619ea67232500635291b8a8d11f012cc1fdf8bf0"
+    }
+  ]
+}

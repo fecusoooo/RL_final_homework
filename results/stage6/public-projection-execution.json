@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/export_stage6_public.py",
+      "results/stage6/main-analysis-v3",
+      "--kind",
+      "main",
+      "--output",
+      "results/stage6/main-public.json"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 0.10438551008701324
+  },
+  {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/export_stage6_public.py",
+      "results/stage6/evaluation-analysis-v3",
+      "--kind",
+      "secondary",
+      "--output",
+      "results/stage6/evaluation-public.json"
+    ],
+    "cwd": "/home/dyt/RL_hw",
+    "exit_code": 0,
+    "wall_seconds": 0.022503562271595
+  }
+]

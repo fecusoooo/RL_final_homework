@@ -1,0 +1,12 @@
+{
+  "original_path": "runs/stage6/evaluation-v3/fixed-reproduction/steps.jsonl",
+  "original_sha256": "b67796aa2eac5f0e115495ba9421196fb33c6fe78e6c6c3205a66f61a5e3bdc2",
+  "original_bytes": 407796435,
+  "archive_path": "runs/stage6/evaluation-v3/fixed-reproduction/steps.jsonl.gz",
+  "archive_sha256": "d8f4f8445e761a65463c6b94a47f8cdf223c94eccf730f1107a213cb120d9e1a",
+  "archive_bytes": 5864698,
+  "decoded_sha256_verified": "b67796aa2eac5f0e115495ba9421196fb33c6fe78e6c6c3205a66f61a5e3bdc2",
+  "restore": "gzip -dc runs/stage6/evaluation-v3/fixed-reproduction/steps.jsonl.gz > <new-scratch-directory>/steps.jsonl",
+  "analysis": "analyze_scene.analyze_run reads this gzip directly and retains original decoded input SHA",
+  "scope": "Only this newly created run; no pre-existing experiment data removed"
+}

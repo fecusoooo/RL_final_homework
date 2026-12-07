@@ -1,6 +1,6 @@
 # 实验与执行记录
 
-最后维护：2026-12-07。原五图/30局及所有历史失败冻结保留；G4/G5已验收，下一步⑥真实SC2训练smoke与受控实验。脚本、模拟、输入重放和真实RL分开计数，不预填学习结果。
+最后维护：2026-12-07。原五图/30局及所有历史失败冻结保留；G4/G5/G6及内部综合审查已验收，保存推送收尾后停止。脚本、模拟、输入重放和真实RL分开计数；不追加实验，不进入⑦正式整理。
 
 计划中的实验方案见 TASKS.md；本文件只把实际执行的操作写入“已执行”，预注册模板不代表运行成功。
 
@@ -535,3 +535,29 @@ S6-FROZEN-EVALUATION已启动：`source env/activate-sc2.sh; python -u -B tools/
 S6-ANALYSIS主数据与曲线生成同时启动（bg_21）：analyze_stage6_matrix指向完成main-v3，输出main-analysis-v3；成功后plot_stage6_curves输出curves-v3/bin6000。命令/退出码/耗时将保存在main-analysis-execution.json；当前不预填指标或绘图成功。
 
 S6-MAIN-ARCHIVE：完成后目录实测1501文件/271072746 bytes（无单文件>10MB）；按main-curation-protocol生成完整每文件SHA/size/相对路径索引main-archive-index.json，实际0.183秒。全文bundle原地保留，只用.gitignore排除逐job train/evaluation目录与command原日志，公开matrix/config/command JSON、筛选统计曲线及完整索引；未删除或重写任何数据，不把271MB运行副本直接上传Git。
+
+S6-FROZEN-EVALUATION整批实际完成：35/35case completed，1186.143997秒（外层1186.24）。官方release在真实全模型核对后生成，时间2026-12-07T00:46:52.039970+00:00，固定main-v3 SHA6dfb5c8c...、矩阵SHAaac9de4f...，全部15个M01 ID均列入。
+
+S6统计已执行：主聚合714.909秒exit0，60runs/20groups/12配对行/23375训练episode行；真实曲线0.979秒exit0，480个seed-bin行，60budget截断不补零，PNG已实际打开。次级聚合63.78秒exit0，31学习评测runs/10组，原primary物理指标从raw/gzip精确重建；固定复评32局的actor、结局、步数、回报一致。
+
+主统计实际2880000训练步/23195更新，训练2617胜/18482败/2216超时/60外截断；主评测230胜/371败/1319超时、严格链5、wrong-target198。上述跨异质条件合计仅记账。M05 33/480胜（104败/343超时），时距19/240胜（22败/199超时），复评32超时独列；详细所有seed在public JSON/CSV，不池化复评。
+
+完整验收器首次exit1：仅输出路径folder.relative_to(ROOT)把relative CLI path与绝对ROOT混用，在第一个train的已执行检查后失败。原run-verification日志/退出码保留。仅加resolve、未改数据或断言，run-verification02实际exit0/3.85秒，151个学习run、288万训练步、全部模型与24脚本/3oracle控制合同通过；不是新游戏。
+
+完成证据归并：129新脚本=33胜/74败/22超时，15oracle全物理胜/严格链9，60checkpoint及500个次级/分析文件共28438627 bytes完成索引，0.050秒。主公共投影60行478921 bytes、次级31行128122 bytes，仅省全文episode目标列表，原文件和SHA不改。全原始和所有失败继续留本地。
+
+MainDataReview独立主数据审查完成，限定correct/置信0.97：实际120个不同Python进程（60train/60eval），主评测838864环境转移，主训练+评测共3718864奖励检查、3744159接口检查、25295episode起点；没有技术重启/非法动作。480曲线bin全部有真实观测，三训练seed等权SD与12配对对照一致。它没有再次反序列化所有模型/重解压全raw/解析每个回放，不能扩写审查范围。转存时read默认agent payload约300行后省略了尾部，已按raw范围补读并完整恢复§8/正确判定；工具问题已报告，未改review结论。
+
+### S6-FINAL-REVIEWS与G6验收
+
+按behavior-analysis-protocol，LearnedBehaviorReview只读核对真实greedy动作、HP/slot、奖励与终点：M04 baseline96胜及全部M04的225胜均先首伤后完整离岗；不是无decoy入区。四个预定错误目标第0局病例及其不合分类回合已复核，具体首击/摧毁/失败步数和全部八模型分布保存在research/stage6/review-learned-behavior-original.md。没有新增SC2、训练或测试，不把说明例当独立训练重复。
+
+SecondaryDataReview核对全部35-case/31模型评测case、15来源模型与release时间顺序、480留出/240时距/32固定复评和24脚本/3oracle，限定correct。固定复评真实PID不同、actor/结局/步数/回报一致，decoded trace SHA一致而replay文件SHA不同。该review未重新解码全部raw；选定203.8MB M05 trace因reader64MB限制不可提取，使用该例已有episode/physical/archive证据及可读时距raw，不冒称缺失步骤已做。完整原文review-secondary-data.md。
+
+IntegratedReview核对十一问/贡献/完整主次级结果与参考归属，限定correct、无新增阻断，原文research/review-456-independent.md。MainDataReview原文尾部已补齐；四份独立报告均按各自范围保留，Main只将有证据的行为解释和限制合入内部综合报告，不修改review原判定。
+
+closure-protocol.json登记最终证据整合：不再运行已通过验收器或游戏，仅引用既有run-verification02的exit0（3.827755秒）、完整151-run合同与四份review，生成带证据文件SHA的G6总门禁。收尾文档编辑首次因最新快照未显示移动后行号而被工具拒绝，重新读取锚点后成功；未执行代码或改变数据。G6接受负结果与有界复现，不批准⑦，选择性提交/普通push实际结果另记。
+
+S6-CLOSURE-DOCUMENT-CHECK实际执行：以`.conda/sc2/bin/python -B -`运行只读标准库文档/门禁核验（完整内联命令另存closure-document-check-command.txt），5组PASS、exit0、0.010256938636302948秒。核对G6九项要求和四份审查/前置门禁引用、acceptance指纹、主数据与既有run合同记账、独立次级/控制分母、维护文档和本地Markdown链接及G7未完成状态。结构化结果results/stage6/closure-document-check.json；未运行项目验收器、测试、游戏或训练。记录中的文档SHA指核验时文本，后加本维护/保存记录不伪称相同输入字节。
+
+选择性提交边界：工具识别到review-learned-behavior.md在转存后被未归属改动重写；该工作区文件保留、不纳入本轮提交。已将agent完整210行原文另存review-learned-behavior-original.md（17165 bytes，SHA bf3519918643634d87cf161ac4ced46a610559f3c060103169009dc97cd7c86b），正式链接/验收绑定原文。复现表与时距解释按已完成证据更新，未改变实验。此前Main导出的R2 0003补丁SHA与已记载clean重建一致，作为已生成成果选择性纳入；不暂存其他未归属内容。
