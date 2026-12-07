@@ -1,0 +1,14 @@
+{
+  "id":"S6-ANALYSIS",
+  "registered_while":"main-v3 running; no main aggregate or M05 result has been read",
+  "source_protocol":"configs/stage6/main-v3.json",
+  "primary":"Task success and separately defined strict sampled feint-chain success, per training seed; retain failure/timeout/technical outcomes",
+  "secondary":["Allied and main-unit losses","Successful completion steps separate from mean duration of all episodes","Actual battle/phase/terminal/scaled reward frequency","Physical fake-target damage/destruction with no real contact in completed unsuccessful episodes; not inferred from reward alone"],
+  "statistics":{"episode_interval":"Wilson95 conditional/descriptive, never independence-adjusted across respawns","comparison_unit":"Equal-weight independent training seeds11/23/37","factorial":"Paired seed differences for obs/reward and interaction, complete four-cell sets only","no_significance_claim_from_three_seeds":true,"no_pooling_reproduction_episodes":true},
+  "curves":{"input":"every retained per-episode training record","window":"6000 environment-step bins, episodes assigned by actual end step","exclude_from_episode_return_curve":["budget_truncated","unfinalized technical fragments"],"retain_excluded_rows_in_raw_data":true,"display":"each seed; mean/min-max only when every planned seed has observed data in the bin","missing_windows":"blank, never zero-filled or extrapolated","meaning":"Exploration-policy training return/success, not independent greedy-evaluation learning curves; return includes the condition's shaping"},
+  "commands":["python tools/analyze_stage6_matrix.py results/stage6/main-v3 --output results/stage6/main-analysis-v3","python tools/plot_stage6_curves.py results/stage6/main-analysis-v3 --output results/stage6/curves-v3 --bin-steps 6000","python tools/analyze_stage6_evaluation.py results/stage6/evaluation-v3 --output results/stage6/evaluation-analysis-v3","python tools/verify_stage6_runs.py --protocol configs/stage6/main-v3.json --matrix results/stage6/main-v3 --evaluation results/stage6/evaluation-v3 --output results/stage6/run-verification.json"],
+  "reproduction":"Preselected M01-qmix_o0_r0-s11, seed10111,32 new-process episodes; preserve any differences and independently rebuild original physical aggregate from retained raw trace",
+  "verification":"Check real run contracts, finite optimizer curves, exact step budgets, greedy/no-update eval, input/action/phase identity, checkpoint and archive hashes. Source and raw files are not rewritten to match expectations.",
+  "boundary":"Scripts/oracle, pilot, lifecycle probes, formal development, M05, timing perturbation and reproduction remain separately labelled. No new algorithm/strategic-understanding/general necessity claim.",
+  "new_games_from_analysis":0
+}

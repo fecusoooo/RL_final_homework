@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-c",
+    "import signal,time; signal.signal(signal.SIGINT,signal.SIG_IGN); time.sleep(30)"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "timeout_seconds": 30,
+  "started_at": "2026-12-07T00:20:13.828680+00:00",
+  "interrupted": false
+}

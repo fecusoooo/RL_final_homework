@@ -1,0 +1,5 @@
+{
+  "fixture_only": true,
+  "environment_steps_per_run": 48000,
+  "meaning": "Display canvas for existing6000-step pilot; no48000-step result is claimed"
+}

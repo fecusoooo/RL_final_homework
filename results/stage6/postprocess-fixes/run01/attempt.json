@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/check_stage6_postprocess.py",
+    "--output",
+    "results/stage6/postprocess-fixes/run01"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "label": "RUN-OFFLINE",
+  "source_sha256": {
+    "tools/check_stage6_postprocess.py": "5bd7683a2d3ca7d5f4d9beb42ed49c2ddaf78fc57b82a097fe12364528acf6ed",
+    "tools/verify_stage6_runs.py": "73d90d77180ae84710abd2522f577adff6880955261e15a8aca2703742aa879d",
+    "tools/plot_stage6_curves.py": "12d285169d60abe2fc599cb6c078af9047731fa60e0d347730fcff4744026e9d",
+    "tools/run_stage6_evaluation.py": "0dd30ebfb376aa62052aa13633bcbc917ae0875f2b432c985f00105ec2f4ba8c"
+  },
+  "new_games": 0
+}

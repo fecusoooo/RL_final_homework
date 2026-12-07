@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/check_stage6_postprocess.py",
+    "--output",
+    "results/stage6/postprocess-fixes/run01"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "exit_code": 0,
+  "wall_seconds": 11.041619673371315
+}

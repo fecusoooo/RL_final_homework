@@ -1,0 +1,154 @@
+{
+  "schedule": {
+    "complete_cases": 35,
+    "rejections": [
+      {
+        "case": "empty",
+        "rejected": "Incomplete/duplicate secondary execution schedule"
+      },
+      {
+        "case": "missing",
+        "rejected": "Incomplete/duplicate secondary execution schedule"
+      },
+      {
+        "case": "duplicate",
+        "rejected": "Incomplete/duplicate secondary execution schedule"
+      },
+      {
+        "case": "missing_scripts",
+        "rejected": "Incomplete/duplicate secondary execution schedule"
+      },
+      {
+        "case": "changed_episodes",
+        "rejected": "Secondary execution identity/seed/episode count differs from frozen schedule"
+      },
+      {
+        "case": "changed_evaluation_seed",
+        "rejected": "Secondary execution identity/seed/episode count differs from frozen schedule"
+      },
+      {
+        "case": "incomplete_registered_schedule",
+        "rejected": "Incomplete/duplicate secondary registered schedule"
+      }
+    ]
+  },
+  "identity": {
+    "source_summary": "/home/dyt/RL_hw/results/stage6/interruption/finalization/summary.json",
+    "source_sha256": "ed84d78a3bf8d73a6499796b098caf6a15b23acb93b5d2aaa7804ce6df57c85b",
+    "boundary": "Identity consumer only; source run remains interrupted, never accepted as a completed main run",
+    "rejections": [
+      {
+        "case": "wrong_seed",
+        "rejected": "Run map/seed differs from its frozen case"
+      },
+      {
+        "case": "wrong_map",
+        "rejected": "Run map/seed differs from its frozen case"
+      },
+      {
+        "case": "wrong_factor",
+        "rejected": "Run full configuration differs from its frozen case"
+      },
+      {
+        "case": "wrong_raw_directory",
+        "rejected": "Run raw/curated/config directory assignment mismatch: --output"
+      },
+      {
+        "case": "wrong_checkpoint",
+        "rejected": "Run restored/saved a different frozen checkpoint"
+      }
+    ]
+  },
+  "plot": {
+    "command": [
+      "/home/dyt/RL_hw/.conda/sc2/bin/python",
+      "-B",
+      "tools/plot_stage6_curves.py",
+      "/home/dyt/RL_hw/results/stage6/postprocess-fixes/run01/plot-input",
+      "--output",
+      "/home/dyt/RL_hw/results/stage6/postprocess-fixes/run01/isolated-bin-plot",
+      "--bin-steps",
+      "6000"
+    ],
+    "exit_code": 0,
+    "actual_pilot_input_sha256": "2c616c547be5b955dea53a66749da337584796442084c0aab5b744f6dea8b7aa",
+    "observed_bins": [
+      {
+        "map": "M01",
+        "variant": "qmix_o0_r0",
+        "seed": "11",
+        "bin_start_exclusive": "0",
+        "bin_end_inclusive": "6000",
+        "completed_episodes": "24",
+        "mean_return": "0.6385073260073256",
+        "training_success_fraction": "0.0"
+      }
+    ],
+    "blank_seed_bins": 23,
+    "image": "/home/dyt/RL_hw/results/stage6/postprocess-fixes/run01/isolated-bin-plot/learning-curves.png",
+    "visual_verification": "Main must open the actual PNG; this record alone does not certify visibility"
+  },
+  "cancellation": {
+    "returned_code": 130,
+    "launched": [
+      "os-case-0"
+    ],
+    "batch": {
+      "status": "interrupted",
+      "jobs": [
+        {
+          "id": "os-case-0",
+          "kind": "process_only",
+          "status": "interrupted",
+          "execution": {
+            "command": [
+              "/home/dyt/RL_hw/.conda/sc2/bin/python",
+              "-c",
+              "import signal,time; signal.signal(signal.SIGINT,signal.SIG_IGN); time.sleep(30)"
+            ],
+            "cwd": "/home/dyt/RL_hw",
+            "timeout_seconds": 30,
+            "started_at": "2026-12-07T00:20:13.828680+00:00",
+            "interrupted": true,
+            "pid": 1645050,
+            "hard_stop": true,
+            "owned_group_cleanup": {
+              "initial_live_members": [
+                1645050
+              ],
+              "signals": [
+                "SIGTERM"
+              ],
+              "remaining_live_members": []
+            },
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exit_code": -15,
+            "success": false,
+            "wall_seconds": 10.554648088291287
+          }
+        },
+        {
+          "id": "os-case-1",
+          "kind": "process_only",
+          "status": "cancelled_not_started"
+        },
+        {
+          "id": "os-case-2",
+          "kind": "process_only",
+          "status": "cancelled_not_started"
+        },
+        {
+          "id": "os-case-3",
+          "kind": "process_only",
+          "status": "cancelled_not_started"
+        }
+      ],
+      "wall_seconds": 10.555033057928085
+    },
+    "new_games": 0
+  },
+  "status": "passed",
+  "new_games": 0,
+  "wall_seconds": 11.006846372038126
+}

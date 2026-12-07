@@ -38,3 +38,7 @@ R2 `last_detail`新增实际`plan_entered`和`reward_components`，定义见`res
 R2诊断补丁独立提交`b3883656cb`并锁入`env/upstreams.json`，从固定基线补丁链重建后，clean R1/R2在真实M01/seed501正phase配置完成109步：obs168/state252、实际返回info分项109次重组通过、一次性非终态bonus合计20。源码/模块hash/回放在`results/stage6/reconstruction/`；不是额外学习结果。
 
 独立审查原报告与跟进全部保留，LR1–LR4已独立关闭；后续finally中断在真实诊断eval后实测修复。`results/stage6/pre-main-acceptance.json`仅放行v3主矩阵，G6仍未验收。M05只测试全部15个M01末端模型，32局/模型；同模型M01另做12-loop/400-step扰动16局，以及固定baseline seed11的32局复评。真实完整模型集合通过共享门禁后才允许新M05观察；三种子不支持普遍显著性或收敛声明。
+
+## 6. 后处理可靠性
+
+独立`review-analysis-tools.md`与`review-evaluation-tools.md`指出完整case/身份、孤立曲线点与secondary取消问题；修正和实际证据见`postprocess-fixes.md`。验收器不再接受漏case或错seed/model/raw来源，曲线点实际可见，secondary改串行且SIGINT停止后续case并清理自有孩子，仍低于并发2上限。验证用旧数据/明确fixture/OS进程，没有新增游戏，主训练运行源未改。后处理门禁不等于G6科学结果。

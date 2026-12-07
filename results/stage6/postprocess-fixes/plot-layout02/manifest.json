@@ -1,0 +1,22 @@
+{
+  "matrix_status": "visualization_fixture_from_retained_pilot",
+  "maps": [
+    "M01"
+  ],
+  "conditions": [
+    "qmix_o0_r0"
+  ],
+  "bin_steps": 6000,
+  "excluded_incomplete_episode_rows": {
+    "budget_truncated": 1
+  },
+  "input_sha256": {
+    "/home/dyt/RL_hw/results/stage6/postprocess-fixes/run01/plot-input/summary.json": "1df44cbbbde7161fdaa0709e6d10fc64daaa4e614762f37e3c30fe2c2e99c4ac",
+    "/home/dyt/RL_hw/results/stage6/postprocess-fixes/run01/plot-input/learning-curves.csv": "d8dace62b8a4c1c5424a881fc018fe1b7c8234b2165ff94ad292b6b59175bd31"
+  },
+  "output_sha256": {
+    "learning-curves.png": "75a5b0d1e88e7490faa34d81b17a8d1dc2475dfc47e3301988a0167bea67570f",
+    "binned-curves.csv": "8fee52584f3d8f8e504a4e0d5b3f4d9465738ee6c333ef7bf96e062301471c49"
+  },
+  "meaning": "Exploration-policy training episode windows. Mean/range only with every planned seed present; no confidence band, no extrapolation, no independent-eval or convergence claim."
+}

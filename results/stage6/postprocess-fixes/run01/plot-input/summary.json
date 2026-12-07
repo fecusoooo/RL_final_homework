@@ -1,0 +1,15 @@
+{
+  "matrix": "/home/dyt/RL_hw/results/stage6/postprocess-fixes/run01/plot-input/catalog",
+  "matrix_status": "visualization_fixture_from_retained_pilot",
+  "groups": [
+    {
+      "map_id": "M01",
+      "variant": "qmix_o0_r0",
+      "planned_training_seeds": [
+        11,
+        23,
+        37
+      ]
+    }
+  ]
+}

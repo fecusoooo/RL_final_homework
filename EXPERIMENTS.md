@@ -517,3 +517,11 @@ SIGINT修后实际同触发点CLI：process=130、summary interrupted/130，0已
 S6-FINALIZATION-INTERRUPTION按协议实际运行一次：原pilot模型/seed11101新进程真实M01 eval4局、2400步、0优化；在artifact_index阶段真实SIGINT，actual process/raw/curated均130/interrupted。先前completed摘要原字节保留且SHA等于已生成analysis的实际输入，模型四文件不变，自有进程组无活成员。完整命令、stdout/stderr、阶段前后摘要和真实回放在interruption/finalization*；外层墙钟11.44秒。该诊断不合并进primary eval，未重训、未碰M05。
 
 S6-GOAL-METRICS实际离线消费者0.074秒通过：既有M01 false_target的2000假目标伤害/零真目标接触被识别，真实成功plan未误标；pilot四回合Wilson上界0.489890836...、成功完成时间null。新指标读取真实HP/slot，外部budget截断不当作失败投机，未新增游戏。main-v3仅更新最终收尾实现SHA，所有60个job与比较预算不变；pre-main-acceptance只放行真实主实验，不是阶段⑥验收。
+
+S6-MAIN-03已启动：先选择性提交并推送112808156247c1b28356b2151ef13add59307968（16afe19→1128081成功），再执行`/bin/bash -lc 'set -euo pipefail; source env/activate-sc2.sh; test ! -e results/stage6/main-v3-launch.log; python -u -B tools/run_stage6_matrix.py --protocol configs/stage6/main-v3.json --output results/stage6/main-v3 --runs runs/stage6/main-v3 2>&1 | tee results/stage6/main-v3-launch.log'`。后台bg_18；实际case/退出码/耗时等由各run和最终summary生成，尚未收到整批结果。不轮询、不重复启动，不提前发放M05 release。
+
+S6-POSTPROCESS-FIXES执行前登记：results/stage6/postprocess-fixes/protocol.json。两份独立静态review的报告原样保存；仅修未冻结工具。验证计划为35-case删减/重复/缩水及真实旧report错贴seed/模型/raw来源的拒绝、原pilot数据构成的明确可视化fixture、真实OS父SIGINT取消（不启动SC2）。编辑验收器时一次旧行号误指函数声明被工具语法诊断立即指出，已重读正确位置并修复；当时未执行该源码或游戏。
+
+S6-POSTPROCESS-FIXES run01实际exit0、11.007秒：35-case有效目录以及7个空/缺/重复/缩水/错seed拒绝，真实旧报告5个seed/map/factor/raw-dir/checkpoint错贴拒绝均通过。父SIGINT作用于真实OS进程控制，忽略INT的第一个孩子被监督清理，只启动1/4，另3个cancelled_not_started，返回130，无剩余活成员；没有SC2。输入、源码快照、命令和stdout/stderr在run01/。
+
+首次打开真实PNG已见孤立点，但一行fixture的标题与legend重叠；原图保留。仅重跑plot CLI、同样实际pilot输入到plot-layout02，再打开PNG确认孤立点/缺失空白保留，标题无重叠。共24个seed-bin目录项，仅1项有24个真实完成episode，其余23项空，1个budget_truncated不进图；48k画布不表示pilot训练了48k。未重跑其他通过的消费者或游戏。

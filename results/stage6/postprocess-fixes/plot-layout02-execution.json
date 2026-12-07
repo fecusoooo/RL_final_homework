@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/plot_stage6_curves.py",
+    "/home/dyt/RL_hw/results/stage6/postprocess-fixes/run01/plot-input",
+    "--output",
+    "/home/dyt/RL_hw/results/stage6/postprocess-fixes/plot-layout02",
+    "--bin-steps",
+    "6000"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "exit_code": 0,
+  "wall_seconds": 0.4568938408046961
+}
