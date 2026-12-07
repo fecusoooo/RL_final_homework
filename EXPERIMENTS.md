@@ -525,3 +525,5 @@ S6-POSTPROCESS-FIXES执行前登记：results/stage6/postprocess-fixes/protocol.
 S6-POSTPROCESS-FIXES run01实际exit0、11.007秒：35-case有效目录以及7个空/缺/重复/缩水/错seed拒绝，真实旧报告5个seed/map/factor/raw-dir/checkpoint错贴拒绝均通过。父SIGINT作用于真实OS进程控制，忽略INT的第一个孩子被监督清理，只启动1/4，另3个cancelled_not_started，返回130，无剩余活成员；没有SC2。输入、源码快照、命令和stdout/stderr在run01/。
 
 首次打开真实PNG已见孤立点，但一行fixture的标题与legend重叠；原图保留。仅重跑plot CLI、同样实际pilot输入到plot-layout02，再打开PNG确认孤立点/缺失空白保留，标题无重叠。共24个seed-bin目录项，仅1项有24个真实完成episode，其余23项空，1个budget_truncated不进图；48k画布不表示pilot训练了48k。未重跑其他通过的消费者或游戏。
+
+AnalysisReview与EvaluationReview跟进均返回correct/scoped closure，原文保存review-analysis-followup.md、review-evaluation-followup.md。前者实际查看最终PNG并闭合三项；后者核对真实OS record：仅os-case-0启动、child忽略INT后TERM退出-15、无活成员、后三case取消，不能外推本probe使用了KILL或SC2。post-main-tools-acceptance.json记录边界。检查点42ee6d82dafea0d533e308d4e68517241f8763b9普通SSH push实际成功（1128081→42ee6d8），未纳入仍变化的主运行结果。

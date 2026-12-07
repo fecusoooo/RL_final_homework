@@ -150,3 +150,5 @@ G6修正验证已闭合到指定消费者：review-fixes/run01 exit0/2.779秒；
 运行中后处理审查已回传：AnalysisReview指出完整次级集合/身份绑定两处验收漏洞，以及孤立窗口markerless曲线不可见；EvaluationReview指出并发secondary被中断后仍可能继续queued任务。原incorrect报告分别存review-analysis-tools.md、review-evaluation-tools.md。Main只修改未冻结的验收器/绘图器/secondary：按冻结35-case核对、完整模型/seed/config/raw来源绑定、点marker、保守串行且显式取消自有子进程；窄消费者与实际PNG/OS中断验证在postprocess-fixes/进行中。未读取中途主成绩、未改主训练runtime或比较选择。
 
 后处理窄验证完成：postprocess-fixes/run01 exit0/11.007秒，7个schedule和5个实际报告身份拒绝case通过；真实父SIGINT下仅1/4 OS case启动，3个取消未启动、无活的自有进程。实际PNG确认唯一实测bin点可见，首次标题重叠保留后做布局02窄修，最终PNG已打开且无重叠。仍无新游戏/训练/M05；两位原reviewer已收到跟进请求。正式main-v3继续等待整体结果，不读中途成绩、不重启。
+
+后处理独立跟进收齐：AnalysisReview确认完整次级集合、实际证据身份和孤立窗口三个finding全部closed/correct；EvaluationReview确认串行取消闭合/correct，并明确OS probe只实际用了TERM（child=-15），不是SIGKILL或SC2取消证明。原报告及跟进全部保存，post-main-tools-acceptance.json仅接受工具就绪。主矩阵整批结果尚未回传，M05 release未签发。后处理检查点42ee6d82dafea0d533e308d4e68517241f8763b9已普通push成功。
