@@ -172,3 +172,5 @@ G6最终科学审查已收齐：主数据与次级数据均限定correct，学�
 收尾核验通过：results/stage6/closure-document-check.json记录五组文档/门禁合同检查，exit0；它不是重跑151-run验收器或新增实验。当前完整G6门禁与公开逐seed结果可交付，最终commit/push结果将在实际完成后记录。
 
 G6最终保存：选择性成果提交01a645327c（555个路径）已实际推送，返回a2eada8→01a6453、exit0、5.735秒。证据results/stage6/g6-final-push-execution.json；未force-push，未纳入工具标示的无关剩余路径。本文保存状态与推送记录随最后收尾文档提交保存，其普通push结果以最终命令输出为准。
+
+G6原文绑定已补充保存：在已保存的01a645327c成果上，选择性提交0a59541ebb仅更新acceptance.json的行为审查原文路径及最终文档指纹；普通SSH push返回01a6453→0a59541、exit0、5.24秒。回执results/stage6/gate-original-delivery.json。其他并行保存内容不重置、不重新暂存；当前仍停止在G6，未新增实验或进入⑦。

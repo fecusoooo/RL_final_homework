@@ -563,3 +563,5 @@ S6-CLOSURE-DOCUMENT-CHECK实际执行：以`.conda/sc2/bin/python -B -`运行只
 选择性提交边界：工具识别到review-learned-behavior.md在转存后被未归属改动重写；该工作区文件保留、不纳入本轮提交。已将agent完整210行原文另存review-learned-behavior-original.md（17165 bytes，SHA bf3519918643634d87cf161ac4ced46a610559f3c060103169009dc97cd7c86b），正式链接/验收绑定原文。复现表与时距解释按已完成证据更新，未改变实验。此前Main导出的R2 0003补丁SHA与已记载clean重建一致，作为已生成成果选择性纳入；不暂存其他未归属内容。
 
 G6-VCS实际保存：选择性commit生成01a645327c，主题`research: accept bounded G6 experiments and independent reviews`，555个成果路径；没有运行git status/diff来重验源码。随后以`GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10 -o ConnectionAttempts=1' GIT_TERMINAL_PROMPT=0 git push origin main`普通推送，实际exit0、5.73524840734899秒，输出`a2eada8..01a6453 main -> main`。完整命令环境及stdout/stderr在results/stage6/g6-final-push-execution.json。本保存记录随收尾文档commit，最终推送输出另见交付终端；不为写回自引用提交号反复改门禁。
+
+G6原文绑定实际交付：选择性工具基于并行已保存的01a645327c，仅提交剩余14行门禁来源/指纹变更为0a59541ebb（`docs: bind G6 acceptance to preserved reviewer original`）。随后实际普通SSH `git push origin main`返回01a6453..0a59541，exit0、5.24秒，未force-push。结构化回执results/stage6/gate-original-delivery.json；未重新运行实验、验收器或检查他人改动。本回执及保存注记随最后选择性收尾提交，不自引用其未来hash。
