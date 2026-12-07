@@ -6,7 +6,7 @@
 
 本补丁把同一raw响应的dead_units送入计划观察器；不将敌军失踪当死亡，按tag去重并在reset清证据。过滤snapshot/幻象，同时保留未确死、暂不可见单位的最后region membership，避免同区重见伪造enter。实际知识仍依赖观察到的force归属和封闭roster；原optimistic event guard语义没有改，不承诺全时序或所有迷雾语义正确。
 
-原版与修正版的完整相同protobuf比较在`results/stage5/observer/`。原19项回归及三次失败fixture都保留；Main仅加强了count参数与DSL绑定一致性，再验证六个受影响参数案例，未削弱断言。
+原版与修正版的完整相同protobuf比较在`results/stage5/observer/`。19项回归、三次失败fixture及count参数与DSL绑定一致性的六个参数案例均保留。
 
 ## 已实际完成的干净重建
 
@@ -39,7 +39,7 @@ python -B tools/research_observed_death.py replay --version modified \
 `3d472f73ad58d783e1aa7ec1ce352a3fede2987f037747c85a7387ee0b37c7bb`。
 在前两份R2补丁后应用；只记录实际`plan_entered`与battle/phase/terminal/scale/total，
 不更改奖励值、动作、state或终止定义。真实M01 pilot训练6000步、独立评测2400步
-已逐步校验分项重组等于实际env.step标量返回。不是新奖励算法，G6尚未总验收。
+已逐步校验分项重组等于实际env.step标量返回。这是诊断记录扩展，不改变奖励算法。
 干净基线追加应用与正phase设置的消费者记录另存results/stage6/reconstruction/。
 
 clean追加应用与真机消费者已完成：实际模块来自clean R1/R2，M01/seed501/

@@ -1,0 +1,67 @@
+<nav class="study-nav" aria-label="研究导航">
+  <a href="#study">研究概览</a><a href="#compiler">编译器研究</a><a href="#learning">学习与泛化</a><a href="#alignment">行为与奖励</a><a href="#observatory">五图观测台</a>
+</nav>
+<section id="study" class="research-section" aria-labelledby="study-title">
+  <p class="eyebrow">LANGUAGE · EXECUTION · LEARNING</p>
+  <h2 id="study-title">程序描述的计策，如何成为可学习的任务？</h2>
+  <p class="research-lead">五张声东击西地图连接了语言、编译器与真实多智能体学习。结构正确、任务获胜、遵循预定顺序和获得高回报，是四个不同的观察角度。</p>
+  <div class="research-grid">
+    <article><h3>语言与编译</h3><p>1,414次双前端输入、135种诊断目录；修复PNML节点身份冲突，以及从游戏响应到计划状态的死亡证据丢失。</p></article>
+    <article><h3>真实学习</h3><p>QMIX二因素实验与VDN基线，60次训练、288万环境步。全部训练种子和末端模型均保留，负结果与成功同样展示。</p></article>
+    <article><h3>行为与目标</h3><p>M04可在守军完整离岗前获胜；部分学习策略摧毁假目标获得更高回报，却没有完成真正的任务。留出结果存在强烈种子差异。</p></article>
+  </div>
+  <p class="fine-print">SC2 4.10.0.75689 · CPU PyTorch 2.5.1 · 种子11 / 23 / 37。研究图表和原始采样均来自已完成实验，本页离线工作。</p>
+</section>
+<section id="compiler" class="research-section" aria-labelledby="compiler-title">
+  <p class="eyebrow">COMPILER STUDY</p><h2 id="compiler-title">从语法到游戏执行</h2>
+  <p class="pipeline-text">StratagemDSL → Strategy AST → 静态检查 / 规范网 → Galaxy与XML → SC2Map → 多智能体环境</p>
+  <div class="research-grid two-column">
+    <article><h3>形式交换的身份保真</h3><p><code>j_in_ta</code>与辅助节点<code>j.in.ta</code>曾编码成同一PNML ID，导致读弧接错；plain的辅助<code>halt</code>还会覆盖用户同名节点。文档唯一ID、统一端点映射和预留名称分配恢复了原结构与初值。</p><p class="fine-print">同输入读回、SNAKES集合比较及69项相关回归；补丁已在固定基线上重建。</p></article>
+    <article><h3>明确死亡证据的传递</h3><p>将同响应death tags传入观察器，仅在封闭完整名单和明确死亡证据齐备时认定全灭；分离隐藏成员的区域历史与当前可见摘要，并同步模拟器和桥接提供者。</p><p class="fine-print">六局真实游戏、503份完整输入的原版/修复版对照；轮询与观察估计仍存在时序差异。</p></article>
+  </div>
+  <h3 class="subheading">十一问速览</h3>
+  <div class="question-list">
+    <details name="compiler-questions" open><summary>Q01 · 文法各部分的意义与概念取舍</summary><p>world声明对象，intent定义目标，derive命名事实，plan组织阶段、资源与汇合，binding连接后端配置。phase承载动作，place承载数量，join表达同步；保持职责区分，比增加通用循环更适合可分析的战术描述。</p></details>
+    <details name="compiler-questions"><summary>Q02 · 优先级、结合性与数值边界</summary><p>从高到低为原子、一元、乘除、加减、比较、and、or、implies。implies右结合，比较不能直接连写；not a == b按(not a)==b解释。309位数字可溢出为inf，往返后成为名称，是实际表示问题。</p></details>
+    <details name="compiler-questions"><summary>Q03 · Pattern到底检查了什么？</summary><p>角色绑定→事件/动作事实→局部与控制流边→战略解释→BFS义务路径。Feint检查Threat、Relocate、DefenseWeakened与Attack的结构联系。passed与checked不同；原模型候选曾三条义务通过，却因守卫循环依赖在真实游戏中超时。</p></details>
+    <details name="compiler-questions"><summary>Q04 · 每层的实际输入和输出</summary><p>文本解析为Strategy，检查产生诊断及规范网，lower输出Galaxy和意图，compile输出Triggers等XML，pack写入底图并读回。M01保存80条调用/返回和11次行命中；MARL接收场景JSON，而不是把Galaxy作为Python执行。</p></details>
+    <details name="compiler-questions"><summary>Q05 · PNML与SNAKES各自的职责</summary><p>PNML是结构交换格式；plain用辅助库所表达容量、once和终态停止。SNAKES对同一plain表示枚举可达标识，与项目枚举结果对照。该骨架没有原生事件、世界守卫或轮询时钟；ok与skipped必须一起读取。</p></details>
+    <details name="compiler-questions"><summary>Q06 · DSL怎样映射成Galaxy？</summary><p>binding生成单位组、区域和出生位置，start初始化token；induce由decoy入区触发，消费feint、令守军移向fake并产出observe。exploit轮询世界条件。默认己方动作交给外部策略，敌方命令由地图执行。</p></details>
+    <details name="compiler-questions"><summary>Q07 · AST构建与双前端反例</summary><p>Lark Transformer和ANTLR Visitor构造同一dataclass模型。M01两侧AST相同；1,414次输入中有16个差异输入的并集。primarytrue的词法切分、空binding丢失后端、数值溢出及FF/CR边界说明“规则名相同”不足以保证行为相同。</p></details>
+    <details name="compiler-questions"><summary>Q08 · 静态语义报错表</summary><p>检查名称、类型、derive依赖、事件上下文、计划弧与汇合、binding和pattern。完整目录135个code（106 error、29 warning），474次检查触发113个，其余22个保留源码说明。完整目录可从下方资料入口访问。</p></details>
+    <details name="compiler-questions"><summary>Q09 · 场景语义如何衔接？</summary><p>普通静态检查后，在没有error时执行strict；流水线再注入后端能力probe。region_id(1)可通过裸strict，却在流水线得到E010。坐标、footprint和近似路径另由地图工具检查，真实寻路仍是运行层的行为。</p></details>
+    <details name="compiler-questions"><summary>Q10 · 两类网图怎样生成？</summary><p>PlanGraph是规范网的紧凑投影，PetriNet是库所/变迁二部图。Graphviz将DOT渲染成SVG，JSON、Mermaid和PNML同时保留。下方五图观测台复用原图，并以实际观测估计高亮节点。</p></details>
+    <details name="compiler-questions"><summary>Q11 · 汇合、事件、优先级与阶段转换</summary><p>all给每条入边独立库所，any/atleast按到达token计数。dispatch快照候选后按小优先级及声明顺序执行，最后settle立即变迁。read不消耗资源，inhibit检查低于阈值。M04预算耗尽时spent驻留，但主攻/失败分支仍可推进；P016不是全局死锁。</p></details>
+  </div>
+  <div class="artifact-heading"><label>查看M01实际编译产物<select id="artifact-select"><option value="ast">Strategy AST</option><option value="galaxy">生成的Galaxy</option><option value="mapping">DSL / 网 / Galaxy映射</option></select></label><button type="button" id="download-artifact">下载所选产物</button></div>
+  <p id="artifact-path" class="path-text"></p><pre id="compiler-artifact" class="source-code research-code"></pre>
+</section>
+<section id="learning" class="research-section" aria-labelledby="learning-title">
+  <p class="eyebrow">MULTI-AGENT LEARNING</p><h2 id="learning-title">所有条件、所有种子</h2>
+  <p>每个模型训练48,000环境步，只选最终checkpoint。QMIX比较阶段观测开/关与阶段奖励0/10，VDN作为第二基线。评测关闭探索和参数更新；成功、失败和超时分开计数。</p>
+  <div class="research-filters">
+    <label>实验<select id="experiment-select"><option value="development">开发图末端评测</option><option value="held_out">M05留出泛化</option><option value="timing">M01时距变化</option><option value="reproduction">固定模型复评</option></select></label>
+    <label>地图<select id="learning-map"><option value="M01">M01</option><option value="M02">M02</option><option value="M03">M03</option><option value="M04">M04</option><option value="M05">M05</option><option value="all">全部</option></select></label>
+    <label>条件<select id="learning-condition"><option value="all">全部条件</option><option value="qmix_o0_r0">QMIX 基线</option><option value="qmix_o1_r0">QMIX 仅阶段观测</option><option value="qmix_o0_r10">QMIX 仅阶段奖励</option><option value="qmix_o1_r10">QMIX 两者同时</option><option value="vdn_o0_r0">VDN 基线</option></select></label>
+    <button type="button" id="download-results">下载当前表CSV</button>
+  </div>
+  <p id="experiment-note" class="boundary-note"></p><p id="learning-summary" role="status"></p>
+  <div class="research-table-wrap"><table id="learning-table"><caption>末端模型逐训练种子结果；点击种子查看数据来源。</caption><thead><tr><th scope="col">地图</th><th scope="col">条件</th><th scope="col">训练种子</th><th scope="col">成功/局数</th><th scope="col">失败</th><th scope="col">超时</th><th scope="col">采样链成功</th><th scope="col">Wilson 95%</th><th scope="col">平均回报</th><th scope="col">错误目标</th></tr></thead><tbody></tbody></table></div>
+  <p id="model-detail" class="fine-print">选择一个种子查看模型与原始记录位置。</p>
+  <details class="curve-details"><summary>展开已有训练曲线</summary><p>细线为训练种子，粗线为种子均值，阴影为最小—最大范围。每6,000步汇总完整回合；这是变化中的探索策略，不是中途checkpoint的独立贪心评测。</p><img id="training-curves" alt="四张开发图、五种条件的真实训练成功率与回报曲线" loading="lazy"></details>
+  <p class="fine-print">phase来自全队共享估计，同时改变观测宽度与actor参数量；阶段奖励是首次进入非终态的一次性bonus。按回合更新使每次优化数为80–1,536。三个训练种子才是训练重复，同一模型的重刷回合共享随机流。</p>
+</section>
+<section id="alignment" class="research-section" aria-labelledby="alignment-title">
+  <p class="eyebrow">BEHAVIOR &amp; REWARD ALIGNMENT</p><h2 id="alignment-title">赢了什么，又在优化什么？</h2>
+  <div class="research-grid two-column"><article><h3>M04：发生了诱敌，但首击更早</h3><p>基线QMIX三个种子共96/96成功，全部有decoy入区记录。首伤发生在14–17步，完整离岗在17–19步。所有M04条件的225个胜局都违反了预定等待顺序，因而采样链成功为0。</p></article><article><h3>假目标回报高于真实任务</h3><p>只毁fake的回报为(2000+10)/182 = 11.043956；只毁real并获胜为(400+10+200)/182 = 3.351648。8个模型的198个失败/超时回合毁fake却无采样real损伤。</p></article></div>
+  <div class="research-filters"><label>既有说明病例<select id="behavior-case"></select></label><label>已记录事件<select id="behavior-event"></select></label></div>
+  <article id="behavior-detail" class="behavior-detail" aria-live="polite"></article>
+  <p class="fine-print">这里切换的是已完成分析中的事件摘录，不是重新模拟的轨迹。错误目标指标要求真实失败/超时、fake摧毁及real累计采样正损伤≤10⁻⁶；它不表示从未下达real定向动作。每个病例的完整轨迹和所有未满足分类的回合均保留。</p>
+</section>
+<section class="research-section" aria-labelledby="resources-title">
+  <h2 id="resources-title">材料与复现</h2>
+  <div class="resource-links"><a href="../README.md">项目说明</a><a href="research.tex">中文LaTeX源码</a><a href="../research/stage6/reproduce.md">复现说明</a><a href="../research/stage4/semantics/diagnostic-catalog.md">完整诊断目录</a><a href="../research/stage4/grammar/StratagemDSL.annotated.lark">注释文法</a><a href="../results/stage6/model-archive-index.json">模型与哈希索引</a></div>
+  <p>研究局限包括三个训练种子、小预算、单个留出布局、共享信息及采样时序。M05双因素条件为31/0/0，不支持稳定泛化；时距实验还改变评测种子与局数，无法单独归因于频率。关键词词法、非有限值及空binding往返、真实可见性/寻路谓词和完整时钟校准仍有未决问题。</p>
+  <p class="fine-print">研究材料与目标由课程参与者提供；地图和代码实现、实验执行、分析及整理使用AI编码助手完成。本地Qwen参与局部生成，原始回复和错误候选保留。底图与框架来自上游，参考课程HTML的借鉴范围为证据组织与轨迹联动。</p>
+</section>
+<section id="observatory" class="research-section observatory-intro"><p class="eyebrow">MAP OBSERVATORY</p><h2>五图观测台</h2><p>以下保留地图开发时的30局计划脚本与直攻记录。学习评测见上方结果表；地图中的圆点、生命值与事件可逐帧检查。</p></section>

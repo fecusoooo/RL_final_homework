@@ -10,7 +10,7 @@
 
 ## 环境与验证
 
-`.conda/llm`原wheel仍是阶段①快照，不会被源码patch自动更新。本次只补装缺失的固定测试包，原运行依赖无升级/移除；新增清单env/llm-test-requirements.lock.txt，前后清单/解析计划/安装report在results/stage5/bridge/pytest-install/。在已有锁定环境中补测试包：
+`.conda/llm`原wheel为初始安装快照，不会被源码patch自动更新。新增测试依赖清单为env/llm-test-requirements.lock.txt，前后包清单及安装记录在results/stage5/bridge/pytest-install/；运行依赖未升级或移除。在已有锁定环境中补测试包：
 
 ```bash
 .conda/llm/bin/python -m pip install --no-deps -r env/llm-test-requirements.lock.txt
@@ -24,6 +24,6 @@ PYTHONPATH="$PWD/work/repos/StratagemDSL-RL/src:$PWD/work/repos/LLM-PySC2" \
   .conda/llm/bin/python -B tools/research_bridge_evidence.py --output <新的空目录>
 ```
 
-工作树run02实际8 passed、1条skvideo弃用warning，17.60秒总墙钟；缺pytest的run01失败保留。Main另从新固定基线R3 apply本补丁，用clean R1/src及clean R3重新跑相同8项，先断言实际import路径：8 passed、15.65秒、exit0。clean原始命令、junit、模块与日志见results/stage5/bridge/reconstruction/。
+工作树run02为8 passed、1条skvideo弃用warning，17.60秒；缺pytest的run01失败保留。新的固定基线R3应用补丁后，用clean R1/src及R3再次执行相同8项并核对import位置：8 passed、15.65秒、exit0。命令、junit、模块与日志见results/stage5/bridge/reconstruction/。
 
 全部是RUN-OFFLINE的确定性protobuf/模拟provider消费者证据，没有新真实SC2、远端模型/API或RL调用；不能拿R2六局冒充R3真机feature-layer验证。原始策略输入、protobuf、trace及完整执行源码保留用于复查。

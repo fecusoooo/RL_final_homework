@@ -1,0 +1,326 @@
+% 中文研究报告源码；使用 XeLaTeX。图表直接引用仓库已有实验产物。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,tabularx,array,graphicx}
+\usepackage{xurl,hyperref,listings,enumitem}
+\hypersetup{hidelinks,pdftitle={从计策描述到多智能体学习}}
+\graphicspath{{results/stage6/curves-v3/}{../results/stage6/curves-v3/}}
+\setlist{nosep}
+\setlength{\emergencystretch}{3em}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,frame=single}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\artifact}[1]{\par\smallskip{\footnotesize 数据与实现：\path{#1}}\par}
+\title{从计策描述到多智能体学习\\StratagemDSL的跨层语义与五场景实验}
+\author{强化学习课程研究}
+\date{2026年12月}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文围绕“程序中描述的计策如何成为可学习的任务”研究StratagemDSL、Galaxy和StarCraft II多智能体环境之间的语义联系。我们设计五张声东击西场景，追踪解析、静态检查、Petri网、代码生成和游戏执行，构造双前端反例，并修复形式交换中的节点身份冲突及观测侧死亡证据丢失两类问题。在四张开发图上完成QMIX的观测与奖励二因素实验及VDN基线，共60次训练、288万环境步，再对全部15个M01末端模型进行M05留出评测。结果显示，结构有效、任务获胜、遵循预设计策和获得高回报之间存在明显差异：M04基线QMIX三个种子均取得32/32任务成功，却均在守军完整离岗前造成目标伤害；8个学习模型出现198个摧毁假目标、未造成采样真目标伤害的失败或超时回合；M05双因素条件的成功数为31、0、0，呈现强烈种子差异。研究表明，编译器验证需要保持交换表示与观察证据的一致性，学习评估则需同时报告任务目标、行为顺序和奖励来源。
+\end{abstract}
+\tableofcontents
+
+\section{研究问题与相关工作}
+StratagemDSL用世界对象、任务意图和阶段计划描述战术，再生成Galaxy脚本及可运行地图。本文关注三个问题：描述经过编译后保留了什么；游戏观测能够恢复哪些计划事实；学习策略是否按照设计者期待的方式完成任务。
+
+SMAC-AST研究从Galaxy程序生成可编辑场景并接入多智能体训练\cite{smacast}；HLSMAC将技能、地形和敌方响应引入高层战略任务\cite{hlsmac}。前者启发了分层构建与运行检查，后者启发了胜率之外的行为度量。本研究采用课程提供的固定稿件：SMAC-AST为48页匿名稿；HLSMAC为37页文件，其主文与匿名附录带有不同版本信息。两篇论文常用的百万步训练规模与本文每次48,000步不同，本文不进行跨论文胜率排名。
+
+胡思成同学的课程展示\cite{coursehtml}提供了同一案例跨层追踪、轨迹与计划联动的组织思路。本文的DSL场景、坐标、程序修改、实验数据和展示实现独立完成；底图、编译框架与学习算法来自上游项目。贡献集中在可复现反例、两条修复主线及五场景的行为分析，而非提出新的QMIX或VDN算法。
+
+\section{系统与实验环境}
+\subsection{从源程序到游戏}
+主链为
+\[
+\texttt{.strat}\longrightarrow\text{Strategy AST}\longrightarrow
+\text{静态检查与规范网}\longrightarrow\text{Galaxy/XML}\longrightarrow\texttt{.SC2Map}.
+\]
+StratagemDSL-RL负责解析、验证、生成和打包；StratagemDSL-MARL将场景描述转为SMAC风格环境；LLM-PySC2提供另一条基于特征层的智能体接口。多个步骤共同读取AST，并非只消费上一层的文本。
+
+默认地图执行敌方动作，己方动作由外部智能体选择。\code{oracle=true}时地图才接管己方。本研究将计划脚本、学习策略和oracle分别报告。普通MARL地图通过刷兵重置回合，游戏全局时间继续累积；\code{gameover}地图重开整局，计时语义不同。
+
+\subsection{固定环境}
+实验在Linux x86\_64、Intel Core i7-13700K、62 GiB内存环境执行。学习使用CPU版PyTorch 2.5.1，Python 3.10.22，SC2 4.10.0.75689；最多两个游戏进程，每进程四个CPU线程。编译依赖包括Lark 1.2.2、ANTLR runtime 4.13.2、SNAKES 0.9.33、Graphviz和StormLib。官方PySC2与LLM-PySC2的同名包分别安装在\code{.conda/sc2}和\code{.conda/llm}中。
+
+固定来源和补丁顺序保存在\path{env/upstreams.json}。三份原始上游检出保留，实际开发与运行使用\path{work/repos/}下的独立副本。PyMARL2的旧YAML入口和\code{collections.Mapping}做了Python 3.10兼容修改，属于环境适配。
+\artifact{env/sc2-requirements.lock.txt; env/sc2-conda-explicit.txt; env/sc2-runtime.json; patches/}
+
+\section{五张地图：统一接口与不同机制}
+五图均使用两架Medivac和四名Marine作为己方单位，六名Stalker作为守军，以Nexus为假目标、Pylon为真实目标。实际任务成功条件为摧毁真实目标，失败条件为主力全灭。关闭战争迷雾，敌方难度为1，基础决策间隔为8个游戏loop，回合上限600步。基础接口统一为6个智能体、21个离散动作、162维局部观测和252维集中状态。
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{l l X l}
+\toprule
+地图 & 名称 & 机制 & 底图 \\\midrule
+M01 & 双线诱敌 & 诱饵向假目标方向牵引守军，主力经另一通道攻击真实目标 & yqgz\_te \\
+M02 & 隘口绕行 & 主力先集结，再沿与守军撤离不同的坡道绕行 & gmzz\_te \\
+M03 & 双信号协同 & 两个独立侦察组分别到达指定区域，经join all汇合后启动佯攻 & wwjz\_te \\
+M04 & 预算化重试 & 预算与信号库所控制有界重试，两个信号后推进主攻计划 & adcc\_te \\
+M05 & 留出布局 & 改变真假目标位置与坡道拓扑，保持M01的动作及阶段接口 & dhls\_te \\\bottomrule
+\end{tabularx}
+\caption{原创DSL计划和布局机制。地形底图来自上游资源。}
+\end{table}
+
+初始可解性验证采用每图三局计划脚本和三局仅主力直攻：计划脚本15/15成功，直攻0/15。五图观测台保存全部30局、1,751帧的原始采样位置与生命值。M03两个开发版本覆盖相反的信号到达顺序；最终版本中relay在第4步、decoy在第9步到达，随后完成佯攻。M04脚本的诱敌入区出现在第3、17、27步，回程出现在11、22、32步。
+
+M05在地图开发时完成工程验证，但不参与学习训练、超参数调整或模型选择。学习评测只在配置及全部源模型冻结后开始。地图源码、构建版本、场景描述和回放索引统一保存在\path{maps/manifest.json}。
+
+\subsection{模型辅助生成中的运行反例}
+本地Qwen2.5-Coder-1.5B-Instruct为M01生成过局部守卫建议，输入1,064 tokens、输出71 tokens，耗时20.426秒。它把\code{count_in(defenders, defense_zone)==0}作为允许守军撤离的前提，形成“先撤离，才允许下达撤离命令”的循环依赖。原候选通过双解析、严格检查、三个Feint结构义务、路线检查与打包，但计划脚本运行600步超时，回报为0。修订移除了这一后置条件，保留守军数量约束。该过程说明静态结构检查与事件时序可执行性之间存在距离。
+\artifact{results/stage3/llm/M01/; results/stage3/summary.csv}
+
+\section{老师十一问：语言、编译与执行}
+以下答案由已完成的源码分析和运行记录整理。源码基线列于附录；完整文法注释、AST、诊断目录和生成映射仍可在仓库查阅。
+
+\subsection{Q01：文法各部分表示什么，如何取舍概念？}
+\code{world}声明force、asset、region和route；\code{initial}给出世界初始事实；\code{intent}描述主目标、成功与失败及可选pattern绑定；\code{semantics/derive}命名派生谓词；\code{plan}包含start、phase、place、join和transition；\code{binding}提供后端单位、坐标及配置。
+
+phase承载动作与进入历史，place表达资源数量，join表达同步策略，三者在用户层有不同职责。binding分离战略角色与SC2细节，derive减少重复条件。适合的简化是分层呈现已有概念，而不是删除资源或同步能力。语言进一步完善的重点是源位置、词法边界及数值范围，避免过早加入通用循环和隐式类型转换。
+\artifact{research/stage4/grammar/StratagemDSL.annotated.lark; research/stage4/grammar/StratagemDSL.annotated.g4}
+
+\subsection{Q02：表达式优先级、结合性与完备性}
+从高到低依次为原子/括号/调用、一元\code{not}及负号、乘除、加减、比较、\code{and}、\code{or}、\code{implies}。算术与逻辑合取/析取左结合，implies右结合，比较不允许直接连写。因此\code{not a == b}表示\code{(not a)==b}，与Python习惯不同；对比较整体取反应显式加括号。
+
+数字语法采用受限十进制，没有指数、取模和幂。统一float表示存在精度边界：9,007,199,254,740,993变为9,007,199,254,740,992。更直接的表示问题是309位十进制溢出为inf，经unparse后重新解析成名称。表达式分层本身清晰，缺口主要在有限值约束和文本往返保持性。
+
+\subsection{Q03：Pattern如何参与计策结构校验？}
+校验依次绑定角色、检查实体及类型、从动作和事件抽取事实、加入局部顺序及控制流边、应用战略解释规则，再用BFS搜索各项义务的见证路径。Feint的三项义务连接Threat、Relocate、DefenseWeakened与Attack。
+
+\code{checked}表示是否进入相应检查，\code{passed}表示是否出现失败，两者需同时读取。无pattern、未绑定角色或已知但未实现的pattern可呈现\code{passed=true, checked=false}。见证证明抽取图中的路径存在；守卫是否在真实世界满足、订单是否完成，需要运行记录回答。前述模型坏候选正是结构义务通过而时序停滞的实例。
+\artifact{results/stage4/semantics/run01/cases/; research/stage4/semantics/diagnostic-catalog.md}
+
+\subsection{Q04：同一个例子在各层的输入与输出是什么？}
+以M01为例，\code{parse}将文本变为\code{Strategy}；\code{check}生成诊断、pattern结果及规范网；\code{lower}输出Galaxy、转移映射和智能体意图；\code{compile}生成Triggers等XML；\code{pack}把脚本、对象和XML写入底图副本，并读回MapScript及Triggers。
+
+动态跟踪记录80条调用/返回事件和11次源码行命中。生成地图SHA与冻结M01一致。MARL导出另生成场景JSON，包含部队、区域、意图、计划、动作接口和地图位置；环境随后把每单位的离散动作转成游戏命令。
+\artifact{results/stage4/M01-chain/dynamic_calls.json; results/stage4/M01-chain/summary.json}
+
+\subsection{Q05：PNML与SNAKES在计算什么？}
+PNML是网的交换表示，保存库所、变迁、弧、初值及扩展属性。项目读回器恢复的是结构，而非整个Strategy程序。plain展开用补库所表达容量、控制位表达once、辅助halt表达终态停止；SNAKES把同一plain表示建成黑token网，再与项目自身枚举的可达标识集合比较。
+
+例如链式网$a\to b\to c$的plain集合为
+\[
+\{a,b^{\wedge},c^{\wedge}\},\quad
+\{b,c^{\wedge}\},\quad
+\{c,halt\},
+\]
+两侧枚举均为三个标识。这个无时钟、无世界守卫的骨架不执行原生事件与轮询优先级。规模限制还可能产生\code{ok=true}但\code{skipped}非空的结果；枚举是否完整必须单独记录。
+\artifact{results/stage4/net/run01/snapshot_chain/; results/stage4/net/run01/budget_boundaries.json}
+
+\subsection{Q06：DSL的各部分如何映射到Galaxy？}
+M01的world及binding生成unitgroup、region和单位创建；start设置feint与fail\_watch初始token；derive exposed展开为存活数与区域计数判断。\code{induce}由区域进入事件触发，检查事件单位属于decoy，然后消费feint、令守军移动到fake位置并产出observe。\code{retarget(defenders,fake)}在这里生成的是移动命令，而不是攻击己方Nexus。
+
+\code{exploit}依赖世界事实，进入周期轮询；\code{finish/lose}竞争时按优先级排序，首次终态锁存结果并清空其他token。默认己方move/attack保存在意图接口中，不由地图自动执行。刷兵reset重置网状态，而全局游戏时钟继续运行。
+\artifact{results/stage4/M01-chain/dsl_net_galaxy_mapping.json; results/stage4/M01-chain/compiler/m01_dual_lane.galaxy}
+
+\subsection{Q07：AST如何构建，双前端有哪些差异？}
+Lark以LALR解析后由Transformer自底向上构造dataclass；ANTLR由生成的lexer/parser及Visitor构造同一模型。M01两侧分别记录2,592与2,157条跟踪事件，均得到6个phase、4个transition及相同规范化AST。AST保留对象、表达式、弧、动作和binding，不保留注释、标点或源位置。
+
+以seed406对58份磁盘语料、17个测试字符串、139个边界输入及1,200次变异进行差分，共1,414次输入。216个双方AST成功输入均规范化相同，但发现11个语法接受差异和5个往返失真输入，并集为16。\code{primarytrue}可被Lark拆为关键字与布尔，ANTLR则按完整标识符拒绝；空\code{binding sc2\{\}}经unparse会丢失后端名；FF空白、裸CR注释和字符串转义也有差异。裸CR结果针对直接字符串输入，普通文本读取的换行转换会改变该输入。
+\artifact{results/stage4/grammar/run01/records.jsonl; results/stage4/grammar/followup01/; research/stage4/grammar/rule_coverage.json}
+
+\subsection{Q08：AST静态语义检查关注哪些错误？}
+检查器建立名义符号表，递归检查表达式与API参数，验证derive依赖图、布尔上下文、事件作用域、计划节点/弧、终态、汇合阈值、binding及pattern。诊断目录共135个code，其中106个error、29个warning；158份输入的三种配置共474次检查触发113个code，其余22个保留源码定位。
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{l X}
+\toprule 类别 & 代表问题 \\\midrule
+名称与类型 & 未声明对象、参数数量/类型不匹配、派生依赖循环 \\
+计划结构 & 无效起点、非法弧权重/容量、汇合阈值、终态竞争 \\
+角色与因果结构 & C091缺角色、C092未知实体、C093类型错误、C101--C103义务路径缺失 \\
+后端与执行约束 & E010后端能力不支持、守卫矛盾、事件上下文错误 \\
+结构警告 & P016非终态节点无消费出口；仅描述局部结构 \\\bottomrule
+\end{tabularx}
+\caption{静态诊断的职责划分。完整逐码触发条件、实现位置与案例保存在诊断目录。}
+\end{table}
+\artifact{research/stage4/semantics/diagnostic-catalog.json; research/stage4/semantics/trigger-matrix.csv}
+
+\subsection{Q09：场景语义与前置检查怎样衔接？}
+解析生成AST后先完成普通静态检查，再在无error时运行strict执行规则。流水线还注入后端能力probe，实际尝试lowering；仅调用裸Validator的strict配置并不包含这一层。例如\code{region_id(1)}通过裸strict，但流水线得到E010，因为当前后端仅支持circle、attached等区域构造。
+
+地形坐标、建筑footprint和近似路线检查另由地图工具执行，不属于类型检查。M04初版出生点落在不可通行区域，构建阶段被拒绝；移动到合法点后再形成最终版本。题目中的“第2步”在这里理解为AST之后的前置静态检查。
+
+\subsection{Q10：PlanGraph与PetriNet如何可视化？}
+两种视图来自同一规范网。PlanGraph将phase、join、资源及转移投影成紧凑控制图；PetriNet采用库所与变迁二部图，标出初始token、弧类型和权重。Graphviz读取DOT生成SVG，同时保留JSON、Mermaid和PNML。观测台复用这些既有SVG，以当前观测估计高亮节点；图上初始圆点与动态估计分开显示。
+
+\subsection{Q11：汇合、事件、并发与优先级的执行规则}
+phase默认容量1且只进入一次，repeatable允许再次进入；transition原子地消费所有normal输入并产生所有输出。read弧只检查数量，inhibit检查数量低于阈值。\code{join all}为每条入边建立独立库所，等齐后同步；any/atleast使用到达计数与armed控制位，因此atleast(2)可能由同一路重复到达满足。
+
+\code{on}指定事件，\code{when}在事件或轮询时检查守卫，\code{do}发出动作。事件到来时守卫为假，该事件不会在以后自动补发。一次dispatch先快照候选，再按“优先级数字从小到大、声明顺序”依次执行，每次重新检查结构使能，最后完成立即变迁的settle。这是有序调度，不是任意多线程交错。
+
+M04中budget初值3、signals初值0，每次诱敌转移将一枚预算变成信号；终态之前有$budget+signals=3$。\code{?signals*2}只读信号，不消耗信号，也不禁止外部策略提前攻击。预算耗尽后spent驻留，另一条主攻和失败监控仍能推进，所以P016局部无出口警告不等于全局死锁。组件乘积28与包含终态清空的完整网18个状态分别对应不同分析对象。
+\artifact{results/stage4/net/run01/; results/stage4/runtime/}
+
+\section{两条修复主线}
+\subsection{形式交换中的节点身份保真}
+第一类问题发生在PNML名称编码。合法用户资源\code{j_in_ta}和join辅助节点\code{j.in.ta}都被编码成\code{p_j_in_ta}，读回时资源read弧实际接到了辅助节点。直接IR上的SNAKES集合仍为6=6，因为该检查绕过了XML交换路径。第二个反例中，plain展开的辅助\code{halt}覆盖了同名用户节点，初值从1变为0，同一转移同时要求halt存在与不存在，SNAKES抛出ConstraintError。
+
+修复为PNML分配文档唯一ID并统一映射全部端点；plain展开先预留全部用户名称，再分配辅助名称。重复ID或无法无损表示的重复名称被显式拒绝。同一输入修复后结构读回一致，用户初值保持，SNAKES集合分别为6=6和2=2。69项相关回归及独立固定基线补丁重建均通过。
+\artifact{patches/StratagemDSL-RL/0001-pnml-node-identity.patch; results/stage5/pnml/}
+
+\subsection{以明确观察证据更新计划状态}
+真实内部状态取证使用独立派生地图的资源通道，不进入学习观测。在M01/M03/M04六局的503个采样中，491个内部/估计状态一致、12个不一致。差异包括Galaxy周期轮询与观察器逐步求值的节拍差，以及敌方Pylon消失后观测计数仍为未知。
+
+修复让同一个ResponseObservation中的death tags经过Frame及各适配器进入计划跟踪器。对于封闭、完整且已经识别的部队名单，明确死亡证据允许将空集合判为确知零；未知、缺失和动态成员仍保留不确定性。部分隐藏成员的区域历史与当前可见摘要分开，避免重见被误判为第二次进入；PlanSim、MARL fake及LLM-PySC2桥接同步传递证据并在重置时清理身份。
+
+修改版六局真实游戏均通过plan终止。同503份完整protobuf分别送入原版与修改版消费者，六个终帧的结果由None变为成功；干净基线补丁链重放的503行与修改版一致。新的真实记录仍有11帧内部/估计不同，其中四个终帧估计先于内部轮询。修复解决的是观察证据缺失，不是把两个异步系统改成逐时刻相同。
+\artifact{results/stage5/observer/; results/stage5/observer-followup/; results/stage5/final-replay/summary.json; patches/}
+
+\section{强化学习实验设计}
+\subsection{训练与模型选择}
+采用固定PyMARL2组件。每张开发图包含QMIX的阶段观测开/关与阶段奖励0/10的$2\times2$组合，加上VDN基线，每条件训练种子11、23、37。每次48,000环境步，统一使用最终checkpoint；共60次训练、2,880,000步、23,195次优化。训练记录包含2,617胜、18,482败、2,216超时和60个预算截断回合，截断单独计数。
+
+试运行在M01完成6,000步和22次优化，实测288.64步/秒，据此冻结预算。正式实验使用RNN隐藏维度64、batch 4、回放缓冲32回合、折扣0.99、每回合更新，目标网络间隔20回合；探索率在38,400步内由1退火到0.05。每次独立评测启动新进程，关闭探索和参数更新，每模型32局。一个评测进程中的回合通过刷兵重置，共享引擎随机流。
+
+\subsection{观测、奖励与统计单位}
+动作与集中状态固定，状态不含phase。新增阶段观测来自全队共享估计，使M01观测变为168维、M02/M03为170维、M04为171维，actor参数也从38,485增加到38,869、38,997、39,061。阶段奖励是首次进入非终态阶段时一次性加10，再进行缩放，并非潜势差分。每回合更新造成实际优化次数随回合长度变化，范围为80--1,536。
+
+任务成功、超时、己方损失、真实目标损伤、奖励分项及采样计策链分别统计。采样链要求任务成功、decoy入区不晚于完整离岗、完整离岗不晚于首次真实目标损伤，首伤时六守军仍活且在覆盖区外、主力仍活。此定义允许同一步的两个事件相等，并不要求M04两次信号。
+
+逐模型胜率给出Wilson区间，跨模型用三个训练种子的等权均值、样本标准差和配对因素差。三种子是训练重复，同一模型的多回合不是额外训练重复。
+\artifact{configs/stage6/main-v3.json; results/stage6/main-public.json; results/stage6/main-analysis-v3/per-seed.csv}
+
+\section{学习结果与行为分析}
+\subsection{开发图末端评测}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}
+\toprule 条件 & M01 & M02 & M03 & M04 \\\midrule
+QMIX 基线 & 0/0/0 & 0/0/0 & 0/0/0 & 32/32/32 \\
+QMIX 仅阶段观测 & 1/2/0 & 0/0/0 & 0/0/0 & 1/32/0 \\
+QMIX 仅阶段奖励 & 0/0/0 & 0/0/0 & 0/0/0 & 32/0/32 \\
+QMIX 两者同时 & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 \\
+VDN 基线 & 0/2/0 & 0/0/0 & 0/0/0 & 32/0/0 \\\bottomrule
+\end{tabular}
+\caption{各格依次为训练种子11/23/37的成功数，每个数的分母均为32。}
+\label{tab:primary}
+\end{table}
+
+1,920局开发评测共230胜、371败、1,319超时。这是跨地图和条件的总计，不作为单一算法胜率。M01五个胜局均满足采样链，M02/M03没有成功，M04共有225个胜局但采样链均未成立。阶段观测或奖励没有带来一致提升；M04仅观测条件的跨种子成功率为$34.375\%\pm56.854$个百分点，仅奖励为$66.667\%\pm57.735$个百分点。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{learning-curves.png}
+\caption{已有训练曲线。每6,000步窗口汇总结束于该窗口的完整回合，细线为种子，粗线为种子均值，范围为种子最小值与最大值。训练采用变化中的探索策略，末端评测采用固定贪心策略；两者是不同测量。}
+\end{figure}
+训练后期窗口成功较多而末端评测较差的情况确实存在，例如M04仅奖励seed23最后窗口100/103成功，末端却0/32。现有记录未分离探索、窗口内更新与评测随机流的作用，因而不据此指定遗忘机制。
+
+\subsection{M04：先首击，再完整离岗}
+基线QMIX的96个胜局全部记录到decoy入区，首次入区均在第3步。首伤发生在14--17步，完整离岗发生在17--19步，首伤时仍有1--6名守军位于覆盖区内。固定说明例seed11第0局的顺序是
+\[
+\text{入区}(3)\to\text{首伤}(14)\to\text{完整离岗}(17)\to\text{摧毁}(56).
+\]
+首伤时守军已向西移动，但尚未全部跨出半径22的区域。估计signals为1、budget为2，strike/win未激活，而物理目标已经可以完成。这揭示了计划进度门与外部动作空间的区别，也表明“采样链失败”并不等于“没有诱敌”。
+
+\subsection{奖励与真实目标错配}
+环境按所有敌方单位的生命/护盾损失及死亡给奖，任务却只以real为成功目标。在当前参数下，单独毁fake可得
+\[
+R_{fake}=\frac{2000+10}{182}=11.043956,
+\qquad
+R_{real,win}=\frac{400+10+200}{182}=3.351648.
+\]
+因此，较高回报可能对应未完成任务。完整失败或超时回合中，共198局摧毁fake且累计采样real正损伤不超过$10^{-6}$，涉及8个模型。
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{X r r r}
+\toprule 模型 & 成功/32 & 错配/32 & 平均回报 \\\midrule
+M01 QMIX仅观测，seed11 & 1 & 27 & 9.826987 \\
+M01 QMIX双因素，seed23 & 0 & 29 & 10.627404 \\
+M03 QMIX基线，seed11 & 0 & 31 & 10.874313 \\
+M04 QMIX仅观测，seed37 & 0 & 32 & 11.966990 \\
+M04 QMIX双因素，seed37 & 0 & 32 & 11.043956 \\\bottomrule
+\end{tabularx}
+\caption{部分模型的任务结果、错误目标行为与回报。全部60个模型保存在逐种子数据中。}
+\end{table}
+
+M03基线seed11第0局在216步毁fake，315步主力全灭；real在所有保存帧中保持200 HP与200护盾。第1步曾有一名主力选择real定向动作，因此这里的“无接触”严格指无采样正损伤。M01仅观测seed11第18局则真实获胜，第21局只部分损坏fake，均未被计入错配。原固定false\_target脚本在M03三局均早期失败，学习策略采用不同联合动作后却能接近并摧毁假目标，说明有限脚本的失败并不能界定所有策略的可达性。
+\artifact{results/stage6/main-v3/M03-qmix_o0_r0-s11/evaluation/analysis.json; runs/stage6/main-v3/}
+
+\subsection{反事实与探索信号}
+扩展脚本实验共129局，33胜、74败、22超时；另有15局oracle全部物理成功，其中9局满足采样链。四开发图的early\_main在M01/M03/M04共9/9获胜，首击均早于完整离岗；M02该策略三败。M04单次佯攻三局成功，估计signals仅1；M03单信号刺激后等待32步再进攻仍三败。这些对照刻画了指定策略类的行为，而非算法无关的必要性证明。
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}
+\toprule 地图 & 诱敌入区/12 & 完整离岗/12 & 真目标首伤/12 & 非零战斗奖励步/总步 \\\midrule
+M01 & 8 & 8 & 0 & 111/5981 \\
+M02 & 0 & 0 & 0 & 41/846 \\
+M03 & 0 & 0 & 12 & 183/961 \\
+M04 & 12 & 12 & 3 & 98/2174 \\
+M05 & 6 & 6 & 0 & 81/6385 \\\bottomrule
+\end{tabular}
+\caption{均匀合法随机动作的探索记录，每图三个引擎种子各四回合，60局均无胜。事件列只统计出现，先后关系另行判断。}
+\end{table}
+M04随机策略中首击和离岗共同出现3局，但离岗后首击只有2局。M05随机策略能够诱敌、却未接续真实目标攻击，反映了事件触发之后的行动衔接困难。奖励公式稠密并不保证实际探索中频繁出现有效信号。
+\artifact{results/stage6/scene-public.json; results/stage6/scenes/attempt01/; results/stage6/oracle/}
+
+\section{留出、时距与固定模型复评}
+全部15个M01末端模型冻结后，分别在M05运行32局，并在M01以12-loop决策间隔、400步上限运行16局。下表保留全部条件与种子。
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrr}
+\toprule M01来源条件 & M05成功数，各32局 & M01时距成功数，各16局 \\\midrule
+QMIX 基线 & 0/0/0 & 0/0/0 \\
+QMIX 仅阶段观测 & 0/0/0 & 0/15/0 \\
+QMIX 仅阶段奖励 & 0/0/0 & 0/0/0 \\
+QMIX 两者同时 & 31/0/0 & 0/0/0 \\
+VDN 基线 & 0/2/0 & 0/4/0 \\\bottomrule
+\end{tabular}
+\caption{种子顺序仍为11/23/37。留出评测与时距评测分别统计。}
+\end{table}
+M05共33/480成功；双因素条件均值32.29\%，样本标准差55.93个百分点。取得31/32的模型在M01主评测为0/32，说明结果高度依赖布局与种子，尚未形成稳定迁移。
+
+时距评测共19/240成功。虽然两种设置都保留4,800 raw-loop上限，评测种子从\code{10100+train_seed}改为\code{30100+train_seed}，回合数也从32变为16，因此它是整体设置的稳健性观察，无法单独归因于决策频率。
+
+预先指定的M01基线seed11使用评测种子10111重新评测32局，actor、结果序列、步数序列相同，回报最大差为0；原始指标从压缩轨迹重建一致。这32局不加入主要比较。保存的checkpoint适用于独立评测恢复；继续训练还需要完整的随机数、目标网络和回放状态。
+\artifact{results/stage6/heldout-release.json; results/stage6/evaluation-public.json; results/stage6/evaluation-analysis-v3/per-seed.csv}
+
+\section{讨论与研究局限}
+\begin{enumerate}
+\item \textbf{语义分层。} 语法与类型、抽取图路径、网状态、原生游戏事件和观察估计承担不同职责。身份保真与显式死亡证据改善了具体接口，但轮询节拍、事件采样和未知事实仍会产生差异。
+\item \textbf{行为评价。} 任务获胜可以偏离预定先后，高回报也可偏离任务目标。胜率、采样链与奖励分项应共同报告，而不是用其中一个代替另外两个。
+\item \textbf{统计与机制。} 本文只有三个训练种子、每次48,000步及单个留出布局。阶段观测同时改变共享信息与网络宽度，每回合更新又使优化次数不等，当前结果不能把差异全部归因于信用分配。
+\item \textbf{尚未闭合的语言问题。} 关键词拼接、非有限数及空binding往返问题仍保留。可见性和寻路谓词在当前下游求值器中存在恒真实现，其真实False场景影响尚未测量；mission-time与episode-time之间的时钟差异也尚未完成全场景校准。
+\item \textbf{观察范围。} 原始记录按固定间隔采样，区域事件来自单位归属与位置重建，不是逐原生事件日志。生命值未变化不等于排除采样间交互。结果适用于已保存的环境与模型设置。
+\end{enumerate}
+
+\section{结论}
+本文形成了从DSL源程序、规范网、生成脚本到实际动作与学习结果的连续证据链。形式交换的节点身份和观测侧明确死亡证据是两项可具体修复的跨层问题；五图实验进一步显示，编译通过与学习成功之间还隔着探索、奖励目标和物理时序。固定预算下，增加计划信息或阶段奖励未得到一致收益，留出表现具有显著种子差异。最重要的经验是：把程序有效性、实际目标、策略行为和优化信号分别测量，才能解释一个模型究竟完成了什么。
+
+\appendix
+\section{复现入口与原始记录}
+源码、地图、补丁、配置和数据不作大规模移动，以保留现有绝对路径与哈希关系。\path{research/stage6/reproduce.md}给出依赖、构建和评测入口；交互展示为\path{report/maps.html}。这里的历史目录名仅用于定位文件。
+\begin{longtable}{p{.23\linewidth}p{.69\linewidth}}
+\toprule 内容 & 位置与记录 \\\midrule\endhead
+地图与初始轨迹 & \path{maps/manifest.json}；\path{results/stage3/}保存版本、构建、30局及失败候选。\\
+语言与代码生成 & \path{results/stage4/grammar/}、\path{results/stage4/semantics/}、\path{results/stage4/net/}、\path{results/stage4/M01-chain/}保存输入、协议、命令、AST和输出。\\
+两条修复 & \path{results/stage5/pnml/}、\path{results/stage5/observer/}、\path{results/stage5/final-replay/}；补丁位于\path{patches/}。\\
+训练与独立评测 & \path{configs/stage6/main-v3.json}；\path{results/stage6/main-v3/}与\path{results/stage6/evaluation-v3/}保存逐项配置及执行摘要。\\
+逐种子结果与曲线 & \path{results/stage6/main-public.json}、\path{results/stage6/evaluation-public.json}、两个\code{per-seed.csv}及\path{results/stage6/curves-v3/}。\\
+原始数据与模型 & \path{runs/stage6/}保留轨迹、回放及60个末端模型；\path{results/stage6/model-archive-index.json}、\path{results/stage6/main-archive-index.json}与\path{results/stage6/completed-analysis-archive-index.json}记录路径、大小和SHA。\\
+原始资料与依赖 & 三份原始仓库、\path{reference/}、\path{work/runtime/}、\path{work/repos/}和\path{.conda/}保留本地；环境锁位于\path{env/}。\\\bottomrule
+\end{longtable}
+
+原始大文件未直接上传Git，按索引从原工作站项目根目录取得。压缩轨迹同时记录压缩文件SHA与解压字节SHA；累计回放按每回合game-loop区间定位。主矩阵耗时7,717.694秒，冻结模型的后续评测耗时1,186.144秒。主矩阵命令为：
+\begin{lstlisting}
+source env/activate-sc2.sh
+python -u -B tools/run_stage6_matrix.py \
+  --protocol configs/stage6/main-v3.json \
+  --output results/stage6/main-v3 --runs runs/stage6/main-v3
+\end{lstlisting}
+该命令是已执行批次的记录，现有目录不可覆盖。精确逐项命令、退出码、配置和源指纹在相应执行目录内保存。
+
+\subsection*{失败记录的归属}
+教程的三个MARL回合均失败，LLM-PySC2离线脚本支路也以Defeat结束，二者属于接口运行记录。地图坏候选超时、M04初版坐标错误、原PNML错连及halt异常均保留。训练工具还经历过checkpoint接口序列化比较、缓冲环绕抽样、进程清理和中断记录问题；它们在正式矩阵前修正。首次完整结果检查因相对/绝对路径显示混用失败，修正路径后通过，原退出记录保留。依赖下载超时和测试依赖缺失记录位于\path{results/stage1/}及\path{results/stage5/bridge/}，没有被计入游戏胜负。
+
+\section{来源版本与AI辅助说明}
+\begin{itemize}
+\item StratagemDSL-RL基线：\path{a52a4fe7e75fc9f7f9f09b17e3a85f11238d4c71}。
+\item StratagemDSL-MARL基线：\path{8a9801f815eda776becd7192e3d1b2bd44073684}。
+\item LLM-PySC2基线：\path{20a8f4debb2cf7b977f0f9340db97da9abce56f1}。
+\item SMAC-AST课程稿SHA-256：\path{a9e26f75bda4c6068c8a54aecad82c317ea22575d2a6d3740df4c9b617b60135}。
+\item HLSMAC课程稿SHA-256：\path{a46c3bda25c19fe6a92faf84dc69d8f71b572c8d54f685bfbcdceba3b91489f3}。
+\item 参考HTML SHA-256：\path{679c560777eb621c9ef0737cf0607124a9cf743a51e3e997368bdcf513438070}；原问题清单SHA-256：\path{34ab8b5a1df3c1d3c6755dffbd2ece6c37287807d4556dbb6fdf2c5325ad1d0a}。
+\end{itemize}
+研究目标和课程材料由课程参与者提供；地图与代码实现、实验编排和执行、结果分析及文档整理使用AI编码助手完成。本地Qwen参与局部候选生成，其提示、模型revision、原始回复和失败候选保留在实验记录中。没有将AI执行写作人工逐行研究经历，也未使用付费推理或购买云GPU。
+
+\begin{thebibliography}{9}
+\bibitem{smacast} Anonymous Author(s). \emph{SMAC-AST: Automated and Scalable Testbed Generation for the StarCraft Multi-Agent Challenge}. 课程提供的48页匿名稿，AAMAS 2027格式。
+\bibitem{hlsmac} Xingxing Hong, Yungong Wang, Dexin Jin, et al. \emph{HLSMAC: A New StarCraft Multi-Agent Challenge for High-Level Strategic Decision-Making}. AAMAS, 2026. \url{https://doi.org/10.65109/ELYZ1330}.
+\bibitem{coursehtml} 胡思成. \emph{调虎离山：从一段程序到一张非用计不可的地图}. 课程提供的HTML作业。
+\bibitem{dsl} rlcourse-2026-sc2. \emph{StratagemDSL-RL; StratagemDSL-MARL; LLM-PySC2}. \url{https://github.com/rlcourse-2026-sc2}.
+\end{thebibliography}
+\end{document}

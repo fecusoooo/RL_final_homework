@@ -1,0 +1,82 @@
+{
+  "status": "built",
+  "maps": 5,
+  "runs": 10,
+  "episodes": 30,
+  "frames": 1751,
+  "output": "report/maps.html",
+  "outputBytes": 3018249,
+  "outputSha256": "d56257199442d30306276211fc0fdd82ff933806d7e5a3dc943cbd90ec079a77",
+  "manifestSha256": "a0c33622c90b6ae125090f27ddd92b711d59a77529f420093af5d31811ca9946",
+  "traceInputs": [
+    {
+      "path": "results/stage3/M01/plan_v02/steps.jsonl",
+      "sha256": "321c582dc226f0781fa3e84e6b001d234b9dce0c60823ffd24cfcbed214e77e9"
+    },
+    {
+      "path": "results/stage3/M01/direct_v02/steps.jsonl",
+      "sha256": "74be6ebb56ce198ed957371cd631e65c1e22542c61a708d8311be09226aeed45"
+    },
+    {
+      "path": "results/stage3/M02/plan_v02/steps.jsonl",
+      "sha256": "c75e62cc501d8545ebbb5a3e23f6aa80cb001adc8b90f819c234989a00576f39"
+    },
+    {
+      "path": "results/stage3/M02/direct_v02/steps.jsonl",
+      "sha256": "d2f4cc8109ad0f162eab4b2a92106762a856fde40d5c956d890527e5cab1a57e"
+    },
+    {
+      "path": "results/stage3/M03/plan-v3/steps.jsonl",
+      "sha256": "b79f14bb08c830918380bbda79a7767811c3b96de55b8f1e1edd661028d68fb6"
+    },
+    {
+      "path": "results/stage3/M03/direct-v3/steps.jsonl",
+      "sha256": "f2c9e18603f08b9d427cfd47ea820f1d707e70a066de8bdc33bfe610bf1d9a61"
+    },
+    {
+      "path": "results/stage3/M04/plan-v2/steps.jsonl",
+      "sha256": "0bffeb961d0b7fa1d3e11f92b287658e131f3287a298c69482356ec2674d1a70"
+    },
+    {
+      "path": "results/stage3/M04/direct-v2/steps.jsonl",
+      "sha256": "e4e9d7943081a5d6afa12485a7e70904f1e1eef74d1d5cb46c7357088907f898"
+    },
+    {
+      "path": "results/stage3/M05/plan_v02/steps.jsonl",
+      "sha256": "c9298edbccf021b5188f6ff46508f9b43878a0e3bab86f7de2ab7b9ff828ac4d"
+    },
+    {
+      "path": "results/stage3/M05/direct_v02/steps.jsonl",
+      "sha256": "20f575a7ef3bc4f20f3e996caec86332b444a550099d5a68292d62d8890f4c2c"
+    }
+  ],
+  "originalEvidenceModified": false,
+  "newGameRuns": 0,
+  "researchInputs": [
+    {
+      "path": "results/stage6/main-analysis-v3/per-seed.csv",
+      "sha256": "0fd6cecdb689c881317a4ea57b0d343b0bb052f86b345ba77f803bc81e430035"
+    },
+    {
+      "path": "results/stage6/evaluation-analysis-v3/per-seed.csv",
+      "sha256": "fa030c79c68728c3cfc59b057d89168b0c1c19d32fac404d9b33af1413d73df4"
+    },
+    {
+      "path": "results/stage4/M01-chain/compiler/m01_dual_lane.ast.json",
+      "sha256": "2f7a0800907235a9dad002d5630c183cc1d3b5b682ba0daea0fa70c1a41e14d6"
+    },
+    {
+      "path": "results/stage4/M01-chain/compiler/m01_dual_lane.galaxy",
+      "sha256": "745fccd118088c6ed0b00dde51a2b3d68cd32a8eb5e890c5925335e963fde5ae"
+    },
+    {
+      "path": "results/stage4/M01-chain/dsl_net_galaxy_mapping.json",
+      "sha256": "f9a4a7927e9d43e4bec3cc202b1f81e4d469b5c3978d2830cba42d5fa070303c"
+    },
+    {
+      "path": "results/stage6/curves-v3/learning-curves.png",
+      "sha256": "0ef274d7309e79b210da728ea55b6638b4af30933e65c09314b73a7862167bc8"
+    }
+  ],
+  "evaluationRows": 91
+}

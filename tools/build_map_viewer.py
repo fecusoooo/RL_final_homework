@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the frozen G3 maps and all 30 recorded episodes into an offline HTML viewer.
+"""Package existing map, compiler and learning evidence into an offline research display.
 
 Reads existing evidence only; never launches SC2, a learner or a model. Rebuild:
     .conda/sc2/bin/python tools/build_map_viewer.py
@@ -7,6 +7,8 @@ Reads existing evidence only; never launches SC2, a learner or a model. Rebuild:
 from __future__ import annotations
 
 import argparse
+import base64
+import csv
 from collections import defaultdict
 import hashlib
 import json
@@ -110,8 +112,8 @@ def package_run(entry: dict, policy: str, spec: dict) -> dict:
 def build_payload() -> dict:
     manifest = load("maps/manifest.json")
     data = {"schemaVersion": 1, "provenance": {"manifestPath": "maps/manifest.json", "manifestSha256": sha("maps/manifest.json"),
-            "acceptancePath": "results/stage3/acceptance.json", "authorship": manifest["authorship"],
-            "limitations": manifest["limitations"], "repo": "https://github.com/fecusoooo/RL_final_homework"}, "maps": []}
+            "authorship": manifest["authorship"], "limitations": manifest["limitations"],
+            "repo": "https://github.com/fecusoooo/RL_final_homework"}, "maps": []}
     for entry in manifest["map_entries"]:
         source = ROOT / entry["source_snapshot"]
         assert sha(source) == entry["source_sha256"]
@@ -130,7 +132,7 @@ def build_payload() -> dict:
             "forces": spec["forces"], "regions": spec["regions"], "plan": spec["plan"], "graphModel": load(graph_path),
             "graphs": {"plan": safe_svg(folder / f"{stem}.PlanGraph.svg"), "petri": safe_svg(folder / f"{stem}.PetriNet.svg")},
             "diagnostics": entry["diagnostics"],
-            "evidence": [{"label": "场景验收", "path": entry["acceptance"]}, {"label": "地图构建", "path": entry["build"]},
+            "evidence": [{"label": "场景记录", "path": entry["acceptance"]}, {"label": "地图构建", "path": entry["build"]},
                          {"label": "MARL 场景描述", "path": entry["marl_spec"], "sha256": entry["marl_spec_sha256"]},
                          {"label": "最终地图", "path": entry["map"], "sha256": entry["map_sha256"]},
                          {"label": "真实状态分析", "path": entry["raw_mechanism_evidence"]}],
@@ -138,15 +140,50 @@ def build_payload() -> dict:
     return data
 
 
+def build_research() -> dict:
+    rows = []
+    tables = (("results/stage6/main-analysis-v3/per-seed.csv", "development"),
+              ("results/stage6/evaluation-analysis-v3/per-seed.csv", None))
+    for path, default_kind in tables:
+        with (ROOT / path).open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                kind = default_kind or row["kind"]
+                seed = int(row["train_seed"])
+                model = f"{row['map'] if kind == 'development' else 'M01'}-{row['variant']}-s{seed}"
+                case = "fixed-reproduction" if kind == "reproduction" else f"{kind}-{model}"
+                directory = (f"runs/stage6/main-v3/{model}/evaluation" if kind == "development"
+                             else f"runs/stage6/evaluation-v3/{case}")
+                rows.append({"kind": kind, "map": row["map"], "variant": row["variant"],
+                    "modelId": model, "trainSeed": seed,
+                    "evalSeed": int(row["eval_seed"]) if default_kind is None else 10000 + int(row["map"][1:]) * 100 + seed,
+                    "episodes": int(row["eval_episodes"] if default_kind else row["episodes"]),
+                    "successes": int(row["successes"]), "failures": int(row["failures"]), "timeouts": int(row["timeouts"]),
+                    "chain": int(row["sampled_chain_successes"] if default_kind else row["strict_chain_successes"]),
+                    "wilson": [float(row["wilson95_low"] if default_kind else row["wilson_low"]),
+                               float(row["wilson95_high"] if default_kind else row["wilson_high"])],
+                    "meanReturn": float(row["mean_return"]), "wrongTarget": int(row["wrong_target_episodes"]),
+                    "directory": directory, "tableSource": path})
+    paths = {"ast": "results/stage4/M01-chain/compiler/m01_dual_lane.ast.json",
+             "galaxy": "results/stage4/M01-chain/compiler/m01_dual_lane.galaxy",
+             "mapping": "results/stage4/M01-chain/dsl_net_galaxy_mapping.json"}
+    curve = "results/stage6/curves-v3/learning-curves.png"
+    return {"rows": rows, "artifacts": {key: {"path": path, "text": (ROOT / path).read_text(encoding="utf-8")}
+            for key, path in paths.items()},
+            "curves": "data:image/png;base64," + base64.b64encode((ROOT / curve).read_bytes()).decode("ascii"),
+            "inputs": [{"path": path, "sha256": sha(path)} for path in [*(p for p, _ in tables), *paths.values(), curve]]}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "report/maps.html")
     args = parser.parse_args()
     payload = build_payload()
+    payload["research"] = build_research()
     frontend = ROOT / "report/map_viewer"
     template = (frontend / "template.html").read_text(encoding="utf-8")
     css = (frontend / "style.css").read_text(encoding="utf-8")
-    script = (frontend / "app.js").read_text(encoding="utf-8")
+    script = (frontend / "app.js").read_text(encoding="utf-8") + "\n" + (frontend / "research.js").read_text(encoding="utf-8")
+    template = template.replace("<!--__RESEARCH__-->", (frontend / "research.html").read_text(encoding="utf-8"))
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     document = template.replace("/*__STYLE__*/", css).replace("/*__APP__*/", script).replace("__VIEWER_DATA__", encoded)
     assert "__VIEWER_DATA__" not in document and "/*__APP__*/" not in document
@@ -159,8 +196,8 @@ def main() -> None:
                 "outputBytes": args.output.stat().st_size, "outputSha256": sha(args.output),
                 "manifestSha256": payload["provenance"]["manifestSha256"], "traceInputs": [{"path": r["tracePath"], "sha256": r["traceSha256"]} for r in runs],
                 "originalEvidenceModified": False, "newGameRuns": 0,
-                "browserValidationRecord": "results/visualization/acceptance.json (match its output SHA256)"}
-    evidence_path = ROOT / "results/visualization/build.json"
+                "researchInputs": payload["research"]["inputs"], "evaluationRows": len(payload["research"]["rows"])}
+    evidence_path = ROOT / "results/visualization/research-build.json"
     evidence_path.parent.mkdir(parents=True, exist_ok=True)
     evidence_path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: evidence[key] for key in ("status", "maps", "episodes", "frames", "output", "outputBytes")}, ensure_ascii=False))

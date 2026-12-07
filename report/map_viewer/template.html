@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="五张原创声东击西场景的离线地形、真实SC2轨迹与计划估计查看器。">
-<title>声东击西 · 五图观测台</title>
+<meta name="description" content="StratagemDSL编译器、五张原创地图与真实强化学习实验的交互式研究展示。">
+<title>从计策描述到多智能体学习 · 研究观测台</title>
 <style>/*__STYLE__*/</style>
 </head>
 <body>
 <header class="site-header">
-  <div><p class="eyebrow">FEINT / MAP OBSERVATORY</p><h1>声东击西 <span class="title-rest">· 五图观测台</span></h1>
-    <p class="subtitle">静态地形 × 真实采样轨迹 × 计划状态估计</p></div>
-  <div class="header-aside"><span class="pill">离线单文件</span><span class="pill evidence-pill">G3 场景证据</span>
+  <div><p class="eyebrow">FEINT / LANGUAGE TO LEARNING</p><h1>从计策描述 <span class="title-rest">到多智能体学习</span></h1>
+    <p class="subtitle">编译器研究 · 五张地图 · 真实学习与行为分析</p></div>
+  <div class="header-aside"><span class="pill">离线单文件</span><span class="pill evidence-pill">真实实验记录</span>
     <p id="dataset-size"></p></div>
 </header>
 <main>
-  <div class="boundary-note"><strong>这是脚本场景验证，不是强化学习成绩。</strong> 圆点位置与生命来自已有 SC2 记录；本页不运行游戏，也不是 SC2 录像画面。计划状态为观测侧估计。</div>
+  <!--__RESEARCH__-->
+  <div class="boundary-note"><strong>本观测台展示计划脚本与直接进攻记录。</strong> 位置与生命来自SC2采样，计划状态来自观测侧估计；播放只切换保存帧。</div>
   <nav id="map-tabs" class="map-tabs" aria-label="选择地图"></nav>
   <section class="scene-header" aria-labelledby="map-title">
     <div><div class="scene-kicker"><span id="map-code"></span><span id="map-version"></span><span id="heldout-label" class="pill" hidden>留出布局 · 未训练</span></div>
@@ -50,7 +51,7 @@
       <section class="inspector-card"><div class="card-heading"><h3>部队状态</h3><span class="badge raw-badge">源自 SC2 单位记录</span></div><div id="force-status"></div></section>
       <section class="inspector-card"><div class="card-heading"><h3>计划进度</h3><span class="badge estimate-badge">估计</span></div>
         <div id="phase-status" class="phase-status"></div><div id="budget-status"></div>
-        <p class="fine-print">观测侧跟踪器可能晚于终局判定；这里不把估计标识冒充游戏内部 token。</p></section>
+        <p class="fine-print">计划状态由观测推断，可能与游戏内的轮询时刻不同。</p></section>
       <section class="inspector-card"><label class="unit-picker">单位检查<select id="unit-select" aria-label="选择单位"><option value="">选择单位或点击地图</option></select></label><div id="unit-detail" class="unit-detail"></div></section>
     </aside>
   </div>
@@ -78,13 +79,13 @@
       <div class="panel-heading"><div><h3>数据从哪里来</h3><p>所有 30 个最终回合均可选择，没有只挑选展示局。仓库链接用于查证，离线查看本页不需要它们。</p></div><button id="export-data" type="button">下载内嵌数据 JSON</button></div>
       <div id="warnings" class="warning-box" hidden></div><dl id="evidence-list" class="evidence-list"></dl>
       <ul class="limits"><li>单个种子、每种脚本三个重刷回合，不能推广为学习算法或普遍必要性结论。</li><li>PlanFollower 使用计划信息，是脚本参考；oracle=false 只说明地图没有接管己方。</li><li>M04 的预算约束计划推进，不是禁止任意外部策略提前攻击的动作屏障。</li><li>五图 gameover 版已导出，尚未逐图在 LLM-PySC2 对战；这里展示的是已验证的 MARL 轨迹。</li><li>地形是对应底图的静态提取；单位是实际采样位置，不是游戏视频或完整碰撞模型。</li></ul>
-      <p class="fine-print">展示思路参考课程样例的地图/轨迹联动用途；布局、代码和数据独立实现。地图与查看器由 AI 编码助手在用户授权下完成，未声称用户逐行人工审阅。</p>
+      <p class="fine-print">保留五图开发时的全部30局。底图来自上游资源，DSL布局、轨迹数据与查看器实现独立完成；AI辅助方式见上方材料说明。</p>
     </section>
   </section>
   <p id="load-status" role="status" class="load-status">正在读取内嵌记录…</p>
   <noscript><p class="warning-box">该查看器需要启用 JavaScript；数据已包含在这个文件中，不需要联网或运行 SC2。</p></noscript>
 </main>
-<footer class="site-footer"><span>FEINT / G3 MAP ARCHIVE</span><span>只展示既有证据 · 不运行训练 · 无外部脚本依赖</span></footer>
+<footer class="site-footer"><span>FEINT / RESEARCH OBSERVATORY</span><span>既有实验 · 离线阅读 · 无外部脚本依赖</span></footer>
 <script id="viewer-data" type="application/json">__VIEWER_DATA__</script>
 <script>/*__APP__*/</script>
 </body>
