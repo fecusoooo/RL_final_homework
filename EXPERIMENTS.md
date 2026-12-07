@@ -527,3 +527,11 @@ S6-POSTPROCESS-FIXES run01实际exit0、11.007秒：35-case有效目录以及7�
 首次打开真实PNG已见孤立点，但一行fixture的标题与legend重叠；原图保留。仅重跑plot CLI、同样实际pilot输入到plot-layout02，再打开PNG确认孤立点/缺失空白保留，标题无重叠。共24个seed-bin目录项，仅1项有24个真实完成episode，其余23项空，1个budget_truncated不进图；48k画布不表示pilot训练了48k。未重跑其他通过的消费者或游戏。
 
 AnalysisReview与EvaluationReview跟进均返回correct/scoped closure，原文保存review-analysis-followup.md、review-evaluation-followup.md。前者实际查看最终PNG并闭合三项；后者核对真实OS record：仅os-case-0启动、child忽略INT后TERM退出-15、无活成员、后三case取消，不能外推本probe使用了KILL或SC2。post-main-tools-acceptance.json记录边界。检查点42ee6d82dafea0d533e308d4e68517241f8763b9普通SSH push实际成功（1128081→42ee6d8），未纳入仍变化的主运行结果。
+
+S6-MAIN-03整批实际完成：60条job结果全部completed，最终status=completed/jobs=60/wall_seconds=7717.694287694991，外层7717.74秒。没有追加预算或按成绩重跑；具体科学指标尚待已登记分析输出。
+
+S6-FROZEN-EVALUATION已启动：`source env/activate-sc2.sh; python -u -B tools/run_stage6_evaluation.py --protocol configs/stage6/main-v3.json --matrix results/stage6/main-v3 --output results/stage6/evaluation-v3 --runs runs/stage6/evaluation-v3 --release results/stage6/heldout-release.json`，tee至evaluation-v3-launch.log（bg_20）。该实际程序先核对完成矩阵/所有15个M01模型后发布release，再运行固定35-case，没有按成绩选择模型。
+
+S6-ANALYSIS主数据与曲线生成同时启动（bg_21）：analyze_stage6_matrix指向完成main-v3，输出main-analysis-v3；成功后plot_stage6_curves输出curves-v3/bin6000。命令/退出码/耗时将保存在main-analysis-execution.json；当前不预填指标或绘图成功。
+
+S6-MAIN-ARCHIVE：完成后目录实测1501文件/271072746 bytes（无单文件>10MB）；按main-curation-protocol生成完整每文件SHA/size/相对路径索引main-archive-index.json，实际0.183秒。全文bundle原地保留，只用.gitignore排除逐job train/evaluation目录与command原日志，公开matrix/config/command JSON、筛选统计曲线及完整索引；未删除或重写任何数据，不把271MB运行副本直接上传Git。

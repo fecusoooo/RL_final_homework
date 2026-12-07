@@ -24,3 +24,8 @@ __pycache__/
 /artifacts/private/
 
 # Promote selected evidence into tracked results/ with provenance.
+
+# G6 full per-run bundles stay local; public index/configs/projections retain identity.
+/results/stage6/main-v3/*/train/
+/results/stage6/main-v3/*/evaluation/
+/results/stage6/main-v3/*/*-command/*.log

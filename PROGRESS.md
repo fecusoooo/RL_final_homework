@@ -7,7 +7,7 @@
 - **当前状态：G5已验收并推送，⑥真实训练与场景实验进行中。** G4入口research/stage4/README.md，G5入口research/stage5/README.md；原图/30局/查看器不变。
 - **授权边界：每阶段独立审查、修复、验收保存后自动继续，完成G6综合审查后停止。** 允许受控真实训练，不允许付费、凭证变更、无关破坏性操作或阶段⑦正式整理。
 - **当前成果分支：根级成果仓库 `main`**，远端 `https://github.com/fecusoooo/RL_final_homework.git`；三份原始检出不变。
-- **当前步骤：main-v3真实主矩阵已启动（本轮后台作业bg_18），等待实际60组结果；不要重复启动。** 入口为results/stage6/main-v3，原始数据runs/stage6/main-v3，完整外层日志main-v3-launch.log。运行源由协议SHA冻结，期间不改；M05仍未放行。v1/v2未执行、旧证据保留。
+- **当前步骤：main-v3全部60组训练/开发评测已执行完成，正在运行正式次级流程bg_20与主数据分析bg_21。** 主矩阵7717.694秒，所有job为completed；这不等于任务全胜。次级只使用预登记全部15个M01末端模型，自动验证并发布真实模型集release后才接触M05；不挑赢家、不重训。尚待实际次级结果/统计与最终G6审查。
 
 ## 2. 首次规划已完成
 
@@ -152,3 +152,7 @@ G6修正验证已闭合到指定消费者：review-fixes/run01 exit0/2.779秒；
 后处理窄验证完成：postprocess-fixes/run01 exit0/11.007秒，7个schedule和5个实际报告身份拒绝case通过；真实父SIGINT下仅1/4 OS case启动，3个取消未启动、无活的自有进程。实际PNG确认唯一实测bin点可见，首次标题重叠保留后做布局02窄修，最终PNG已打开且无重叠。仍无新游戏/训练/M05；两位原reviewer已收到跟进请求。正式main-v3继续等待整体结果，不读中途成绩、不重启。
 
 后处理独立跟进收齐：AnalysisReview确认完整次级集合、实际证据身份和孤立窗口三个finding全部closed/correct；EvaluationReview确认串行取消闭合/correct，并明确OS probe只实际用了TERM（child=-15），不是SIGKILL或SC2取消证明。原报告及跟进全部保存，post-main-tools-acceptance.json仅接受工具就绪。主矩阵整批结果尚未回传，M05 release未签发。后处理检查点42ee6d82dafea0d533e308d4e68517241f8763b9已普通push成功。
+
+主矩阵完成通知已收到：60个job全部completed，外层7717.74秒，脚本记录7717.694秒。随后按既定协议启动`tools/run_stage6_evaluation.py --protocol configs/stage6/main-v3.json --matrix results/stage6/main-v3 --output results/stage6/evaluation-v3 --runs runs/stage6/evaluation-v3 --release results/stage6/heldout-release.json`（bg_20，串行上限7200秒），同时启动main-analysis-v3及curves-v3生成（bg_21）。不要重复启动；当前未读取/选择主成绩以改变后续设置。
+
+主数据归档：完整curated run bundles共271072746 bytes/1501文件，原地保留并逐文件索引；为遵守大文件规则，Git仅公开筛选证据/config/命令与完整SHA获取清单，不上传重复的271MB全部run包。主原始trace/模型仍在runs/，次级和主分析作业继续，不把归档动作当新实验。

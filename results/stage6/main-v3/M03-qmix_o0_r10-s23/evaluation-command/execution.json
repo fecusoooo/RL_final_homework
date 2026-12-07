@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "-B",
+    "tools/run_rl.py",
+    "eval",
+    "--config",
+    "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s23/config.json",
+    "--checkpoint",
+    "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s23/train/checkpoint",
+    "--output",
+    "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s23/evaluation",
+    "--results",
+    "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s23/evaluation"
+  ],
+  "cwd": "/home/dyt/RL_hw",
+  "started_at": "2026-12-06T23:58:49.053441+00:00",
+  "timeout_seconds": 600,
+  "pid": 1632102,
+  "owned_group_cleanup": {
+    "initial_live_members": [],
+    "signals": [],
+    "remaining_live_members": []
+  },
+  "success": true,
+  "exit_code": 0,
+  "wall_seconds": 51.48629725538194,
+  "stdout_sha256": "262a7435cd42846e717b10217c8a84c7769eff10ae691b9d8ea5e957ebc52c87",
+  "stderr_sha256": "b4e6a87412cd04c1881603dd68bc48a869926804aeca32c7f2f2ffd1568aaea8"
+}

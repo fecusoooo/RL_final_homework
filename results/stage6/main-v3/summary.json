@@ -1,0 +1,4160 @@
+{
+  "protocol": "/home/dyt/RL_hw/configs/stage6/main-v3.json",
+  "protocol_sha256": "6dfb5c8c4b5517fd91eb1d0c85f9a8e3c4eedf460f890fcf6403f0d4740c727d",
+  "runner_sha256": "598f99dd9d75205a23a497bd75d4f43eaac1c13a90c1d21d877677a063526f39",
+  "command": [
+    "/home/dyt/RL_hw/.conda/sc2/bin/python",
+    "tools/run_stage6_matrix.py",
+    "--protocol",
+    "configs/stage6/main-v3.json",
+    "--output",
+    "results/stage6/main-v3",
+    "--runs",
+    "runs/stage6/main-v3"
+  ],
+  "started_at": "2026-12-06T22:35:55.699572+00:00",
+  "jobs": [
+    {
+      "id": "M01-qmix_o0_r0-s11",
+      "map_id": "M01",
+      "variant": "qmix_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10111,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o0_r0-s11/config.json",
+      "config_sha256": "b158d395d5713ec15228a6b82ffb0183b660dad0ab4c4e0e88bb9f0e39b94222",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:35:55.704301+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1581699,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 161.0844074767083,
+        "stdout_sha256": "098a6703469e12b479e9950108d82c6495d713b3da2b6f7a105d932898658021",
+        "stderr_sha256": "1edec030b25731cdac12d2a18836ce298e374d89dfd5e9c86870210c237e4ad6"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:38:53.645514+00:00",
+        "timeout_seconds": 600,
+        "pid": 1583515,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 56.701570773497224,
+        "stdout_sha256": "9f59982c6e2d698393d899bece3f67b49b67248a0685819bda4db94b3bd93bb0",
+        "stderr_sha256": "bd73fd3262207105eb6cbcbb4fa1459db5f2c270b1cd2fbcbdc19452ad4c604d"
+      }
+    },
+    {
+      "id": "M01-qmix_o0_r0-s23",
+      "map_id": "M01",
+      "variant": "qmix_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10123,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o0_r0-s23/config.json",
+      "config_sha256": "671a6467b1136c987b6069f024016a299cb45154e247f3591c16a8d4347b8254",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:44:39.243109+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1587113,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 168.5422433204949,
+        "stdout_sha256": "3785bba4ce721e2949bdd3ff168ddfc9fdc86c0ce6c0b81ad883d70fa0926cf5",
+        "stderr_sha256": "f4f0caa126949738992a46ef883c35c541ffaf85883632dbc853e4ecbdffd147"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:47:45.517028+00:00",
+        "timeout_seconds": 600,
+        "pid": 1588914,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 59.79905981384218,
+        "stdout_sha256": "7a3633f9a04d5f8aa42d0487135f5b3f8690f60a8a81d86b2ef61a6af1277fb4",
+        "stderr_sha256": "7728345f93ae42033b556f10e71132c049c9566b38df5d598cf844e0f28c849d"
+      }
+    },
+    {
+      "id": "M01-qmix_o0_r0-s37",
+      "map_id": "M01",
+      "variant": "qmix_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10137,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o0_r0-s37/config.json",
+      "config_sha256": "2e4fc37644bb4ad573c428056398cc1012c509beb53f1c7ff4429a90a79cf613",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:56:12.429541+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1594162,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 171.57754816673696,
+        "stdout_sha256": "53e6247a45542418d3548932681e80a8a35f68a8012be96fa74089a9fb1ab0a9",
+        "stderr_sha256": "b7bccd55d4d704e0615b7aad41936485413d8ad528562c9e00b0e53e18f3f105"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:59:23.427284+00:00",
+        "timeout_seconds": 600,
+        "pid": 1596054,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 16.03690673224628,
+        "stdout_sha256": "a1e79db87dee20b74b9021c1b8cade8af4901cee2c3ffc762e7267908092368c",
+        "stderr_sha256": "c361747636112fc29d3fcd27ae0bad358a02848a1c6909c0dbd42ff0d14d8c67"
+      }
+    },
+    {
+      "id": "M01-qmix_o0_r10-s11",
+      "map_id": "M01",
+      "variant": "qmix_o0_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10111,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o0_r10-s11/config.json",
+      "config_sha256": "701fe738c784ab7cfd4df619c532079a8dfb3b8a3baff192063ab0d108f09069",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:39:54.164777+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1584188,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 167.0613662749529,
+        "stdout_sha256": "c12fc4a2c678fcef5b9bfeda917b35156fa12254ee5d7ddeb281175d23b412d1",
+        "stderr_sha256": "2fd0ac1367c9701dba0650c31cfec7120febba3e7e0501adb39e88b8aba8ee26"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o0_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:42:59.386967+00:00",
+        "timeout_seconds": 600,
+        "pid": 1586061,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 40.471005737781525,
+        "stdout_sha256": "15358c582565efdbfa767bc84368092a97b0029ea63fba002ea8ef22def7e1de",
+        "stderr_sha256": "ea6ad0c112f5ba794e13b05d83078f4352ffc8a9cd241baa78721d7638af159d"
+      }
+    },
+    {
+      "id": "M01-qmix_o0_r10-s23",
+      "map_id": "M01",
+      "variant": "qmix_o0_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10123,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o0_r10-s23/config.json",
+      "config_sha256": "4f77d64fd0afeaf29bc568489a806fae6a868c7b7c5b64f75d08dd620435f60d",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:48:48.599376+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1589593,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 172.47667566873133,
+        "stdout_sha256": "1239654be5f2fbf22502502f823e4e2fe3e459c12fd06e56dbdbeb312e96228b",
+        "stderr_sha256": "7b266e8555c5ef5b1e9554951975fa802dfa2041fb347eb6ee0b3c68c546619b"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o0_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:51:58.881448+00:00",
+        "timeout_seconds": 600,
+        "pid": 1591572,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 59.39660123549402,
+        "stdout_sha256": "968bcac3814cf1ba1cdf5be3585e59e8359e8ad352fa96336bdc373714e6d5f7",
+        "stderr_sha256": "b4f637adc23e93e35c0342a74e11363af7015adc5d643c6b9c78ddd8d0dd8f1e"
+      }
+    },
+    {
+      "id": "M01-qmix_o0_r10-s37",
+      "map_id": "M01",
+      "variant": "qmix_o0_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10137,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o0_r10-s37/config.json",
+      "config_sha256": "8886aec853f0ccc378fb7a623985205f9922fc8726ee0fdcc7dd953874521f14",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:59:41.055518+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1596256,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 164.70496441796422,
+        "stdout_sha256": "c196c429cf074aa135c9475713354c90f39edc6cd4334b0c0ba730e823d7f018",
+        "stderr_sha256": "e3329a056170d57295145de62946c3e996932d8d0419fca0cf5f9b9d55139a5d"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o0_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o0_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o0_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:02:44.839174+00:00",
+        "timeout_seconds": 600,
+        "pid": 1598179,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 56.34723128005862,
+        "stdout_sha256": "9c35b21a66baba1912ee43a1a5d0ded1bb86758849c4af895db65e8b41744775",
+        "stderr_sha256": "1ae927e36b914284810cdfd1f3cb6649b1c8d7c46725a76db6ec7ed4e47c111a"
+      }
+    },
+    {
+      "id": "M01-qmix_o1_r0-s11",
+      "map_id": "M01",
+      "variant": "qmix_o1_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10111,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o1_r0-s11/config.json",
+      "config_sha256": "894628960379a9856791bb5f0dadcc20d054d794cc57eb38c058baebb4c1e048",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:35:55.704327+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1581700,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 170.14764704555273,
+        "stdout_sha256": "a5bd861884b10989c9c55124a3efe0f01e12e35ddeb6fa5a1d687a7569ff3022",
+        "stderr_sha256": "535da2d28f6c496127c615875796faaa32d13d1c852ae9036e04b73a2aac2ac5"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o1_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:39:05.775959+00:00",
+        "timeout_seconds": 600,
+        "pid": 1583697,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 62.5518540982157,
+        "stdout_sha256": "e887b2feef74be5696180938bd327423a36cf5f4c4b0d63791a839faa6625522",
+        "stderr_sha256": "fca41f8f108dfed3ad23d0f6a96d2fb8c02ea06320e23151734291e36abf982f"
+      }
+    },
+    {
+      "id": "M01-qmix_o1_r0-s23",
+      "map_id": "M01",
+      "variant": "qmix_o1_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10123,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o1_r0-s23/config.json",
+      "config_sha256": "ab00189b1586b2eba694bdea61471c7f8cf84f7183959de75d880135ddead60f",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:47:55.359035+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1589078,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 175.99472657963634,
+        "stdout_sha256": "884ed86a0a6c69cac7a7ff782e6c53376357fbcca04e982c9f11df6eafe1469f",
+        "stderr_sha256": "61072faab73766755b7c08f85555093aab063f6cfe34f477628b2d9656d278a6"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o1_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:51:09.775542+00:00",
+        "timeout_seconds": 600,
+        "pid": 1590919,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 52.93488751910627,
+        "stdout_sha256": "686f9674d29d9e5dfde732f9531521ddd67745950be2821ea99b387252ac09b8",
+        "stderr_sha256": "edff084192d8badc14aa95519c93b5503ff49d415f8c646127dc451680999035"
+      }
+    },
+    {
+      "id": "M01-qmix_o1_r0-s37",
+      "map_id": "M01",
+      "variant": "qmix_o1_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10137,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o1_r0-s37/config.json",
+      "config_sha256": "a8d36515d9de96715e1bb6f3d633a6d4eb387421f929e75aa864acf0737a2331",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:56:49.567715+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1594600,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 167.44001483358443,
+        "stdout_sha256": "1613455e2293655c1fccf070465b26f1d5ac857ea76e078503fb90798b9bfb35",
+        "stderr_sha256": "ebc92607ebccb5fbaf527c421af0ab5c0e0a52cba13ca457ecf94c8dc4ecd6a5"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o1_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:59:55.600830+00:00",
+        "timeout_seconds": 600,
+        "pid": 1596459,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 63.705696823075414,
+        "stdout_sha256": "9b04e746f95262f9da80cc001194a9df2a885884c714fe95de7ce68e15bce8a9",
+        "stderr_sha256": "ef66182ca6e4f851629f99c77740c2b42895264cec935fc0a1e597fb49005a50"
+      }
+    },
+    {
+      "id": "M01-qmix_o1_r10-s11",
+      "map_id": "M01",
+      "variant": "qmix_o1_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10111,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o1_r10-s11/config.json",
+      "config_sha256": "302cb453631df6dd2550237380f1e45775847a701e365846982a647f0c432ac6",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:40:15.119355+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1584423,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 173.57154601626098,
+        "stdout_sha256": "69d393fa58847992c72d0c8602854fc05ea24a0345f63495f7e325e2b33cd670",
+        "stderr_sha256": "9e31628c1eac1cb930be0ce6c40af7807f854890305dc382e5ca43ac8487c8a5"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o1_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:43:28.811521+00:00",
+        "timeout_seconds": 600,
+        "pid": 1586388,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 64.30690071545541,
+        "stdout_sha256": "d252ea740c896148730c6eaa4a5da1a734425d6863ad39340ebedc01e912d267",
+        "stderr_sha256": "2e15c723fbaf1c9d151a6af7595d56797adfa78a56b4e9e46588d2c7ec0bcaaf"
+      }
+    },
+    {
+      "id": "M01-qmix_o1_r10-s23",
+      "map_id": "M01",
+      "variant": "qmix_o1_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10123,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o1_r10-s23/config.json",
+      "config_sha256": "aef63828122900871eb105f0fb5497ec3dd988eab079e44ca47041701e200624",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:52:07.031453+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1591714,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 169.9830656889826,
+        "stdout_sha256": "868b41e760f42ce64048397d79f7b2b6de9e123fcf9d19ae97cddc8b6c40a984",
+        "stderr_sha256": "ad5b46ec47d595d545f2b018527fafac41ed5f8b54ef50bd78f5490fbbbca918"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o1_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:55:15.535975+00:00",
+        "timeout_seconds": 600,
+        "pid": 1593524,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 52.884441845119,
+        "stdout_sha256": "312f079f5a067af94470f69f18260e02c3ddf1268d82c8743fa6655e22b195bb",
+        "stderr_sha256": "ad3fe0b6b9e5f5916899f6cf0f0c45ceaa38ff76bee1e44eac49a05814678436"
+      }
+    },
+    {
+      "id": "M01-qmix_o1_r10-s37",
+      "map_id": "M01",
+      "variant": "qmix_o1_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10137,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-qmix_o1_r10-s37/config.json",
+      "config_sha256": "beca2725069338d1601427c2f8322123c41a2612d70e0d96726273acb9e3454c",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:01:07.517679+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1597229,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 167.42421662807465,
+        "stdout_sha256": "64da00ca31817f4cef20936b74efc9c5580bbf7d1b14c289b0166f75647246ba",
+        "stderr_sha256": "09ff577c87fa342f1151fdaae2d50b5bb0f70e11108b2a071d84a476ef926075"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-qmix_o1_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-qmix_o1_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-qmix_o1_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:04:13.801577+00:00",
+        "timeout_seconds": 600,
+        "pid": 1599106,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 62.807796087116,
+        "stdout_sha256": "11788ca96ad8ba980dfa3f4ba83c2fe391f4e906cfea24027c15c124939829df",
+        "stderr_sha256": "d053579186c17d858e5fec58325c23e272c87708f9c397e0974d05e218f99529"
+      }
+    },
+    {
+      "id": "M01-vdn_o0_r0-s11",
+      "map_id": "M01",
+      "variant": "vdn_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10111,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-vdn_o0_r0-s11/config.json",
+      "config_sha256": "826300008f9bb4de8601dc9b4ebd19a11f18a5c1ad9dab079359fc18ecb21294",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:43:43.915196+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1586564,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 168.03268551640213,
+        "stdout_sha256": "627020a2f91321073c9e02f54feccd1bafe9f75967d10b8a346e9277494f91c9",
+        "stderr_sha256": "52f6e6294f8ee930253c5d34057a9538bb65a416306ea685f0fc154c30c98f84"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-vdn_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:46:50.359670+00:00",
+        "timeout_seconds": 600,
+        "pid": 1588392,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 57.505144491791725,
+        "stdout_sha256": "4fd3105a35a47fc2848a58f9fad248d030d70e92fdbd60f0518c1ef7d22b2752",
+        "stderr_sha256": "8e815d55de408ae35e85f79e5f093db31df9d67d3a6868e1d34d1e71e5f56598"
+      }
+    },
+    {
+      "id": "M01-vdn_o0_r0-s23",
+      "map_id": "M01",
+      "variant": "vdn_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10123,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-vdn_o0_r0-s23/config.json",
+      "config_sha256": "d1fc582b3fcca420e0f9a8c2df7f9688b39a74a9b603a57410c8be9f78e725be",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:53:01.228223+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1592288,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 162.25174623169005,
+        "stdout_sha256": "4744c306fdfa6b4916d705566704f522025a5a80644e2d328b0db4a450de2143",
+        "stderr_sha256": "ba5c9eeef36b982f34d227446444ba95ebee2d71b1957f6c99505d3492cb879b"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-vdn_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T22:56:00.904406+00:00",
+        "timeout_seconds": 600,
+        "pid": 1594017,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 44.831941263750196,
+        "stdout_sha256": "589e9b319e3274d23438467d1b183a280691b21e2db493cc6a1ae45710a1fead",
+        "stderr_sha256": "df7b318831a758a22b84f5268148f95894592daf996bd38d81fe9e384fb4c7ed"
+      }
+    },
+    {
+      "id": "M01-vdn_o0_r0-s37",
+      "map_id": "M01",
+      "variant": "vdn_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10137,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M01-vdn_o0_r0-s37/config.json",
+      "config_sha256": "f694245e04890a7842921069dc34aefa3e3aef53e46ab6a21546b948069ab0d9",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:03:46.082860+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1598792,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 160.3037277739495,
+        "stdout_sha256": "c586a5575eb3a979e8305fa5be78d2ade163454cb70699985d94fabeb3b9cadf",
+        "stderr_sha256": "fdcfcefaa6dd26aa497c60e91050c9b7ca5259d34e3bfcfd526af4d507584aeb"
+      },
+      "checkpoint": "runs/stage6/main-v3/M01-vdn_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M01-vdn_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M01-vdn_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:06:43.724153+00:00",
+        "timeout_seconds": 600,
+        "pid": 1600652,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 58.30465000681579,
+        "stdout_sha256": "927e6c76c40e0659310fa4838791fe44d731151d23a31863adead7caf89e9e57",
+        "stderr_sha256": "aee9375632e0df63ec1a4d3103f3c8acd7256180a9bcddb29ab2cf0efaa1e824"
+      }
+    },
+    {
+      "id": "M02-qmix_o0_r0-s11",
+      "map_id": "M02",
+      "variant": "qmix_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10211,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o0_r0-s11/config.json",
+      "config_sha256": "fb3481e81dacbcf99a9358a10a915c332481de718ea0ec7709362249cfebca63",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:05:19.810954+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1599798,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 163.56651131808758,
+        "stdout_sha256": "1cd51b7e9f6174e324270a6db149fe490952845153339ceeb7c6b20dbd2a60d8",
+        "stderr_sha256": "5293b05230ff69deffa1b096ef06379b7af91dbe085163e3456fcf499cc16069"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:08:22.543187+00:00",
+        "timeout_seconds": 600,
+        "pid": 1601716,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 63.15658507309854,
+        "stdout_sha256": "989abd258066704a59040e5b70e1e8109a1256543f3269aa5351dc5ec214799d",
+        "stderr_sha256": "1099d613d2b6d4c6bd9aa456f2dfd889f056267deb18583751b1ebc98cd7014b"
+      }
+    },
+    {
+      "id": "M02-qmix_o0_r0-s23",
+      "map_id": "M02",
+      "variant": "qmix_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10223,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o0_r0-s23/config.json",
+      "config_sha256": "59122338dc0c4ccd856eddfcfcf92e3cf3f69695f4a727719ec28d93b7cac863",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:16:35.140674+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1606665,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 194.93428376875818,
+        "stdout_sha256": "5f7fb98ff5e22cf1cda691b64f2d17d37f06c2035d6704ea7aec48787ed08e7a",
+        "stderr_sha256": "50f127f413cc73de4dd8f0ff3ca33100a0e0331c7042a99bd8ff9c4adf351b0b"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:20:11.658078+00:00",
+        "timeout_seconds": 600,
+        "pid": 1608781,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 55.589483292773366,
+        "stdout_sha256": "88689b99ec3f9d9f1c39ff85dfc308380d0303209bfc4d7ece2cc245a349828b",
+        "stderr_sha256": "dd9714cebe1ed93c8603ab8a402d626fc8e9f7cd4615242f713f655d50d51d75"
+      }
+    },
+    {
+      "id": "M02-qmix_o0_r0-s37",
+      "map_id": "M02",
+      "variant": "qmix_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10237,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o0_r0-s37/config.json",
+      "config_sha256": "e8435679fc22349d111efc1249e0df5818020d1a74b5b193385d18adc21cdad2",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:27:03.686083+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1613001,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 227.72196686267853,
+        "stdout_sha256": "8d47540837bda32781594109ead2a0613175afc1869f300e413f23c989436099",
+        "stderr_sha256": "3e9063ac4382e62a640ff461af3a627282088b21f55ea5b9d7342167399a8cb0"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:31:15.048678+00:00",
+        "timeout_seconds": 600,
+        "pid": 1615471,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 10.481946099549532,
+        "stdout_sha256": "c0639d34f378d6edabcc544ca6cc918702aa249c8fb574ef708e3ff84689a024",
+        "stderr_sha256": "7c8e5bc71c8742d41a4ea5ed2de529649c47692f2d902f8e282e8c9172498ab2"
+      }
+    },
+    {
+      "id": "M02-qmix_o0_r10-s11",
+      "map_id": "M02",
+      "variant": "qmix_o0_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10211,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o0_r10-s11/config.json",
+      "config_sha256": "fa086f2a3e8e8279cb0268c75a225b5afc46ff18977c34a79b030ea300c40716",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:09:33.842081+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1602397,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 163.59631626866758,
+        "stdout_sha256": "682058a73046555389e8cf6a49d91395679238b985f8be4bffb6046ba7cff868",
+        "stderr_sha256": "bd4b549717023e7c1152102c7d722911b5747589aade4c1028d2fcc27ea918a5"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o0_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:12:37.155395+00:00",
+        "timeout_seconds": 600,
+        "pid": 1604290,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 67.61586957424879,
+        "stdout_sha256": "f78e3771408fdf1caf79cd7a252f90bb80b9ae0cd0b8f3cf423690629023c0df",
+        "stderr_sha256": "c870865ff8dfe92767e198a1cf01e10cc372a01be572c8d1c66b6f8fadafd676"
+      }
+    },
+    {
+      "id": "M02-qmix_o0_r10-s23",
+      "map_id": "M02",
+      "variant": "qmix_o0_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10223,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o0_r10-s23/config.json",
+      "config_sha256": "f03f64699a4c3d0cb0d8def5891b48fd35d485515522ec6f10a8fea34099bbd9",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:21:11.116691+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1609365,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 175.1998352985829,
+        "stdout_sha256": "841598cf2fd72eefb024dd29be97c9cfbb8af57ecdfe2518570551244a197e3b",
+        "stderr_sha256": "796c57d7e5f0d38c10e5bad9e0237540220f9c792de78b31b713de03e45c354a"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o0_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:24:26.613430+00:00",
+        "timeout_seconds": 600,
+        "pid": 1611379,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 52.79719324223697,
+        "stdout_sha256": "16f75c2202b7b08e262c9a3946a08f7d913f292288ce1c7424f93201f17a7c95",
+        "stderr_sha256": "7de3c7a4df02162bfb64bf9df218e68e6fa42c1b47521a2350ed985ac8d79f41"
+      }
+    },
+    {
+      "id": "M02-qmix_o0_r10-s37",
+      "map_id": "M02",
+      "variant": "qmix_o0_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10237,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o0_r10-s37/config.json",
+      "config_sha256": "447d6d87f2727c7f2c71c452316b3a6f420f9bdf085c766f0642f0a318ad1077",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:31:26.084120+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1615647,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 177.43250200338662,
+        "stdout_sha256": "5cfee4abb5a62d12967dfd355cb16321e41278c4c29e9aa5206814c5ef6aa97d",
+        "stderr_sha256": "7c4a9400c0b568655beacf2c2c2a9b0c4355fd3990a42c5428ce3637ae59fb0a"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o0_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o0_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o0_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:34:43.795848+00:00",
+        "timeout_seconds": 600,
+        "pid": 1617581,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 66.21791457571089,
+        "stdout_sha256": "bb42e76dbb866940e406a5757499f47765b398281a64196e40a5c6c65b10c9fe",
+        "stderr_sha256": "666eaed9296558357c7e3b7ae7d6bc0bd590223817236215fccb09839cc42303"
+      }
+    },
+    {
+      "id": "M02-qmix_o1_r0-s11",
+      "map_id": "M02",
+      "variant": "qmix_o1_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10211,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o1_r0-s11/config.json",
+      "config_sha256": "d9a94d75df8ab2c3d1e78cef6297a163b2b77a55ee38354bdb295955a817a5ad",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:07:46.964889+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1601294,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 168.26643924601376,
+        "stdout_sha256": "9022dfc10c6e43c4df9f1f688a2b99d728a562a0eedf6412f07327c64f42fd54",
+        "stderr_sha256": "39ffb0b91114606feb261a9de798afba509ab2c15cac1106221c2cf1b14f8d11"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o1_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:10:56.985754+00:00",
+        "timeout_seconds": 600,
+        "pid": 1603206,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 66.51590326242149,
+        "stdout_sha256": "eab5328b3499b5fea2506d8f30e3a7c8838e1e9ec87b7b36d3ddbe7c72345df0",
+        "stderr_sha256": "a869605ee8a923ed43971ad365445c16abfbb37eb78b85ac35da5346bf0c4e75"
+      }
+    },
+    {
+      "id": "M02-qmix_o1_r0-s23",
+      "map_id": "M02",
+      "variant": "qmix_o1_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10223,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o1_r0-s23/config.json",
+      "config_sha256": "59081e5e3ed72226b7c8f5fc55ef943a04f1f3926fec2f52edf82e293556b6c4",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:18:14.045258+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1607690,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 174.39694432355464,
+        "stdout_sha256": "7e1fe2e477e8f169f1b5806cf28492cedcf5c97620ae1316ee64e45fb3e636d3",
+        "stderr_sha256": "eab3584d481317be1c85d779e89511a1fd8fa9069ac25227164f745a81a3ef7c"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o1_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:21:29.392675+00:00",
+        "timeout_seconds": 600,
+        "pid": 1609659,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 58.963909389451146,
+        "stdout_sha256": "3aff02b751304fd278f3dd93353830f13016016ead5eeecb357f3241f180e9c9",
+        "stderr_sha256": "eab96f49e3ec01e9a4ab6501c6b5c95c81950161e2c5a43d45e34d4ef9c70676"
+      }
+    },
+    {
+      "id": "M02-qmix_o1_r0-s37",
+      "map_id": "M02",
+      "variant": "qmix_o1_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10237,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o1_r0-s37/config.json",
+      "config_sha256": "99596c3c38cf0796dd5c7f05537749aba0dae08308ef7b7f633115d7f615cdea",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:29:46.036998+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1614538,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 160.81327192485332,
+        "stdout_sha256": "79d44ee3fb2c9c2dc6d19ed3efb3e3c587b06573e23be39ce3518ef3690db16a",
+        "stderr_sha256": "3ec9b6cba744fef04d4351c0c68be9fd572d37242131ba05b659becf9a2220bb"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o1_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:32:47.503731+00:00",
+        "timeout_seconds": 600,
+        "pid": 1616437,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 63.265631364658475,
+        "stdout_sha256": "f2e9b84f1779111ed5286e679e0468b75c4bceed37f4edb007d3bb5c8b8f0036",
+        "stderr_sha256": "2effe898dec76ae417898fdfafc090600623a31e938729d4f4b6dbb533717198"
+      }
+    },
+    {
+      "id": "M02-qmix_o1_r10-s11",
+      "map_id": "M02",
+      "variant": "qmix_o1_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10211,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o1_r10-s11/config.json",
+      "config_sha256": "6364825e2f44f8f779515ba6838624b69fd56379536dc925df33a7a2fd0bde3e",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:12:11.785507+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1603987,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 175.9763432368636,
+        "stdout_sha256": "aaa8d8c850513e7a5eab8cc52dfb32deffe889740fe14acbf50fc92ac2fb4961",
+        "stderr_sha256": "ce9f7b17c558aa6de0b639284216cd39988e2e530a86c71e8784877e8055e865"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o1_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:15:27.981322+00:00",
+        "timeout_seconds": 600,
+        "pid": 1605957,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 59.70319661311805,
+        "stdout_sha256": "8686d708f4e62b89fd389b796d339e8f0ec8ce4c672e2ea16e04dba0b0b5a341",
+        "stderr_sha256": "70150571b0fbf7e6ec4ade50227128a67335abe13e9e58df842756f398ec3d97"
+      }
+    },
+    {
+      "id": "M02-qmix_o1_r10-s23",
+      "map_id": "M02",
+      "variant": "qmix_o1_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10223,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o1_r10-s23/config.json",
+      "config_sha256": "eeb6f2e5041d73eaaea826d1a9458d760d1b9c37e7635192ec358ab19767e118",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:22:34.150113+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1610320,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 173.78237102553248,
+        "stdout_sha256": "66b46915c44a444645322e452684b3906d83cc0e1bb47113cdd8b705bc44811f",
+        "stderr_sha256": "9ce114b818c7e2364b3a9b92d686b1eb1cee00f731ab0c2f0f1d6b12bc6c6a20"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o1_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:25:49.178306+00:00",
+        "timeout_seconds": 600,
+        "pid": 1612230,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 65.66447245329618,
+        "stdout_sha256": "4b4b56d344231eaf9b2f39790b0c75cc5030bd1a9f5c1465ad5f5a515c35b2fa",
+        "stderr_sha256": "662b8ac6d06e8c431ce037ecb39cc785eec4fbb60bb3d3b866e638968f6fee48"
+      }
+    },
+    {
+      "id": "M02-qmix_o1_r10-s37",
+      "map_id": "M02",
+      "variant": "qmix_o1_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10237,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-qmix_o1_r10-s37/config.json",
+      "config_sha256": "591a7f7b891be82de1234970f9a9e51cd78e4a70b6f95aecb54dd4b3847e81ea",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:33:54.940504+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1617107,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 153.6302792970091,
+        "stdout_sha256": "964951af525310ac5f026bfa09e704132979856fba1226f8bb57f08d424eedc2",
+        "stderr_sha256": "28286b2a2e576f18c33f06687170f577a80adfe9cb6ad0f2a74e6cf48f442959"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-qmix_o1_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-qmix_o1_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-qmix_o1_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:36:45.580024+00:00",
+        "timeout_seconds": 600,
+        "pid": 1618889,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 62.57017023302615,
+        "stdout_sha256": "7f2e2bf8b1bb37c6c1c5e4665f5867003ae499c92b010a35ac9f6eb9574414a5",
+        "stderr_sha256": "43ecc98c5e4a51248619aae82a043730a11cce027d7b166faf713587483a88c4"
+      }
+    },
+    {
+      "id": "M02-vdn_o0_r0-s11",
+      "map_id": "M02",
+      "variant": "vdn_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10211,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-vdn_o0_r0-s11/config.json",
+      "config_sha256": "fc75267a8c2af637234983e474f11a822e28f5e09082317a73140221434308c2",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:13:53.180515+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1605022,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 165.51996561326087,
+        "stdout_sha256": "33f6541b9046e03b165ae6435c6d1bc5460b305ba5ee6626a543206cf50780de",
+        "stderr_sha256": "9d7465bc25f2c3961ae285dc0c1668bf60518951a58c81775bad20d72df0a62f"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-vdn_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:16:59.329594+00:00",
+        "timeout_seconds": 600,
+        "pid": 1606975,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 65.1719884891063,
+        "stdout_sha256": "9220d0f399d906a26ea7c7c042f68572ff28147070783f6e17147c66c95bc2b7",
+        "stderr_sha256": "f8e5bc81417b7c8c85c9e88372538be00c5694cf3ca9df731ee4e38113923284"
+      }
+    },
+    {
+      "id": "M02-vdn_o0_r0-s23",
+      "map_id": "M02",
+      "variant": "vdn_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10223,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-vdn_o0_r0-s23/config.json",
+      "config_sha256": "af1175ce10e2e2ceaa01ece1e85057ea46b4c48ce8f4fb0a7c83fb4fd642a124",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:25:24.112073+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1611958,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 164.95820774883032,
+        "stdout_sha256": "c6393a34e92edbfd34da12869e214cc20f9090ab757764ad54145a724efa8607",
+        "stderr_sha256": "07b18696165178310b0397d217a2631ed56a2c0420285ce9e533431e73bd2c41"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-vdn_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:28:29.979156+00:00",
+        "timeout_seconds": 600,
+        "pid": 1613858,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 66.41905570216477,
+        "stdout_sha256": "d58743f90a78ff95065320905e0f70ca178bfe3dbe29e86d4c672d86403220be",
+        "stderr_sha256": "2ca7ce2e113b18492695476ef8133182cfb5e287f3ab4c14dd942201e836eb1c"
+      }
+    },
+    {
+      "id": "M02-vdn_o0_r0-s37",
+      "map_id": "M02",
+      "variant": "vdn_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10237,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M02-vdn_o0_r0-s37/config.json",
+      "config_sha256": "031a88ca94d438fa04f4e37d4645cf4cf0beaa92bdbe65b3a634db26cf963cc9",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:35:55.252143+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1618274,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 175.89767396450043,
+        "stdout_sha256": "573281fd09121a8074a938eabe437601e4c6b15a11f16af2514bf0b7164454ed",
+        "stderr_sha256": "63c7aa85e442795f3c1b1c928ad67ecd7522f8b4aa829fb4b95c958a737df3c1"
+      },
+      "checkpoint": "runs/stage6/main-v3/M02-vdn_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M02-vdn_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M02-vdn_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:39:15.509605+00:00",
+        "timeout_seconds": 600,
+        "pid": 1620378,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 66.72342766448855,
+        "stdout_sha256": "ed160d4dea409e99928749ea7037a1b65c4433dc4d70c85fbe3b513064352611",
+        "stderr_sha256": "9d4a4ea4868d182ce6907f831a45ee79c7c939bc327cfc4d55e6b6a9ff76f142"
+      }
+    },
+    {
+      "id": "M03-qmix_o0_r0-s11",
+      "map_id": "M03",
+      "variant": "qmix_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10311,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o0_r0-s11/config.json",
+      "config_sha256": "b982fdb0a88595e37910363ccdfd7d32095c515f066f03e8b0dbc71d23da2a2c",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:37:51.149776+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1619548,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 167.30779177509248,
+        "stdout_sha256": "d0c46d4d0db2bfbb1b4f4ff174805f255478e1c259ca3a72cf355ef44c292ad9",
+        "stderr_sha256": "cd3fa838861963660445b25602231a048cfb565f7fa244bdd783cfd233a7e01c"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:40:56.144853+00:00",
+        "timeout_seconds": 600,
+        "pid": 1621379,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 46.83209217339754,
+        "stdout_sha256": "0f197a212b8931366b1071917e3948e5365001d236e941452ea8d2127ca07682",
+        "stderr_sha256": "02af54fd11fa69321fafbc34449c1961a02b41afa641d82bcfd1074ca284da96"
+      }
+    },
+    {
+      "id": "M03-qmix_o0_r0-s23",
+      "map_id": "M03",
+      "variant": "qmix_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10323,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o0_r0-s23/config.json",
+      "config_sha256": "9266e5a32e35978af216c1f5d5ec8c486bbee637c26f70031243447ac2d9bfac",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:48:38.497792+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1625979,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 310.7788909636438,
+        "stdout_sha256": "23b7cd06ab850d6ebf02e8229407fa0e5f2e9eb672fae2914ad5f587fec370b9",
+        "stderr_sha256": "af69b83f3bfeee5f2be90bd3af91a4dd0efa21488e37526e8d7c49ef25c25089"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:54:10.993430+00:00",
+        "timeout_seconds": 600,
+        "pid": 1629203,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 9.582565858960152,
+        "stdout_sha256": "05bb380e34459f23669b70aca02656003ff5f9b16c1d3bbea490483a6a7f7bac",
+        "stderr_sha256": "d5e85dfdcc6ff65e37accba0baf5dcfd83ee69b40795c512fd6250f5cb166078"
+      }
+    },
+    {
+      "id": "M03-qmix_o0_r0-s37",
+      "map_id": "M03",
+      "variant": "qmix_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10337,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o0_r0-s37/config.json",
+      "config_sha256": "741a213b5c3a9cb982b2598df4c60a32922bd6c608f5626fc1bd9cab0f7a62d4",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:00:48.800282+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1633356,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 307.89378014951944,
+        "stdout_sha256": "cc400ab97a3209a4f1f8d87461abfdc18ae99a3b1326572ec3bdcb8e1321f839",
+        "stderr_sha256": "4620b8be6bc6088620542dc19255a4c2dfa20635b15bcf9b734f0e6b5edd918a"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:06:19.733778+00:00",
+        "timeout_seconds": 600,
+        "pid": 1636585,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 9.73166905157268,
+        "stdout_sha256": "72adade4ce182c75faa892be54f4bcf146201cb925666f3afc2ef00295405259",
+        "stderr_sha256": "9e33912dfb56b5561bd6effe1e6c1275cdc0811cfe2ac3c555c2837012f372e2"
+      }
+    },
+    {
+      "id": "M03-qmix_o0_r10-s11",
+      "map_id": "M03",
+      "variant": "qmix_o0_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10311,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o0_r10-s11/config.json",
+      "config_sha256": "2929203d9dbc201d47a5214d8ba9e497a227bb8a354cab59d43b1d433ef30c81",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:41:47.042725+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1621964,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 174.59422097727656,
+        "stdout_sha256": "13712dca7ed53574256eb4971caf9170b10c527b15308bef73f69f5e49aec32c",
+        "stderr_sha256": "25c81850b42961c5773c8d4015a06eba73292db17e247e0a326f22ce4f917d51"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o0_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:45:00.128103+00:00",
+        "timeout_seconds": 600,
+        "pid": 1623849,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 62.30241151154041,
+        "stdout_sha256": "24b87a5347a04d637d9e758f36b90494cf696c599b4285a527a20b0caf47d4fe",
+        "stderr_sha256": "d81a8456b9ffccc237e548ac7dee142574a3db17e52b115330a125f8b5c46a37"
+      }
+    },
+    {
+      "id": "M03-qmix_o0_r10-s23",
+      "map_id": "M03",
+      "variant": "qmix_o0_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10323,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o0_r10-s23/config.json",
+      "config_sha256": "5d26ee2e639c14e046f0fde904abb9dc2b19ef0e8b31383389f01f8613872865",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:54:20.911102+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1629353,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 247.67393488064408,
+        "stdout_sha256": "be3cac6a1ef0aafb9c2037b25d11934145c26b00b23dc5b5c3590b0a32d0013f",
+        "stderr_sha256": "8e8767a3a57acaba0486edf6557d2a81e6429752c4ead17e3c2b37b3b67a4155"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o0_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:58:49.053441+00:00",
+        "timeout_seconds": 600,
+        "pid": 1632102,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 51.48629725538194,
+        "stdout_sha256": "262a7435cd42846e717b10217c8a84c7769eff10ae691b9d8ea5e957ebc52c87",
+        "stderr_sha256": "b4e6a87412cd04c1881603dd68bc48a869926804aeca32c7f2f2ffd1568aaea8"
+      }
+    },
+    {
+      "id": "M03-qmix_o0_r10-s37",
+      "map_id": "M03",
+      "variant": "qmix_o0_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10337,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o0_r10-s37/config.json",
+      "config_sha256": "00b9edaec5f24cd0776f2f66c71348bffca65a91b283fda63b221234cd464640",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:06:29.810023+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1636767,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 260.44710015691817,
+        "stdout_sha256": "cad0db096858e8950808c59df94a15a6b07c8c95f9b5108ae3851ff7e5710e33",
+        "stderr_sha256": "a1597c720bf46ca8a396151e4f931c13971f27a950c4203f8a2db91c70d3c93e"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o0_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o0_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o0_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:11:08.841863+00:00",
+        "timeout_seconds": 600,
+        "pid": 1639548,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 10.23206601664424,
+        "stdout_sha256": "186c46fa7a5c929d6a1fc6115e273c3feca086ed8453deba86106c49ec64af40",
+        "stderr_sha256": "86c6260491c05b680bfd7f13f40029f21b6eff9874a841ebd320c0e08601ed5e"
+      }
+    },
+    {
+      "id": "M03-qmix_o1_r0-s11",
+      "map_id": "M03",
+      "variant": "qmix_o1_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10311,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o1_r0-s11/config.json",
+      "config_sha256": "4fd01745ee029d3c9c59469d0aff58f4fdc2a09bb5315a33e3c0b4d250677fa8",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:40:31.090911+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1621110,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 208.0864996574819,
+        "stdout_sha256": "d147c4845b901fb00f4e22785026f8f95333100a485c49654b0b0a047c95909e",
+        "stderr_sha256": "ed50f04fb65026aea8361eddecbf97f3a9138a0fdcc1333a9698e74a8a27b877"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o1_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:44:20.467397+00:00",
+        "timeout_seconds": 600,
+        "pid": 1623354,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 9.780129488557577,
+        "stdout_sha256": "f63fdeb16de359c1329c33ee9e7ab14d3f74eb711033cea0e6947477f0b44169",
+        "stderr_sha256": "e0721c00643846553b874ca4557d17a8ac92c9ff977b863633c04d78e12025eb"
+      }
+    },
+    {
+      "id": "M03-qmix_o1_r0-s23",
+      "map_id": "M03",
+      "variant": "qmix_o1_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10323,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o1_r0-s23/config.json",
+      "config_sha256": "e7f6bdc3211b43f2ff81eec3148a75f746c82ebc49363d20131a0ec6b507ce0d",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:50:33.431387+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1627151,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 299.4661782812327,
+        "stdout_sha256": "e7e923a182f8f9790c7330c9fa9fdf5bb85de5fde10ad4302ef8be922e746d16",
+        "stderr_sha256": "8990a66e88980d2d8f2231a202375a983bb653f8f89bcabe84ddc731409c14bb"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o1_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:55:55.627851+00:00",
+        "timeout_seconds": 600,
+        "pid": 1630286,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 9.579503862187266,
+        "stdout_sha256": "f1ea9e94d32506d697d24fdb4ae23007af70b3091018877180ebd5821d0307b1",
+        "stderr_sha256": "9235e6730b391ffaac3b4b70e60559436c57964798b45e41bb2a1b875cf8c465"
+      }
+    },
+    {
+      "id": "M03-qmix_o1_r0-s37",
+      "map_id": "M03",
+      "variant": "qmix_o1_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10337,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o1_r0-s37/config.json",
+      "config_sha256": "f22484f34b61f3136dc421936eda891b51b9ef7fefd2fcbe338554d5d578d7b7",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:04:15.034765+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1635405,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 261.7539845369756,
+        "stdout_sha256": "44dae612d1461d653cfcd15970e22503bfe476338a06563b1640a62f2cdbaed8",
+        "stderr_sha256": "c412bdfac8d3f70f8627072eedd98242aa779761e94577ccaf7899e27a6bebb4"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o1_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:08:58.135466+00:00",
+        "timeout_seconds": 600,
+        "pid": 1638185,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 9.281612500548363,
+        "stdout_sha256": "9cfa43efc058ecf92c96fdec6cf4d751551dbbb0d0505de5116814645f96db1f",
+        "stderr_sha256": "c21921e7c3a515ecfe0f40ce459aec028e80b37cd0d71eb6966df288fb62f800"
+      }
+    },
+    {
+      "id": "M03-qmix_o1_r10-s11",
+      "map_id": "M03",
+      "variant": "qmix_o1_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10311,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o1_r10-s11/config.json",
+      "config_sha256": "ba7b13db91031e1b79f0df2afac8d2f74650780a750695e02ab9f1997c64f3d6",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:44:30.718750+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1623530,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 175.3178540021181,
+        "stdout_sha256": "a56f1437dc5ac58b38ca2ad1fc7cd267261b1de0db8a689acf44d990c159f504",
+        "stderr_sha256": "855c0da51463cf845daee53237a1b238005b49cb3f2d5f43b766b4edaa69e1cd"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o1_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:47:44.430499+00:00",
+        "timeout_seconds": 600,
+        "pid": 1625420,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 49.34759631752968,
+        "stdout_sha256": "1afa61db4c3c9b8aeedee9f690cb3e3124a31f9e2d017c9db775d3a175fd1deb",
+        "stderr_sha256": "6c7aa750c636b7fb19b9e9ebbe3ddb0dfbe596ae3c5ab58142d634445569c848"
+      }
+    },
+    {
+      "id": "M03-qmix_o1_r10-s23",
+      "map_id": "M03",
+      "variant": "qmix_o1_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10323,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o1_r10-s23/config.json",
+      "config_sha256": "a342821d447b61e1f598d53b70a8cd5a91ff77d7039261c755d0ac3a462185ea",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:56:05.522176+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1630448,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 205.70579035021365,
+        "stdout_sha256": "2c2e55cbaef3ecd0e52273683d67d6f411e61316c95d05367ebf39875410e955",
+        "stderr_sha256": "f97f78cfd97b0d3803cd624a8548e6583d19a7b08019071ebe4013d5b62eee8e"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o1_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:59:50.899092+00:00",
+        "timeout_seconds": 600,
+        "pid": 1632770,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 52.59869479574263,
+        "stdout_sha256": "45a68775bdda1fce847cf315e1ade74fbe787fd4402c46e183762b69a5ed14ad",
+        "stderr_sha256": "4747c6df29225ab0aa850af66a62edcc625409be4038a7d009c50f8987ab2e63"
+      }
+    },
+    {
+      "id": "M03-qmix_o1_r10-s37",
+      "map_id": "M03",
+      "variant": "qmix_o1_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10337,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-qmix_o1_r10-s37/config.json",
+      "config_sha256": "b0bfba5b5613e9724374be9e857a0afa605552c37c46ccbc532aa1b5f714a926",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:09:07.810072+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1638394,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 196.19647475518286,
+        "stdout_sha256": "c3c2faf7f71e035f3c7a68ce0e0e27f2a5fbff248dc480f82e8e0e73bf43d19c",
+        "stderr_sha256": "48470135ea9405f25eb29f429bd0a9c34ec42065a50e040ea1a1177f52e920c5"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-qmix_o1_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-qmix_o1_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-qmix_o1_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:12:43.841706+00:00",
+        "timeout_seconds": 600,
+        "pid": 1640520,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 65.20833129435778,
+        "stdout_sha256": "d382ff92d18a11b61afdf852c5df9e57be2a330922b4c793f0f13c1739f7ed47",
+        "stderr_sha256": "401e543116566246c54b55244f1a2f92e4c11c88d59e242842dbf24ca00cbff5"
+      }
+    },
+    {
+      "id": "M03-vdn_o0_r0-s11",
+      "map_id": "M03",
+      "variant": "vdn_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10311,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-vdn_o0_r0-s11/config.json",
+      "config_sha256": "bb97cf9bfc1a23265940adcfedf28d86fc2252c01202d9cd48fba85e21d57bf8",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:46:05.484323+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1624479,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 175.88278401829302,
+        "stdout_sha256": "2f263211e62ea4a9552614935751a0120d27be5397a3283c97a28e035c46a97e",
+        "stderr_sha256": "539a3f26b2cca67777471857b99b0c3eea4a04ea3119d4c47b6175351c3f102b"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-vdn_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:49:20.078484+00:00",
+        "timeout_seconds": 600,
+        "pid": 1626387,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 64.954051528126,
+        "stdout_sha256": "c1a379f47d99957f8ba9b1c57d116a23d7fc68e9b2f5161711dfe19de0cd392d",
+        "stderr_sha256": "794274c918c77c51af8f54e132e6a056a06b634889bf7f97a62f3bfbe1a2203c"
+      }
+    },
+    {
+      "id": "M03-vdn_o0_r0-s23",
+      "map_id": "M03",
+      "variant": "vdn_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10323,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-vdn_o0_r0-s23/config.json",
+      "config_sha256": "252ba59c8434b2b4613489e74d1c5ce92f4b62c166a18f1b02513e475d50890e",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-06T23:59:45.251603+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1632649,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 183.00877794995904,
+        "stdout_sha256": "1ea64e2d00d2aef3f61ca7d22d0f4a4d57bff0f63f98fd49b4c47ad4407abee4",
+        "stderr_sha256": "fde04bd46ccac4ab67b5411fe4269f08c405866f90d2018e7674618070984d00"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-vdn_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:03:07.109377+00:00",
+        "timeout_seconds": 600,
+        "pid": 1634770,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 63.564552027732134,
+        "stdout_sha256": "5a23d4995d29c2989733ebaed9f39795f8f54e53a1427a311a35a04cad87a5d7",
+        "stderr_sha256": "2a8059cc7b2a9ab509023d757697eb8ba42ecf56259850fadcb7eea3b4afe8f9"
+      }
+    },
+    {
+      "id": "M03-vdn_o0_r0-s37",
+      "map_id": "M03",
+      "variant": "vdn_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10337,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M03-vdn_o0_r0-s37/config.json",
+      "config_sha256": "36fedf1233cce3f2b1af8a769bd994863371f6a8416a1fae2113f844068fe663",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:11:19.484471+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1639724,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 179.98330628685653,
+        "stdout_sha256": "a45b11018df782b57a6fab62d805c5e9aea04ca4aac8b475d868f780fbe80d15",
+        "stderr_sha256": "3a1d1d8eb293e12d0b5029ab6c29c6a20b395e11ed5cda275c5e9bbbc58a52a8"
+      },
+      "checkpoint": "runs/stage6/main-v3/M03-vdn_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M03-vdn_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M03-vdn_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:14:36.431845+00:00",
+        "timeout_seconds": 600,
+        "pid": 1641662,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 39.57204409316182,
+        "stdout_sha256": "449a823eab2fe97750f0754d6ce98adb8171d96b83603c977c7702c7fbec3c75",
+        "stderr_sha256": "9cb94e5ed7e749e5d5914ef14eef1ebec9d21b0275cf4c0ae3936638e7ad0126"
+      }
+    },
+    {
+      "id": "M04-qmix_o0_r0-s11",
+      "map_id": "M04",
+      "variant": "qmix_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10411,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o0_r0-s11/config.json",
+      "config_sha256": "c032c1b91d1d00dd889846dbe9381058c3bf9a59325ff54ac3c1030466945739",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:13:56.404604+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1641232,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 188.80917789041996,
+        "stdout_sha256": "8bb16acabac155bc8a235c0e7ee2682216acbe2d7290f958de9aa3d4e2391d6f",
+        "stderr_sha256": "7dbc2d4d8a3d6546eea911c9299ac4ed92689bc9670c719a227ebabe2a127d46"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:17:24.657147+00:00",
+        "timeout_seconds": 600,
+        "pid": 1643314,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 12.885979391634464,
+        "stdout_sha256": "d44243279959a73ddda4cf5eabcfe38a1c6f7430f502c763c24818abca325c64",
+        "stderr_sha256": "71024c7a510029f7f5805c13c9f927a10eb65355f0ce2cb66142265cb6dd3bd7"
+      }
+    },
+    {
+      "id": "M04-qmix_o0_r0-s23",
+      "map_id": "M04",
+      "variant": "qmix_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10423,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o0_r0-s23/config.json",
+      "config_sha256": "f00516f750006020ca728abefc67a1b73d0718f7f5ec27d5b21a467c4895ed11",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:23:26.739458+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1646972,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 178.34608536027372,
+        "stdout_sha256": "c8dc65c78f158cec8ee49787d06b91d653baa951430d6ae342cf4a7058a00bc2",
+        "stderr_sha256": "0e1dadaab4c993ba0c0192a4545f6306a18e2ab091217d907a8491efab8c68ba"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:26:43.740470+00:00",
+        "timeout_seconds": 600,
+        "pid": 1648939,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 12.336296426132321,
+        "stdout_sha256": "fd1d7a8ad057f85f7ba13491add1fe2fbede9e026f3158ff5b72315f02afaa44",
+        "stderr_sha256": "e9d180efd4ba2dad06fc3b67d038f4e6a8b0bd07aa6ab813236f9ebce28ccb44"
+      }
+    },
+    {
+      "id": "M04-qmix_o0_r0-s37",
+      "map_id": "M04",
+      "variant": "qmix_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10437,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o0_r0-s37/config.json",
+      "config_sha256": "d809603eab728148322d67bb92322d147cf89f2a2780639d505d19824e8d07bf",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:32:44.401543+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1652865,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 200.21300216205418,
+        "stdout_sha256": "e0a801b3db7f2ec6aa98974680c4d6fd16d66cfdb4ecb0ed4c72063678c492cd",
+        "stderr_sha256": "fc24b69d78b97fbe7c3bcd5d619c3720c0092c0c481b0f6df389f33989265bd8"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:36:23.115735+00:00",
+        "timeout_seconds": 600,
+        "pid": 1655038,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 12.48525650985539,
+        "stdout_sha256": "900e6ca83450251f5c6cdda52ae01147318cee7be033de25d23bb3990357b601",
+        "stderr_sha256": "e31771e148620ef74031f0c8991956e64e944d8bf2f94b8d35a28bc95caf22be"
+      }
+    },
+    {
+      "id": "M04-qmix_o0_r10-s11",
+      "map_id": "M04",
+      "variant": "qmix_o0_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10411,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o0_r10-s11/config.json",
+      "config_sha256": "daebce7e0e7843a565b94568ce738ff7723a597c71f8f908dbc96758822d608a",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:17:38.428888+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1643505,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 200.62305754423141,
+        "stdout_sha256": "54a51272a26cd45e2d0fb041950241dbcfb842f958d622ed39143b1db9f2a742",
+        "stderr_sha256": "f609f48e2aebff2b610454309df49c9cd249a749403a0c542aa2a870e467c74c"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o0_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:21:19.282016+00:00",
+        "timeout_seconds": 600,
+        "pid": 1645659,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 12.336059493944049,
+        "stdout_sha256": "b338566bca5bfaa930420e1571bffa0615d7d1e334d16f36419f54a93247f84e",
+        "stderr_sha256": "b5226116d00c5406a4d83c9b7dc654dec3dc4b79d95db005ceae7a4611787784"
+      }
+    },
+    {
+      "id": "M04-qmix_o0_r10-s23",
+      "map_id": "M04",
+      "variant": "qmix_o0_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10423,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o0_r10-s23/config.json",
+      "config_sha256": "6c061d0622ab1cd3b73ba2dc8ae5d2c06b51f075c57acade436783bdbc003887",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:26:56.831941+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1649146,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 176.9229952134192,
+        "stdout_sha256": "f9ca6e0cb401d887953d0d233ebe47ceca827b3fb1b97b6d8f35aa421b0f8ba6",
+        "stderr_sha256": "23dd43838bfd073ecebb6c3b848d7b577dc15c12d9b59497cd90a51caac5013e"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o0_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:30:11.601217+00:00",
+        "timeout_seconds": 600,
+        "pid": 1651120,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 65.46501372754574,
+        "stdout_sha256": "ec00f35d1eaa118efdc7489a83be0a1dd07f438e7a324bde605a38390bd92e4e",
+        "stderr_sha256": "73f308d89d28b3a5a227e7e8513a9ded0d24d0d0e392c697124e911fb1745452"
+      }
+    },
+    {
+      "id": "M04-qmix_o0_r10-s37",
+      "map_id": "M04",
+      "variant": "qmix_o0_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10437,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o0_r10-s37/config.json",
+      "config_sha256": "4358886c06d75aad8b1118e20397be2db19b4e649772f432357b59822d3a9793",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:36:36.192975+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1655218,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 179.89974263869226,
+        "stdout_sha256": "eddf2ef1f1fefce072d898bb8d6bc84b6673a6db7e4f19e73f63c42e2d559cf3",
+        "stderr_sha256": "c4204f4ca331733b80cbc5e7eebd315b7a32c89c785f9d7324df706488f48a09"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o0_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o0_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o0_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:39:53.292244+00:00",
+        "timeout_seconds": 600,
+        "pid": 1657081,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 11.03226812556386,
+        "stdout_sha256": "b6d629663b45ca57856d106b0884b695525efed715c68213d9de4a7bd9ff2fb4",
+        "stderr_sha256": "1ef80490c003df9de22253a82ab8a8839e14797e2fd9c18df39bc3ec7b8c42a1"
+      }
+    },
+    {
+      "id": "M04-qmix_o1_r0-s11",
+      "map_id": "M04",
+      "variant": "qmix_o1_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10411,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o1_r0-s11/config.json",
+      "config_sha256": "5ae01a3a24607ebdd396f1e9cafb5f692e1c842cbed8b73009abc130a155cc4a",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:15:18.148257+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1642055,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 167.05070801638067,
+        "stdout_sha256": "11d35cdf1065d4ff143cc58d9d5eda11d2267ac2bad580a872fae5c612ef6d46",
+        "stderr_sha256": "d1a11ff9a5a5dbb67ac8450bbea02bf908fd8f247627664684e244582210579e"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o1_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:18:21.865088+00:00",
+        "timeout_seconds": 600,
+        "pid": 1643926,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 52.03807516396046,
+        "stdout_sha256": "47aa71a4cb91f3e7d09cbb2ada4f0546ac821ef745f1c2f0446ed8ac895b1c4b",
+        "stderr_sha256": "808599828136f89d8f578a8f3758d02da20a5218cd1b89dfa1f1ccad6790212f"
+      }
+    },
+    {
+      "id": "M04-qmix_o1_r0-s23",
+      "map_id": "M04",
+      "variant": "qmix_o1_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10423,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o1_r0-s23/config.json",
+      "config_sha256": "31998acad82144ec74d5e4fe2b8447e0d24dbd611220a98b59d2428ff6fce727",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:25:02.032083+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1647924,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 175.29474569670856,
+        "stdout_sha256": "a15727baf70dba7db7006aaf9ab894f7752f547d818ff4082b81a91118092eef",
+        "stderr_sha256": "d9134d6113355dd232d4460850e3bacb0d91ff60466dc80b09b60d9c04e73d51"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o1_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:28:14.620627+00:00",
+        "timeout_seconds": 600,
+        "pid": 1649903,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 12.484226418659091,
+        "stdout_sha256": "eeb8b802f5ba58f36b6993840913fa23f27d903e3691272143f781751eeddbc6",
+        "stderr_sha256": "94429cc3b2a2f60bb2b98077c46f15ca597a404f5009ec5a2c03b9d6fba41d91"
+      }
+    },
+    {
+      "id": "M04-qmix_o1_r0-s37",
+      "map_id": "M04",
+      "variant": "qmix_o1_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10437,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o1_r0-s37/config.json",
+      "config_sha256": "3fcbd1fb65c4c3fafbc650bcec6a1fed2f0248a3809ca4f2619d64f5f8f11f62",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:36:02.207898+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1654769,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 179.59176591038704,
+        "stdout_sha256": "dfa752b115c5b0df5dd4b3f0c78ecfc3555767c05f230957192715d1856cd1aa",
+        "stderr_sha256": "1958b70e83e086fa456ff9e48fa121b50413c5e97a134424f17824970c3d64de"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o1_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:39:20.271000+00:00",
+        "timeout_seconds": 600,
+        "pid": 1656713,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 38.9151252862066,
+        "stdout_sha256": "533ae0cf8a93866945b842a0c028f9b3ab4d741241942a7445d7f499a1c96ea1",
+        "stderr_sha256": "db565685eec532cee121daef15d865086a044d412f0b3754f41bd0f88f220670"
+      }
+    },
+    {
+      "id": "M04-qmix_o1_r10-s11",
+      "map_id": "M04",
+      "variant": "qmix_o1_r10",
+      "train_seed": 11,
+      "evaluation_seed": 10411,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o1_r10-s11/config.json",
+      "config_sha256": "415992d3ff23f8f7f54f7e576645bfa0de11a9d1409bb1008d26efeda7fcdade",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:19:20.295753+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1644479,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 163.90782221220434,
+        "stdout_sha256": "6039c240e3375e8a6dc3b6a63bc03e335e2e8984e6dd381dba783ef488da4547",
+        "stderr_sha256": "0d4dd6fd3096e4cd2a835196e08c04c4a6bbc3db1d287a2c0103365ded5f2827"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o1_r10-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:22:22.557695+00:00",
+        "timeout_seconds": 600,
+        "pid": 1646356,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 57.15814891085029,
+        "stdout_sha256": "3f1e3640a6fe0e1b876c79b393b6cc1b683e5d7f6f5aca2161ac856d037ed59e",
+        "stderr_sha256": "a8038bab2516c55752332e63c4ba4328107278708e96c5e18ce4b482fa12a39e"
+      }
+    },
+    {
+      "id": "M04-qmix_o1_r10-s23",
+      "map_id": "M04",
+      "variant": "qmix_o1_r10",
+      "train_seed": 23,
+      "evaluation_seed": 10423,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o1_r10-s23/config.json",
+      "config_sha256": "5fd0d6be786d2061fd3ab8c010efc7e7556933d5316041dfc2d337176789fce7",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:28:27.752047+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1650085,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 170.41951368190348,
+        "stdout_sha256": "16b934e490c9e0f1f6974995846308456b84a12bc4bc722073e548701e5aa349",
+        "stderr_sha256": "3da65d9fb6142dc8dcaa8aeaa88403fae3c752a9dfc05c5d43521ecc8ae7ba8a"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o1_r10-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:31:35.783018+00:00",
+        "timeout_seconds": 600,
+        "pid": 1652192,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 62.761998917907476,
+        "stdout_sha256": "4f804fd58d2f3dc01eaf9f57341abf467cef410c87f807b6f0a8e3f2d144e09d",
+        "stderr_sha256": "19eeebf8b2d2ed4c464c92f68e5f5c2c59d54938d4b90f8139d982709026d209"
+      }
+    },
+    {
+      "id": "M04-qmix_o1_r10-s37",
+      "map_id": "M04",
+      "variant": "qmix_o1_r10",
+      "train_seed": 37,
+      "evaluation_seed": 10437,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-qmix_o1_r10-s37/config.json",
+      "config_sha256": "0c8eba310df0a30a8e517cb69e2b522ed72fe007fba72a5adcb7ecfe243023d0",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:40:03.978019+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1657234,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 179.06860141642392,
+        "stdout_sha256": "89f98d9f70ed56d5883afb94d4a170c397749f50151a10c01ef966a4bb471358",
+        "stderr_sha256": "2d0870e3d9cef9762de791ecc0bdfbdabf0d70cb2f93683db5b1691fdf06e09f"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-qmix_o1_r10-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-qmix_o1_r10-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-qmix_o1_r10-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:43:20.485680+00:00",
+        "timeout_seconds": 600,
+        "pid": 1659211,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 65.15984841249883,
+        "stdout_sha256": "ede6030ddef176cf1c0cc3b0578116c289b6ae0499afe76cff600559ad30136d",
+        "stderr_sha256": "6ecd521e69e0c6b80d0bd58040d0e69a1215f1db5d99bb5f56cb74ba9a04695b"
+      }
+    },
+    {
+      "id": "M04-vdn_o0_r0-s11",
+      "map_id": "M04",
+      "variant": "vdn_o0_r0",
+      "train_seed": 11,
+      "evaluation_seed": 10411,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-vdn_o0_r0-s11/config.json",
+      "config_sha256": "97e54fa8dc614fcae08c7481df88a63b6a617ac34fe70b36e890bad8e4e07f16",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s11/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s11/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s11/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:21:32.236619+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1645841,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 177.08147895894945,
+        "stdout_sha256": "8aec9c3a3ab5750fde226bf1f7edbe790f3a70b54d80ea99a99992f1fdcf89fd",
+        "stderr_sha256": "4fe6ddb45219b26038d75f8a1faff6ae0c2d175678e7a836676fa63b0c16cfec"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-vdn_o0_r0-s11/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s11/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s11/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s11/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s11/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:24:47.172070+00:00",
+        "timeout_seconds": 600,
+        "pid": 1647706,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 13.784186534583569,
+        "stdout_sha256": "7c1464e0dff36183861f7ffcffa9e4508f1126a706b5a0a6d32d256aca0b66a8",
+        "stderr_sha256": "5e413d8d81fcd41d84cbcec7ebb3973feb11f38f9b4627e9649948024b4e63d7"
+      }
+    },
+    {
+      "id": "M04-vdn_o0_r0-s23",
+      "map_id": "M04",
+      "variant": "vdn_o0_r0",
+      "train_seed": 23,
+      "evaluation_seed": 10423,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-vdn_o0_r0-s23/config.json",
+      "config_sha256": "efcb8e526301b075e112b1409acb18913778babd5df10b727a174cf66c387360",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s23/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s23/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s23/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:31:25.006131+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1651943,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 177.0584649797529,
+        "stdout_sha256": "cb06066bbd011b2fb79b250ff5cd759956198d898b41414f207add07b5c45bd4",
+        "stderr_sha256": "7f1ac859e27fb353c7dd9f60703c967c8f8883249731390f6f8b0f39d0ee794e"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-vdn_o0_r0-s23/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s23/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s23/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s23/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s23/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:34:39.653757+00:00",
+        "timeout_seconds": 600,
+        "pid": 1653971,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 71.42582427151501,
+        "stdout_sha256": "e398485d55ed2538af20b034d6a2c662f96fb3ff1a7c2d3c1ae99b7ab4b0530b",
+        "stderr_sha256": "0f674df1dc092f6921f7a937f0c6d27119f3f0f8391ded68ab14a6e37056aa7d"
+      }
+    },
+    {
+      "id": "M04-vdn_o0_r0-s37",
+      "map_id": "M04",
+      "variant": "vdn_o0_r0",
+      "train_seed": 37,
+      "evaluation_seed": 10437,
+      "status": "completed",
+      "config": "results/stage6/main-v3/M04-vdn_o0_r0-s37/config.json",
+      "config_sha256": "589a3189b9603d9f6ef023528abb757388d2123b45ca2a2d67aa21770bca8710",
+      "training": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "train",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s37/config.json",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s37/train",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s37/train"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:40:04.990279+00:00",
+        "timeout_seconds": 1380,
+        "pid": 1657284,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 171.84827133268118,
+        "stdout_sha256": "cb8e64f0d8c5180dcd348f040410198b0984134f6ebbc79dd2308f2a222f25c8",
+        "stderr_sha256": "bd3d9afd6ab036ff33856fa73b07d0a75025e1966e9b9ec465e77cc83a7077b1"
+      },
+      "checkpoint": "runs/stage6/main-v3/M04-vdn_o0_r0-s37/train/checkpoint",
+      "evaluation": {
+        "command": [
+          "/home/dyt/RL_hw/.conda/sc2/bin/python",
+          "-B",
+          "tools/run_rl.py",
+          "eval",
+          "--config",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s37/config.json",
+          "--checkpoint",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s37/train/checkpoint",
+          "--output",
+          "/home/dyt/RL_hw/runs/stage6/main-v3/M04-vdn_o0_r0-s37/evaluation",
+          "--results",
+          "/home/dyt/RL_hw/results/stage6/main-v3/M04-vdn_o0_r0-s37/evaluation"
+        ],
+        "cwd": "/home/dyt/RL_hw",
+        "started_at": "2026-12-07T00:43:12.764475+00:00",
+        "timeout_seconds": 600,
+        "pid": 1659082,
+        "owned_group_cleanup": {
+          "initial_live_members": [],
+          "signals": [],
+          "remaining_live_members": []
+        },
+        "success": true,
+        "exit_code": 0,
+        "wall_seconds": 65.21843126602471,
+        "stdout_sha256": "785aa709b76795e79d74fe8907f8bb735ab90a768522faf2f13fd02296e45896",
+        "stderr_sha256": "f1ed9c1f152aa9cf6773c8d7b1b226a0c86726a1ef131ea6886324ef8eea36c5"
+      }
+    }
+  ],
+  "status": "completed",
+  "wall_seconds": 7717.694287694991
+}
