@@ -194,7 +194,7 @@
       "scope": "Main data, statistical units, factor contrasts, curves and archive provenance"
     },
     {
-      "path": "research/stage6/review-learned-behavior.md",
+      "path": "research/stage6/review-learned-behavior-original.md",
       "verdict": "bounded conclusions supported",
       "scope": "Registered illustrative raw behaviors, M04 sampled ordering and wrong-target evidence, not causal intent"
     },
@@ -278,8 +278,8 @@
     },
     {
       "path": "results/stage6/closure-protocol.json",
-      "bytes": 1163,
-      "sha256": "98b99ffdd1fc899e0dcef6f685dacacb7da9079227781b007b905ff5cc8e2049"
+      "bytes": 1172,
+      "sha256": "f73072fb2dd95ca89f1e9f0a70da3e6f651067b56776159eacec77925ceadfa2"
     },
     {
       "path": "results/stage6/pre-main-acceptance.json",
@@ -392,9 +392,9 @@
       "sha256": "186ce81dbdd2a3abc1400dbceacc4620d5093e32699d3bbfdab5944815158d82"
     },
     {
-      "path": "research/stage6/review-learned-behavior.md",
-      "bytes": 18129,
-      "sha256": "48e89d1f73f8155a19e413b7d2dee524a0019647eaf1b63a9655adf30945ffc0"
+      "path": "research/stage6/review-learned-behavior-original.md",
+      "bytes": 17165,
+      "sha256": "bf3519918643634d87cf161ac4ced46a610559f3c060103169009dc97cd7c86b"
     },
     {
       "path": "research/stage6/review-secondary-data.md",
@@ -408,23 +408,23 @@
     },
     {
       "path": "research/stage6/results.md",
-      "bytes": 12627,
-      "sha256": "9952020a4e4168f95858b327ebad8400a3c6c40e62a5348676842265e9b85068"
+      "bytes": 12672,
+      "sha256": "80b9f71306fec6347fbd38ca8214f9e3bff536aa370105bfdaee08512d62ed24"
     },
     {
       "path": "research/stage6/README.md",
-      "bytes": 6837,
-      "sha256": "90ea9c39f9ed7c46d2f17abea4da0a9090219ab484faddb07126df0a1b772162"
+      "bytes": 6852,
+      "sha256": "2b9776ffa5ec3fcd3e0f1ac0afc394db1a505f4fd669b3f1c0d43be06e65599b"
     },
     {
       "path": "research/stage6/reproduce.md",
-      "bytes": 7839,
-      "sha256": "46eb853fcf0c46e1348568384aaabebbc577f9b6c685fffa8e78be68ac22512b"
+      "bytes": 7863,
+      "sha256": "b2d3c9267496341eedfc3ea9460d663dd1001c8e0c35f246e69ba0e10cf783ee"
     },
     {
       "path": "research/review-456.md",
-      "bytes": 17772,
-      "sha256": "5f28588beac71c9e05eecc4f412c020ea33441860067862d35249d1d56ae6933"
+      "bytes": 17787,
+      "sha256": "96f4504ad05e59d4d06344e58abd69b3870a44bf43d47a1708854c38bb509f21"
     },
     {
       "path": "tools/verify_stage6_runs.py",
